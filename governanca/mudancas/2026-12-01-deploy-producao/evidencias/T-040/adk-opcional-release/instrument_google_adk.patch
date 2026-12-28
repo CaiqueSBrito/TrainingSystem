@@ -1,0 +1,28 @@
+--- a/packages/observability/src/training_observability/setup.py
++++ b/packages/observability/src/training_observability/setup.py
+@@ -40,12 +40,23 @@
+ def instrument_google_adk(
+     tracer_provider: TracerProvider,
+     *,
+-    instrumentor = GoogleADKInstrumentor(),
++    instrumentor: Any = None,
+     require_adk: bool = False,
+     trace_config: TraceConfig | None = None,
+ ) -> bool:
+     """Instrumenta o Google ADK via OpenInference usando o TracerProvider informado."""
+-        
++    if instrumentor is None:
++        if importlib.util.find_spec("google.adk") is None:
++            mensagem = (
++                "Pacote 'google-adk' não está instalado neste ambiente; "
++                "GoogleADKInstrumentor será ativado quando google-adk estiver presente."
++            )
++            if require_adk:
++                raise RuntimeError(mensagem)
++            logger.info(mensagem)
++            return False
++        instrumentor = GoogleADKInstrumentor()
++
+     if not getattr(instrumentor, "is_instrumented_by_opentelemetry", False):
+         options = {"config": trace_config} if trace_config is not None else {}
+         instrumentor.instrument(tracer_provider=tracer_provider, **options)

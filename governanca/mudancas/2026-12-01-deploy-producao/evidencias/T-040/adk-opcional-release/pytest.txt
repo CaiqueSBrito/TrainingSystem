@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 1 item
+
+packages/observability/tests/test_spans_e_adk.py::test_instrument_google_adk_ativa_instrumentor_real_e_trata_ausencia_do_pacote PASSED [100%]
+
+============================== 1 passed in 0.81s ===============================
