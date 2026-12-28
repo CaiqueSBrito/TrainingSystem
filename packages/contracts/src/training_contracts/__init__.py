@@ -31,6 +31,7 @@ from training_contracts.documentos import (
     detectar_formato,
     normalizar_nome_arquivo,
 )
+from training_contracts.erasure import ErasureAccepted, ErasureRequest
 from training_contracts.geracao import (
     Citation,
     ContextChunk,
@@ -129,6 +130,8 @@ __all__ = [
     "DeliveredItem",
     "DeterministicVerdict",
     "DocumentVersionRecord",
+    "ErasureAccepted",
+    "ErasureRequest",
     "Flashcard",
     "GenerationOutput",
     "InputVerdict",
