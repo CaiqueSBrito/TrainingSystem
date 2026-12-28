@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 7 items
+
+evals/tests/test_t054_suporte_repros_r11.py::test_repro_r11_01_cli01_docker_info_whitespace_raises_identidade_and_nonzero_raises_indisponivel PASSED [ 14%]
+evals/tests/test_t054_suporte_repros_r11.py::test_repro_r11_02_cli06_stage_contract_and_bundle_profile_against_focal_r10_artifacts[gemini_embedding_document-cli06_limit_gemini_embedding_document__-False-expected_prefix_ops0] PASSED [ 28%]
+evals/tests/test_t054_suporte_repros_r11.py::test_repro_r11_02_cli06_stage_contract_and_bundle_profile_against_focal_r10_artifacts[gemini_ingestion_judge-cli06_limit_gemini_ingestion_judge__-True-expected_prefix_ops1] PASSED [ 42%]
+evals/tests/test_t054_suporte_repros_r11.py::test_repro_r11_02_cli06_stage_contract_and_bundle_profile_against_focal_r10_artifacts[gemini_embedding_query-cli06_limit_gemini_embedding_query__-True-expected_prefix_ops2] PASSED [ 57%]
+evals/tests/test_t054_suporte_repros_r11.py::test_repro_r11_02_cli06_stage_contract_and_bundle_profile_against_focal_r10_artifacts[deepseek_ragas_judge-cli06_limit_deepseek_ragas_judge__-True-expected_prefix_ops3] PASSED [ 71%]
+evals/tests/test_t054_suporte_repros_r11.py::test_repro_r11_03_cli06_stage_contract_negative_controls PASSED [ 85%]
+evals/tests/test_t054_suporte_repros_r11.py::test_repro_r11_04_cli08_deepseek_canonical_constants_imported_and_ast_clean PASSED [100%]
+
+============================== 7 passed in 0.12s ===============================

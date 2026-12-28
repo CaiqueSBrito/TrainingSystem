@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 9 items
+
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_01_b08_real_launcher_opening_and_negative_bindings PASSED [ 11%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_02_b02_during_daemon_lifecycle_oracle_and_json_persistence PASSED [ 22%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_03_b02_strict_docker_info_1line_2cols_and_per_branch_counts PASSED [ 33%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_04_b06_reused_admin_signature_autocheck_and_real_docker_port_rollback PASSED [ 44%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes PASSED [ 55%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_06_b08_second_run_causal_boundary_no_manifest_and_unchanged_history_tree PASSED [ 66%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_07_b08_wire_raw_path_malformed_count_and_missing_profiles PASSED [ 77%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_08_b09_provider_list_parity_sentinel_and_digests PASSED [ 88%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_09_b10_2_and_b10_3_public_offline_equivalence_and_sabotaged_wrappers PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models.vertexai import ChatVertexAI
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 9 passed, 1 warning in 31.97s =========================

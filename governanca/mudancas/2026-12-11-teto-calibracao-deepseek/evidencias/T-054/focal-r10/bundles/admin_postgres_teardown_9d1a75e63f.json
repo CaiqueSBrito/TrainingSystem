@@ -1,0 +1,98 @@
+{
+  "admin_absent_after_teardown": true,
+  "admin_container_id": "3fac7cfb3b66",
+  "admin_container_name": "t054-r10-pg-admin-9f93262170b7",
+  "bootstrap_failed": false,
+  "cleanup_errors": [],
+  "conclusive": true,
+  "daemon": {
+    "daemon_id_sha256_prefix": "b193c73a9a79",
+    "docker_config_isolated": true,
+    "docker_host_is_local": true,
+    "docker_host_scheme": "unix",
+    "server_version": "29.9.2"
+  },
+  "daemon_verified_before_cleanup": true,
+  "docker_after_admin_teardown": [
+    {
+      "id": "d224114a57ae",
+      "name_sha256_prefix": "77788b441a1f",
+      "state": "exited"
+    },
+    {
+      "id": "56be013c451d",
+      "name_sha256_prefix": "963440b2c4ce",
+      "state": "exited"
+    },
+    {
+      "id": "cbac5bf2fac3",
+      "name_sha256_prefix": "74e7e596e131",
+      "state": "exited"
+    },
+    {
+      "id": "f76697c78092",
+      "name_sha256_prefix": "3b57e966e4af",
+      "state": "exited"
+    },
+    {
+      "id": "21ec020441ee",
+      "name_sha256_prefix": "559e03c74608",
+      "state": "exited"
+    },
+    {
+      "id": "1cf1855c0aaf",
+      "name_sha256_prefix": "abe8cd9d0f40",
+      "state": "running"
+    },
+    {
+      "id": "4fde9955103f",
+      "name_sha256_prefix": "2dc190fde8d6",
+      "state": "exited"
+    },
+    {
+      "id": "ea469a3fd755",
+      "name_sha256_prefix": "e50b6f9fc6e1",
+      "state": "exited"
+    },
+    {
+      "id": "f870a655581f",
+      "name_sha256_prefix": "e822611adc42",
+      "state": "exited"
+    },
+    {
+      "id": "51cfea5d1a3f",
+      "name_sha256_prefix": "4e3a4c4c1285",
+      "state": "exited"
+    },
+    {
+      "id": "d3746b871faf",
+      "name_sha256_prefix": "0691c5a8f64b",
+      "state": "exited"
+    },
+    {
+      "id": "3f24ca8e05cd",
+      "name_sha256_prefix": "11a7100b0ad4",
+      "state": "running"
+    },
+    {
+      "id": "9c514e2eeb02",
+      "name_sha256_prefix": "b118f2a94c38",
+      "state": "exited"
+    }
+  ],
+  "docker_after_admin_teardown_count": 13,
+  "foreign_resources_preserved": true,
+  "missing_foreign_count": 0,
+  "post_inventory_complete": true,
+  "removal": {
+    "checked_by_id": true,
+    "checked_by_name": true,
+    "conclusive": true,
+    "container_id": "3fac7cfb3b66",
+    "error_class": null,
+    "existed": true,
+    "removed": true,
+    "status": "removed"
+  },
+  "schema": "t054-r10-admin-teardown-v1"
+}

@@ -1,0 +1,63 @@
+{
+  "items": {
+    "B01": {
+      "dev_control_loaded_sentinel": true,
+      "offline_guard_violations": 0,
+      "prod_blocked_sentinel": true,
+      "status": "Passou"
+    },
+    "B02": {
+      "proxies_stripped_after_extra_parent_env": true,
+      "status": "Passou",
+      "unknown_rejected": true,
+      "version_mismatch_rejected": true
+    },
+    "B03": {
+      "comm_error_not_absent": true,
+      "id_absent_name_present_refused": true,
+      "nonzero_run_marks_uncertain": true,
+      "status": "Passou"
+    },
+    "B04": {
+      "partial_omission_malformed": true,
+      "status": "Passou",
+      "valid_missing_task_type_separated": true
+    },
+    "B05": {
+      "literal_https_post_accepted": true,
+      "mismatched_embedding_diag_rejected": true,
+      "non_literal_path_rejected": true,
+      "status": "Passou"
+    },
+    "B06": {
+      "create_db_timeout_inconclusive_after_drop": true,
+      "missing_admin_destination_blocked": true,
+      "status": "Passou"
+    },
+    "B07": {
+      "empty_unproven_trace_inconclusive": true,
+      "pg_exact_query_and_uncertain_blocked": true,
+      "status": "Passou"
+    },
+    "B08": {
+      "empty_ledger_object_invalid": true,
+      "exploding_str_exc_preserved_by_identity": true,
+      "no_destination_fail_closed": true,
+      "status": "Passou"
+    },
+    "B09": {
+      "admin_report_sanitized": true,
+      "discrepancy_enums_preserved": true,
+      "docker_timeout_context_is_none": true,
+      "literal_gemini_and_fixed_collection_id": true,
+      "status": "Passou"
+    },
+    "B10": {
+      "double_channel_failure_caught_in_exit_counter": 2,
+      "prep_and_write_independent_match_clean": true,
+      "status": "Passou",
+      "temp_wire_projected_before_persistence": true
+    }
+  },
+  "schema": "t054-r5-repro-offline-v1"
+}

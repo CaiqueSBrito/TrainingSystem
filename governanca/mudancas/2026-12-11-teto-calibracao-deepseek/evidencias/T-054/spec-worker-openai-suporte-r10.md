@@ -1,0 +1,7 @@
+# T054 — revisão independente r10 APENAS B10-3 e preservação
+
+Leia regras/pipeline/tarefa/proposta, revisão-openai-suporte-r9.md (nome real revisao-openai-suporte-r9.md)35–37 e matriz/diferenças/casos/capturas r10. Construtor Google ctx_01e68f01802c;10hashes r10 conferidos. Só leitura código/provas, criar APENAS revisao-openai-suporte-r10.md. NÃO rodar teste/repro/coleta/focal/caso exploração/build/lint/formatter/validador/infra/API paga/.env real. Hash/AST seguro permitido.
+
+Revisar exclusivamente condição pontual B10-3: config inválida EXIGE EvalConfigError original (falha se não lançar); diagnósticos por CHAMADA/janela, duas config válida+exceção eHTTP, não set agregado; prep_file/write_file JSONL EXATO eausência stderr;write_stderr inverso;ReadTimeout único wire igual; negativo remove/duplica/canal extra deve reprovar; identidade8clones reais subprocesso preservada e núcleo uma vez. Código/capturas devem mostrar fronteiras reais instrumentadas, não afirmações. Confrontar candidato e repro shared oráculo. Confirmar preservação itens1–4r9 já Passou,49seletores e históricos/produto/T053/T048 por manifestos. Não redesenhar/reabrir aprovados sem regressão concreta.
+
+Status exato→linhas/captura→limite, veredito apto próxima prova somente se remanescente fechado. Não repetir repros nem iniciar focal integrada.22/6 Bloqueado sem task_type/modelos alterados;teardown real Bloqueado até prova. Dispensa humana G1–G4 vigente até2026-12-14 23:59:59UTC−03 informada principal não dispensa revisão/critérios/sandbox/qualidade. Sem commit.

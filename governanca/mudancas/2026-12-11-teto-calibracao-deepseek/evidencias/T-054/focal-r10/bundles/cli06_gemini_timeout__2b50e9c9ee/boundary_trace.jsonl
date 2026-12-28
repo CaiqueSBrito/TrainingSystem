@@ -1,0 +1,10 @@
+{"in_isolated_child": true, "outcome": "ok", "pid": 493698, "stage": "judge_config.from_mapping"}
+{"container_name": "eval-disposable-qdrant-905fb7e79eea4e229e8e1cc212f8a332", "in_isolated_child": true, "outcome": "attempt", "pid": 493698, "stage": "sandbox.docker_run_attempt"}
+{"container_id": "699e740f92b519a73fc5a06bdc8ddac7e9034e2ff77e39bd93d61d55b14665c1", "container_name": "eval-disposable-qdrant-905fb7e79eea4e229e8e1cc212f8a332", "in_isolated_child": true, "outcome": "ok", "pid": 493698, "stage": "sandbox.docker_run_result"}
+{"container_name": "eval-disposable-qdrant-905fb7e79eea4e229e8e1cc212f8a332", "in_isolated_child": true, "outcome": "ok", "pid": 493698, "qdrant_host": "127.0.0.1", "stage": "sandbox.start_qdrant"}
+{"host": "127.0.0.1", "in_isolated_child": true, "outcome": "ok", "pid": 493698, "port": 32778, "stage": "sandbox.create_lineage_engine"}
+{"database_name": "eval_ressalvas_cea9ecd3eb414af88194d1c4c504744f", "in_isolated_child": true, "outcome": "attempt", "pid": 493698, "stage": "sandbox.create_database_attempt"}
+{"database_name": "eval_ressalvas_cea9ecd3eb414af88194d1c4c504744f", "in_isolated_child": true, "outcome": "ok", "pid": 493698, "stage": "sandbox.migrate"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 493698, "stage": "guard.classify_external_request"}
+{"database_name": "eval_ressalvas_cea9ecd3eb414af88194d1c4c504744f", "in_isolated_child": true, "outcome": "attempt", "pid": 493698, "stage": "sandbox.drop_database_attempt"}
+{"container_name": "eval-disposable-qdrant-905fb7e79eea4e229e8e1cc212f8a332", "in_isolated_child": true, "outcome": "ok", "pid": 493698, "stage": "sandbox.stop_qdrant"}

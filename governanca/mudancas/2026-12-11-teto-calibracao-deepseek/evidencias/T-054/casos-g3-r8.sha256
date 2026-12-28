@@ -1,0 +1,16 @@
+4748a5099356a74495b06d1058130053088be295488cb5fe8d73cc52a6510652  evals/tests/t054_postgres_support_r8.py
+f77384c79f9a04cb4d95b502515fd8b8cbe16f6c5d10ebf3f47202f3da2d1fa3  evals/tests/t054_cli_support_r8.py
+2491dc6353d28fd0aee31e26a175c46e962db419a6175abe3407414043fad5dc  evals/tests/test_t054_cli_calibracao_r8.py
+b4981201f30ab040a482ff0cfdc7e6eba225d2cd36ccf274f8d807c29d45a923  evals/tests/test_t054_suporte_repros_r8.py
+60a40ab739f7fa947192bff087d05af1b3f98e97c183cf187efd27043bc24ade  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/casos-g3-r8.md
+845c75cfe42593dd6f338c663af3cf22b9a14cac510149bc4dedb88775e0c87c  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/diferenças-r8.md
+e265946f156e852013b3f12b26bc8eec8ecbc5b18da82709178f9b2229caebb4  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/matriz-r8.md
+d050de1670f7e09d44593dfcdcd528c622a26549eeae311923384d840b27908a  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r8.cmd
+fcfe7574752d966b41bcb813d0cf52366e73ca274751c0c457f572a3349a7102  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r8.txt
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r8.exit
+d050de1670f7e09d44593dfcdcd528c622a26549eeae311923384d840b27908a  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r8-tentativa1.cmd
+169a696f62fcb078235002ef179eb8f35b3e35f220bb6909d736dc88f97c91d7  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r8-tentativa1.txt
+4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r8-tentativa1.exit
+d050de1670f7e09d44593dfcdcd528c622a26549eeae311923384d840b27908a  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r8-tentativa2.cmd
+edfce06a0e70f3c0a0a7b18ad858dd6abd5d8e959b00a35f40c8d1750efbbc2e  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r8-tentativa2.txt
+4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r8-tentativa2.exit

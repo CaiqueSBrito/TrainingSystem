@@ -1,0 +1,106 @@
+{
+  "docker_during": [
+    {
+      "id": "d224114a57ae",
+      "image": "pgvector/pgvector:pg16",
+      "name": "ailabs-oa-postgres",
+      "state": "exited"
+    },
+    {
+      "id": "970e01dec9c4",
+      "image": "qdrant/qdrant:v1.20.2",
+      "name": "eval-disposable-qdrant-605a4291b5ef439a8dbe9eea4e40274a",
+      "state": "running"
+    },
+    {
+      "id": "56be013c451d",
+      "image": "fire-atlas-api",
+      "name": "fire-atlas-api-1",
+      "state": "exited"
+    },
+    {
+      "id": "cbac5bf2fac3",
+      "image": "fire-atlas-api-api",
+      "name": "fire-atlas-api-api-1",
+      "state": "exited"
+    },
+    {
+      "id": "f76697c78092",
+      "image": "postgis/postgis:16-3.4",
+      "name": "fire-atlas-db-1",
+      "state": "exited"
+    },
+    {
+      "id": "21ec020441ee",
+      "image": "49470f99cdca",
+      "name": "sad_kilby",
+      "state": "exited"
+    },
+    {
+      "id": "3fac7cfb3b66",
+      "image": "postgres:17.11-alpine",
+      "name": "t054-r10-pg-admin-9f93262170b7",
+      "state": "running"
+    },
+    {
+      "id": "1cf1855c0aaf",
+      "image": "postgres:17.11-alpine",
+      "name": "training-system-infra-app-postgres-1",
+      "state": "running"
+    },
+    {
+      "id": "4fde9955103f",
+      "image": "clickhouse/clickhouse-server:26.3.62.3",
+      "name": "training-system-infra-clickhouse-1",
+      "state": "exited"
+    },
+    {
+      "id": "ea469a3fd755",
+      "image": "postgres:17.11-alpine",
+      "name": "training-system-infra-langfuse-postgres-1",
+      "state": "exited"
+    },
+    {
+      "id": "f870a655581f",
+      "image": "docker.langfuse.com/langfuse/langfuse:4.81.0",
+      "name": "training-system-infra-langfuse-web-1",
+      "state": "exited"
+    },
+    {
+      "id": "51cfea5d1a3f",
+      "image": "docker.langfuse.com/langfuse/langfuse-worker:4.81.0",
+      "name": "training-system-infra-langfuse-worker-1",
+      "state": "exited"
+    },
+    {
+      "id": "d3746b871faf",
+      "image": "9f0aab4471eb",
+      "name": "training-system-infra-minio-1",
+      "state": "exited"
+    },
+    {
+      "id": "3f24ca8e05cd",
+      "image": "qdrant/qdrant:v1.20.2",
+      "name": "training-system-infra-qdrant-1",
+      "state": "running"
+    },
+    {
+      "id": "9c514e2eeb02",
+      "image": "redis:7.4.12-alpine",
+      "name": "training-system-infra-redis-1",
+      "state": "exited"
+    }
+  ],
+  "during_daemon": {
+    "daemon_id_sha256_prefix": "b193c73a9a79",
+    "daemon_identity_valid": true,
+    "matches_fixture": true,
+    "matches_version": true,
+    "server_version": "29.9.2"
+  },
+  "pg_dbs_during": [
+    "eval_ressalvas_8ba0351a63e241d79615489935bf1dbf",
+    "postgres",
+    "t054_r10_admin_9f93262170b7"
+  ]
+}

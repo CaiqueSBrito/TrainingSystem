@@ -1,0 +1,41 @@
+{"in_isolated_child": true, "outcome": "ok", "pid": 496369, "stage": "judge_config.from_mapping"}
+{"container_name": "eval-disposable-qdrant-c897597b9e8c428bba6aea1ea0dc46ec", "in_isolated_child": true, "outcome": "attempt", "pid": 496369, "stage": "sandbox.docker_run_attempt"}
+{"container_id": "b432b9e54e0c2ca07a22f1474b5022cea2c92b846b95992fd755661c282bde79", "container_name": "eval-disposable-qdrant-c897597b9e8c428bba6aea1ea0dc46ec", "in_isolated_child": true, "outcome": "ok", "pid": 496369, "stage": "sandbox.docker_run_result"}
+{"container_name": "eval-disposable-qdrant-c897597b9e8c428bba6aea1ea0dc46ec", "in_isolated_child": true, "outcome": "ok", "pid": 496369, "qdrant_host": "127.0.0.1", "stage": "sandbox.start_qdrant"}
+{"host": "127.0.0.1", "in_isolated_child": true, "outcome": "ok", "pid": 496369, "port": 32778, "stage": "sandbox.create_lineage_engine"}
+{"database_name": "eval_ressalvas_e3ad4c5ddc0b473b9a02693dc87f950a", "in_isolated_child": true, "outcome": "attempt", "pid": 496369, "stage": "sandbox.create_database_attempt"}
+{"database_name": "eval_ressalvas_e3ad4c5ddc0b473b9a02693dc87f950a", "in_isolated_child": true, "outcome": "ok", "pid": 496369, "stage": "sandbox.migrate"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_ingestion_judge", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_ingestion_judge", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_ingestion_judge", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_document", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_query", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_query", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_query", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_query", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_query", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "gemini_embedding_query", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"in_isolated_child": true, "operation": "deepseek_ragas_judge", "outcome": "ok", "pid": 496369, "stage": "guard.classify_external_request"}
+{"database_name": "eval_ressalvas_e3ad4c5ddc0b473b9a02693dc87f950a", "in_isolated_child": true, "outcome": "attempt", "pid": 496369, "stage": "sandbox.drop_database_attempt"}
+{"container_name": "eval-disposable-qdrant-c897597b9e8c428bba6aea1ea0dc46ec", "in_isolated_child": true, "outcome": "ok", "pid": 496369, "stage": "sandbox.stop_qdrant"}

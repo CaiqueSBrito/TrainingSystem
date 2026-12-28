@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 5 items
+
+evals/tests/test_t054_suporte_repros_r9.py::test_repro_r9_01_b08_canonical_manifest_and_stdout_binding_isolated_omissions PASSED [ 20%]
+evals/tests/test_t054_suporte_repros_r9.py::test_repro_r9_02_b02_child_sitecustomize_four_boundaries_cursor_and_info_counts PASSED [ 40%]
+evals/tests/test_t054_suporte_repros_r9.py::test_repro_r9_03_b07_malformed_phase_and_role_flip_real_fallback_continues_safe_drop_select PASSED [ 60%]
+evals/tests/test_t054_suporte_repros_r9.py::test_repro_r9_04_b10_2_public_offline_clean_vs_injected_slug_and_reconcile PASSED [ 80%]
+evals/tests/test_t054_suporte_repros_r9.py::test_repro_r9_05_b10_3_subprocess_sitecustomize_sabotaged_wrappers_and_all_channels_including_timeout PASSED [100%]
+
+=============================== warnings summary ===============================
+evals/tests/test_t054_suporte_repros_r9.py:53
+  /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2/evals/tests/test_t054_suporte_repros_r9.py:53: PytestUnknownMarkWarning: Unknown pytest.mark.t054_suporte_repro_r9 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.t054_suporte_repro_r9
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 5 passed, 1 warning in 45.20s =========================

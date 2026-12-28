@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 3 items
+
+evals/tests/test_t054_suporte_repros_r10.py::test_repro_r10_01_b10_3_nominal_exact_channels_per_call_and_mandatory_exceptions PASSED [ 33%]
+evals/tests/test_t054_suporte_repros_r10.py::test_repro_r10_02_b10_3_negative_controls_oracle_and_mandatory_exception PASSED [ 66%]
+evals/tests/test_t054_suporte_repros_r10.py::test_repro_r10_03_b10_3_subprocess_sitecustomize_eight_sabotage_arms PASSED [100%]
+
+=============================== warnings summary ===============================
+evals/tests/test_t054_suporte_repros_r10.py:53
+  /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2/evals/tests/test_t054_suporte_repros_r10.py:53: PytestUnknownMarkWarning: Unknown pytest.mark.t054_suporte_repro_r10 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.t054_suporte_repro_r10
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 3 passed, 1 warning in 28.69s =========================

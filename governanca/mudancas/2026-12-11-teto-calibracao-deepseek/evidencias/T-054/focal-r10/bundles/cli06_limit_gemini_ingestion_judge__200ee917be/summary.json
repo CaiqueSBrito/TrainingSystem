@@ -1,0 +1,49 @@
+{
+  "attempt_id": "200ee917be",
+  "boundary_trace_count": 21,
+  "bundle_complete": false,
+  "case_name": "cli06_limit_gemini_ingestion_judge",
+  "cli_exception_class": null,
+  "cli_reason_code": "operation_call_limit_exceeded_gemini_ingestion_judge",
+  "cli_returncode": 1,
+  "cli_status": "Bloqueado",
+  "effective_evidence_status": "Bloqueado",
+  "expected_absent_artifacts": [
+    "calibration_report",
+    "wire_trace"
+  ],
+  "filtered_inventory_phases": [],
+  "has_calibration_report": false,
+  "has_child_process_exit_event": true,
+  "has_parent_process_exit_event": true,
+  "has_process_exit_event": true,
+  "has_resource_inventory": true,
+  "has_timeout_cleanup": false,
+  "in_memory_observer_failure_count": 0,
+  "incomplete_reasons": [
+    "unexpected_ledger_admitted",
+    "unexpected_present_artifact:wire_trace"
+  ],
+  "invalid_inventory_phases": [],
+  "invalid_ledger_lines_count": 0,
+  "invalid_process_exit_counter": false,
+  "invalid_wire_trace_count": 0,
+  "ledger_events_count": 23,
+  "malformed_trace_lines": {},
+  "manifest_count": 1,
+  "network_violations_count": 0,
+  "observer_errors_count": 0,
+  "oracle_failure_class": null,
+  "oracle_outcome": "Passou",
+  "present_inventory_phases": [
+    "docker_during",
+    "pg_dbs_during"
+  ],
+  "process_trace_count": 4,
+  "schema": "t054-r10-evidence-summary-v1",
+  "stderr_observer_error_count": 0,
+  "timed_out": false,
+  "timeout_cleanup_conclusive": null,
+  "valid_wire_trace_count": 11,
+  "wire_trace_count": 11
+}

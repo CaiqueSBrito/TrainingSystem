@@ -1,0 +1,34 @@
+# T-054 — Matriz de Correção (r7) contra Acordo Escrito OpenAI Pós-r6 (Opção 2)
+
+- **Origem normativa:** cada seção e substituição normativa de `alinhamento-openai-pos-r6.md` (`ctx_dc14f46f5d16`), sobre `revisao-openai-suporte-r6.md` (`ctx_ccd7e73bbdc9`) e `alinhamento-google-pos-r6.md` (`ctx_1a003a12b83b`), preservando integralmente B01, B03, B04 e B05 (`Passou por inspeção` em r6) e os 49 seletores CLI-01–08.
+- **Escopo da execução autorizada:** exclusivamente a suíte versionada de repros offline isolados `evals/tests/test_t054_suporte_repros_r7.py` e coleta `--collect-only` segura de `evals/tests/test_t054_cli_calibracao_r7.py` (sem focal congelada/completa, sem infraestrutura real, sem API paga, sem `.env` real, sem build/lint/formatador/validador).
+- **Capturas literais dos repros:**
+  - Execução final: `repro-suporte-r7.cmd`, `repro-suporte-r7.txt`, `repro-suporte-r7.exit` (**6 passed, 1 warning, exit 0**).
+  - Histórico preservado de falha própria de construção (nunca apagado):
+    - `repro-suporte-r7-tentativa1.{cmd,txt,exit}` (`exit 1`, 3 passed / 3 failed): (1) import `training_lineage.db` em vez de `training_lineage.config` no probe B02; (2) `sentinel_db_cleanup` tratado como dict em vez de string no repro B06; (3) bug real capturado em `_sanitize_db_list_with_status`/`_sanitize_docker_list_with_status`, onde `_sanitize_str` retorna `"[REDACTED_FORMAT]"` em vez de `None`, corrigido em `t054_cli_support_r7.py`.
+- **Status honestos preservados:** Revisão independente OpenAI r7 / G3 r7 / G4: **Pendente** · Focal CLI-01–08 r7: **Não executado** · Infraestrutura real / teardown integrado: **Bloqueado** · Identidade efetiva 22 documento / 6 consulta (A2): **Bloqueado**.
+
+| Item do Acordo OpenAI (`alinhamento-openai-pos-r6.md`) | Implementação (`arquivo:linha`) | Função repro (`evals/tests/test_t054_suporte_repros_r7.py`) | Resultado repro observado | Limite runtime / infra |
+| --- | --- | --- | --- | --- |
+| **§1 · B02** — Pré-condição de isolamento nas 4 fronteiras no filho (`docker run`, `docker rm` proxy + wrapper, `CREATE DATABASE`, `DROP DATABASE`), zero Docker sob par inválido, listener SQLAlchemy obrigatório fora do `try` de telemetria (recusa engine se falhar), falha de gravação de evento não altera decisão | `evals/tests/t054_cli_support_r7.py:177-196,331-355,2973-2977,3624-3715,3910-3930,4150-4235` | `test_repro_b02_four_child_boundaries_and_daemon_pair_isolation` (`:157-445`) | **Passou** (`repro-suporte-r7.txt`, exit `0`) | Daemon Docker e conexões Postgres reais: **Não executado**; atomicidade pós-verificação fora do escopo |
+| **§2 · B06** — Assinatura exata 6 keywords do dublê `start_private_postgres_admin` capturada via `inspect.signature` antes do monkeypatch, execução do bloco candidato, identidade `caught.value is bootstrap_exc` sob falha sem destino/IO e com destino válido, preservação de sentinelas | `evals/tests/test_t054_cli_calibracao_r7.py:1375-1455`; `evals/tests/t054_postgres_support_r7.py:1355-1415` | `test_repro_b06_admin_signature_bootstrap_rollback_identity_and_sentinels` (`:451-637`) | **Passou** (`repro-suporte-r7.txt`, exit `0`) | Teardown integrado real com containers/PG reais: **Bloqueado** |
+| **§3 · B07 e B10-1** — Helpers puros compartilhados (`evaluate_process_trace_integrity`, `is_valid_boundary_event_structure`) + adaptador JSONL `derive_trace_integrity_from_files` no pai; `migrate/ok` obrigatório para liquidar incerteza; rejeição de `image`/`state` vazios no pai e no filho (preservando parcial) | `evals/tests/t054_cli_support_r7.py:776-1055,2385-2420,3750-3775,4705-4835,5170-5230`; `evals/tests/t054_postgres_support_r7.py:1483-1495`; `evals/tests/test_t054_cli_calibracao_r7.py:211-255` | `test_repro_b07_and_b10_1_shared_integrity_derivation_and_docker_inventory` (`:643-883`) | **Passou** (`repro-suporte-r7.txt`, exit `0`) | Timeout/encerramento e Docker/PG reais: **Não executado**; propriedade Qdrant sem ID: **Bloqueado** |
+| **§4 · B08** — Perfis de ledger por ordem real do lançador (sessão aberta sem admissão, colisão CLI-08 com histórico semeado, modo proibido, reconciliadores, variante local `a5_real_cli_fail_oracle`); `unexpected_present_artifact:*`; `opening` vinculado a `run-<run_id>/ledger.jsonl` e `authorization_id`; fases `[]` vs `invalid_inventory_phase:*` vs `filtered_inventory_phase:*`; `is_valid_wire_record_structure` | `evals/tests/t054_cli_support_r7.py:1674-1910,2420-2665`; `evals/tests/test_t054_cli_calibracao_r7.py:375-465,1680-1695,3000-3020,3115-3130,3720-3745` | `test_repro_b08_profiles_bound_opening_contradiction_phases_and_wire` (`:889-1110`) | **Passou** (`repro-suporte-r7.txt`, exit `0`) | Exportação focal completa CLI-01–08: **Não executado** |
+| **§5 · B09** — `_run_docker` com `raise ... from None`, captura local e limpeza `__context__ = None` APÓS primeiro levantamento + `raise` sem argumento; idempotência de `removal.container_id` (`strip()` antes de `[:12]`); `private_postgres_admin.daemon.daemon_id_sha256_prefix` no inventário durável; OpenRouter `only`/`order` não-lista e `data_collection` tipo-antes-de-enum em paridade filho↔pai | `evals/tests/t054_postgres_support_r7.py:343-392,1090-1102`; `evals/tests/t054_cli_support_r7.py:1280-1340,1790-1825,3210-3245` | `test_repro_b09_neutral_docker_error_idempotency_daemon_digest_and_openrouter` (`:1116-1338`) | **Passou** (`repro-suporte-r7.txt`, exit `0`) | Execução focal e política financeira em runtime real: **Não executado** |
+| **§6 · B10-2 e B10-3** — `_assert_single_attempt_manifest_binding` + `_assert_cli_json_stable_equivalence` simétricos para baseline e actual; `_assert_single_created_identity` (`len(created) == 1 and observed is created[0]`) com controle de mutação (clone pós-criado e pré-criado) nos 4 tipos e canais `file`/`stderr_fallback` separados para prep/I/O em `calibration_e2e` e `gemini_timeout` | `evals/tests/test_t054_cli_calibracao_r7.py:259-370,3825-4255` | `test_repro_b10_2_and_b10_3_manifest_binding_and_object_identity_mutation` (`:1344-1565`) | **Passou** (`repro-suporte-r7.txt`, exit `0`) | Comparações da CLI completa em runtime focal: **Não executado** |
+
+## Comando exato executado (repro offline isolado)
+
+```sh
+UV_PROJECT_ENVIRONMENT="/home/caique-brito/Documentos/Caique/Training System/.venv" PYTHONPATH="$PWD" uv run --no-sync --offline pytest -vv --tb=short evals/tests/test_t054_suporte_repros_r7.py
+```
+
+- **Exit code:** `0` (`repro-suporte-r7.exit`) · **Resultado:** `6 passed, 1 warning in 14.09s` (`repro-suporte-r7.txt`).
+
+## Coleta segura (`--collect-only`)
+
+```sh
+UV_PROJECT_ENVIRONMENT="/home/caique-brito/Documentos/Caique/Training System/.venv" PYTHONPATH="$PWD" uv run --no-sync --offline pytest --collect-only -q evals/tests/test_t054_cli_calibracao_r7.py
+```
+
+- **Exit code:** `0` · **Warnings:** `0` · **Seletores:** `49 tests collected in 0.25s` (49/49 idênticos em ordem a r6).

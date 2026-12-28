@@ -1,0 +1,666 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="14" skipped="0" tests="45" time="59.660" timestamp="2026-12-12T16:02:02.209426-03:00" hostname="caique-brito-ASUS-TUF-Gaming-F16-FX607VUR-FX607VU"><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_01_public_cli_dispatches_real_calibrate_in_isolated_subprocess" time="3.512"><failure message="AssertionError: CLI falhou (rc=1): {&#10;    &quot;actual_usd&quot;: &quot;0&quot;,&#10;    &quot;authorization_id&quot;: &quot;T-048&quot;,&#10;    &quot;budget_cap_usd&quot;: &quot;5.00&quot;,&#10;    &quot;charged_usd&quot;: &quot;0&quot;,&#10;    &quot;manifest_path&quot;: &quot;/tmp/pytest-of-caique-brito/pytest-6/test_cli_01_public_cli_dispatc0/cli01/run_output_new/t053-manifest.json&quot;,&#10;    &quot;reason_code&quot;: &quot;calibration_execution_blocked&quot;,&#10;    &quot;retained_usd&quot;: &quot;0&quot;,&#10;    &quot;run_id&quot;: &quot;t053-1acfeeed1af1&quot;,&#10;    &quot;status&quot;: &quot;Bloqueado&quot;,&#10;    &quot;unit&quot;: &quot;USD&quot;&#10;  }&#10;  &#10;  &#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_01_public_cli_dispatc0')
+
+    def test_cli_01_public_cli_dispatches_real_calibrate_in_isolated_subprocess(
+        tmp_path: Path,
+    ) -&gt; None:
+        """CLI-01: chama a entrada pública operacional (`python -m evals.lancador_teto_calibracao_deepseek`)
+        com argumentos completos em subprocesso; observa geração do filho isolado (`--_in-isolated-child`),
+        despacho real para fase `calibrate` (não `reconcile`) no runner real e ausência de rede externa.
+        """
+        ws = setup_cli_workspace(tmp_path / "cli01")
+        cli_args = build_cli_args(ws, reconcile_only=False)
+    
+        res = run_public_cli(
+            tmp_path,
+            cli_args,
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode="calibration_e2e",
+        )
+    
+        assert res.network_violations == [], f"Tentativa de rede externa: {res.network_violations}"
+&gt;       assert res.returncode == 0, f"CLI falhou (rc={res.returncode}): {res.stdout}\n{res.stderr}"
+E       AssertionError: CLI falhou (rc=1): {
+E           "actual_usd": "0",
+E           "authorization_id": "T-048",
+E           "budget_cap_usd": "5.00",
+E           "charged_usd": "0",
+E           "manifest_path": "/tmp/pytest-of-caique-brito/pytest-6/test_cli_01_public_cli_dispatc0/cli01/run_output_new/t053-manifest.json",
+E           "reason_code": "calibration_execution_blocked",
+E           "retained_usd": "0",
+E           "run_id": "t053-1acfeeed1af1",
+E           "status": "Bloqueado",
+E           "unit": "USD"
+E         }
+E         
+E         
+E       assert 1 == 0
+E        +  where 1 = CliRunResult(returncode=1, stdout='{\n  "actual_usd": "0",\n  "authorization_id": "T-048",\n  "budget_cap_usd": "5.00"...'ppid': 138656, 'present_sensitive_env_keys': [], 'runner_imported': False}], network_violations=[], sandbox_events=[]).returncode
+
+evals/tests/test_t054_cli_calibracao.py:135: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_02_reconcile_only_runs_without_runner_or_external_network_and_is_idempotent" time="0.447" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_03_pre_bootstrap_external_attempt_is_blocked_before_runner_init[httpx_get]" time="0.703" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_03_pre_bootstrap_external_attempt_is_blocked_before_runner_init[urllib_get]" time="0.665" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_03_pre_bootstrap_external_attempt_is_blocked_before_runner_init[socket_dns]" time="0.693" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_03_parent_sensitive_env_and_proxy_do_not_leak_to_isolated_child_or_output" time="0.222" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[missing_pricing_table]" time="0.225" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[invalid_pricing_json]" time="0.220" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[expired_pricing_table]" time="0.223" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[missing_operation_tariff]" time="2.629" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[non_binding_ceiling]" time="0.263" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[unknown_pricing_unit]" time="0.221" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[missing_run_limits]" time="0.220" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[invalid_run_limits_json]" time="0.236" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[budget_cap_exceeds_5_usd]" time="0.223" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[deepseek_retries_nonzero]" time="0.230" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[external_sandbox_qdrant_url]" time="0.222" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_invalid_financial_params_block_via_cli_before_any_send[proxy_in_env_file]" time="0.224" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_04_operational_fixture_table_blocked_against_real_httpx_transport" time="2.793"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'fixture_tabl..._real_network'&#10;  &#10;  - fixture_table_cannot_access_real_network&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_04_operational_fixtur0')
+
+    def test_cli_04_operational_fixture_table_blocked_against_real_httpx_transport(
+        tmp_path: Path,
+    ) -&gt; None:
+        """CLI-04: tabela/limites marcados como fixture operacional (`fixture_only: true`) são
+        recusados via CLI quando o transporte `httpx` real está ativo (sem wire sintético),
+        bloqueando com `fixture_table_cannot_access_real_network` antes de qualquer I/O externo.
+        """
+        ws = setup_cli_workspace(tmp_path / "cli04_fixture_real_httpx")
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=False,
+        )
+    
+        assert res.network_violations == [], "Fixture não pode alcançar socket externo"
+        assert res.wire_trace == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == "fixture_table_cannot_access_real_network"
+E       AssertionError: assert 'calibration_...ution_blocked' == 'fixture_tabl..._real_network'
+E         
+E         - fixture_table_cannot_access_real_network
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:446: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_05_full_positive_calibration_in_disposable_sandbox_with_1to1_ledger_and_transport_trace" time="6.229"><failure message="AssertionError: CLI-05 falhou (rc=1): {&#10;    &quot;actual_usd&quot;: &quot;0&quot;,&#10;    &quot;authorization_id&quot;: &quot;T-048&quot;,&#10;    &quot;budget_cap_usd&quot;: &quot;5.00&quot;,&#10;    &quot;charged_usd&quot;: &quot;0&quot;,&#10;    &quot;manifest_path&quot;: &quot;/tmp/pytest-of-caique-brito/pytest-6/test_cli_05_full_positive_cali0/cli05/run_output_new/t053-manifest.json&quot;,&#10;    &quot;reason_code&quot;: &quot;calibration_execution_blocked&quot;,&#10;    &quot;retained_usd&quot;: &quot;0&quot;,&#10;    &quot;run_id&quot;: &quot;t053-9fccb3029806&quot;,&#10;    &quot;status&quot;: &quot;Bloqueado&quot;,&#10;    &quot;unit&quot;: &quot;USD&quot;&#10;  }&#10;  &#10;  &#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_05_full_positive_cali0')
+
+    def test_cli_05_full_positive_calibration_in_disposable_sandbox_with_1to1_ledger_and_transport_trace(
+        tmp_path: Path,
+    ) -&gt; None:
+        """CLI-05: subprocesso CLI com sandbox real descartável (Postgres + Qdrant locais, zero
+        dublê de sandbox/runner/guarda) e transportes externos sintéticos exclusivamente de teste
+        executa a única calibração, obtém controles aprovados, prova relação 1-para-1 entre envio,
+        reserva durável pré-I/O e liquidação, registra `taskType` efetivo no payload de embeddings
+        e confere a hipótese numérica (3 juízos, 22 documento, 6 consulta, 48 DeepSeek = 79).
+        """
+        ws = setup_cli_workspace(tmp_path / "cli05")
+        total_chunks, expected_judge_calls = compute_triage_expected_judge_calls(
+            RESSALVAS_DATASET_PATH
+        )
+        assert total_chunks &gt;= 1
+        assert expected_judge_calls &gt;= 1
+    
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode="calibration_e2e",
+        )
+    
+        assert res.network_violations == [], f"Violação de rede externa: {res.network_violations}"
+&gt;       assert res.returncode == 0, f"CLI-05 falhou (rc={res.returncode}): {res.stdout}\n{res.stderr}"
+E       AssertionError: CLI-05 falhou (rc=1): {
+E           "actual_usd": "0",
+E           "authorization_id": "T-048",
+E           "budget_cap_usd": "5.00",
+E           "charged_usd": "0",
+E           "manifest_path": "/tmp/pytest-of-caique-brito/pytest-6/test_cli_05_full_positive_cali0/cli05/run_output_new/t053-manifest.json",
+E           "reason_code": "calibration_execution_blocked",
+E           "retained_usd": "0",
+E           "run_id": "t053-9fccb3029806",
+E           "status": "Bloqueado",
+E           "unit": "USD"
+E         }
+E         
+E         
+E       assert 1 == 0
+E        +  where 1 = CliRunResult(returncode=1, stdout='{\n  "actual_usd": "0",\n  "authorization_id": "T-048",\n  "budget_cap_usd": "5.00"...'ppid': 138656, 'present_sensitive_env_keys': [], 'runner_imported': False}], network_violations=[], sandbox_events=[]).returncode
+
+evals/tests/test_t054_cli_calibracao.py:480: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_expired_deadline_blocks_via_cli_before_any_send" time="0.221" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_insufficient_budget_envelope_blocks_before_first_gemini_send" time="2.597"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'budget_cap_exceeded'&#10;  &#10;  - budget_cap_exceeded&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_insufficient_budge0')
+
+    def test_cli_06_insufficient_budget_envelope_blocks_before_first_gemini_send(
+        tmp_path: Path,
+    ) -&gt; None:
+        """CLI-06: envelope financeiro insuficiente (menor que o pior custo do primeiro envio
+        Gemini) impede o primeiro envio Gemini e qualquer fase subsequente.
+        """
+        ws = setup_cli_workspace(
+            tmp_path / "cli06_envelope",
+            limits_overrides={"budget_cap_usd": "0.0001"},
+        )
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode="calibration_e2e",
+        )
+        assert res.network_violations == []
+        assert res.wire_trace == [], "Nenhum envio Gemini ou DeepSeek pode sair com envelope insuficiente"
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == "budget_cap_exceeded"
+E       AssertionError: assert 'calibration_...ution_blocked' == 'budget_cap_exceeded'
+E         
+E         - budget_cap_exceeded
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:643: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_operation_call_limit_blocks_next_send[gemini_ingestion_judge-gemini_ingestion_judge]" time="2.586"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'operation_ca...gestion_judge'&#10;  &#10;  - operation_call_limit_exceeded_gemini_ingestion_judge&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_operation_call_lim0')
+limited_op = 'gemini_ingestion_judge', limits_key = 'gemini_ingestion_judge'
+
+    @pytest.mark.parametrize(
+        "limited_op,limits_key",
+        [
+            ("gemini_ingestion_judge", "gemini_ingestion_judge"),
+            ("gemini_embedding_document", "gemini_embedding_document"),
+            ("gemini_embedding_query", "gemini_embedding_query"),
+            ("deepseek_ragas_judge", "deepseek"),
+        ],
+    )
+    def test_cli_06_operation_call_limit_blocks_next_send(
+        tmp_path: Path, limited_op: str, limits_key: str
+    ) -&gt; None:
+        """CLI-06: atingir o máximo de chamadas de cada operação (incluindo Gemini juiz,
+        embedding documento, embedding consulta e DeepSeek) impede o próximo envio e fases futuras.
+        """
+        base_sections: dict[str, dict[str, Any]] = {
+            "deepseek": {
+                "max_calls": 48,
+                "max_output_tokens": 2048,
+                "timeout_seconds": 60,
+                "max_retries": 0,
+            },
+            "gemini_ingestion_judge": {
+                "max_calls": 33,
+                "max_resumable_attempts_per_doc": 3,
+                "max_input_tokens": 32768,
+                "max_output_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+            "gemini_embedding_document": {
+                "max_calls": 33,
+                "max_input_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+            "gemini_embedding_query": {
+                "max_calls": 6,
+                "max_input_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+        }
+        base_sections[limits_key]["max_calls"] = 0
+    
+        ws = setup_cli_workspace(
+            tmp_path / f"cli06_limit_{limited_op}",
+            limits_overrides={limits_key: base_sections[limits_key]},
+        )
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode="calibration_e2e",
+        )
+    
+        assert res.network_violations == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == f"operation_call_limit_exceeded_{limited_op}"
+E       AssertionError: assert 'calibration_...ution_blocked' == 'operation_ca...gestion_judge'
+E         
+E         - operation_call_limit_exceeded_gemini_ingestion_judge
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:705: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_operation_call_limit_blocks_next_send[gemini_embedding_document-gemini_embedding_document]" time="2.698"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'operation_ca...ding_document'&#10;  &#10;  - operation_call_limit_exceeded_gemini_embedding_document&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_operation_call_lim1')
+limited_op = 'gemini_embedding_document'
+limits_key = 'gemini_embedding_document'
+
+    @pytest.mark.parametrize(
+        "limited_op,limits_key",
+        [
+            ("gemini_ingestion_judge", "gemini_ingestion_judge"),
+            ("gemini_embedding_document", "gemini_embedding_document"),
+            ("gemini_embedding_query", "gemini_embedding_query"),
+            ("deepseek_ragas_judge", "deepseek"),
+        ],
+    )
+    def test_cli_06_operation_call_limit_blocks_next_send(
+        tmp_path: Path, limited_op: str, limits_key: str
+    ) -&gt; None:
+        """CLI-06: atingir o máximo de chamadas de cada operação (incluindo Gemini juiz,
+        embedding documento, embedding consulta e DeepSeek) impede o próximo envio e fases futuras.
+        """
+        base_sections: dict[str, dict[str, Any]] = {
+            "deepseek": {
+                "max_calls": 48,
+                "max_output_tokens": 2048,
+                "timeout_seconds": 60,
+                "max_retries": 0,
+            },
+            "gemini_ingestion_judge": {
+                "max_calls": 33,
+                "max_resumable_attempts_per_doc": 3,
+                "max_input_tokens": 32768,
+                "max_output_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+            "gemini_embedding_document": {
+                "max_calls": 33,
+                "max_input_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+            "gemini_embedding_query": {
+                "max_calls": 6,
+                "max_input_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+        }
+        base_sections[limits_key]["max_calls"] = 0
+    
+        ws = setup_cli_workspace(
+            tmp_path / f"cli06_limit_{limited_op}",
+            limits_overrides={limits_key: base_sections[limits_key]},
+        )
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode="calibration_e2e",
+        )
+    
+        assert res.network_violations == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == f"operation_call_limit_exceeded_{limited_op}"
+E       AssertionError: assert 'calibration_...ution_blocked' == 'operation_ca...ding_document'
+E         
+E         - operation_call_limit_exceeded_gemini_embedding_document
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:705: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_operation_call_limit_blocks_next_send[gemini_embedding_query-gemini_embedding_query]" time="2.569"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'operation_ca...bedding_query'&#10;  &#10;  - operation_call_limit_exceeded_gemini_embedding_query&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_operation_call_lim2')
+limited_op = 'gemini_embedding_query', limits_key = 'gemini_embedding_query'
+
+    @pytest.mark.parametrize(
+        "limited_op,limits_key",
+        [
+            ("gemini_ingestion_judge", "gemini_ingestion_judge"),
+            ("gemini_embedding_document", "gemini_embedding_document"),
+            ("gemini_embedding_query", "gemini_embedding_query"),
+            ("deepseek_ragas_judge", "deepseek"),
+        ],
+    )
+    def test_cli_06_operation_call_limit_blocks_next_send(
+        tmp_path: Path, limited_op: str, limits_key: str
+    ) -&gt; None:
+        """CLI-06: atingir o máximo de chamadas de cada operação (incluindo Gemini juiz,
+        embedding documento, embedding consulta e DeepSeek) impede o próximo envio e fases futuras.
+        """
+        base_sections: dict[str, dict[str, Any]] = {
+            "deepseek": {
+                "max_calls": 48,
+                "max_output_tokens": 2048,
+                "timeout_seconds": 60,
+                "max_retries": 0,
+            },
+            "gemini_ingestion_judge": {
+                "max_calls": 33,
+                "max_resumable_attempts_per_doc": 3,
+                "max_input_tokens": 32768,
+                "max_output_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+            "gemini_embedding_document": {
+                "max_calls": 33,
+                "max_input_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+            "gemini_embedding_query": {
+                "max_calls": 6,
+                "max_input_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+        }
+        base_sections[limits_key]["max_calls"] = 0
+    
+        ws = setup_cli_workspace(
+            tmp_path / f"cli06_limit_{limited_op}",
+            limits_overrides={limits_key: base_sections[limits_key]},
+        )
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode="calibration_e2e",
+        )
+    
+        assert res.network_violations == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == f"operation_call_limit_exceeded_{limited_op}"
+E       AssertionError: assert 'calibration_...ution_blocked' == 'operation_ca...bedding_query'
+E         
+E         - operation_call_limit_exceeded_gemini_embedding_query
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:705: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_operation_call_limit_blocks_next_send[deepseek_ragas_judge-deepseek]" time="2.566"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'operation_ca...k_ragas_judge'&#10;  &#10;  - operation_call_limit_exceeded_deepseek_ragas_judge&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_operation_call_lim3')
+limited_op = 'deepseek_ragas_judge', limits_key = 'deepseek'
+
+    @pytest.mark.parametrize(
+        "limited_op,limits_key",
+        [
+            ("gemini_ingestion_judge", "gemini_ingestion_judge"),
+            ("gemini_embedding_document", "gemini_embedding_document"),
+            ("gemini_embedding_query", "gemini_embedding_query"),
+            ("deepseek_ragas_judge", "deepseek"),
+        ],
+    )
+    def test_cli_06_operation_call_limit_blocks_next_send(
+        tmp_path: Path, limited_op: str, limits_key: str
+    ) -&gt; None:
+        """CLI-06: atingir o máximo de chamadas de cada operação (incluindo Gemini juiz,
+        embedding documento, embedding consulta e DeepSeek) impede o próximo envio e fases futuras.
+        """
+        base_sections: dict[str, dict[str, Any]] = {
+            "deepseek": {
+                "max_calls": 48,
+                "max_output_tokens": 2048,
+                "timeout_seconds": 60,
+                "max_retries": 0,
+            },
+            "gemini_ingestion_judge": {
+                "max_calls": 33,
+                "max_resumable_attempts_per_doc": 3,
+                "max_input_tokens": 32768,
+                "max_output_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+            "gemini_embedding_document": {
+                "max_calls": 33,
+                "max_input_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+            "gemini_embedding_query": {
+                "max_calls": 6,
+                "max_input_tokens": 8192,
+                "timeout_seconds": 60,
+            },
+        }
+        base_sections[limits_key]["max_calls"] = 0
+    
+        ws = setup_cli_workspace(
+            tmp_path / f"cli06_limit_{limited_op}",
+            limits_overrides={limits_key: base_sections[limits_key]},
+        )
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode="calibration_e2e",
+        )
+    
+        assert res.network_violations == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == f"operation_call_limit_exceeded_{limited_op}"
+E       AssertionError: assert 'calibration_...ution_blocked' == 'operation_ca...k_ragas_judge'
+E         
+E         - operation_call_limit_exceeded_deepseek_ragas_judge
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:705: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_retention_under_uncertainty_without_retry_or_fallback[gemini_timeout-provider_timeout]" time="2.563"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'provider_timeout'&#10;  &#10;  - provider_timeout&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_retention_under_un0')
+failure_mode = 'gemini_timeout', expected_reason = 'provider_timeout'
+
+    @pytest.mark.parametrize(
+        "failure_mode,expected_reason",
+        [
+            ("gemini_timeout", "provider_timeout"),
+            ("gemini_http_429", "provider_http_429"),
+            ("gemini_http_503", "provider_http_503"),
+            ("deepseek_timeout", "provider_timeout"),
+            ("deepseek_http_429", "provider_http_429"),
+            ("deepseek_http_503", "provider_http_503"),
+        ],
+    )
+    def test_cli_06_retention_under_uncertainty_without_retry_or_fallback(
+        tmp_path: Path, failure_mode: str, expected_reason: str
+    ) -&gt; None:
+        """CLI-06: timeout, HTTP 429 ou HTTP 503 em Gemini ou DeepSeek bloqueiam sem nova
+        chamada/fallback, conservam a reserva integral (`retained_usd &gt; 0`) e a conciliação
+        posterior via CLI preserva exatamente o valor retido.
+        """
+        ws = setup_cli_workspace(tmp_path / f"cli06_{failure_mode}")
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode=failure_mode,
+        )
+    
+        assert res.network_violations == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == expected_reason
+E       AssertionError: assert 'calibration_...ution_blocked' == 'provider_timeout'
+E         
+E         - provider_timeout
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:741: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_retention_under_uncertainty_without_retry_or_fallback[gemini_http_429-provider_http_429]" time="2.550"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'provider_http_429'&#10;  &#10;  - provider_http_429&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_retention_under_un1')
+failure_mode = 'gemini_http_429', expected_reason = 'provider_http_429'
+
+    @pytest.mark.parametrize(
+        "failure_mode,expected_reason",
+        [
+            ("gemini_timeout", "provider_timeout"),
+            ("gemini_http_429", "provider_http_429"),
+            ("gemini_http_503", "provider_http_503"),
+            ("deepseek_timeout", "provider_timeout"),
+            ("deepseek_http_429", "provider_http_429"),
+            ("deepseek_http_503", "provider_http_503"),
+        ],
+    )
+    def test_cli_06_retention_under_uncertainty_without_retry_or_fallback(
+        tmp_path: Path, failure_mode: str, expected_reason: str
+    ) -&gt; None:
+        """CLI-06: timeout, HTTP 429 ou HTTP 503 em Gemini ou DeepSeek bloqueiam sem nova
+        chamada/fallback, conservam a reserva integral (`retained_usd &gt; 0`) e a conciliação
+        posterior via CLI preserva exatamente o valor retido.
+        """
+        ws = setup_cli_workspace(tmp_path / f"cli06_{failure_mode}")
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode=failure_mode,
+        )
+    
+        assert res.network_violations == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == expected_reason
+E       AssertionError: assert 'calibration_...ution_blocked' == 'provider_http_429'
+E         
+E         - provider_http_429
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:741: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_retention_under_uncertainty_without_retry_or_fallback[gemini_http_503-provider_http_503]" time="2.554"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'provider_http_503'&#10;  &#10;  - provider_http_503&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_retention_under_un2')
+failure_mode = 'gemini_http_503', expected_reason = 'provider_http_503'
+
+    @pytest.mark.parametrize(
+        "failure_mode,expected_reason",
+        [
+            ("gemini_timeout", "provider_timeout"),
+            ("gemini_http_429", "provider_http_429"),
+            ("gemini_http_503", "provider_http_503"),
+            ("deepseek_timeout", "provider_timeout"),
+            ("deepseek_http_429", "provider_http_429"),
+            ("deepseek_http_503", "provider_http_503"),
+        ],
+    )
+    def test_cli_06_retention_under_uncertainty_without_retry_or_fallback(
+        tmp_path: Path, failure_mode: str, expected_reason: str
+    ) -&gt; None:
+        """CLI-06: timeout, HTTP 429 ou HTTP 503 em Gemini ou DeepSeek bloqueiam sem nova
+        chamada/fallback, conservam a reserva integral (`retained_usd &gt; 0`) e a conciliação
+        posterior via CLI preserva exatamente o valor retido.
+        """
+        ws = setup_cli_workspace(tmp_path / f"cli06_{failure_mode}")
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode=failure_mode,
+        )
+    
+        assert res.network_violations == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == expected_reason
+E       AssertionError: assert 'calibration_...ution_blocked' == 'provider_http_503'
+E         
+E         - provider_http_503
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:741: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_retention_under_uncertainty_without_retry_or_fallback[deepseek_timeout-provider_timeout]" time="2.582"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'provider_timeout'&#10;  &#10;  - provider_timeout&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_retention_under_un3')
+failure_mode = 'deepseek_timeout', expected_reason = 'provider_timeout'
+
+    @pytest.mark.parametrize(
+        "failure_mode,expected_reason",
+        [
+            ("gemini_timeout", "provider_timeout"),
+            ("gemini_http_429", "provider_http_429"),
+            ("gemini_http_503", "provider_http_503"),
+            ("deepseek_timeout", "provider_timeout"),
+            ("deepseek_http_429", "provider_http_429"),
+            ("deepseek_http_503", "provider_http_503"),
+        ],
+    )
+    def test_cli_06_retention_under_uncertainty_without_retry_or_fallback(
+        tmp_path: Path, failure_mode: str, expected_reason: str
+    ) -&gt; None:
+        """CLI-06: timeout, HTTP 429 ou HTTP 503 em Gemini ou DeepSeek bloqueiam sem nova
+        chamada/fallback, conservam a reserva integral (`retained_usd &gt; 0`) e a conciliação
+        posterior via CLI preserva exatamente o valor retido.
+        """
+        ws = setup_cli_workspace(tmp_path / f"cli06_{failure_mode}")
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode=failure_mode,
+        )
+    
+        assert res.network_violations == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == expected_reason
+E       AssertionError: assert 'calibration_...ution_blocked' == 'provider_timeout'
+E         
+E         - provider_timeout
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:741: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_retention_under_uncertainty_without_retry_or_fallback[deepseek_http_429-provider_http_429]" time="2.568"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'provider_http_429'&#10;  &#10;  - provider_http_429&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_retention_under_un4')
+failure_mode = 'deepseek_http_429', expected_reason = 'provider_http_429'
+
+    @pytest.mark.parametrize(
+        "failure_mode,expected_reason",
+        [
+            ("gemini_timeout", "provider_timeout"),
+            ("gemini_http_429", "provider_http_429"),
+            ("gemini_http_503", "provider_http_503"),
+            ("deepseek_timeout", "provider_timeout"),
+            ("deepseek_http_429", "provider_http_429"),
+            ("deepseek_http_503", "provider_http_503"),
+        ],
+    )
+    def test_cli_06_retention_under_uncertainty_without_retry_or_fallback(
+        tmp_path: Path, failure_mode: str, expected_reason: str
+    ) -&gt; None:
+        """CLI-06: timeout, HTTP 429 ou HTTP 503 em Gemini ou DeepSeek bloqueiam sem nova
+        chamada/fallback, conservam a reserva integral (`retained_usd &gt; 0`) e a conciliação
+        posterior via CLI preserva exatamente o valor retido.
+        """
+        ws = setup_cli_workspace(tmp_path / f"cli06_{failure_mode}")
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode=failure_mode,
+        )
+    
+        assert res.network_violations == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == expected_reason
+E       AssertionError: assert 'calibration_...ution_blocked' == 'provider_http_429'
+E         
+E         - provider_http_429
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:741: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_06_retention_under_uncertainty_without_retry_or_fallback[deepseek_http_503-provider_http_503]" time="2.570"><failure message="AssertionError: assert 'calibration_...ution_blocked' == 'provider_http_503'&#10;  &#10;  - provider_http_503&#10;  + calibration_execution_blocked">tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-6/test_cli_06_retention_under_un5')
+failure_mode = 'deepseek_http_503', expected_reason = 'provider_http_503'
+
+    @pytest.mark.parametrize(
+        "failure_mode,expected_reason",
+        [
+            ("gemini_timeout", "provider_timeout"),
+            ("gemini_http_429", "provider_http_429"),
+            ("gemini_http_503", "provider_http_503"),
+            ("deepseek_timeout", "provider_timeout"),
+            ("deepseek_http_429", "provider_http_429"),
+            ("deepseek_http_503", "provider_http_503"),
+        ],
+    )
+    def test_cli_06_retention_under_uncertainty_without_retry_or_fallback(
+        tmp_path: Path, failure_mode: str, expected_reason: str
+    ) -&gt; None:
+        """CLI-06: timeout, HTTP 429 ou HTTP 503 em Gemini ou DeepSeek bloqueiam sem nova
+        chamada/fallback, conservam a reserva integral (`retained_usd &gt; 0`) e a conciliação
+        posterior via CLI preserva exatamente o valor retido.
+        """
+        ws = setup_cli_workspace(tmp_path / f"cli06_{failure_mode}")
+        res = run_public_cli(
+            tmp_path,
+            build_cli_args(ws, reconcile_only=False),
+            history_root=ws["history_root"],
+            allow_loopback=True,
+            install_synthetic_wire=True,
+            wire_mode=failure_mode,
+        )
+    
+        assert res.network_violations == []
+        assert res.returncode != 0
+        assert res.stdout_json is not None
+        assert res.stdout_json["status"] == "Bloqueado"
+&gt;       assert res.stdout_json["reason_code"] == expected_reason
+E       AssertionError: assert 'calibration_...ution_blocked' == 'provider_http_503'
+E         
+E         - provider_http_503
+E         + calibration_execution_blocked
+
+evals/tests/test_t054_cli_calibracao.py:741: AssertionError</failure></testcase><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_07_second_run_blocked_and_reconcile_does_not_enable_another_calibration" time="0.671" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_07_concurrent_cli_execution_blocked_by_exclusive_lock" time="0.534" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_forbidden_modes_rejected_via_cli[baseline]" time="0.116" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_forbidden_modes_rejected_via_cli[diff]" time="0.110" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_forbidden_modes_rejected_via_cli[evaluate]" time="0.111" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_forbidden_modes_rejected_via_cli[execute]" time="0.110" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_forbidden_modes_rejected_via_cli[e10]" time="0.114" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_forbidden_modes_rejected_via_cli[promote]" time="0.113" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_sol_model_and_route_swap_rejected_via_cli[sol_model]" time="1.606" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_sol_model_and_route_swap_rejected_via_cli[divergent_endpoint_slug]" time="1.634" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_sol_model_and_route_swap_rejected_via_cli[divergent_pricing_route]" time="2.604" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_existing_output_dir_refused_without_overwriting_history" time="0.224" /><testcase classname="evals.tests.test_t054_cli_calibracao" name="test_cli_08_failure_cleanup_preserves_foreign_resources_and_sanitizes_artifacts" time="2.448" /></testsuite></testsuites>

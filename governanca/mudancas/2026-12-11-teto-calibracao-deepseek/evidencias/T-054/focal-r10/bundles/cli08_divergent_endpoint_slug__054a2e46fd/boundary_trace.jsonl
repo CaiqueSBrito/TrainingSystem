@@ -1,0 +1,1 @@
+{"exception_class": "EvalConfigError", "in_isolated_child": true, "outcome": "exception", "pid": 497791, "sanitized_code": "eval_judge_endpoint_slug_invalid", "stage": "judge_config.from_mapping"}

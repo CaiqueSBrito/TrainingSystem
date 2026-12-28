@@ -1,0 +1,22 @@
+{
+  "actual_usd": "0",
+  "authorization_id": "T-048",
+  "budget_cap_usd": "5.00",
+  "calls_by_operation": {},
+  "charged_usd": "0",
+  "mode": "calibrate",
+  "pricing_table": {
+    "captured_at_utc": "2026-12-11T12:00:00+00:00",
+    "currency": "USD",
+    "sha256": "83b03ee7fa32a4b47ed640ea9ecf2e7f3a35d491473ed839acfb168f1f45b87f",
+    "source": "fixture://t053-offline-synthetic-pricing",
+    "valid_until_utc": "2026-12-31T23:59:59+00:00"
+  },
+  "reason_code": "run_limits_cap_exceeds_5_usd",
+  "retained_usd": "0",
+  "run_id": "t053-1f4a9162db02",
+  "schema": "t053-sanitized-manifest-v1",
+  "status": "Bloqueado",
+  "timestamp_utc": "2026-12-14T01:24:20.037917+00:00",
+  "unit": "USD"
+}

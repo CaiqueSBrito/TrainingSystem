@@ -1,0 +1,26 @@
+{
+  "actual_usd": "0.0001572",
+  "authorization_id": "T-048",
+  "budget_cap_usd": "5.00",
+  "calls_by_operation": {
+    "gemini_embedding_document": 22,
+    "gemini_embedding_query": 6,
+    "gemini_ingestion_judge": 3
+  },
+  "charged_usd": "0.0001572",
+  "mode": "calibrate",
+  "pricing_table": {
+    "captured_at_utc": "2026-12-11T12:00:00+00:00",
+    "currency": "USD",
+    "sha256": "6edd1bc319c96f2099a2fa7101c564821f803bead5540704ff440e26f7456465",
+    "source": "fixture://t053-offline-synthetic-pricing",
+    "valid_until_utc": "2026-12-31T23:59:59+00:00"
+  },
+  "reason_code": "missing_tariff_deepseek_ragas_judge",
+  "retained_usd": "0",
+  "run_id": "t053-159037ed599e",
+  "schema": "t053-sanitized-manifest-v1",
+  "status": "Bloqueado",
+  "timestamp_utc": "2026-12-14T01:24:17.718404+00:00",
+  "unit": "USD"
+}

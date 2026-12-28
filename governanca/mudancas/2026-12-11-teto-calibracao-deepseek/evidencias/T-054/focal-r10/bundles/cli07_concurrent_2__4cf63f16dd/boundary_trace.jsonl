@@ -1,0 +1,1 @@
+{"exception_class": "FinancialGuardBlockedError", "in_isolated_child": true, "outcome": "exception", "pid": 497701, "sanitized_code": "history_lock_contended", "stage": "launcher.uncaught_exception"}

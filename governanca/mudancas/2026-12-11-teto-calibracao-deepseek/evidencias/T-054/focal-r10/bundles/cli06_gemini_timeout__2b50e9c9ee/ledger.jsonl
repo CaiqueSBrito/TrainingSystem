@@ -1,0 +1,2 @@
+{"authorization_id": "T-048", "cumulative_actual_usd": "0", "cumulative_charged_usd": "0", "cumulative_retained_usd": "0", "event": "opening", "utc": "2026-12-14T01:25:20.678125+00:00"}
+{"authorization_id": "T-048", "call_id": "call-249c708fad5e4cdc94b04ffd415c95a6", "cumulative_actual_usd": "0", "cumulative_charged_usd": "0.0012288", "cumulative_retained_usd": "0.0012288", "event": "admitted", "operation": "gemini_embedding_document", "provider": "google", "reserved_usd": "0.0012288", "unit": "USD", "utc": "2026-12-14T01:25:25.171167+00:00"}

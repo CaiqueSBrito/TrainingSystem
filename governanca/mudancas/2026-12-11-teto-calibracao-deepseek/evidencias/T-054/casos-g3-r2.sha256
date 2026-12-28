@@ -1,0 +1,5 @@
+7ae3f5e078bc25cc59228f80865d21a06beb8c58551bc88570f8cc76981582b8  evals/tests/t054_postgres_support_r2.py
+af9bf59a122fbca1eafde9cd8a439711fe2911eb6bdc4a81d0b3cee0cabc0058  evals/tests/t054_cli_support_r2.py
+62386f375ee0bd1db81bd5eeabe23628cd604fa55f88fb477fea3084a1fe0e6d  evals/tests/test_t054_cli_calibracao_r2.py
+04d6551651bce1c4c4c74ba95c9b8a8880480bdc435f23f09eacaa1f6caa912d  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/casos-g3-r2.md
+3dc610165ce35054961d9906541d96a51e0b10aa6ea47f57beb2cacbf116633e  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/diferenças-r2.md

@@ -1,0 +1,73 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 9 items
+
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_01_b08_real_launcher_opening_and_negative_bindings PASSED [ 11%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_02_b02_during_daemon_lifecycle_oracle_and_json_persistence PASSED [ 22%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_03_b02_strict_docker_info_1line_2cols_and_per_branch_counts PASSED [ 33%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_04_b06_reused_admin_signature_autocheck_and_real_docker_port_rollback PASSED [ 44%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes FAILED [ 55%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_06_b08_second_run_causal_boundary_no_manifest_and_unchanged_history_tree PASSED [ 66%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_07_b08_wire_raw_path_malformed_count_and_missing_profiles FAILED [ 77%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_08_b09_provider_list_parity_sentinel_and_digests FAILED [ 88%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_09_b10_2_and_b10_3_public_offline_equivalence_and_sabotaged_wrappers FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes _
+evals/tests/test_t054_suporte_repros_r8.py:931: in test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes
+    assert any(e.get("stage") == "sandbox.during_inventory" for e in errs), (
+E   AssertionError: [empty_state] esperado observer_error em sandbox.during_inventory
+E   assert False
+E    +  where False = any(<generator object test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes.<locals>.<genexpr> at 0x7db546486c20>)
+___ test_repro_r8_07_b08_wire_raw_path_malformed_count_and_missing_profiles ____
+evals/tests/test_t054_suporte_repros_r8.py:1197: in test_repro_r8_07_b08_wire_raw_path_malformed_count_and_missing_profiles
+    assert sp["bundle_complete"] is True, f"[{prof_name}] falhou: {sp['incomplete_reasons']}"
+E   AssertionError: [sandbox_no_wire] falhou: ['missing_required_inventory_phase:docker_during', 'missing_required_inventory_phase:pg_dbs_during', 'missing_required_resource_inventory']
+E   assert False is True
+________ test_repro_r8_08_b09_provider_list_parity_sentinel_and_digests ________
+evals/tests/test_t054_suporte_repros_r8.py:1373: in test_repro_r8_08_b09_provider_list_parity_sentinel_and_digests
+    assert temp_row["provider"]["order"] == ["sail-research"]
+E   AssertionError: assert ['[DIVERGENT_OR_INVALID_PROVIDER]'] == ['sail-research']
+E     
+E     At index 0 diff: '[DIVERGENT_OR_INVALID_PROVIDER]' != 'sail-research'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     -     'sail-research',
+E     +     '[DIVERGENT_OR_INVALID_PROVIDER]',
+E       ]
+_ test_repro_r8_09_b10_2_and_b10_3_public_offline_equivalence_and_sabotaged_wrappers _
+evals/tests/test_t054_suporte_repros_r8.py:1631: in test_repro_r8_09_b10_2_and_b10_3_public_offline_equivalence_and_sabotaged_wrappers
+    observed_cfg = _sabotaged_cfg_wrapper()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+evals/tests/test_t054_suporte_repros_r8.py:1624: in _sabotaged_cfg_wrapper
+    embedding_model=orig.embedding_model,
+                    ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'EvalJudgeConfig' object has no attribute 'embedding_model'. Did you mean: 'embedding_key'?
+=============================== warnings summary ===============================
+../../../../Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models.vertexai import ChatVertexAI
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes - AssertionError: [empty_state] esperado observer_error em sandbox.during_inventory
+assert False
+ +  where False = any(<generator object test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes.<locals>.<genexpr> at 0x7db546486c20>)
+FAILED evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_07_b08_wire_raw_path_malformed_count_and_missing_profiles - AssertionError: [sandbox_no_wire] falhou: ['missing_required_inventory_phase:docker_during', 'missing_required_inventory_phase:pg_dbs_during', 'missing_required_resource_inventory']
+assert False is True
+FAILED evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_08_b09_provider_list_parity_sentinel_and_digests - AssertionError: assert ['[DIVERGENT_OR_INVALID_PROVIDER]'] == ['sail-research']
+  
+  At index 0 diff: '[DIVERGENT_OR_INVALID_PROVIDER]' != 'sail-research'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+  -     'sail-research',
+  +     '[DIVERGENT_OR_INVALID_PROVIDER]',
+    ]
+FAILED evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_09_b10_2_and_b10_3_public_offline_equivalence_and_sabotaged_wrappers - AttributeError: 'EvalJudgeConfig' object has no attribute 'embedding_model'. Did you mean: 'embedding_key'?
+=================== 4 failed, 5 passed, 1 warning in 31.68s ====================

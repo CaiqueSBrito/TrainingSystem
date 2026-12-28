@@ -1,0 +1,10 @@
+14b9c92119c379d2a28c006720af60a47e8303eff3db64d3cdc4da6741fcd18c  evals/tests/t054_postgres_support_r10.py
+f0f9855c9eabf854121c8cda2929f3a46f756b0695a134ca0815749536273eee  evals/tests/t054_cli_support_r10.py
+9eda61e75dc5944d6bdd95fbe3ffcdbea7dfefb7d6df601596424bd0135e5fb7  evals/tests/test_t054_cli_calibracao_r10.py
+f38e2af5dd56b75f5125597052962449ffd69fc2194cb95ebb44bd0b42d4f635  evals/tests/test_t054_suporte_repros_r10.py
+d0d60e4e6a29192d90d2d549cd4afe0679c59e9157c4ccf9b37cd3429008099e  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/casos-g3-r10.md
+d81ef242968e3f61fc4d0ef515a00f7531963044e4ac7eb2ce86c469f0fda61f  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/diferenças-r10.md
+8f188321fe1ae216393c74e73e942617f56e1188522d76aa067ef26f17cba31b  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/matriz-r10.md
+21375bac33cf44f71e0463798bab2eee2b4e96495ce29564aca35d926f0109dc  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r10.cmd
+5ae25b32e3da383df95d2b15ade9efe602c4f69add71cc1448ad031467456253  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r10.txt
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/repro-suporte-r10.exit

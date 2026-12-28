@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 7 items
+
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b02_daemon_id_and_version_pair_required_everywhere PASSED [ 14%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b05_unknown_method_options_never_coerced_to_post PASSED [ 28%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b06_bootstrap_failure_exports_rollback_and_preserves_sentinel_schema PASSED [ 42%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b07_timeout_cleanup_completeness_and_safe_own_id_attempts PASSED [ 57%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b08_all_25_scopes_real_inventory_phases_and_incremental_during PASSED [ 71%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b09_external_context_canonical_dir_idempotent_admin_and_openrouter PASSED [ 85%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b10_exits_stable_comparison_and_same_object_boundary_identity PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models.vertexai import ChatVertexAI
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 7 passed, 1 warning in 10.02s =========================

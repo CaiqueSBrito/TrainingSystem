@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 2 items
+
+evals/tests/test_t054_repro_contratos_pos_r7.py::test_repro_pos_r7_01_real_launcher_opening_rejected_by_r7_exporter_missing_run_id PASSED [ 50%]
+evals/tests/test_t054_repro_contratos_pos_r7.py::test_repro_pos_r7_02_direct_inventory_oracle_raises_nameerror_during_daemon PASSED [100%]
+
+============================== 2 passed in 1.87s ===============================

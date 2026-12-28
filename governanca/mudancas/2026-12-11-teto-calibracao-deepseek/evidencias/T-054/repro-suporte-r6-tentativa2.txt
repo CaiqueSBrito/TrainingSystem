@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 7 items
+
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b02_daemon_id_and_version_pair_required_everywhere FAILED [ 14%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b05_unknown_method_options_never_coerced_to_post PASSED [ 28%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b06_bootstrap_failure_exports_rollback_and_preserves_sentinel_schema PASSED [ 42%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b07_timeout_cleanup_completeness_and_safe_own_id_attempts PASSED [ 57%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b08_all_25_scopes_real_inventory_phases_and_incremental_during FAILED [ 71%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b09_external_context_canonical_dir_idempotent_admin_and_openrouter PASSED [ 85%]
+evals/tests/test_t054_suporte_repros_r6.py::test_repro_b10_exits_stable_comparison_and_same_object_boundary_identity PASSED [100%]
+
+=================================== FAILURES ===================================
+________ test_repro_b02_daemon_id_and_version_pair_required_everywhere _________
+evals/tests/test_t054_suporte_repros_r6.py:256: in test_repro_b02_daemon_id_and_version_pair_required_everywhere
+    logged_cmds = [json.loads(line) for line in docker_log.read_text(encoding="utf-8").splitlines() if line.strip()]
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-caique-brito/pytest-0/test_repro_b02_daemon_id_and_v0/b02_child_rm_guard/docker_calls.jsonl'
+__ test_repro_b08_all_25_scopes_real_inventory_phases_and_incremental_during ___
+evals/tests/test_t054_suporte_repros_r6.py:683: in test_repro_b08_all_25_scopes_real_inventory_phases_and_incremental_during
+    assert proc.returncode == 0, proc.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "<string>", line 8, in <module>
+E         for obj in training_lineage.migrate_lineage_schema.__closure__ or ():
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AttributeError: module 'training_lineage' has no attribute 'migrate_lineage_schema'
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-c', "import training_lineage\nclass _FailingEngine:\n    url = type('U', (), {'host': '127.0.0.1', 'port': 55432, 'database': 'eval_ressalvas_x'})()\n    def connect(self):\n        raise RuntimeError('pg_query_failed_simulated')\nimport sitecustomize\nfn = None\nfor obj in training_lineage.migrate_lineage_schema.__closure__ or ():\n    val = obj.cell_contents\n    if callable(val) and getattr(val, '__name__', '') == '_capture_during_inventory_safe':\n        fn = val\nassert fn is not None\nfn(_FailingEngine())\n", '--_in-isolated-child'], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "<string>", line 8, in <module>\n    for obj in training_lineage.migrate_lineage_schema.__closure__ or ():\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module \'training_lineage\' has no attribute \'migrate_lineage_schema\'\n').returncode
+=============================== warnings summary ===============================
+../../../../Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models.vertexai import ChatVertexAI
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED evals/tests/test_t054_suporte_repros_r6.py::test_repro_b02_daemon_id_and_version_pair_required_everywhere - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-caique-brito/pytest-0/test_repro_b02_daemon_id_and_v0/b02_child_rm_guard/docker_calls.jsonl'
+FAILED evals/tests/test_t054_suporte_repros_r6.py::test_repro_b08_all_25_scopes_real_inventory_phases_and_incremental_during - AssertionError: Traceback (most recent call last):
+    File "<string>", line 8, in <module>
+      for obj in training_lineage.migrate_lineage_schema.__closure__ or ():
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  AttributeError: module 'training_lineage' has no attribute 'migrate_lineage_schema'
+  
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-c', "import training_lineage\nclass _FailingEngine:\n    url = type('U', (), {'host': '127.0.0.1', 'port': 55432, 'database': 'eval_ressalvas_x'})()\n    def connect(self):\n        raise RuntimeError('pg_query_failed_simulated')\nimport sitecustomize\nfn = None\nfor obj in training_lineage.migrate_lineage_schema.__closure__ or ():\n    val = obj.cell_contents\n    if callable(val) and getattr(val, '__name__', '') == '_capture_during_inventory_safe':\n        fn = val\nassert fn is not None\nfn(_FailingEngine())\n", '--_in-isolated-child'], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "<string>", line 8, in <module>\n    for obj in training_lineage.migrate_lineage_schema.__closure__ or ():\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module \'training_lineage\' has no attribute \'migrate_lineage_schema\'\n').returncode
+=================== 2 failed, 5 passed, 1 warning in 10.44s ====================

@@ -1,0 +1,1 @@
+268/268 hashes conferidos antes do despacho. Snapshot por allowlist histórica + documentos públicos da mudança. Nenhum .env não-exemplo/.pem/.key no checkout. Não equivale a scanner global de conteúdo.

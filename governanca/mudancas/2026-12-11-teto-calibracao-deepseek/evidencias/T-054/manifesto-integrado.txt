@@ -1,0 +1,4 @@
+evals/tests/t054_cli_support.py: OK
+evals/tests/test_t054_cli_calibracao.py: OK
+governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/casos-g3.md: OK
+governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/relatorio-preparacao.md: OK

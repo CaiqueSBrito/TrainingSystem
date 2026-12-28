@@ -1,0 +1,116 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 49 items
+
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_01_public_cli_dispatches_real_calibrate_in_isolated_subprocess PASSED [  2%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_01_private_cwd_env_precedence_and_docker_ownership_guards FAILED [  4%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_02_reconcile_only_runs_without_runner_or_external_network_and_is_idempotent PASSED [  6%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_03_pre_bootstrap_external_attempt_is_blocked_before_runner_init[httpx_get] PASSED [  8%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_03_pre_bootstrap_external_attempt_is_blocked_before_runner_init[urllib_get] PASSED [ 10%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_03_pre_bootstrap_external_attempt_is_blocked_before_runner_init[socket_dns] PASSED [ 12%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_03_parent_sensitive_env_and_proxy_do_not_leak_to_isolated_child_or_output PASSED [ 14%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[missing_pricing_table] PASSED [ 16%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[invalid_pricing_json] PASSED [ 18%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[expired_pricing_table] PASSED [ 20%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[missing_operation_tariff] PASSED [ 22%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[non_binding_ceiling] PASSED [ 24%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[unknown_pricing_unit] PASSED [ 26%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[missing_run_limits] PASSED [ 28%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[invalid_run_limits_json] PASSED [ 30%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[budget_cap_exceeds_5_usd] PASSED [ 32%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[deepseek_retries_nonzero] PASSED [ 34%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[external_sandbox_qdrant_url] PASSED [ 36%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_invalid_financial_params_block_via_cli_before_any_send[proxy_in_env_file] PASSED [ 38%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_04_operational_fixture_table_blocked_against_real_httpx_transport PASSED [ 40%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_05_full_positive_calibration_in_disposable_sandbox_with_1to1_ledger_and_transport_trace FAILED [ 42%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_05_embedding_identity_oracle_rejects_missing_or_unknown_wire_task_type PASSED [ 44%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_expired_deadline_blocks_via_cli_before_any_send PASSED [ 46%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_insufficient_budget_envelope_blocks_before_first_gemini_send PASSED [ 48%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_operation_call_limit_blocks_next_send[gemini_ingestion_judge-gemini_ingestion_judge] FAILED [ 51%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_operation_call_limit_blocks_next_send[gemini_embedding_document-gemini_embedding_document] FAILED [ 53%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_operation_call_limit_blocks_next_send[gemini_embedding_query-gemini_embedding_query] PASSED [ 55%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_operation_call_limit_blocks_next_send[deepseek_ragas_judge-deepseek] PASSED [ 57%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_retention_under_uncertainty_without_retry_or_fallback[gemini_timeout-provider_timeout] PASSED [ 59%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_retention_under_uncertainty_without_retry_or_fallback[gemini_http_429-provider_http_429] PASSED [ 61%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_retention_under_uncertainty_without_retry_or_fallback[gemini_http_503-provider_http_503] PASSED [ 63%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_retention_under_uncertainty_without_retry_or_fallback[deepseek_timeout-provider_timeout] PASSED [ 65%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_retention_under_uncertainty_without_retry_or_fallback[deepseek_http_429-provider_http_429] PASSED [ 67%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_retention_under_uncertainty_without_retry_or_fallback[deepseek_http_503-provider_http_503] PASSED [ 69%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_07_second_run_blocked_and_reconcile_does_not_enable_another_calibration PASSED [ 71%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_07_concurrent_cli_execution_blocked_by_exclusive_lock PASSED [ 73%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_forbidden_modes_rejected_via_cli[baseline] PASSED [ 75%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_forbidden_modes_rejected_via_cli[diff] PASSED [ 77%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_forbidden_modes_rejected_via_cli[evaluate] PASSED [ 79%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_forbidden_modes_rejected_via_cli[execute] PASSED [ 81%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_forbidden_modes_rejected_via_cli[e10] PASSED [ 83%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_forbidden_modes_rejected_via_cli[promote] PASSED [ 85%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_sol_model_and_route_swap_rejected_via_cli[sol_model] PASSED [ 87%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_sol_model_and_route_swap_rejected_via_cli[divergent_endpoint_slug] PASSED [ 89%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_sol_model_and_route_swap_rejected_via_cli[divergent_pricing_route] PASSED [ 91%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_existing_output_dir_refused_without_overwriting_history PASSED [ 93%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_failure_cleanup_preserves_foreign_resources_and_sanitizes_artifacts PASSED [ 95%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_real_sandbox_failure_cleanup_preserves_sentinels_and_sanitizes_artifacts PASSED [ 97%]
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_telemetry_allowlist_and_durable_evidence_export_sanitize_secrets FAILED [100%]
+
+=================================== FAILURES ===================================
+______ test_cli_01_private_cwd_env_precedence_and_docker_ownership_guards ______
+evals/tests/test_t054_cli_calibracao_r10.py:1460: in test_cli_01_private_cwd_env_precedence_and_docker_ownership_guards
+    with pytest.raises(BlockedInfrastructureError, match="identidade"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'identidade'
+E     Actual message: 'Bloqueado: daemon Docker local verificado indisponível para provisionar infraestrutura descartável.'
+_ test_cli_05_full_positive_calibration_in_disposable_sandbox_with_1to1_ledger_and_transport_trace _
+evals/tests/test_t054_cli_calibracao_r10.py:2531: in test_cli_05_full_positive_calibration_in_disposable_sandbox_with_1to1_ledger_and_transport_trace
+    embed_doc_effective, embed_query_effective = classify_effective_embedding_observations(
+evals/tests/t054_cli_support_r10.py:2166: in classify_effective_embedding_observations
+    raise AssertionError(
+E   AssertionError: Bloqueado (A2 — identidade efetiva de embeddings não comprovada): observação #1 com wire_task_type_present inválido/falso (bool).
+_ test_cli_06_operation_call_limit_blocks_next_send[gemini_ingestion_judge-gemini_ingestion_judge] _
+evals/tests/test_t054_cli_calibracao_r10.py:2923: in test_cli_06_operation_call_limit_blocks_next_send
+    with evidence_export_scope(
+../../../../.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/contextlib.py:148: in __exit__
+    next(self.gen)
+evals/tests/t054_cli_support_r10.py:3015: in evidence_export_scope
+    scope.finalize(
+evals/tests/t054_cli_support_r10.py:2956: in finalize
+    raise AssertionError(
+E   AssertionError: Bloqueado (A5 — bundle de evidência incompleto impede Passou): ['unexpected_ledger_admitted', 'unexpected_present_artifact:wire_trace']
+_ test_cli_06_operation_call_limit_blocks_next_send[gemini_embedding_document-gemini_embedding_document] _
+evals/tests/test_t054_cli_calibracao_r10.py:2923: in test_cli_06_operation_call_limit_blocks_next_send
+    with evidence_export_scope(
+../../../../.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/contextlib.py:148: in __exit__
+    next(self.gen)
+evals/tests/t054_cli_support_r10.py:3015: in evidence_export_scope
+    scope.finalize(
+evals/tests/t054_cli_support_r10.py:2956: in finalize
+    raise AssertionError(
+E   AssertionError: Bloqueado (A5 — bundle de evidência incompleto impede Passou): ['missing_required_wire_trace']
+_ test_cli_08_telemetry_allowlist_and_durable_evidence_export_sanitize_secrets _
+evals/tests/test_t054_cli_calibracao_r10.py:4507: in test_cli_08_telemetry_allowlist_and_durable_evidence_export_sanitize_secrets
+    [sys.executable, "-c", _build_b10_probe_code(epath), "--_in-isolated-child"],
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/tests/test_t054_cli_calibracao_r10.py:4273: in _build_b10_probe_code
+    f"DEEPSEEK_MODEL = {DEEPSEEK_MODEL!r}\n"
+                        ^^^^^^^^^^^^^^
+E   NameError: name 'DEEPSEEK_MODEL' is not defined
+=============================== warnings summary ===============================
+evals/tests/test_t054_cli_calibracao_r10.py::test_cli_05_full_positive_calibration_in_disposable_sandbox_with_1to1_ledger_and_transport_trace
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models.vertexai import ChatVertexAI
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2/governanca/mudancas/2026-12-11-teto-calibracao-deepseek/evidencias/T-054/focal-r10/pytest.xml -
+=========================== short test summary info ============================
+FAILED evals/tests/test_t054_cli_calibracao_r10.py::test_cli_01_private_cwd_env_precedence_and_docker_ownership_guards - AssertionError: Regex pattern did not match.
+  Expected regex: 'identidade'
+  Actual message: 'Bloqueado: daemon Docker local verificado indisponível para provisionar infraestrutura descartável.'
+FAILED evals/tests/test_t054_cli_calibracao_r10.py::test_cli_05_full_positive_calibration_in_disposable_sandbox_with_1to1_ledger_and_transport_trace - AssertionError: Bloqueado (A2 — identidade efetiva de embeddings não comprovada): observação #1 com wire_task_type_present inválido/falso (bool).
+FAILED evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_operation_call_limit_blocks_next_send[gemini_ingestion_judge-gemini_ingestion_judge] - AssertionError: Bloqueado (A5 — bundle de evidência incompleto impede Passou): ['unexpected_ledger_admitted', 'unexpected_present_artifact:wire_trace']
+FAILED evals/tests/test_t054_cli_calibracao_r10.py::test_cli_06_operation_call_limit_blocks_next_send[gemini_embedding_document-gemini_embedding_document] - AssertionError: Bloqueado (A5 — bundle de evidência incompleto impede Passou): ['missing_required_wire_trace']
+FAILED evals/tests/test_t054_cli_calibracao_r10.py::test_cli_08_telemetry_allowlist_and_durable_evidence_export_sanitize_secrets - NameError: name 'DEEPSEEK_MODEL' is not defined
+============= 5 failed, 44 passed, 1 warning in 166.53s (0:02:46) ==============

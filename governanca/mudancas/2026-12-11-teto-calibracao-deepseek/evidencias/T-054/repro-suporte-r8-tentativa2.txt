@@ -1,0 +1,196 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-054-suporte-r2
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 9 items
+
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_01_b08_real_launcher_opening_and_negative_bindings PASSED [ 11%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_02_b02_during_daemon_lifecycle_oracle_and_json_persistence PASSED [ 22%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_03_b02_strict_docker_info_1line_2cols_and_per_branch_counts PASSED [ 33%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_04_b06_reused_admin_signature_autocheck_and_real_docker_port_rollback PASSED [ 44%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes FAILED [ 55%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_06_b08_second_run_causal_boundary_no_manifest_and_unchanged_history_tree PASSED [ 66%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_07_b08_wire_raw_path_malformed_count_and_missing_profiles FAILED [ 77%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_08_b09_provider_list_parity_sentinel_and_digests FAILED [ 88%]
+evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_09_b10_2_and_b10_3_public_offline_equivalence_and_sabotaged_wrappers PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes _
+evals/tests/test_t054_suporte_repros_r8.py:931: in test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes
+    assert p_inv.returncode == 0, f"Child inv probe[{field_label}] falhou: {p_inv.stderr}"
+E   AssertionError: Child inv probe[empty_state] falhou: Traceback (most recent call last):
+E       File "<string>", line 13, in <module>
+E         capture_fn = next(
+E             cell.cell_contents for cell in (fn.__closure__ or ())
+E             if callable(cell.cell_contents) and getattr(cell.cell_contents, '__name__', '') == '_capture_during_inventory_safe'
+E         )
+E     StopIteration
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-c', "import subprocess, training_lineage\nPS_LINE = 'abcdef123456\\tmy-container\\tqdrant/qdrant:v1.20.2\\t\\n'\norig_run = subprocess.run\ndef _fake(cmd, *a, **kw):\n    if isinstance(cmd, (list, tuple)) and len(cmd) >= 2 and cmd[0] == 'docker':\n        if cmd[1] == 'ps':\n            return subprocess.CompletedProcess(args=cmd, returncode=0, stdout=PS_LINE, stderr='')\n        if cmd[1] == 'info':\n            return subprocess.CompletedProcess(args=cmd, returncode=0, stdout='D1\\t27.5.1\\n', stderr='')\n    return orig_run(cmd, *a, **kw)\nsubprocess.run = _fake\nfn = training_lineage.migrate\ncapture_fn = next(\n    cell.cell_contents for cell in (fn.__closure__ or ())\n    if callable(cell.cell_contents) and getattr(cell.cell_contents, '__name__', '') == '_capture_during_inventory_safe'\n)\nclass _DummyEng:\n    def connect(self):\n        raise RuntimeError('skip_pg_in_docker_field_check')\ncapture_fn(_DummyEng())\n", '--_in-isolated-child'], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "<string>", line 13, in <module>\n    capture_fn = next(\n        cell.cell_contents for cell in (fn.__closure__ or ())\n        if callable(cell.cell_contents) and getattr(cell.cell_contents, \'__name__\', \'\') == \'_capture_during_inventory_safe\'\n    )\nStopIteration\n').returncode
+___ test_repro_r8_07_b08_wire_raw_path_malformed_count_and_missing_profiles ____
+evals/tests/test_t054_suporte_repros_r8.py:1301: in test_repro_r8_07_b08_wire_raw_path_malformed_count_and_missing_profiles
+    assert p_pg_fail.returncode == 0, f"Probe parcial PG falhou: {p_pg_fail.stderr}"
+E   AssertionError: Probe parcial PG falhou: Traceback (most recent call last):
+E       File "<string>", line 12, in <module>
+E         capture_fn = next(
+E             cell.cell_contents for cell in (fn.__closure__ or ())
+E             if callable(cell.cell_contents) and getattr(cell.cell_contents, '__name__', '') == '_capture_during_inventory_safe'
+E         )
+E     StopIteration
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-c', "import subprocess, training_lineage\norig_run = subprocess.run\ndef _fake(cmd, *a, **kw):\n    if isinstance(cmd, (list, tuple)) and len(cmd) >= 2 and cmd[0] == 'docker':\n        if cmd[1] == 'ps':\n            return subprocess.CompletedProcess(args=cmd, returncode=0, stdout='abcdef123456\\tqdrant-ok\\tqdrant/qdrant:v1.20.2\\trunning\\n', stderr='')\n        if cmd[1] == 'info':\n            return subprocess.CompletedProcess(args=cmd, returncode=0, stdout='DAEMON_PG_FAIL\\t27.5.1\\n', stderr='')\n    return orig_run(cmd, *a, **kw)\nsubprocess.run = _fake\nfn = training_lineage.migrate\ncapture_fn = next(\n    cell.cell_contents for cell in (fn.__closure__ or ())\n    if callable(cell.cell_contents) and getattr(cell.cell_contents, '__name__', '') == '_capture_during_inventory_safe'\n)\nclass _FailingEngine:\n    def connect(self):\n        raise RuntimeError('pg_query_failed_for_partial_test')\ncapture_fn(_FailingEngine())\n", '--_in-isolated-child'], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "<string>", line 12, in <module>\n    capture_fn = next(\n        cell.cell_contents for cell in (fn.__closure__ or ())\n        if callable(cell.cell_contents) and getattr(cell.cell_contents, \'__name__\', \'\') == \'_capture_during_inventory_safe\'\n    )\nStopIteration\n').returncode
+________ test_repro_r8_08_b09_provider_list_parity_sentinel_and_digests ________
+evals/tests/test_t054_suporte_repros_r8.py:1405: in test_repro_r8_08_b09_provider_list_parity_sentinel_and_digests
+    assert durable_row == temp_row
+E   AssertionError: assert {'admitted_authorization_ids': [], 'admitted_count_before_response': 0, 'host': 'openrouter.ai', 'in_isolated_child': True, 'last_admitted_call_id': None, 'last_admitted_operation': None, 'method': 'POST', 'model': '[DIVERGENT_OR_INVALID_MODEL]', 'path': '/api/v1/chat/completions', 'pid': 137998, 'provider': {'allow_fallbacks': False, 'data_collection': 'deny', 'only': ['[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]'], 'order': ['sail-research/fp4/us'], 'zdr': True}, 'response_format_strict': None, 'response_format_type': None, 'transport': 'sync', 'url': 'https://openrouter.ai/api/v1/chat/completions'} == {'admitted_authorization_ids': [], 'admitted_count_before_response': 0, 'host': 'openrouter.ai', 'in_isolated_child': True, 'last_admitted_call_id': None, 'last_admitted_operation': None, 'max_tokens': None, 'method': 'POST', 'model': '[DIVERGENT_OR_INVALID_MODEL]', 'path': '/api/v1/chat/completions', 'pid': 137998, 'provider': {'allow_fallbacks': False, 'data_collection': 'deny', 'only': ['[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]'], 'order': ['sail-research/fp4/us'], 'zdr': True}, 'response_format_strict': None, 'response_format_type': None, 'transport': 'sync', 'url': 'https://openrouter.ai/api/v1/chat/completions'}
+E     
+E     Common items:
+E     {'admitted_authorization_ids': [],
+E      'admitted_count_before_response': 0,
+E      'host': 'openrouter.ai',
+E      'in_isolated_child': True,
+E      'last_admitted_call_id': None,
+E      'last_admitted_operation': None,
+E      'method': 'POST',
+E      'model': '[DIVERGENT_OR_INVALID_MODEL]',
+E      'path': '/api/v1/chat/completions',
+E      'pid': 137998,
+E      'provider': {'allow_fallbacks': False,
+E                   'data_collection': 'deny',
+E                   'only': ['[DIVERGENT_OR_INVALID_PROVIDER]',
+E                            '[DIVERGENT_OR_INVALID_PROVIDER]',
+E                            '[DIVERGENT_OR_INVALID_PROVIDER]',
+E                            '[DIVERGENT_OR_INVALID_PROVIDER]'],
+E                   'order': ['sail-research/fp4/us'],
+E                   'zdr': True},
+E      'response_format_strict': None,
+E      'response_format_type': None,
+E      'transport': 'sync',
+E      'url': 'https://openrouter.ai/api/v1/chat/completions'}
+E     Right contains 1 more item:
+E     {'max_tokens': None}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {
+E           'admitted_authorization_ids': [],
+E           'admitted_count_before_response': 0,
+E           'host': 'openrouter.ai',
+E           'in_isolated_child': True,
+E           'last_admitted_call_id': None,
+E           'last_admitted_operation': None,
+E     -     'max_tokens': None,
+E           'method': 'POST',
+E           'model': '[DIVERGENT_OR_INVALID_MODEL]',
+E           'path': '/api/v1/chat/completions',
+E           'pid': 137998,
+E           'provider': {
+E               'allow_fallbacks': False,
+E               'data_collection': 'deny',
+E               'only': [
+E                   '[DIVERGENT_OR_INVALID_PROVIDER]',
+E                   '[DIVERGENT_OR_INVALID_PROVIDER]',
+E                   '[DIVERGENT_OR_INVALID_PROVIDER]',
+E                   '[DIVERGENT_OR_INVALID_PROVIDER]',
+E               ],
+E               'order': [
+E                   'sail-research/fp4/us',
+E               ],
+E               'zdr': True,
+E           },
+E           'response_format_strict': None,
+E           'response_format_type': None,
+E           'transport': 'sync',
+E           'url': 'https://openrouter.ai/api/v1/chat/completions',
+E       }
+=============================== warnings summary ===============================
+../../../../Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models.vertexai import ChatVertexAI
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_05_b07_b10_1_phase_type_raw_three_consumers_and_real_cli_modes - AssertionError: Child inv probe[empty_state] falhou: Traceback (most recent call last):
+    File "<string>", line 13, in <module>
+      capture_fn = next(
+          cell.cell_contents for cell in (fn.__closure__ or ())
+          if callable(cell.cell_contents) and getattr(cell.cell_contents, '__name__', '') == '_capture_during_inventory_safe'
+      )
+  StopIteration
+  
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-c', "import subprocess, training_lineage\nPS_LINE = 'abcdef123456\\tmy-container\\tqdrant/qdrant:v1.20.2\\t\\n'\norig_run = subprocess.run\ndef _fake(cmd, *a, **kw):\n    if isinstance(cmd, (list, tuple)) and len(cmd) >= 2 and cmd[0] == 'docker':\n        if cmd[1] == 'ps':\n            return subprocess.CompletedProcess(args=cmd, returncode=0, stdout=PS_LINE, stderr='')\n        if cmd[1] == 'info':\n            return subprocess.CompletedProcess(args=cmd, returncode=0, stdout='D1\\t27.5.1\\n', stderr='')\n    return orig_run(cmd, *a, **kw)\nsubprocess.run = _fake\nfn = training_lineage.migrate\ncapture_fn = next(\n    cell.cell_contents for cell in (fn.__closure__ or ())\n    if callable(cell.cell_contents) and getattr(cell.cell_contents, '__name__', '') == '_capture_during_inventory_safe'\n)\nclass _DummyEng:\n    def connect(self):\n        raise RuntimeError('skip_pg_in_docker_field_check')\ncapture_fn(_DummyEng())\n", '--_in-isolated-child'], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "<string>", line 13, in <module>\n    capture_fn = next(\n        cell.cell_contents for cell in (fn.__closure__ or ())\n        if callable(cell.cell_contents) and getattr(cell.cell_contents, \'__name__\', \'\') == \'_capture_during_inventory_safe\'\n    )\nStopIteration\n').returncode
+FAILED evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_07_b08_wire_raw_path_malformed_count_and_missing_profiles - AssertionError: Probe parcial PG falhou: Traceback (most recent call last):
+    File "<string>", line 12, in <module>
+      capture_fn = next(
+          cell.cell_contents for cell in (fn.__closure__ or ())
+          if callable(cell.cell_contents) and getattr(cell.cell_contents, '__name__', '') == '_capture_during_inventory_safe'
+      )
+  StopIteration
+  
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-c', "import subprocess, training_lineage\norig_run = subprocess.run\ndef _fake(cmd, *a, **kw):\n    if isinstance(cmd, (list, tuple)) and len(cmd) >= 2 and cmd[0] == 'docker':\n        if cmd[1] == 'ps':\n            return subprocess.CompletedProcess(args=cmd, returncode=0, stdout='abcdef123456\\tqdrant-ok\\tqdrant/qdrant:v1.20.2\\trunning\\n', stderr='')\n        if cmd[1] == 'info':\n            return subprocess.CompletedProcess(args=cmd, returncode=0, stdout='DAEMON_PG_FAIL\\t27.5.1\\n', stderr='')\n    return orig_run(cmd, *a, **kw)\nsubprocess.run = _fake\nfn = training_lineage.migrate\ncapture_fn = next(\n    cell.cell_contents for cell in (fn.__closure__ or ())\n    if callable(cell.cell_contents) and getattr(cell.cell_contents, '__name__', '') == '_capture_during_inventory_safe'\n)\nclass _FailingEngine:\n    def connect(self):\n        raise RuntimeError('pg_query_failed_for_partial_test')\ncapture_fn(_FailingEngine())\n", '--_in-isolated-child'], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "<string>", line 12, in <module>\n    capture_fn = next(\n        cell.cell_contents for cell in (fn.__closure__ or ())\n        if callable(cell.cell_contents) and getattr(cell.cell_contents, \'__name__\', \'\') == \'_capture_during_inventory_safe\'\n    )\nStopIteration\n').returncode
+FAILED evals/tests/test_t054_suporte_repros_r8.py::test_repro_r8_08_b09_provider_list_parity_sentinel_and_digests - AssertionError: assert {'admitted_authorization_ids': [], 'admitted_count_before_response': 0, 'host': 'openrouter.ai', 'in_isolated_child': True, 'last_admitted_call_id': None, 'last_admitted_operation': None, 'method': 'POST', 'model': '[DIVERGENT_OR_INVALID_MODEL]', 'path': '/api/v1/chat/completions', 'pid': 137998, 'provider': {'allow_fallbacks': False, 'data_collection': 'deny', 'only': ['[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]'], 'order': ['sail-research/fp4/us'], 'zdr': True}, 'response_format_strict': None, 'response_format_type': None, 'transport': 'sync', 'url': 'https://openrouter.ai/api/v1/chat/completions'} == {'admitted_authorization_ids': [], 'admitted_count_before_response': 0, 'host': 'openrouter.ai', 'in_isolated_child': True, 'last_admitted_call_id': None, 'last_admitted_operation': None, 'max_tokens': None, 'method': 'POST', 'model': '[DIVERGENT_OR_INVALID_MODEL]', 'path': '/api/v1/chat/completions', 'pid': 137998, 'provider': {'allow_fallbacks': False, 'data_collection': 'deny', 'only': ['[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]', '[DIVERGENT_OR_INVALID_PROVIDER]'], 'order': ['sail-research/fp4/us'], 'zdr': True}, 'response_format_strict': None, 'response_format_type': None, 'transport': 'sync', 'url': 'https://openrouter.ai/api/v1/chat/completions'}
+  
+  Common items:
+  {'admitted_authorization_ids': [],
+   'admitted_count_before_response': 0,
+   'host': 'openrouter.ai',
+   'in_isolated_child': True,
+   'last_admitted_call_id': None,
+   'last_admitted_operation': None,
+   'method': 'POST',
+   'model': '[DIVERGENT_OR_INVALID_MODEL]',
+   'path': '/api/v1/chat/completions',
+   'pid': 137998,
+   'provider': {'allow_fallbacks': False,
+                'data_collection': 'deny',
+                'only': ['[DIVERGENT_OR_INVALID_PROVIDER]',
+                         '[DIVERGENT_OR_INVALID_PROVIDER]',
+                         '[DIVERGENT_OR_INVALID_PROVIDER]',
+                         '[DIVERGENT_OR_INVALID_PROVIDER]'],
+                'order': ['sail-research/fp4/us'],
+                'zdr': True},
+   'response_format_strict': None,
+   'response_format_type': None,
+   'transport': 'sync',
+   'url': 'https://openrouter.ai/api/v1/chat/completions'}
+  Right contains 1 more item:
+  {'max_tokens': None}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+        'admitted_authorization_ids': [],
+        'admitted_count_before_response': 0,
+        'host': 'openrouter.ai',
+        'in_isolated_child': True,
+        'last_admitted_call_id': None,
+        'last_admitted_operation': None,
+  -     'max_tokens': None,
+        'method': 'POST',
+        'model': '[DIVERGENT_OR_INVALID_MODEL]',
+        'path': '/api/v1/chat/completions',
+        'pid': 137998,
+        'provider': {
+            'allow_fallbacks': False,
+            'data_collection': 'deny',
+            'only': [
+                '[DIVERGENT_OR_INVALID_PROVIDER]',
+                '[DIVERGENT_OR_INVALID_PROVIDER]',
+                '[DIVERGENT_OR_INVALID_PROVIDER]',
+                '[DIVERGENT_OR_INVALID_PROVIDER]',
+            ],
+            'order': [
+                'sail-research/fp4/us',
+            ],
+            'zdr': True,
+        },
+        'response_format_strict': None,
+        'response_format_type': None,
+        'transport': 'sync',
+        'url': 'https://openrouter.ai/api/v1/chat/completions',
+    }
+=================== 3 failed, 6 passed, 1 warning in 28.42s ====================

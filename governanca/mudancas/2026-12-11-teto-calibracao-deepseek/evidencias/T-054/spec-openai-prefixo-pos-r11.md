@@ -1,0 +1,7 @@
+# T054 — revisão independente APENAS conciliação prefixo r12
+
+Leia regras/pipeline/tarefa/proposta,revisao-openai-suporte-r11.md19,matriz/diferenças/r12,capturas cmd/txt/exit e bundle focal histórico gemini_ingestion_judge. Construtor Google ctx_ffbe4403ac4d,10hashes r12 conferidos;alegação11repros isolados. Só leitura código/provas,escrever apenas revisao-openai-suporte-r12.md. Não executar testes/repros/coleta/focal/infra/API paga/casos exploração/.env real/build/lint/formatter/validador. Hash/AST seguro permitido.
+
+Único remanescente r11:oráculo prefixo concilia por call_id reserva=actual+released,actual<=reserva,valores finitos/não negativos,ordem reserva durável→wire→liquidação;somatórios ledger reais reconciliam manifesto actual/charged/retained/calls;saldo antes cada envio inclui prior+liquidações+reservas abertas ecap5fixture sem perda garantia. Repro usa histórico REAL focal eMESMO oráculo candidato,não esquema inventado;positivo11envios e negativos manifesto6/6ledgerintacto,liquidação>reserva,release divergente,soma manifesto divergente,cap acumulado,ordem/IDs pertinentes. Verifique eficácia das mutações sem executá-las,campos reais produto. Status causa→mudança→linha/captura→limite,veredito pontual.
+
+Preservar49seletores,quatro causas imediatas r11 aprovadas,históricos/produto/lançador/runners/T053/T048/lock/modelos/task_type/semântica. Focal44/49Falhou jamais reclassificada ou repetida;22/6Bloqueado,alternativa28não aplicada. Nada de prometer verde/dispensar qualidade release por dispensa gates. Sem commit.

@@ -1,0 +1,4 @@
+{"container": "eval-disposable-qdrant-t054-own", "event": "start_qdrant"}
+{"event": "sql", "statement_kind": "CREATE DATABASE eval_ressalvas_c588a6b6cf0142a7870fc5fc2ed14d1d"}
+{"event": "sql", "statement_kind": "DROP DATABASE eval_ressalvas_c588a6b6cf0142a7870fc5fc2ed14d1d"}
+{"container": "eval-disposable-qdrant-t054-own", "event": "stop_qdrant"}

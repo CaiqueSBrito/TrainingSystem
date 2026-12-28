@@ -1,0 +1,22 @@
+{
+  "actual_usd": "0",
+  "authorization_id": "T-048",
+  "budget_cap_usd": "5.00",
+  "calls_by_operation": {},
+  "charged_usd": "0",
+  "mode": "calibrate",
+  "pricing_table": {
+    "captured_at_utc": null,
+    "currency": "USD",
+    "sha256": null,
+    "source": null,
+    "valid_until_utc": null
+  },
+  "reason_code": "non_binding_pricing_ceiling_deepseek_ragas_judge",
+  "retained_usd": "0",
+  "run_id": "t053-812d2c8e1be2",
+  "schema": "t053-sanitized-manifest-v1",
+  "status": "Bloqueado",
+  "timestamp_utc": "2026-12-14T01:24:19.188006+00:00",
+  "unit": "USD"
+}
