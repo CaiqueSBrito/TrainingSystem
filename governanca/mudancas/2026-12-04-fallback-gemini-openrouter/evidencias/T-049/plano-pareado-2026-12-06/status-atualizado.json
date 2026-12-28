@@ -1,0 +1,17 @@
+{
+  "status": "Bloqueado",
+  "thresholds": "Passou",
+  "supersedes": "../prova-remota-2026-12-06/ragas-preflight.json apenas quanto à ausência de limiar; preserva o registro anterior.",
+  "threshold_source": "../limiares-faithfulness.md",
+  "remote_posts": 0,
+  "runner_changes_needed": true,
+  "runner_changes_implemented": false,
+  "baseline_reconstruction_ready": true,
+  "remaining": [
+    "Rota fixa elegível a ZDR estrito.",
+    "Checkout baseline isolado e teste de integridade completo.",
+    "Extensão autorizada do runner/harness para trilha de rota, gate de limiares, limites HTTP globais e interrupção em qualquer falha.",
+    "Manifesto real do corpus ingerido, mesmo reranker/calibração/índice/identidades documentais nos dois braços.",
+    "Prova única da rota, seis turnos completos e 28 chamadas do juiz, somente após todos os preflights passarem."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "Passou",
+  "method": "AST e SHA-256 somente; nenhum módulo de teste importado ou executado",
+  "preserved_files": 131,
+  "baseline_sha256": "342b9ae6cb8ad22861f20b7fa652847a24c16fa4ed289c4cd39be7b7cadce68a",
+  "candidate_sha256": "682a3b18b4ef0f75a555d06d94b162672f5ac41a840a10e5a918b81e7b219ed4",
+  "existing_functions_changed_only_in_candidate": [
+    "make_service",
+    "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch"
+  ],
+  "new_functions": [
+    "_F07_e2_safety_value",
+    "test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary",
+    "test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal"
+  ],
+  "divergences": [],
+  "tests": "Não executado",
+  "collection": "Não executado",
+  "G3": "Não executado"
+}

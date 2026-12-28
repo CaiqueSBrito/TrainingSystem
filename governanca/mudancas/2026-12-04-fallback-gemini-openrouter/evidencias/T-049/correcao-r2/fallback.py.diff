@@ -1,0 +1,66 @@
+--- packages/generation/src/training_generation/fallback.py (entrada R2)
++++ packages/generation/src/training_generation/fallback.py (correção R2)
+@@ -54,7 +54,8 @@
+ 
+     async def generate_content_async(self, llm_request, stream=False):
+         from google.adk.models.lite_llm import LiteLlm
+-        from training_generation.agents import GenerationError, _event_error
++        from google.adk.models.llm_response import LlmResponse
++        from training_generation.agents import GenerationError, _event_error, _provider_error
+ 
+         budget = _CURRENT.get()
+ 
+@@ -92,6 +93,9 @@
+             try:
+                 async with aclosing(transport.generate_content_async(request, stream=stream)) as events:
+                     async for response in events:
++                        if response.finish_reason == types.FinishReason.MAX_TOKENS:
++                            raise GenerationError('invalid_output', stage=self.stage,
++                                                  provider_code='MAX_TOKENS', retryable=False)
+                         if response.error_code:
+                             error = _event_error(str(response.error_code), self.stage)
+                             if seen_content:
+@@ -99,15 +103,38 @@
+                             raise error from None
+                         seen_content |= bool(response.content and response.content.parts)
+                         responses.append(response)
+-            except Exception:
++            except Exception as exc:
+                 if seen_content:
+                     # Nem a origem pode ser repetida depois de emitir conteúdo.
+-                    raise GenerationError('provider', stage=self.stage, retryable=False) from None
++                    error = exc if isinstance(exc, GenerationError) else _provider_error(exc, self.stage)
++                    error.retryable = False
++                    raise error from None
+                 raise
++            if not any(p.text and p.text.strip() and not p.thought
++                       for response in responses if response.content
++                       for p in response.content.parts or []):
++                raise GenerationError('invalid_json' if self.stage == 'E8' else 'invalid_output',
++                                      stage=self.stage, retryable=False)
+             return responses
+ 
+-        responses = await routed_call(operation, self.settings.retry, budget,
+-            primary_model=self.model,
+-            can_switch=lambda: can_switch(self.settings, self.model, self.stage))
++        try:
++            responses = await routed_call(operation, self.settings.retry, budget,
++                primary_model=self.model,
++                can_switch=lambda: can_switch(self.settings, self.model, self.stage))
++        except Exception as exc:
++            # O ADK converte exceções em eventos pelo nome da classe e pode
++            # perder status/kind. Emitir aqui somente códigos locais fechados;
++            # nunca deixar a mensagem externa atravessar o runner/tracing.
++            error = (exc if isinstance(exc, GenerationError) else
++                     GenerationError('timeout', stage=self.stage) if isinstance(exc, TimeoutError) else
++                     _provider_error(exc, self.stage))
++            code = ({'timeout': 'TRAINING_TIMEOUT', 'invalid_json': 'TRAINING_INVALID_JSON',
++                     'invalid_output': 'TRAINING_INVALID_OUTPUT'}.get(error.kind))
++            if error.provider_code == 'MAX_TOKENS':
++                code = 'MAX_TOKENS'
++            if code is None:
++                code = str(error.status_code) if error.status_code is not None else error.provider_code or 'unknown'
++            yield LlmResponse(error_code=code)
++            return
+         for response in responses:
+             yield response

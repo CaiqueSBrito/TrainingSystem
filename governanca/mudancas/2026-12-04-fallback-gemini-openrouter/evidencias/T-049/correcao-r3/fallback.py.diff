@@ -1,0 +1,15 @@
+--- packages/generation/src/training_generation/fallback.py (R2)
++++ packages/generation/src/training_generation/fallback.py (R3)
+@@ -97,7 +97,11 @@
+                             raise GenerationError('invalid_output', stage=self.stage,
+                                                   provider_code='MAX_TOKENS', retryable=False)
+                         if response.error_code:
+-                            error = _event_error(str(response.error_code), self.stage)
++                            # LiteLlm atribui FinishReason depois da construção
++                            # do Pydantic: o campo pode conter enum, cujo str é
++                            # "FinishReason.SAFETY", embora o valor seja "SAFETY".
++                            code = getattr(response.error_code, 'value', response.error_code)
++                            error = _event_error(str(code), self.stage)
+                             if seen_content:
+                                 error.retryable = False
+                             raise error from None

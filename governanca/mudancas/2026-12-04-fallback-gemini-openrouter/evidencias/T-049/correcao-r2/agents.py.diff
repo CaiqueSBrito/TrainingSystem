@@ -1,0 +1,27 @@
+--- packages/generation/src/training_generation/agents.py (entrada R2)
++++ packages/generation/src/training_generation/agents.py (correção R2)
+@@ -141,6 +141,10 @@
+     Código fora da lista vira `provider` com `provider_code="unknown"`: o valor externo não vai
+     para a exceção, o repr nem o span, mesmo que pareça um código válido.
+     """
++    local = {'TRAINING_TIMEOUT': 'timeout', 'TRAINING_INVALID_JSON': 'invalid_json',
++             'TRAINING_INVALID_OUTPUT': 'invalid_output'}
++    if codigo in local:
++        return GenerationError(local[codigo], stage=stage, retryable=False)
+     conhecido = _known_code(codigo)
+     if conhecido == UNKNOWN_PROVIDER_CODE:
+         return GenerationError("provider", stage=stage, provider_code=UNKNOWN_PROVIDER_CODE)
+@@ -435,6 +439,13 @@
+             from training_llm.retry import _CURRENT
+             budget=_CURRENT.get()
+             async def operation(remaining):
++                if stage == 'E2' and model == 'gemini/gemini-3.1-flash-lite':
++                    from training_generation.input_transport import gemini_input_completion
++                    return await gemini_input_completion(settings=self.settings, model=model,
++                        messages=[{'role':'system','content':system},{'role':'user','content':user}],
++                        response_format={'type':'json_schema','json_schema':{
++                            'name':schema_name,'strict':True,'schema':_strict_json_schema(schema_model)}},
++                        timeout=remaining)
+                 return await litellm.acompletion(
+                     model=model,api_key=chave,
+                     messages=[{'role':'system','content':system},{'role':'user','content':user}],

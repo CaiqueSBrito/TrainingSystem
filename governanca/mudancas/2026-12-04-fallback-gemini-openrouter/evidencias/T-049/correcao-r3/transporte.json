@@ -1,0 +1,3530 @@
+{
+  "exit": 1,
+  "received_total": 371,
+  "observed_total": 38,
+  "cases": [
+    {
+      "case": "test_H1_harness_observes_real_backends_success_and_failure_once_per_send[1-200-httpx]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 200,
+          "backend": "httpx"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_H1_harness_observes_real_backends_success_and_failure_once_per_send[1-200-litellm_aiohttp]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 200,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_H1_harness_observes_real_backends_success_and_failure_once_per_send[1-503-httpx]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_H1_harness_observes_real_backends_success_and_failure_once_per_send[1-503-litellm_aiohttp]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_H1_harness_observes_real_backends_success_and_failure_once_per_send[2-200-httpx]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 200,
+          "backend": "httpx"
+        },
+        {
+          "route": "primary",
+          "status": 200,
+          "backend": "httpx"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_H1_harness_observes_real_backends_success_and_failure_once_per_send[2-200-litellm_aiohttp]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 200,
+          "backend": "litellm_aiohttp"
+        },
+        {
+          "route": "primary",
+          "status": 200,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_H1_harness_observes_real_backends_success_and_failure_once_per_send[2-503-httpx]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        },
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_H1_harness_observes_real_backends_success_and_failure_once_per_send[2-503-litellm_aiohttp]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "litellm_aiohttp"
+        },
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[2-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[2-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[2-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[2-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[2-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[3-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[3-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[3-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[3-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[3-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F03_single_attempt_disallows_secondary[E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F03_single_attempt_disallows_secondary[E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F03_single_attempt_disallows_secondary[E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F03_single_attempt_disallows_secondary[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F03_single_attempt_disallows_secondary[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[408-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 408
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[408-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 408
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[408-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 408
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[408-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 408
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[408-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 408
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[429-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 429
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[429-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 429
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[429-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 429
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[429-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 429
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[429-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 429
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[500-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 500
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[500-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 500
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[500-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 500
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[500-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 500
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[500-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 500
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[502-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 502
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[502-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 502
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[502-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 502
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[502-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 502
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[502-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 502
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[504-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 504
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[504-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 504
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[504-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 504
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[504-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 504
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F05_non_503_transient_retries_only_primary[504-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 504
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[400-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 400
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[400-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 400
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[400-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 400
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[400-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 400
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[400-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 400
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[401-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 401
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[401-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 401
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[401-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 401
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[401-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 401
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[401-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 401
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[402-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 402
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[402-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 402
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[402-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 402
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[402-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 402
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[402-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 402
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[403-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 403
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[403-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 403
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[403-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 403
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[403-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 403
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[403-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 403
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[404-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 404
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[404-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 404
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[404-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 404
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[404-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 404
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[404-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 404
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[422-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 422
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[422-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 422
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[422-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 422
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[422-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 422
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F06_permanent_primary_failure_has_no_retry_or_fallback[422-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 422
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[MAX_TOKENS-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[MAX_TOKENS-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[MAX_TOKENS-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[MAX_TOKENS-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[MAX_TOKENS-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_json-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_json-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_json-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_json-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_json-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_schema-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_schema-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_schema-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_schema-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_schema-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[empty-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[empty-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[empty-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[empty-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_security_truncation_invalid_output_never_triggers_fallback[empty-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[400-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 400
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[400-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 400
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[400-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 400
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[400-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 400
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[400-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 400
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[401-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 401
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[401-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 401
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[401-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 401
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[401-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 401
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[401-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 401
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[402-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 402
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[402-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 402
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[402-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 402
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[402-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 402
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[402-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 402
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[403-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 403
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[403-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 403
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[403-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 403
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[403-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 403
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[403-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 403
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[404-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 404
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[404-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 404
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[404-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 404
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[404-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 404
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[404-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 404
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_disabled_or_default_configuration_does_not_enable_fallback[False-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_disabled_or_default_configuration_does_not_enable_fallback[False-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_disabled_or_default_configuration_does_not_enable_fallback[False-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_disabled_or_default_configuration_does_not_enable_fallback[False-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_disabled_or_default_configuration_does_not_enable_fallback[False-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_disabled_or_default_configuration_does_not_enable_fallback[None-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_disabled_or_default_configuration_does_not_enable_fallback[None-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_disabled_or_default_configuration_does_not_enable_fallback[None-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_disabled_or_default_configuration_does_not_enable_fallback[None-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_disabled_or_default_configuration_does_not_enable_fallback[None-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_ineligible_policy_is_rejected_before_sending[overrides0]",
+      "status": "Passou",
+      "received": [],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_ineligible_policy_is_rejected_before_sending[overrides1]",
+      "status": "Passou",
+      "received": [],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_ineligible_policy_is_rejected_before_sending[overrides2]",
+      "status": "Passou",
+      "received": [],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_ineligible_policy_is_rejected_before_sending[overrides3]",
+      "status": "Passou",
+      "received": [],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_ineligible_policy_is_rejected_before_sending[overrides4]",
+      "status": "Passou",
+      "received": [],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_ineligible_policy_is_rejected_before_sending[overrides5]",
+      "status": "Passou",
+      "received": [],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_credential_unavailable_after_startup_prevents_secondary_send[E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_credential_unavailable_after_startup_prevents_secondary_send[E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_credential_unavailable_after_startup_prevents_secondary_send[E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_credential_unavailable_after_startup_prevents_secondary_send[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_credential_unavailable_after_startup_prevents_secondary_send[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_different_primary_model_cannot_switch_to_fixed_fallback[E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_different_primary_model_cannot_switch_to_fixed_fallback[E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_different_primary_model_cannot_switch_to_fixed_fallback[E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_different_primary_model_cannot_switch_to_fixed_fallback[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F09_different_primary_model_cannot_switch_to_fixed_fallback[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_insufficient_backoff_room_does_not_send_secondary[E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_insufficient_backoff_room_does_not_send_secondary[E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_insufficient_backoff_room_does_not_send_secondary[E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_insufficient_backoff_room_does_not_send_secondary[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_insufficient_backoff_room_does_not_send_secondary[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_routes_keep_the_same_logical_deadline_and_use_its_remaining_balance[E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "litellm_aiohttp"
+        },
+        {
+          "route": "fallback",
+          "status": null,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F08_routes_keep_the_same_logical_deadline_and_use_its_remaining_balance[E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        },
+        {
+          "route": "fallback",
+          "status": null,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F08_routes_keep_the_same_logical_deadline_and_use_its_remaining_balance[E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        },
+        {
+          "route": "fallback",
+          "status": null,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F08_routes_keep_the_same_logical_deadline_and_use_its_remaining_balance[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        },
+        {
+          "route": "fallback",
+          "status": null,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F08_routes_keep_the_same_logical_deadline_and_use_its_remaining_balance[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        },
+        {
+          "route": "fallback",
+          "status": null,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F08_LLM_timeout_is_per_attempt_under_the_same_longer_turn_deadline[E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "litellm_aiohttp"
+        },
+        {
+          "route": "fallback",
+          "status": 200,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F08_LLM_timeout_is_per_attempt_under_the_same_longer_turn_deadline[E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        },
+        {
+          "route": "fallback",
+          "status": 200,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F08_LLM_timeout_is_per_attempt_under_the_same_longer_turn_deadline[E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        },
+        {
+          "route": "fallback",
+          "status": 200,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F08_LLM_timeout_is_per_attempt_under_the_same_longer_turn_deadline[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        },
+        {
+          "route": "fallback",
+          "status": 200,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F08_LLM_timeout_is_per_attempt_under_the_same_longer_turn_deadline[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        },
+        {
+          "route": "fallback",
+          "status": 200,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F08_slow_healthy_primary_is_not_cut_into_retry_slices[E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_slow_healthy_primary_is_not_cut_into_retry_slices[E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_slow_healthy_primary_is_not_cut_into_retry_slices[E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_slow_healthy_primary_is_not_cut_into_retry_slices[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_slow_healthy_primary_is_not_cut_into_retry_slices[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_cancellation_propagates_and_cannot_spawn_another_attempt[E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_cancellation_propagates_and_cannot_spawn_another_attempt[E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_cancellation_propagates_and_cannot_spawn_another_attempt[E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_cancellation_propagates_and_cannot_spawn_another_attempt[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F08_cancellation_propagates_and_cannot_spawn_another_attempt[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_partial_content_followed_by_unavailable_is_discarded_without_fallback[E3]",
+      "status": "Passou",
+      "received": [],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_partial_content_followed_by_unavailable_is_discarded_without_fallback[E4]",
+      "status": "Passou",
+      "received": [],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_partial_content_followed_by_unavailable_is_discarded_without_fallback[E8_flashcard]",
+      "status": "Passou",
+      "received": [],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_partial_content_followed_by_unavailable_is_discarded_without_fallback[E8_question]",
+      "status": "Passou",
+      "received": [],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F01_e8_repair_keeps_the_same_limits_and_does_not_add_a_logical_repair[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F01_e8_repair_keeps_the_same_limits_and_does_not_add_a_logical_repair[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_e8_mixed_batch_routes_are_audited_per_call_without_sticky_fallback",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        },
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        },
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_e2_e3_concurrency_correlates_asymmetric_scripts_to_each_call",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "primary",
+          "status": 429
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        },
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "litellm_aiohttp"
+        },
+        {
+          "route": "primary",
+          "status": 429,
+          "backend": "httpx"
+        },
+        {
+          "route": "primary",
+          "status": 503,
+          "backend": "httpx"
+        },
+        {
+          "route": "fallback",
+          "status": 200,
+          "backend": "litellm_aiohttp"
+        },
+        {
+          "route": "fallback",
+          "status": 503,
+          "backend": "litellm_aiohttp"
+        },
+        {
+          "route": "fallback",
+          "status": 503,
+          "backend": "litellm_aiohttp"
+        }
+      ],
+      "denied": []
+    },
+    {
+      "case": "test_F10_production_tracing_preserves_routes_and_redacts_content[True-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_production_tracing_preserves_routes_and_redacts_content[True-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_production_tracing_preserves_routes_and_redacts_content[True-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_production_tracing_preserves_routes_and_redacts_content[True-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_production_tracing_preserves_routes_and_redacts_content[True-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_production_tracing_preserves_routes_and_redacts_content[False-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_production_tracing_preserves_routes_and_redacts_content[False-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_production_tracing_preserves_routes_and_redacts_content[False-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_production_tracing_preserves_routes_and_redacts_content[False-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F10_production_tracing_preserves_routes_and_redacts_content[False-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 503
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[MAX_TOKENS-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[MAX_TOKENS-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[MAX_TOKENS-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[MAX_TOKENS-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[MAX_TOKENS-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_json-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_json-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_json-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_json-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_json-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_schema-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_schema-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_schema-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_schema-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_schema-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[empty-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[empty-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[empty-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[empty-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[empty-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[primary-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[primary-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[primary-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[primary-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[primary-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E2]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E3]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E4]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_cannot_bypass_local_item_bounds[E8_flashcard]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_secondary_cannot_bypass_local_item_bounds[E8_question]",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 503
+        },
+        {
+          "route": "fallback",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    },
+    {
+      "case": "test_F07_valid_malicious_e2_verdict_remains_a_refusal_without_fallback",
+      "status": "Passou",
+      "received": [
+        {
+          "route": "primary",
+          "status": 200
+        }
+      ],
+      "observed": [],
+      "denied": []
+    }
+  ]
+}

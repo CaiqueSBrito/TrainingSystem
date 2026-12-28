@@ -1,0 +1,68 @@
+--- packages/generation/src/training_generation/agents.py (entrada)
++++ packages/generation/src/training_generation/agents.py (T-049)
+@@ -298,7 +298,7 @@
+         for chave, (nome, prompt, schema) in specs.items():
+             agente = LlmAgent(
+                 name=nome,
+-                model=self._gemini_model(),
++                model=self._gemini_model(chave.split("_")[0], schema),
+                 instruction=self._instruction(self.prompts[prompt].text),
+                 output_schema=schema,
+                 before_model_callback=self._transport_config,
+@@ -314,15 +314,21 @@
+ 
+     # Construção do ADK
+ 
+-    def _gemini_model(self):
++    def _gemini_model(self, stage, schema):
+         from google.adk.models.google_llm import Gemini
+-        from google.genai import types
++        from training_llm.retry import RetryPolicy
++        from training_generation.fallback import RoutedGemini
+ 
+         # Chave só no cliente do modelo (campo excluído de repr/serialização), nunca no prompt.
+-        return Gemini(model=self.settings.generation_model,
+-                      retry_options=self.settings.retry.native(),
++        single = RetryPolicy(attempts=1) if self.settings.gemini_openrouter_fallback_enabled else self.settings.retry
++        primary = Gemini(model=self.settings.generation_model,
++                      retry_options=single.native(),
+                       client_kwargs={"api_key": self.settings.gemini_api_key, "vertexai": False,
+-                          "http_options": client_http_options(self.settings.retry,self.settings.timeout_seconds)})
++                          "http_options": client_http_options(single,self.settings.timeout_seconds)})
++        if not self.settings.gemini_openrouter_fallback_enabled:
++            return primary
++        return RoutedGemini(model=self.settings.generation_model, primary=primary,
++                            settings=self.settings, stage=stage, schema_=schema)
+ 
+     def _transport_config(self, callback_context, llm_request):
+         llm_request.config.http_options=request_http_options(self.settings.retry)
+@@ -438,7 +444,28 @@
+                     response_format={'type':'json_schema','json_schema':{
+                         'name':schema_name,'strict':True,'schema':_strict_json_schema(schema_model)}},
+                     **{'no-log':True})
+-            resposta=await retry_async(operation,self.settings.retry,budget)
++            if stage == 'E2' and self.settings.gemini_openrouter_fallback_enabled:
++                from training_generation.fallback import can_switch, provider_policy
++                from training_llm.routing import FALLBACK_MODEL, routed_call
++
++                async def routed_operation(route, remaining):
++                    if route == 'primary':
++                        return await operation(remaining)
++                    can_switch(self.settings, model, stage)
++                    return await litellm.acompletion(
++                        model=FALLBACK_MODEL, api_key=self.settings.openrouter_api_key,
++                        messages=[{'role':'system','content':system},{'role':'user','content':user}],
++                        temperature=0,timeout=remaining,num_retries=0,max_retries=0,
++                        max_tokens=self.settings.max_output_tokens(stage),
++                        thinking={'type':'enabled','budget_tokens':self.settings.thinking_budget_tokens},
++                        response_format={'type':'json_schema','json_schema':{
++                            'name':schema_name,'strict':True,'schema':_strict_json_schema(schema_model)}},
++                        extra_body={'provider':provider_policy()}, **{'no-log':True})
++
++                resposta = await routed_call(routed_operation, self.settings.retry, budget,
++                    primary_model=model, can_switch=lambda: can_switch(self.settings, model, stage))
++            else:
++                resposta=await retry_async(operation,self.settings.retry,budget)
+ 
+         except TimeoutError:
+             raise GenerationError("timeout", stage=stage) from None

@@ -1,0 +1,9 @@
+{
+  "judge": true,
+  "generate": true,
+  "_content_config": true,
+  "generation_response_schema": true,
+  "gemini_response_schema": true,
+  "_strict_json_schema": true,
+  "chat_sha256_both_rounds": "7a29da38860f87a9827677df10a74195bbc4e60369bd599c3aca52d758f23355"
+}

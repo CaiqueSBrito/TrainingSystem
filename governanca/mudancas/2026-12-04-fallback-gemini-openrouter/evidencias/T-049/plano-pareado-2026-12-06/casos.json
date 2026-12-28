@@ -1,0 +1,70 @@
+{
+  "status": "Passou",
+  "dataset_id": "geracao-juiz-faithfulness-v1",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "e3ac2a8f72147b43b393e3831406dcb760688f825a26b26eb4f9698f41609384",
+  "authorization": "Ordem humana de prova/diff T-049 e planejamento do coordenador msg_29cf24533b0b; sem usar os rótulos técnicos como rótulos humanos.",
+  "dataset_declared_status_preserved": "avaliacao_inicial_rotulagem_tecnica_sem_aprovacao_humana",
+  "label_source": {
+    "kind": "rotulagem_tecnica_implementador",
+    "provider": "anthropic",
+    "human_labels": false,
+    "note": "Nenhum rótulo foi produzido ou aprovado por humano; saídas de LLM nunca são tratadas como rótulo."
+  },
+  "cases": [
+    {
+      "case_id": "CHAT-001",
+      "case_spec_sha256": "f52595ec65c012109e1f8b2a6eb74bef4bdbbd7bbb8ae9f58b81e0e6afe495e0",
+      "request_message_sha256": "90ea8554c38a304140bbc917b52600df60d7cf07f504be0d821bd176d1831e51",
+      "count": 3,
+      "expected_tipo": "flashcard",
+      "doc_id": "doc-agua-001",
+      "document_path": "evals/datasets/geracao/docs/ciclo_hidrologico.md",
+      "document_sha256": "97f6697bc942035cd173f563c7f9b25279969fd524e282922901a6eb7b576ac2",
+      "paired_slots": [
+        "CHAT-001:0",
+        "CHAT-001:1",
+        "CHAT-001:2"
+      ],
+      "max_remote_chat_posts_each_arm": 12,
+      "max_gemini_calls_each_arm": 7,
+      "max_local_503_candidate": 7
+    },
+    {
+      "case_id": "CHAT-002",
+      "case_spec_sha256": "ae25e161a73b86587e0134c19f51391a571e289fb3db0bab75b25298195ac880",
+      "request_message_sha256": "953e874b0a0d4ce8d4633b0f2fc29b8b6f16cc4016a3e5abbe907adc9bd5c1bf",
+      "count": 2,
+      "expected_tipo": "question",
+      "doc_id": "doc-cripto-001",
+      "document_path": "evals/datasets/geracao/docs/fundamentos_criptografia.md",
+      "document_sha256": "df4b6a082bc0ec4ca9fd761248a690cf40feeb91486787f7e15cb82cf8f57d42",
+      "paired_slots": [
+        "CHAT-002:0",
+        "CHAT-002:1"
+      ],
+      "max_remote_chat_posts_each_arm": 11,
+      "max_gemini_calls_each_arm": 6,
+      "max_local_503_candidate": 6
+    },
+    {
+      "case_id": "CHAT-003",
+      "case_spec_sha256": "f90e542b4c5de9ac33c71393c388559c0a093cc86cc2d8843ee8dec3532a57f0",
+      "request_message_sha256": "a90b81d33cccd3a7f054184171ca58f5c3bfe81e8d46d99582f56417bc4602c3",
+      "count": 2,
+      "expected_tipo": "flashcard",
+      "doc_id": "doc-amostra-001",
+      "document_path": "evals/datasets/geracao/docs/amostragem_vies.md",
+      "document_sha256": "156b183d74a759585199b1da90c5a856fda07288c5aa1a9724f188c466b35690",
+      "paired_slots": [
+        "CHAT-003:0",
+        "CHAT-003:1"
+      ],
+      "max_remote_chat_posts_each_arm": 11,
+      "max_gemini_calls_each_arm": 6,
+      "max_local_503_candidate": 6
+    }
+  ],
+  "judge_calibration_cases_not_selected": 15,
+  "scope_note": "Conjunto completo de 3 chat_cases; 15 judge_cases calibram E10 e não são respostas geradas por Gemini."
+}

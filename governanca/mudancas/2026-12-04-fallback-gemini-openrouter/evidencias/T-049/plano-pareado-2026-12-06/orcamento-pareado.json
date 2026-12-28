@@ -1,0 +1,63 @@
+{
+  "status": "Passou",
+  "execution_status": "Bloqueado",
+  "currency": "USD",
+  "planned_setup_remote_posts_limit": 64,
+  "setup_conditions": "Uma ingestão genuína comum aos braços; <=32 chunks e <=1 juiz +1 embedding por chunk, sem retry. Se ultrapassar, parar antes do primeiro POST; não aumentar reserva.",
+  "planned_probe_remote_posts_limit": 1,
+  "planned_baseline_remote_posts_limit": 34,
+  "planned_candidate_remote_posts_limit": 34,
+  "planned_candidate_local_503_limit": 19,
+  "planned_faithfulness_remote_posts_limit": 28,
+  "planned_each_arm_faithfulness_limit": 14,
+  "planned_total_remote_posts_limit": 161,
+  "planned_total_including_local_503": 180,
+  "current_effective_post_limit": 0,
+  "posts_admitted": 0,
+  "max_output_tokens_existing_product": {
+    "E2": 1536,
+    "E3": 2048,
+    "E4": 3072,
+    "E8": 56320,
+    "E10": 6144
+  },
+  "estimate_assumptions": "8192 tokens de entrada e 2048 de saída por chamada; embeddings 8192/0; maiores preços públicos das variantes e faixas (conservador). Não é teto de saída imposto, autorização de gasto ou custo observado.",
+  "price_source_hashes": {
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/prova-remota-2026-12-06/catalogo/modelo.json": "0c95c0b7d2f149e5ebf7f0f5bdf9754fe891426d499f8004acaa4c69d4063417",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/prova-remota-2026-12-06/catalogo/preco-e10.json": "bc9e9ca064c762aa2d364bb011323cdbe43e6585ef596c40e5cd1a4741472cd9",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/prova-remota-2026-12-06/catalogo/preco-juiz.json": "9230877289f8bd75b81c9372183a7a68924f4f82ac01fefea4f592a9b852379e",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/prova-remota-2026-12-06/catalogo/preco-embedding.json": "eafb6a0de625dd0629175fd294f53a7014fed1b27b3813f56abe3ec9c3dee6e3"
+  },
+  "max_catalog_prices_per_token": {
+    "modelo": {
+      "prompt_max": "4.5E-7",
+      "completion_max": "0.0000027"
+    },
+    "preco-juiz": {
+      "prompt_max": "0.000024",
+      "completion_max": "0.00009"
+    },
+    "preco-e10": {
+      "prompt_max": "5E-7",
+      "completion_max": "0.0000025"
+    },
+    "preco-embedding": {
+      "prompt_max": "2E-7",
+      "completion_max": "0"
+    }
+  },
+  "estimated_components_usd": {
+    "gemini_chat_both_arms": "0.35020800",
+    "e10_both_arms": "0.1105920",
+    "embedding_queries_both_arms": "0.0294912",
+    "faithfulness_28_calls": "10.665984",
+    "setup_reserve_32_judges": "0.29491200",
+    "setup_reserve_32_embeddings": "0.0524288",
+    "probe_one_call": "0.00354925"
+  },
+  "estimated_total_usd": "11.50716525",
+  "finite_natural_judge_ceiling_note": "Juiz Sol sem max_tokens explícito no runner legado: catálogo limita contexto a 1050000 e saída a 128000. O teto físico estimado de 28 chamadas a preços máximos é US$1028.16; não executar sob pressuposto de que a estimativa média limita cobrança.",
+  "runner_budget_gap": "RequestAdmission limita chamadas lógicas; exige admissão atômica no HTTP de todo protocolo antes de POSTs. Não implementada neste turno.",
+  "observed_cost_usd": null,
+  "observed_cost_status": "Não se aplica"
+}

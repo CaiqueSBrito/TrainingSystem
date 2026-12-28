@@ -1,0 +1,18 @@
+{
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/agents.py.before": "bbf4298a87fc4515eabc10b49856a9c4d663301778c8fdb523167ed59bbb068c",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/agents.py.diff": "204f9713bc6f43bd5f2559494c7d729a7215d523df731093f85029d2e1073006",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/comandos.json": "55bd2509cd03cb05f5cea139ca89dc2803ade94946c1a146d703ce47d4346e90",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/divergencias-desde-inventario.json": "60c8d628ab13568cc6d35c0772861116b60c79e5970a8e6c63faee7b13a45e0b",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/entrada.sha256.json": "38f317e8fb94b54b3b744d066b9a6283b8630618cb7abc561639924180a55895",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/fontes-pre-teste.sha256.json": "f3a4968d823c3c7e702818be91d0ca74ecca66dc95af9c22d6d5649482e78387",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/pytest.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/pytest.txt": "4dbd0cccbce49c8a6c6e9c5eca4548eb62d665f0a610f7b9e7ec70fdeb9b7b6c",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/pytest.xml": "ad1f12a185a600d16e9bcafdbbf41e50b523f2050a688b53c8194f68b9769d51",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/relatorio.md": "2dde7a1106f58142b00e815a3c5e2a6a57efe57c3397c1b85b512511712f6f9b",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/resultados.json": "18ec56c67e6638928d546e6583f8cb34168856caf0e68965d32a188368f7496a",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/retry.py.before": "621521454e8ccb9c86addd485cf077999fedc127d8e4170c811b8208bde09da5",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/retry.py.diff": "a190a05bdb28e255d75cb0ff89cb2ba5e199cf6850c52fbe5d983b5b64dc7efb",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/test_fallback_t049.py": "342b9ae6cb8ad22861f20b7fa652847a24c16fa4ed289c4cd39be7b7cadce68a",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/validador.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/validador.txt": "36b2f34f4b5d625d217f15de7a5a8f38c5d46a3dc54cd640a187ca27886b7c79"
+}

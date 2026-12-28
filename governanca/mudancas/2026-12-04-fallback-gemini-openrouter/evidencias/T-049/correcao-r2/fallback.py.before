@@ -1,0 +1,113 @@
+"""Adaptador ADK: Gemini primário e Vertex/ZDR via LiteLLM, sem retry interno."""
+
+from contextlib import aclosing
+from typing import Any
+
+from google.adk.models.base_llm import BaseLlm
+from google.genai import types
+from pydantic import Field
+
+from training_llm.retry import _CURRENT, RetryPolicy
+from training_llm.routing import FALLBACK_MODEL, routed_call
+
+
+def strict_schema(schema):
+    """Deriva o envelope estrito conservando refs, limites e tipos aninhados."""
+    if isinstance(schema, list):
+        return [strict_schema(value) for value in schema]
+    if not isinstance(schema, dict):
+        return schema
+    result = {key: strict_schema(value) for key, value in schema.items()
+              if key not in {'default', 'examples', 'discriminator'}}
+    if result.get('type', '').lower() == 'object' and 'properties' in result:
+        result['required'] = list(result['properties'])
+        result['additionalProperties'] = False
+    return result
+
+
+def provider_policy():
+    return {'only': ['google-vertex/global'], 'allow_fallbacks': False,
+            'require_parameters': True, 'data_collection': 'deny', 'zdr': True}
+
+
+def can_switch(settings, primary_model, stage):
+    if not settings.fallback_eligible(primary_model):
+        return False
+    from training_generation.agents import GenerationError
+    settings.validate_fallback_policy()
+    if not settings.openrouter_api_key.strip():
+        raise GenerationError('provider', stage=stage, retryable=False) from None
+    return True
+
+
+class RoutedGemini(BaseLlm):
+    """É compartilhável: todo estado de chamada fica no ContextVar do orçamento."""
+
+    primary: Any = Field(exclude=True, repr=False)
+    settings: Any = Field(exclude=True, repr=False)
+    stage: str
+    schema_: dict = Field(exclude=True, repr=False)
+
+    @property
+    def capabilities(self):
+        return self.primary.capabilities
+
+    async def generate_content_async(self, llm_request, stream=False):
+        from google.adk.models.lite_llm import LiteLlm
+        from training_generation.agents import GenerationError, _event_error
+
+        budget = _CURRENT.get()
+
+        async def operation(route, timeout):
+            request = llm_request.model_copy(deep=True)
+            if route == 'primary':
+                request.model = self.model
+                # response_json_schema conserva constraints que o conversor
+                # response_schema do GenAI pode remover ou rejeitar.
+                request.config.response_schema = None
+                request.config.response_json_schema = self.schema_
+                request.config.http_options = types.HttpOptions(
+                    timeout=max(1, int(timeout * 1000)),
+                    retry_options=RetryPolicy(attempts=1).native())
+                transport = self.primary
+            else:
+                # Revalidar a política e a chave imediatamente antes do envio.
+                can_switch(self.settings, self.model, self.stage)
+                request.model = FALLBACK_MODEL
+                request.config.response_schema = None
+                request.config.response_json_schema = None
+                # Não copiar attempts=1 para num_retries=1 na ponte ADK.
+                request.config.http_options = types.HttpOptions(timeout=max(1, int(timeout * 1000)))
+                request.config.thinking_config = None
+                transport = LiteLlm(model=FALLBACK_MODEL,
+                    api_key=self.settings.openrouter_api_key,
+                    num_retries=0, max_retries=0,
+                    thinking={'type': 'enabled', 'budget_tokens': self.settings.thinking_budget_tokens},
+                    response_format={'type': 'json_schema', 'json_schema': {
+                        'name': 'generation_contract', 'strict': True,
+                        'schema': strict_schema(self.schema_)}},
+                    extra_body={'provider': provider_policy()}, **{'no-log': True})
+            seen_content = False
+            responses = []
+            try:
+                async with aclosing(transport.generate_content_async(request, stream=stream)) as events:
+                    async for response in events:
+                        if response.error_code:
+                            error = _event_error(str(response.error_code), self.stage)
+                            if seen_content:
+                                error.retryable = False
+                            raise error from None
+                        seen_content |= bool(response.content and response.content.parts)
+                        responses.append(response)
+            except Exception:
+                if seen_content:
+                    # Nem a origem pode ser repetida depois de emitir conteúdo.
+                    raise GenerationError('provider', stage=self.stage, retryable=False) from None
+                raise
+            return responses
+
+        responses = await routed_call(operation, self.settings.retry, budget,
+            primary_model=self.model,
+            can_switch=lambda: can_switch(self.settings, self.model, self.stage))
+        for response in responses:
+            yield response

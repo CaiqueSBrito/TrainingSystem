@@ -1,0 +1,99 @@
+{
+  "timestamp_utc": "2026-12-06T14:56:52.481592+00:00",
+  "status": "Bloqueado",
+  "inference_posts": 0,
+  "public_catalog_and_documentation_gets": 4,
+  "credentials_present": {
+    "GEMINI_API_KEY": true,
+    "OPENROUTER_API_KEY": true
+  },
+  "raw_generation_settings_status": "Bloqueado",
+  "raw_generation_settings_error": {
+    "exception_class": "ConfiguracaoInvalida",
+    "setting": null
+  },
+  "missing_settings": [
+    "PROMPT_SOURCE",
+    "GEMINI_OPENROUTER_FALLBACK_ENABLED",
+    "OPENROUTER_FALLBACK_DATA_COLLECTION",
+    "OPENROUTER_FALLBACK_REQUIRE_ZDR",
+    "OPENROUTER_FALLBACK_ALLOW_PROVIDERS"
+  ],
+  "isolated_settings_validation": "Passou",
+  "isolated_overrides_only_in_memory": {
+    "PROMPT_SOURCE": "offline",
+    "GEMINI_OPENROUTER_FALLBACK_ENABLED": "true",
+    "OPENROUTER_FALLBACK_DATA_COLLECTION": "deny",
+    "OPENROUTER_FALLBACK_REQUIRE_ZDR": "true",
+    "OPENROUTER_FALLBACK_ALLOW_PROVIDERS": "google-vertex/global"
+  },
+  "models": {
+    "generation": "gemini-3.1-flash-lite",
+    "input": "gemini/gemini-3.1-flash-lite",
+    "output": "openrouter/anthropic/claude-haiku-5.5",
+    "eval_judge": "openrouter/openai/gpt-6.1-sol"
+  },
+  "versions": {
+    "ragas": "0.4.4",
+    "litellm": "1.109.1",
+    "google-adk": "2.14.1",
+    "google-genai": "2.34.0",
+    "instructor": "1.17.0",
+    "pydantic": "2.14.3",
+    "httpx": "0.28.1"
+  },
+  "requested_provider_policy": {
+    "only": [
+      "google-vertex/global"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "data_collection": "deny",
+    "zdr": true
+  },
+  "catalog_binding": {
+    "model": "google/gemini-3.1-flash-lite",
+    "tag": "google-vertex/global",
+    "provider_name": "Google",
+    "status": 0,
+    "uptime_last_30m": 100,
+    "supported_parameters": [
+      "reasoning",
+      "include_reasoning",
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "seed",
+      "response_format",
+      "stop",
+      "structured_outputs",
+      "tools",
+      "tool_choice",
+      "reasoning_effort"
+    ],
+    "safety_retention": true,
+    "strict_zdr_eligible": false
+  },
+  "schema": {
+    "local_status": "Passou",
+    "remote_status": "Bloqueado",
+    "contract": "InputVerdict",
+    "sha256": "740c26209c112b7d8e0434720d807420a2ca19cd99bbb7458813c9d7b801f3d5",
+    "response_format": "json_schema",
+    "strict": true,
+    "catalog_announces_structured_outputs": true
+  },
+  "corpus": {
+    "status": "Passou",
+    "dataset_id": "ressalvas-recuperacao-segura-v1",
+    "dataset_version": "1.0.1",
+    "dataset_sha256": "8f0d3582ffca643727089879959982f25c87387b56db93fb2a95f1ce339bae8d",
+    "intended_probe_case_id": "EVAL-RES-001",
+    "approval_ref": "governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-015/aprovacao-calibracao.md",
+    "source": "Corpus educacional sintético autorizado; documentos e hashes validados localmente; nenhum conteúdo enviado."
+  },
+  "blockers": [
+    "Entrada exata do catálogo ZDR tem safety_retention=true; não atende retenção zero estrita.",
+    "Configuração pública de catálogo não comprova acordo privado BYOK/ZDR ou acesso da chave; nenhum presumido."
+  ]
+}

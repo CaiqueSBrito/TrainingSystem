@@ -1,0 +1,47 @@
+{
+  "dispatch": "ctx_33397405fa5e",
+  "status_testes": "Não executado",
+  "manifestos_anteriores": {
+    "casos.sha256": "9c24d68867051b4859ffdefbbc8def0a878e3b4a1d5f3247667c782a88257be0",
+    "referencias.sha256": "0cc5cc3f2568467a78c84a14ace3b4ddb2f6447b5b91ba8e8f9012e334b63e51",
+    "preservados.sha256": "78688fc0da0897ae6a77928f39b32f4351f80892b9862f102e02724af634ae11"
+  },
+  "divergencias_referencias_entrada": [
+    {
+      "path": "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/tarefas/T-049.md",
+      "anterior": "e959195210917fc47de81cf33c5008c97c5b7f74c50657085a23b6a20b246d38",
+      "atual": "7c4d25acec8d2d7e3eb1559526f047e652db6db5e4244aab51a0f0627e25ef9f"
+    }
+  ],
+  "divergencias_preservados_entrada": [],
+  "reconciliacoes": [
+    "A afirmação anterior de ausência de design.md estava incorreta; design lido e incluído nas referências R2.",
+    "LLM_TIMEOUT_SECONDS preservado como limite por tentativa sob deadline lógico herdado do turno.",
+    "SAFETY com conteúdo válido preserva resultado vigente por adaptador; sem novo fallback motivado por SAFETY."
+  ],
+  "arquivos_anteriores": {
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/README.md": "a16d98da45dae018d722a2c6a9f3b68c74a50cf0dfd03117dacf9ea9ad10ee49",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/preservados.sha256": "78688fc0da0897ae6a77928f39b32f4351f80892b9862f102e02724af634ae11",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/referencias.sha256": "0cc5cc3f2568467a78c84a14ace3b4ddb2f6447b5b91ba8e8f9012e334b63e51",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/test_fallback_t049.py.proposed": "dc6d95feb98b7e92f79aa03abd6928ffe50a8f2e1aac143b44b4bfa50f7d49c1"
+  },
+  "validador_governanca": {
+    "status": "Passou",
+    "comando": "UV_OFFLINE=1 uv run --no-sync validar-governanca",
+    "exit_code": 0,
+    "saida": "governança OK: 12 mudança(s), 49 tarefa(s), 65 requisito(s) na spec viva"
+  },
+  "preservacao_final": {
+    "tipo": "comparação de bytes, sem executar testes",
+    "arquivos": 151,
+    "divergencias": []
+  },
+  "pendencias_revisao": [
+    "N2: ausência de casos específicos para secundária 429/5xx além de 503 e falhas de conexão/leitura primárias",
+    "N3: diagnóstico HTTP por tentativa, mas spans agregados e sem prova por tentativa em logs/traces ou resultado semântico de 200 inválido",
+    "N4: não percorre integralmente cause/context",
+    "N5: isolamento e shutdown Langfuse aguardam primeira execução; flag de mapa local não desfaz importação anterior de LiteLLM",
+    "N6: transporte de parcial ligado ao adaptador Gemini do desenho",
+    "F09: perda de credencial injetada em dado frozen após startup; não prova rotação operacional"
+  ]
+}

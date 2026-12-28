@@ -1,0 +1,17 @@
+{
+  "inicio": [
+    "git log --oneline -10",
+    "uv run validar-governanca"
+  ],
+  "integridade": [
+    "sha256sum -c governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/casos.sha256",
+    "ast.parse dos cinco fontes e comparação byte a byte da cópia G3"
+  ],
+  "teste_unico": "UV_OFFLINE=1 LITELLM_LOCAL_MODEL_COST_MAP=True uv run --no-sync pytest -v --tb=short governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/test_fallback_t049.py packages/generation/tests/test_output_limits_t045_r4.py packages/generation/tests/test_preflight_t045_r5.py --junitxml=governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/implementacao/pytest.xml",
+  "observacoes": [
+    "Nenhuma segunda execução/coleta de pytest autorizada ou realizada nesta rodada.",
+    "Inventário entrada.sha256.json exclui caminhos .env* e foi capturado após a primeira edição de settings.py; não é baseline anterior dessa fonte.",
+    "Primeira tentativa de inventário usou python indisponível (exit 127); repetida somente a captura de arquivos com python3, antes de editar os demais fontes.",
+    "Checkout compartilhado: divergências externas serão relatadas, sem revertê-las."
+  ]
+}

@@ -1,0 +1,68 @@
+--- packages/llm/src/training_llm/retry.py (entrada)
++++ packages/llm/src/training_llm/retry.py (T-049)
+@@ -2,10 +2,11 @@
+ import asyncio
+ from contextlib import contextmanager
+ from contextvars import ContextVar
+-from dataclasses import dataclass
++from dataclasses import dataclass, field
+ import math
+ import random
+ import time
++from uuid import uuid4
+ 
+ TRANSIENT = (408, 429, 500, 502, 503, 504)
+ _DEADLINE = ContextVar('provider_turn_deadline', default=None)
+@@ -53,6 +54,12 @@
+     deadline: float
+     attempts: int = 0
+     request_timeout: float = 60.0
++    controlled: bool = False
++    call_id: str = field(default_factory=lambda: uuid4().hex)
++    primary_model: str | None = None
++    route: str = 'primary'
++    fallback_trigger_status: int | None = None
++    attempt_details: list = field(default_factory=list)
+ 
+     def remaining(self):
+         return max(0.,self.deadline-time.monotonic())
+@@ -82,10 +89,27 @@
+ 
+ 
+ def record_attempts(stage, attempts):
++    budget = _CURRENT.get()
++    record = {'stage': stage, 'attempts': attempts}
++    if budget is not None and budget.controlled:
++        details = budget.attempt_details
++        record.update(call_id=budget.call_id,
++            primary_attempts=sum(d['route'] == 'primary' for d in details),
++            fallback_attempts=sum(d['route'] == 'fallback' for d in details),
++            route=budget.route,
++            effective_model=('openrouter/google/gemini-3.1-flash-lite'
++                             if budget.route == 'fallback' else budget.primary_model),
++            fallback_used=any(d['route'] == 'fallback' for d in details),
++            attempt_details=[dict(d) for d in details])
++        if budget.fallback_trigger_status is not None:
++            record['fallback_trigger_status'] = budget.fallback_trigger_status
+     records=_RECORDS.get()
+-    if records is not None: records.append({'stage':stage,'attempts':attempts})
++    if records is not None: records.append(record)
+     from opentelemetry import trace
+-    trace.get_current_span().set_attribute('training.provider.attempts',attempts)
++    span = trace.get_current_span()
++    for key, value in record.items():
++        if key not in {'stage', 'attempt_details'} and value is not None:
++            span.set_attribute('training.provider.' + key, value)
+ 
+ 
+ def request_hook(request):
+@@ -93,7 +117,8 @@
+     if budget is None: return
+     remaining=budget.remaining()
+     if remaining<=0: raise TimeoutError('Prazo do provedor esgotado')
+-    budget.attempts+=1
++    if not budget.controlled:
++        budget.attempts+=1
+     timeout=request.extensions.get('timeout',{})
+     request.extensions['timeout']={key:min(value,remaining) if value is not None else remaining
+         for key,value in timeout.items()}

@@ -1,0 +1,37 @@
+{
+  "status": "Passou",
+  "changed_methods": [
+    "_completion"
+  ],
+  "unchanged_methods": [
+    "__init__",
+    "_content_config",
+    "_gemini_model",
+    "_instruction",
+    "_item_type",
+    "_run_agent",
+    "_span",
+    "_traced",
+    "_transport_config",
+    "adk_agents",
+    "classify",
+    "generate",
+    "input_verdict",
+    "judge",
+    "metadata",
+    "plan"
+  ],
+  "divergences": [
+    {
+      "path": "packages/generation/src/training_generation/agents.py",
+      "before": "68ae62517d07fb5ff92f810e90913b09f7d17ddb6e43c8298db689d1d6b8325a",
+      "after": "32a0a9f517e758eb5ef15b91f1a37a2097d9cafac90cccadffc1c278a6d33b30"
+    },
+    {
+      "path": "packages/generation/src/training_generation/input_transport.py",
+      "before": "48cffc4d11d863ebff3e0c6d5f6141ce3903f95575af5daa4a083752ade57550",
+      "after": "5c5dabcd60dd34141072fa9ba91c59b186942066ee04200a33f5202b551cbf11"
+    }
+  ],
+  "scope": "Snapshot de entrada, antes do t\u00e9rmino do teste; nova verifica\u00e7\u00e3o ao fechar"
+}

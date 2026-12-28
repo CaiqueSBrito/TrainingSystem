@@ -1,0 +1,7 @@
+{
+  "status": "Passou",
+  "scope": "Arquivos inventariados durante este preflight local; .env comparado apenas em memória.",
+  "files_checked": 293,
+  "env_unchanged": true,
+  "changed": []
+}

@@ -1,0 +1,70 @@
+{
+  "status": "Bloqueado",
+  "before_status": "Bloqueado",
+  "after_status": "Bloqueado",
+  "diff_status": "Bloqueado",
+  "posts": 0,
+  "scores_produced": false,
+  "current_judge": {
+    "adapter": "litellm",
+    "config_version": "ragas-0.4-litellm-instructor-v1",
+    "embedding_key": "gemini-embedding-2@3072@fmt-v1",
+    "judge_model": "openrouter/openai/gpt-6.1-sol",
+    "provider": "openrouter",
+    "provider_model": "openai/gpt-6.1-sol",
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "current_judge_sha256": "971ac792457900a8fbb8a8919004be7028e5600c53bf52bb88845194c282f099",
+  "versions": {
+    "ragas": "0.4.4",
+    "litellm": "1.109.1",
+    "google-adk": "2.14.1",
+    "google-genai": "2.34.0",
+    "instructor": "1.17.0",
+    "pydantic": "2.14.3",
+    "httpx": "0.28.1"
+  },
+  "generation_dataset_id": "geracao-juiz-faithfulness-v1",
+  "generation_dataset_version": "1.0.0",
+  "generation_dataset_sha256": "e3ac2a8f72147b43b393e3831406dcb760688f825a26b26eb4f9698f41609384",
+  "generation_dataset_declared_status": "avaliacao_inicial_rotulagem_tecnica_sem_aprovacao_humana",
+  "historical_generation": {
+    "run_id": "faith-c465863f39eb",
+    "created_at": "2026-11-25T04:09:27.801715+00:00",
+    "thresholds": null,
+    "judge_matches": true,
+    "ragas_version_matches": true,
+    "prompt_versions_match": true,
+    "case_protocol": {
+      "kind": "external",
+      "case_id": "t021-cli-membrana-v1",
+      "request_sha256": "1a8ee8001c14ab48340ae5315be9fe35bcb9033a7d89147971278c6824864bd1"
+    },
+    "artifact_verification": {
+      "status": "Passou",
+      "manifest_sha256": "68d0268b82f7dfe14116d7d9272e3f2579bee6a7ae6541ffea6d799d9f0d3fc3",
+      "note": "Integridade local não torna artefato comparável ou aprovado como baseline T-049."
+    },
+    "selected_as_baseline": false,
+    "reason": "Medição antiga de caso externo t021-cli-membrana-v1, sem limiar aprovado; não há candidato do mesmo protocolo com uso observado de rota alternativa."
+  },
+  "historical_retrieval": {
+    "run_id": "ragas-run-b647f4ac987c",
+    "scope": "ingestao_consulta_segura_sem_geracao",
+    "selected_as_baseline": false,
+    "reason": "Somente ingestão/consulta segura; não exercita fallback Gemini do chat. Seus limiares não são transferíveis à geração."
+  },
+  "approved_generation_thresholds": null,
+  "compatible_approved_pair": null,
+  "candidate_effective_alternative_route_evidence": null,
+  "attribution_to_fallback": false,
+  "blockers": [
+    "Sem limiar de geração aprovado (runner e relatório histórico: thresholds=null).",
+    "Não existe par antes/depois aprovado e compatível, com candidato que tenha usado efetivamente a rota alternativa.",
+    "Rota fixa não comprovadamente elegível a retenção zero estrita."
+  ],
+  "offline_fallback_trigger_evidence": "../correcao-f07-e2-fail-closed/relatorio.md",
+  "offline_evidence_limit": "Casos congelados já provaram 503 controlado em primária local; não comprovam disponibilidade real nem qualidade remota."
+}

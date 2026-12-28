@@ -1,0 +1,10 @@
+{
+  "packages/generation/src/training_generation/__init__.py": "c8c57bc80de0c7c6037206e549b96240427f75c66117a731ad254b2c8532b812",
+  "packages/generation/src/training_generation/agents.py": "32a0a9f517e758eb5ef15b91f1a37a2097d9cafac90cccadffc1c278a6d33b30",
+  "packages/generation/src/training_generation/chat.py": "7a29da38860f87a9827677df10a74195bbc4e60369bd599c3aca52d758f23355",
+  "packages/generation/src/training_generation/cli.py": "8effd5bfa16158962a2155eb63c93682ba5fb52dc925179f46144cf54ab5eb39",
+  "packages/generation/src/training_generation/fallback.py": "92d76c21dca7e97dd6138127fa40362dfb9f504b89939444ad9317f29738d8a2",
+  "packages/generation/src/training_generation/input_transport.py": "5c5dabcd60dd34141072fa9ba91c59b186942066ee04200a33f5202b551cbf11",
+  "packages/generation/src/training_generation/settings.py": "10ed8ee89ccf72c46977f41d5e69a85a0e6aecc28249885660d091c3cba0f6d7",
+  "packages/generation/src/training_generation/validation.py": "2d7c3dd776def7971a7a25adae145ead34f273d00be01cb6a24e4169dae1f163"
+}

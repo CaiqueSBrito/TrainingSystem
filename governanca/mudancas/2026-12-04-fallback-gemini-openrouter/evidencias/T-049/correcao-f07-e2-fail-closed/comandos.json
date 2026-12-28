@@ -1,0 +1,49 @@
+{
+  "antes": [
+    "uv",
+    "run",
+    "--no-sync",
+    "pytest",
+    "-v",
+    "--tb=short",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py",
+    "-k",
+    "RAG_ENT_002",
+    "--junitxml=governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/antes.xml"
+  ],
+  "env": {
+    "UV_OFFLINE": "1",
+    "LITELLM_LOCAL_MODEL_COST_MAP": "True",
+    "PYTHONPATH": "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed"
+  },
+  "depois": [
+    "uv",
+    "run",
+    "--no-sync",
+    "pytest",
+    "-v",
+    "--tb=short",
+    "-p",
+    "t049_accounting_r3",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py",
+    "--junitxml=governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/pytest.xml"
+  ],
+  "validador": [
+    "uv",
+    "run",
+    "--no-sync",
+    "validar-governanca"
+  ],
+  "hashes_g3": [
+    [
+      "sha256sum",
+      "-c",
+      "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/casos.sha256"
+    ],
+    [
+      "sha256sum",
+      "-c",
+      "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/proposta-f07-e2-fail-closed/proposta.sha256"
+    ]
+  ]
+}

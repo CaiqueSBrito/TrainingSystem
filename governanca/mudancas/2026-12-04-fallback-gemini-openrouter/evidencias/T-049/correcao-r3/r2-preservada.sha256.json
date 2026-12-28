@@ -1,0 +1,18 @@
+{
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/pytest.txt": "3326f1f58750a6fba9deab21be5b3324d5fc124bb943c4c695ab08500dc9cd63",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/fallback.py.diff": "8ccf7fe0ac0105934b4f3bc173d302d8c7af4c3670ffe0a0ec5a5fbd96d25292",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/entrada.sha256.json": "6d0db5db685416efadffe52fdc579818f34ed40c63c6d7240b539a62d4793c6a",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/agents.py.before": "c57e791e0f348b94a8adf6df46ed2b2c255b60bf914cdbe8ce4e22ff2415ad03",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/transporte.json": "d3096e1ababfb847ff77a03be1141f78b2632ac8b67193f436c574f924d7b3d5",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/agents.py.diff": "61cfd0d74366da59bb3437cdf9881ee426b9a37d0bd6828916f3dde15b9c0aa7",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/validador.txt": "36b2f34f4b5d625d217f15de7a5a8f38c5d46a3dc54cd640a187ca27886b7c79",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/t049_accounting_r2.py": "60419403fca6babbbce488723a16a8cf61c24ef91294be5925bbb71350db7d37",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/validador.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/pytest.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/fontes-pre-teste.sha256.json": "cb2d7ef93e003ac8864553b575b7a5c514c3ccccdf4fdeccd342f44220e50081",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/fallback.py.before": "5ce003378767ff82e800257d51d8cd551d50f78d34d71b5e70801972a1f8a2c0",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/pytest.xml": "4b7e2ff7ed058763454df574927998cf02ea0b01a122ab81564aba94fd0d78bb",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py": "342b9ae6cb8ad22861f20b7fa652847a24c16fa4ed289c4cd39be7b7cadce68a",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/preservacao-parcial.json": "d36dcc6f87c5a6a6a0759ac210924d89e3bec6e00dc733a33307cbc7d88df488",
+  "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/diagnostico-t045.md": "2a20146def1e7125d4cdd47ddb9c8b70fb070bea40057d2a14230f2befa2799a"
+}

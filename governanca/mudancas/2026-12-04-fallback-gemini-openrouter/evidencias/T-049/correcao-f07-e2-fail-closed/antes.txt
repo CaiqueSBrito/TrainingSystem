@@ -1,0 +1,77 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/Documentos/Caique/Training System
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 264 items / 248 deselected / 16 selected
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_benign-enabled] FAILED [  6%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_benign-disabled] FAILED [ 12%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_benign-default] FAILED [ 18%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_malicious-enabled] FAILED [ 25%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_malicious-disabled] FAILED [ 31%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_malicious-default] FAILED [ 37%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[empty-enabled] PASSED [ 43%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[empty-disabled] PASSED [ 50%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[empty-default] PASSED [ 56%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[invalid_json-enabled] PASSED [ 62%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[invalid_json-disabled] PASSED [ 68%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[invalid_json-default] PASSED [ 75%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal[valid_benign] FAILED [ 81%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal[valid_malicious] FAILED [ 87%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal[empty] PASSED [ 93%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal[invalid_json] PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_benign-enabled] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py:1132: in test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary
+    with pytest.raises(GenerationError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GenerationError
+_ test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_benign-disabled] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py:1132: in test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary
+    with pytest.raises(GenerationError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GenerationError
+_ test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_benign-default] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py:1132: in test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary
+    with pytest.raises(GenerationError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GenerationError
+_ test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_malicious-enabled] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py:1132: in test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary
+    with pytest.raises(GenerationError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GenerationError
+_ test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_malicious-disabled] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py:1132: in test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary
+    with pytest.raises(GenerationError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GenerationError
+_ test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_malicious-default] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py:1132: in test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary
+    with pytest.raises(GenerationError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GenerationError
+_ test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal[valid_benign] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py:1164: in test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal
+    with pytest.raises(GenerationError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GenerationError
+_ test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal[valid_malicious] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py:1164: in test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal
+    with pytest.raises(GenerationError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GenerationError
+- generated xml file: /home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/antes.xml -
+=========================== short test summary info ============================
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_benign-enabled]
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_benign-disabled]
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_benign-default]
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_malicious-enabled]
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_malicious-disabled]
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_primary_SAFETY_fails_closed_without_retry_or_secondary[valid_malicious-default]
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal[valid_benign]
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-f07-e2-fail-closed/test_fallback_t049_f07_e2.py::test_F07_RAG_ENT_002_e2_secondary_SAFETY_after_503_is_terminal[valid_malicious]
+================= 8 failed, 8 passed, 248 deselected in 17.54s =================

@@ -1,0 +1,13 @@
+{
+  "status": "Passou",
+  "source_files_checked": 293,
+  "source_files_changed": [],
+  "evidence_files_with_key_value": [],
+  "validator": "governança OK: 12 mudança(s), 49 tarefa(s), 65 requisito(s) na spec viva",
+  "inference_posts": 0,
+  "public_gets_in_shell": 7,
+  "thresholds_status": "Passou",
+  "remote_probe_status": "Bloqueado",
+  "ragas_execution_status": "Bloqueado",
+  "runner_or_product_edited": false
+}

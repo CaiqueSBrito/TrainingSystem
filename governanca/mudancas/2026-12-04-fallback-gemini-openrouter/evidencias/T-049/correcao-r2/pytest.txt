@@ -1,0 +1,431 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/Documentos/Caique/Training System
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 267 items
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H1_harness_observes_real_backends_success_and_failure_once_per_send[1-200-httpx] PASSED [  0%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H1_harness_observes_real_backends_success_and_failure_once_per_send[1-200-litellm_aiohttp] PASSED [  0%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H1_harness_observes_real_backends_success_and_failure_once_per_send[1-503-httpx] PASSED [  1%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H1_harness_observes_real_backends_success_and_failure_once_per_send[1-503-litellm_aiohttp] PASSED [  1%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H1_harness_observes_real_backends_success_and_failure_once_per_send[2-200-httpx] PASSED [  1%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H1_harness_observes_real_backends_success_and_failure_once_per_send[2-200-litellm_aiohttp] PASSED [  2%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H1_harness_observes_real_backends_success_and_failure_once_per_send[2-503-httpx] PASSED [  2%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H1_harness_observes_real_backends_success_and_failure_once_per_send[2-503-litellm_aiohttp] PASSED [  2%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_accepts_only_equivalent_schema_aliases[snake_case-E2] PASSED [  3%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_accepts_only_equivalent_schema_aliases[snake_case-E3] PASSED [  3%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_accepts_only_equivalent_schema_aliases[snake_case-E4] PASSED [  4%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_accepts_only_equivalent_schema_aliases[snake_case-E8_flashcard] PASSED [  4%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_accepts_only_equivalent_schema_aliases[snake_case-E8_question] PASSED [  4%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_accepts_only_equivalent_schema_aliases[camelCase-E2] PASSED [  5%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_accepts_only_equivalent_schema_aliases[camelCase-E3] PASSED [  5%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_accepts_only_equivalent_schema_aliases[camelCase-E4] PASSED [  5%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_accepts_only_equivalent_schema_aliases[camelCase-E8_flashcard] PASSED [  6%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_accepts_only_equivalent_schema_aliases[camelCase-E8_question] PASSED [  6%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_rejects_weakened_schema_despite_recognized_aliases[primary_required-snake_case] PASSED [  7%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_rejects_weakened_schema_despite_recognized_aliases[primary_required-camelCase] PASSED [  7%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_rejects_weakened_schema_despite_recognized_aliases[secondary_items-snake_case] PASSED [  7%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_rejects_weakened_schema_despite_recognized_aliases[secondary_items-camelCase] PASSED [  8%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_rejects_weakened_schema_despite_recognized_aliases[secondary_ref-snake_case] PASSED [  8%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_rejects_weakened_schema_despite_recognized_aliases[secondary_ref-camelCase] PASSED [  8%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_rejects_weakened_schema_despite_recognized_aliases[strict-snake_case] PASSED [  9%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_rejects_weakened_schema_despite_recognized_aliases[strict-camelCase] PASSED [  9%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_rejects_weakened_schema_despite_recognized_aliases[nested_limit-snake_case] PASSED [ 10%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_H2_harness_rejects_weakened_schema_despite_recognized_aliases[nested_limit-camelCase] PASSED [ 10%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2] PASSED [ 10%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E3] PASSED [ 11%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E4] PASSED [ 11%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E8_flashcard] PASSED [ 11%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E8_question] PASSED [ 12%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[2-E2] PASSED [ 12%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[2-E3] PASSED [ 13%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[2-E4] PASSED [ 13%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[2-E8_flashcard] PASSED [ 13%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[2-E8_question] PASSED [ 14%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[3-E2] PASSED [ 14%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[3-E3] PASSED [ 14%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[3-E4] PASSED [ 15%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[3-E8_flashcard] PASSED [ 15%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F02_F04_secondary_503_exhausts_shared_budget_without_sdk_retries[3-E8_question] PASSED [ 16%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F03_single_attempt_disallows_secondary[E2] PASSED [ 16%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F03_single_attempt_disallows_secondary[E3] PASSED [ 16%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F03_single_attempt_disallows_secondary[E4] PASSED [ 17%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F03_single_attempt_disallows_secondary[E8_flashcard] PASSED [ 17%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F03_single_attempt_disallows_secondary[E8_question] PASSED [ 17%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[408-E2] PASSED [ 18%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[408-E3] PASSED [ 18%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[408-E4] PASSED [ 19%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[408-E8_flashcard] PASSED [ 19%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[408-E8_question] PASSED [ 19%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[429-E2] PASSED [ 20%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[429-E3] PASSED [ 20%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[429-E4] PASSED [ 20%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[429-E8_flashcard] PASSED [ 21%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[429-E8_question] PASSED [ 21%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[500-E2] PASSED [ 22%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[500-E3] PASSED [ 22%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[500-E4] PASSED [ 22%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[500-E8_flashcard] PASSED [ 23%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[500-E8_question] PASSED [ 23%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[502-E2] PASSED [ 23%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[502-E3] PASSED [ 24%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[502-E4] PASSED [ 24%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[502-E8_flashcard] PASSED [ 25%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[502-E8_question] PASSED [ 25%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[504-E2] PASSED [ 25%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[504-E3] PASSED [ 26%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[504-E4] PASSED [ 26%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[504-E8_flashcard] PASSED [ 26%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F05_non_503_transient_retries_only_primary[504-E8_question] PASSED [ 27%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[400-E2] PASSED [ 27%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[400-E3] PASSED [ 28%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[400-E4] PASSED [ 28%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[400-E8_flashcard] PASSED [ 28%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[400-E8_question] PASSED [ 29%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[401-E2] PASSED [ 29%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[401-E3] PASSED [ 29%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[401-E4] PASSED [ 30%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[401-E8_flashcard] PASSED [ 30%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[401-E8_question] PASSED [ 31%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[402-E2] PASSED [ 31%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[402-E3] PASSED [ 31%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[402-E4] PASSED [ 32%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[402-E8_flashcard] PASSED [ 32%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[402-E8_question] PASSED [ 32%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[403-E2] PASSED [ 33%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[403-E3] PASSED [ 33%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[403-E4] PASSED [ 34%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[403-E8_flashcard] PASSED [ 34%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[403-E8_question] PASSED [ 34%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[404-E2] PASSED [ 35%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[404-E3] PASSED [ 35%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[404-E4] PASSED [ 35%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[404-E8_flashcard] PASSED [ 36%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[404-E8_question] PASSED [ 36%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[422-E2] PASSED [ 37%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[422-E3] PASSED [ 37%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[422-E4] PASSED [ 37%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[422-E8_flashcard] PASSED [ 38%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F06_permanent_primary_failure_has_no_retry_or_fallback[422-E8_question] PASSED [ 38%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[MAX_TOKENS-E2] PASSED [ 38%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[MAX_TOKENS-E3] PASSED [ 39%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[MAX_TOKENS-E4] PASSED [ 39%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[MAX_TOKENS-E8_flashcard] PASSED [ 40%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[MAX_TOKENS-E8_question] PASSED [ 40%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_json-E2] PASSED [ 40%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_json-E3] PASSED [ 41%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_json-E4] PASSED [ 41%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_json-E8_flashcard] PASSED [ 41%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_json-E8_question] PASSED [ 42%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_schema-E2] PASSED [ 42%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_schema-E3] PASSED [ 43%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_schema-E4] PASSED [ 43%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_schema-E8_flashcard] PASSED [ 43%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[bad_schema-E8_question] PASSED [ 44%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[empty-E2] PASSED [ 44%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[empty-E3] PASSED [ 44%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[empty-E4] PASSED [ 45%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[empty-E8_flashcard] PASSED [ 45%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_security_truncation_invalid_output_never_triggers_fallback[empty-E8_question] PASSED [ 46%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[400-E2] PASSED [ 46%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[400-E3] PASSED [ 46%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[400-E4] PASSED [ 47%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[400-E8_flashcard] PASSED [ 47%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[400-E8_question] PASSED [ 47%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[401-E2] PASSED [ 48%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[401-E3] PASSED [ 48%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[401-E4] PASSED [ 49%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[401-E8_flashcard] PASSED [ 49%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[401-E8_question] PASSED [ 49%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[402-E2] PASSED [ 50%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[402-E3] PASSED [ 50%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[402-E4] PASSED [ 50%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[402-E8_flashcard] PASSED [ 51%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[402-E8_question] PASSED [ 51%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[403-E2] PASSED [ 52%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[403-E3] PASSED [ 52%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[403-E4] PASSED [ 52%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[403-E8_flashcard] PASSED [ 53%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[403-E8_question] PASSED [ 53%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[404-E2] PASSED [ 53%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[404-E3] PASSED [ 54%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[404-E4] PASSED [ 54%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[404-E8_flashcard] PASSED [ 55%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_secondary_permanent_failure_cannot_relax_policy_or_return_to_primary[404-E8_question] PASSED [ 55%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_disabled_or_default_configuration_does_not_enable_fallback[False-E2] PASSED [ 55%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_disabled_or_default_configuration_does_not_enable_fallback[False-E3] PASSED [ 56%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_disabled_or_default_configuration_does_not_enable_fallback[False-E4] PASSED [ 56%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_disabled_or_default_configuration_does_not_enable_fallback[False-E8_flashcard] PASSED [ 56%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_disabled_or_default_configuration_does_not_enable_fallback[False-E8_question] PASSED [ 57%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_disabled_or_default_configuration_does_not_enable_fallback[None-E2] PASSED [ 57%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_disabled_or_default_configuration_does_not_enable_fallback[None-E3] PASSED [ 58%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_disabled_or_default_configuration_does_not_enable_fallback[None-E4] PASSED [ 58%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_disabled_or_default_configuration_does_not_enable_fallback[None-E8_flashcard] PASSED [ 58%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_disabled_or_default_configuration_does_not_enable_fallback[None-E8_question] PASSED [ 59%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_ineligible_policy_is_rejected_before_sending[overrides0] PASSED [ 59%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_ineligible_policy_is_rejected_before_sending[overrides1] PASSED [ 59%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_ineligible_policy_is_rejected_before_sending[overrides2] PASSED [ 60%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_ineligible_policy_is_rejected_before_sending[overrides3] PASSED [ 60%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_ineligible_policy_is_rejected_before_sending[overrides4] PASSED [ 61%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_ineligible_policy_is_rejected_before_sending[overrides5] PASSED [ 61%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_credential_unavailable_after_startup_prevents_secondary_send[E2] PASSED [ 61%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_credential_unavailable_after_startup_prevents_secondary_send[E3] PASSED [ 62%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_credential_unavailable_after_startup_prevents_secondary_send[E4] PASSED [ 62%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_credential_unavailable_after_startup_prevents_secondary_send[E8_flashcard] PASSED [ 62%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_credential_unavailable_after_startup_prevents_secondary_send[E8_question] PASSED [ 63%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_different_primary_model_cannot_switch_to_fixed_fallback[E2] PASSED [ 63%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_different_primary_model_cannot_switch_to_fixed_fallback[E3] PASSED [ 64%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_different_primary_model_cannot_switch_to_fixed_fallback[E4] PASSED [ 64%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_different_primary_model_cannot_switch_to_fixed_fallback[E8_flashcard] PASSED [ 64%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F09_different_primary_model_cannot_switch_to_fixed_fallback[E8_question] PASSED [ 65%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_insufficient_backoff_room_does_not_send_secondary[E2] PASSED [ 65%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_insufficient_backoff_room_does_not_send_secondary[E3] PASSED [ 65%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_insufficient_backoff_room_does_not_send_secondary[E4] PASSED [ 66%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_insufficient_backoff_room_does_not_send_secondary[E8_flashcard] PASSED [ 66%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_insufficient_backoff_room_does_not_send_secondary[E8_question] PASSED [ 67%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_routes_keep_the_same_logical_deadline_and_use_its_remaining_balance[E2] PASSED [ 67%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_routes_keep_the_same_logical_deadline_and_use_its_remaining_balance[E3] PASSED [ 67%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_routes_keep_the_same_logical_deadline_and_use_its_remaining_balance[E4] PASSED [ 68%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_routes_keep_the_same_logical_deadline_and_use_its_remaining_balance[E8_flashcard] PASSED [ 68%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_routes_keep_the_same_logical_deadline_and_use_its_remaining_balance[E8_question] PASSED [ 68%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_LLM_timeout_is_per_attempt_under_the_same_longer_turn_deadline[E2] PASSED [ 69%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_LLM_timeout_is_per_attempt_under_the_same_longer_turn_deadline[E3] PASSED [ 69%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_LLM_timeout_is_per_attempt_under_the_same_longer_turn_deadline[E4] PASSED [ 70%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_LLM_timeout_is_per_attempt_under_the_same_longer_turn_deadline[E8_flashcard] PASSED [ 70%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_LLM_timeout_is_per_attempt_under_the_same_longer_turn_deadline[E8_question] PASSED [ 70%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_slow_healthy_primary_is_not_cut_into_retry_slices[E2] PASSED [ 71%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_slow_healthy_primary_is_not_cut_into_retry_slices[E3] PASSED [ 71%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_slow_healthy_primary_is_not_cut_into_retry_slices[E4] PASSED [ 71%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_slow_healthy_primary_is_not_cut_into_retry_slices[E8_flashcard] PASSED [ 72%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_slow_healthy_primary_is_not_cut_into_retry_slices[E8_question] PASSED [ 72%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_cancellation_propagates_and_cannot_spawn_another_attempt[E2] PASSED [ 73%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_cancellation_propagates_and_cannot_spawn_another_attempt[E3] PASSED [ 73%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_cancellation_propagates_and_cannot_spawn_another_attempt[E4] PASSED [ 73%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_cancellation_propagates_and_cannot_spawn_another_attempt[E8_flashcard] PASSED [ 74%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F08_cancellation_propagates_and_cannot_spawn_another_attempt[E8_question] PASSED [ 74%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_partial_content_followed_by_unavailable_is_discarded_without_fallback[E3] PASSED [ 74%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_partial_content_followed_by_unavailable_is_discarded_without_fallback[E4] PASSED [ 75%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_partial_content_followed_by_unavailable_is_discarded_without_fallback[E8_flashcard] PASSED [ 75%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_partial_content_followed_by_unavailable_is_discarded_without_fallback[E8_question] PASSED [ 76%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_e8_repair_keeps_the_same_limits_and_does_not_add_a_logical_repair[E8_flashcard] PASSED [ 76%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_e8_repair_keeps_the_same_limits_and_does_not_add_a_logical_repair[E8_question] PASSED [ 76%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_e8_mixed_batch_routes_are_audited_per_call_without_sticky_fallback PASSED [ 77%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_e2_e3_concurrency_correlates_asymmetric_scripts_to_each_call PASSED [ 77%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_production_tracing_preserves_routes_and_redacts_content[True-E2] PASSED [ 77%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_production_tracing_preserves_routes_and_redacts_content[True-E3] PASSED [ 78%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_production_tracing_preserves_routes_and_redacts_content[True-E4] PASSED [ 78%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_production_tracing_preserves_routes_and_redacts_content[True-E8_flashcard] PASSED [ 79%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_production_tracing_preserves_routes_and_redacts_content[True-E8_question] PASSED [ 79%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_production_tracing_preserves_routes_and_redacts_content[False-E2] PASSED [ 79%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_production_tracing_preserves_routes_and_redacts_content[False-E3] PASSED [ 80%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_production_tracing_preserves_routes_and_redacts_content[False-E4] PASSED [ 80%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_production_tracing_preserves_routes_and_redacts_content[False-E8_flashcard] PASSED [ 80%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F10_production_tracing_preserves_routes_and_redacts_content[False-E8_question] PASSED [ 81%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[MAX_TOKENS-E2] PASSED [ 81%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[MAX_TOKENS-E3] PASSED [ 82%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[MAX_TOKENS-E4] PASSED [ 82%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[MAX_TOKENS-E8_flashcard] PASSED [ 82%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[MAX_TOKENS-E8_question] PASSED [ 83%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_json-E2] PASSED [ 83%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_json-E3] PASSED [ 83%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_json-E4] PASSED [ 84%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_json-E8_flashcard] PASSED [ 84%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_json-E8_question] PASSED [ 85%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_schema-E2] PASSED [ 85%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_schema-E3] PASSED [ 85%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_schema-E4] PASSED [ 86%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_schema-E8_flashcard] PASSED [ 86%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[bad_schema-E8_question] PASSED [ 86%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[empty-E2] PASSED [ 87%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[empty-E3] PASSED [ 87%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[empty-E4] PASSED [ 88%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[empty-E8_flashcard] PASSED [ 88%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_invalid_response_is_terminal_without_new_logical_call[empty-E8_question] PASSED [ 88%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[primary-E2] PASSED [ 89%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[primary-E3] PASSED [ 89%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[primary-E4] PASSED [ 89%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[primary-E8_flashcard] PASSED [ 90%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[primary-E8_question] PASSED [ 90%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E2] PASSED [ 91%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E3] FAILED [ 91%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E4] FAILED [ 91%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E8_flashcard] FAILED [ 92%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E8_question] FAILED [ 92%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_cannot_bypass_local_item_bounds[E8_flashcard] PASSED [ 92%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_secondary_cannot_bypass_local_item_bounds[E8_question] PASSED [ 93%]
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_valid_malicious_e2_verdict_remains_a_refusal_without_fallback PASSED [ 93%]
+packages/generation/tests/test_output_limits_t045_r4.py::test_r4_default_configuration_starts_with_twenty_public_items PASSED [ 94%]
+packages/generation/tests/test_output_limits_t045_r4.py::test_r4_remote_ceiling_controls_each_call_instead_of_public_turn PASSED [ 94%]
+packages/generation/tests/test_output_limits_t045_r4.py::test_r4_e8_real_runner_transmits_bounded_total[flashcard-gerar_flashcards-1] PASSED [ 94%]
+packages/generation/tests/test_output_limits_t045_r4.py::test_r4_e8_real_runner_transmits_bounded_total[flashcard-gerar_flashcards-6] PASSED [ 95%]
+packages/generation/tests/test_output_limits_t045_r4.py::test_r4_e8_real_runner_transmits_bounded_total[question-gerar_questionario-1] PASSED [ 95%]
+packages/generation/tests/test_output_limits_t045_r4.py::test_r4_e8_real_runner_transmits_bounded_total[question-gerar_questionario-6] PASSED [ 95%]
+packages/generation/tests/test_output_limits_t045_r4.py::test_r4_canonical_types_history_and_generation_boundaries PASSED [ 96%]
+packages/generation/tests/test_output_limits_t045_r4.py::test_r4_deadline_and_retry_policy_remain_shared_across_batches PASSED [ 96%]
+packages/generation/tests/test_output_limits_t045_r4.py::test_r4_repeated_calls_keep_three_transport_attempts_and_one_turn_deadline PASSED [ 97%]
+packages/generation/tests/test_preflight_t045_r5.py::test_r5_exact_capacity_reserves_initial_judge_and_one_repair[13-True] FAILED [ 97%]
+packages/generation/tests/test_preflight_t045_r5.py::test_r5_exact_capacity_reserves_initial_judge_and_one_repair[12-False] FAILED [ 97%]
+packages/generation/tests/test_preflight_t045_r5.py::test_r5_spacing_boundary_uses_existing_absolute_deadline[136.0-False] FAILED [ 98%]
+packages/generation/tests/test_preflight_t045_r5.py::test_r5_spacing_boundary_uses_existing_absolute_deadline[136.001-True] FAILED [ 98%]
+packages/generation/tests/test_preflight_t045_r5.py::test_r5_spacing_boundary_uses_existing_absolute_deadline[100.0-False] FAILED [ 98%]
+packages/generation/tests/test_preflight_t045_r5.py::test_r5_preflight_includes_wait_until_next_available_slot FAILED [ 99%]
+packages/generation/tests/test_preflight_t045_r5.py::test_r5_future_slot_beyond_turn_deadline_is_not_admitted_or_slept FAILED [ 99%]
+packages/generation/tests/test_preflight_t045_r5.py::test_r5_oversleep_rechecks_deadline_before_returning_admission FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E3] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py:1093: in test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch
+    assert caught.value.kind == "blocked" and caught.value.provider_code == "SAFETY"
+E   AssertionError: assert ('provider' == 'blocked'
+E     
+E     - blocked
+E     + provider)
+------------------------------ Captured log call -------------------------------
+WARNING  google_genai._api_client:_api_client.py:171 Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+_ test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E4] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py:1093: in test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch
+    assert caught.value.kind == "blocked" and caught.value.provider_code == "SAFETY"
+E   AssertionError: assert ('provider' == 'blocked'
+E     
+E     - blocked
+E     + provider)
+------------------------------ Captured log call -------------------------------
+WARNING  google_genai._api_client:_api_client.py:171 Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+_ test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E8_flashcard] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py:1093: in test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch
+    assert caught.value.kind == "blocked" and caught.value.provider_code == "SAFETY"
+E   AssertionError: assert ('provider' == 'blocked'
+E     
+E     - blocked
+E     + provider)
+------------------------------ Captured log call -------------------------------
+WARNING  google_genai._api_client:_api_client.py:171 Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+_ test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E8_question] _
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py:1093: in test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch
+    assert caught.value.kind == "blocked" and caught.value.provider_code == "SAFETY"
+E   AssertionError: assert ('provider' == 'blocked'
+E     
+E     - blocked
+E     + provider)
+------------------------------ Captured log call -------------------------------
+WARNING  google_genai._api_client:_api_client.py:171 Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+____ test_r5_exact_capacity_reserves_initial_judge_and_one_repair[13-True] _____
+packages/generation/tests/test_preflight_t045_r5.py:28: in test_r5_exact_capacity_reserves_initial_judge_and_one_repair
+    admission.preflight(7, deadline=280.0)  # quatro E8 + juiz + reparo + juiz
+    ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'RequestAdmission' object has no attribute 'preflight'
+____ test_r5_exact_capacity_reserves_initial_judge_and_one_repair[12-False] ____
+packages/generation/tests/test_preflight_t045_r5.py:33: in test_r5_exact_capacity_reserves_initial_judge_and_one_repair
+    admission.preflight(7, deadline=280.0)
+    ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'RequestAdmission' object has no attribute 'preflight'
+____ test_r5_spacing_boundary_uses_existing_absolute_deadline[136.0-False] _____
+packages/generation/tests/test_preflight_t045_r5.py:48: in test_r5_spacing_boundary_uses_existing_absolute_deadline
+    admission.preflight(7, deadline=deadline)
+    ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'RequestAdmission' object has no attribute 'preflight'
+____ test_r5_spacing_boundary_uses_existing_absolute_deadline[136.001-True] ____
+packages/generation/tests/test_preflight_t045_r5.py:45: in test_r5_spacing_boundary_uses_existing_absolute_deadline
+    admission.preflight(7, deadline=deadline)
+    ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'RequestAdmission' object has no attribute 'preflight'
+____ test_r5_spacing_boundary_uses_existing_absolute_deadline[100.0-False] _____
+packages/generation/tests/test_preflight_t045_r5.py:48: in test_r5_spacing_boundary_uses_existing_absolute_deadline
+    admission.preflight(7, deadline=deadline)
+    ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'RequestAdmission' object has no attribute 'preflight'
+__________ test_r5_preflight_includes_wait_until_next_available_slot ___________
+packages/generation/tests/test_preflight_t045_r5.py:57: in test_r5_preflight_includes_wait_until_next_available_slot
+    admission.preflight(7, deadline=146.0)  # 10 + 6*6 = 46
+    ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'RequestAdmission' object has no attribute 'preflight'
+______ test_r5_future_slot_beyond_turn_deadline_is_not_admitted_or_slept _______
+packages/generation/tests/test_preflight_t045_r5.py:66: in test_r5_future_slot_beyond_turn_deadline_is_not_admitted_or_slept
+    admission.acquire()
+packages/generation/src/training_generation/chat.py:679: in acquire
+    if delay>0: sleep(delay)
+                ^^^^^^^^^^^^
+packages/generation/tests/test_preflight_t045_r5.py:17: in <lambda>
+    monkeypatch.setattr('time.sleep', lambda seconds: pytest.fail('preflight/recusa não deve dormir'))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: preflight/recusa não deve dormir
+________ test_r5_oversleep_rechecks_deadline_before_returning_admission ________
+packages/generation/tests/test_preflight_t045_r5.py:79: in test_r5_oversleep_rechecks_deadline_before_returning_admission
+    with pytest.raises((ChatFailure, TimeoutError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE any of (ChatFailure, TimeoutError)
+=============================== warnings summary ===============================
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'device_code', 'user_code', 'verification_uri' on TypedDict class '_DeviceCode' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'access_token', 'error' on TypedDict class '_AccessTokenPoll' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'token', 'expires_at', 'endpoints' on TypedDict class '_CopilotTokenPayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'device_code', 'user_code', 'verification_uri', 'expires_in', 'interval' on TypedDict class '_DeviceCodePayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'access_token', 'error', 'error_description', 'interval' on TypedDict class '_AccessTokenPollPayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'login' on TypedDict class '_GithubUserPayload' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'api' on TypedDict class '_CopilotEndpointsPayload' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'index' on TypedDict class 'ChatCompletionThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'index' on TypedDict class 'ChatCompletionRedactedThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'summary' on TypedDict class 'ChatCompletionReasoningItem' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'displayName', 'name', 'expireTime' on TypedDict class '_CachedContentItem' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'cachedContents', 'nextPageToken' on TypedDict class '_CachedContentListBody' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'totalTokenCount' on TypedDict class '_CachedContentUsageMetadata' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F01_503_switches_once_same_model_valid_contract_and_wire_policy[E2]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'name', 'expireTime', 'usageMetadata' on TypedDict class '_CreatedCachedContent' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/pytest.xml -
+=========================== short test summary info ============================
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E3]
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E4]
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E8_flashcard]
+FAILED governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/correcao-r2/test_fallback_t049.py::test_F07_SAFETY_with_content_preserves_existing_adapter_result_and_never_triggers_a_switch[fallback-E8_question]
+FAILED packages/generation/tests/test_preflight_t045_r5.py::test_r5_exact_capacity_reserves_initial_judge_and_one_repair[13-True]
+FAILED packages/generation/tests/test_preflight_t045_r5.py::test_r5_exact_capacity_reserves_initial_judge_and_one_repair[12-False]
+FAILED packages/generation/tests/test_preflight_t045_r5.py::test_r5_spacing_boundary_uses_existing_absolute_deadline[136.0-False]
+FAILED packages/generation/tests/test_preflight_t045_r5.py::test_r5_spacing_boundary_uses_existing_absolute_deadline[136.001-True]
+FAILED packages/generation/tests/test_preflight_t045_r5.py::test_r5_spacing_boundary_uses_existing_absolute_deadline[100.0-False]
+FAILED packages/generation/tests/test_preflight_t045_r5.py::test_r5_preflight_includes_wait_until_next_available_slot
+FAILED packages/generation/tests/test_preflight_t045_r5.py::test_r5_future_slot_beyond_turn_deadline_is_not_admitted_or_slept
+FAILED packages/generation/tests/test_preflight_t045_r5.py::test_r5_oversleep_rechecks_deadline_before_returning_admission
+=========== 12 failed, 255 passed, 14 warnings in 200.03s (0:03:20) ============

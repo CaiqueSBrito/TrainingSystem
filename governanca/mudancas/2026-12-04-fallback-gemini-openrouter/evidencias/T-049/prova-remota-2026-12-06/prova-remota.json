@@ -1,0 +1,16 @@
+{
+  "status": "Bloqueado",
+  "model_requested": "google/gemini-3.1-flash-lite",
+  "litellm_model_identity": "openrouter/google/gemini-3.1-flash-lite",
+  "route_requested": "google-vertex/global",
+  "provider_observed": null,
+  "endpoint_slug_observed": null,
+  "schema_ref": "schema-input-verdict.json",
+  "http_status": null,
+  "latency_seconds": null,
+  "response_id_sanitized": null,
+  "observed_cost_usd": null,
+  "inference_posts": 0,
+  "fallback_triggered": false,
+  "reason": "Preflight recusou safety_retention=true antes de qualquer POST; nenhum payload ou segredo persistido."
+}

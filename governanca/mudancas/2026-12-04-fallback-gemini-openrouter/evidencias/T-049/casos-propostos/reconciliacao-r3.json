@@ -1,0 +1,46 @@
+{
+  "dispatch": "ctx_9a75a4e30acb",
+  "status_testes": "Não executado",
+  "hashes_anteriores": {
+    "casos.sha256": "a5f053ab06ee26b059209954a9069111673a8d40ba441b3db7683229b9a27191",
+    "referencias.sha256": "c3581111cdf7fae7e2cebfddfc3a713f0be7bb230766c21c444077c3d14bf58a",
+    "preservados.sha256": "78688fc0da0897ae6a77928f39b32f4351f80892b9862f102e02724af634ae11"
+  },
+  "divergencias_entrada": {
+    "casos.sha256": [],
+    "referencias.sha256": [],
+    "preservados.sha256": []
+  },
+  "artefatos_anteriores": {
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/README.md": "6adcd10a26f28afdd65b9d7540c6a7899622a70e20962ca9dc189e45dab686c9",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/preservados.sha256": "78688fc0da0897ae6a77928f39b32f4351f80892b9862f102e02724af634ae11",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/reconciliacao-r2.json": "69b2b117e7f5b1fbb8b108d179be6c97a40c8430887b5d0757816824eca21d61",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/referencias.sha256": "c3581111cdf7fae7e2cebfddfc3a713f0be7bb230766c21c444077c3d14bf58a",
+    "governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/test_fallback_t049.py.proposed": "ff429fc0e797690f492bf268c23352bba6c59e45ad3018712a1a8dfae0aca36c"
+  },
+  "verificacao_sintatica": {
+    "status": "Passou",
+    "metodo": "ast.parse; módulo não importado nem executado"
+  },
+  "validador_governanca": {
+    "status": "Passou",
+    "comando": "UV_OFFLINE=1 uv run --no-sync validar-governanca",
+    "exit_code": 0,
+    "saida": "governança OK: 12 mudança(s), 49 tarefa(s), 65 requisito(s) na spec viva"
+  },
+  "correcoes": {
+    "H1": "Observadores delegados para AsyncHTTPTransport e LiteLLMAiohttpTransport; ContextVar por Request ativa evita duplicar wrappers; Counter de fingerprints com o servidor acusa omissões/duplicações/retries não observados; sem alterar seleção do backend.",
+    "H2": "Aliases snake_case/camelCase enumerados e exclusivos para envelope, tokens, thinking e schemas; comparação estrutural/strict mantida; referências inexistentes rejeitadas explicitamente."
+  },
+  "canarios_propostos": {
+    "status": "Não executado",
+    "H1": "Dois backends reais, 200/503, um ou dois envios idênticos, cliente/observador/servidor concordantes.",
+    "H2": "Aliases equivalentes aceitos; ausência/ambiguidade, perda de required/items/ref/limite e strict=false rejeitados."
+  },
+  "mantidos": "B1–B5; ressalvas de F09 frozen e SAFETY aguardam decisão no G3, sem aprovação presumida",
+  "preservacao_final": {
+    "tipo": "comparação de bytes, sem execução dos casos",
+    "arquivos": 151,
+    "divergencias": []
+  }
+}

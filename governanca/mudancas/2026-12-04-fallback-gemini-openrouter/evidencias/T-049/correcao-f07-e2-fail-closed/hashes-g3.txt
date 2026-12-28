@@ -1,0 +1,13 @@
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/README.md: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/preservados.sha256: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/reconciliacao-r2.json: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/reconciliacao-r3.json: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/referencias.sha256: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/casos-propostos/test_fallback_t049.py.proposed: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/proposta-f07-e2-fail-closed/README.md: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/proposta-f07-e2-fail-closed/f07-e2.diff.proposed: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/proposta-f07-e2-fail-closed/integridade.json: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/proposta-f07-e2-fail-closed/preservados.sha256.json: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/proposta-f07-e2-fail-closed/referencias.sha256.json: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/proposta-f07-e2-fail-closed/test_fallback_t049_f07_e2.py.proposed: OK
+governanca/mudancas/2026-12-04-fallback-gemini-openrouter/evidencias/T-049/proposta-f07-e2-fail-closed/validador.txt: OK

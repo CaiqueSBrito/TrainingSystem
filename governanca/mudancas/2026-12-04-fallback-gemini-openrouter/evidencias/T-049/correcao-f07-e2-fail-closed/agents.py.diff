@@ -1,0 +1,14 @@
+--- agents.py.before
++++ packages/generation/src/training_generation/agents.py
+@@ -488,6 +488,11 @@
+             conteudo = choice.message.content
+         except Exception:
+             raise GenerationError("invalid_output", stage=stage) from None
++        # Recusa semântica E2 é terminal em qualquer rota/configuração, mesmo
++        # com JSON válido. Fora do controlador de transporte, não gera retry
++        # nem troca; HTTP 200 continua sendo sucesso na auditoria de transporte.
++        if stage == "E2" and getattr(finish_reason, "value", finish_reason) in {"SAFETY", "content_filter"}:
++            raise GenerationError("blocked", stage=stage, provider_code="SAFETY", retryable=False)
+         # LiteLLM normaliza o corte de Gemini/OpenAI para `length`.
+         if finish_reason in {"length", "MAX_TOKENS", "max_tokens"}:
+             raise GenerationError("invalid_output", stage=stage, provider_code="MAX_TOKENS")

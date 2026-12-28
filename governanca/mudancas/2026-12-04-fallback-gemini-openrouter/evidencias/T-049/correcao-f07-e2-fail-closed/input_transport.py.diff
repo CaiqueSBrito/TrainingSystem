@@ -1,0 +1,61 @@
+--- input_transport.py.before
++++ packages/generation/src/training_generation/input_transport.py
+@@ -1,9 +1,8 @@
+ """Compatibilidade E2 com o wire Gemini, mantendo LiteLLM como adaptador.
+ 
+-O SDK instalado descarta o budget numérico de Gemini 3 e apaga o conteúdo
+-de candidatos SAFETY. F07 exige validar esse conteúdo quando ele existe.
+-O cliente abaixo conserva somente esse texto em memória, na tentativa atual;
+-não altera resposta HTTP, callbacks globais, logs nem a seleção de backend.
++O SDK instalado descarta o budget numérico de Gemini 3. Esta ponte preserva
++esse parâmetro e limita cada tentativa a um único envio HTTP. Respostas
++SAFETY seguem a normalização do LiteLLM e são recusadas pelo serviço E2.
+ """
+ 
+ from litellm.llms.custom_httpx.http_handler import AsyncHTTPHandler
+@@ -13,7 +12,6 @@
+ class _InputHTTPHandler(AsyncHTTPHandler):
+     def __init__(self, timeout):
+         super().__init__(timeout=timeout)
+-        self.safety_content = None
+ 
+     async def post(self, url, data=None, json=None, params=None, headers=None,
+                    timeout=None, stream=False, logging_obj=None, files=None, content=None):
+@@ -31,17 +29,6 @@
+             params=params, headers=headers, timeout=limit, files=files, content=content)
+         response = await self.client.send(request, stream=stream)
+         response.raise_for_status()
+-        if response.status_code == 200:
+-            data = response.json()
+-            candidates = data.get('candidates') or []
+-            if not data.get('promptFeedback', {}).get('blockReason') and candidates:
+-                candidate = candidates[0]
+-                if candidate.get('finishReason') == 'SAFETY':
+-                    content = candidate.get('content') or {}
+-                    text = ''.join(part['text'] for part in content.get('parts', [])
+-                                   if isinstance(part.get('text'), str) and not part.get('thought'))
+-                    if text.strip():
+-                        self.safety_content = text
+         return response
+ 
+ 
+@@ -50,7 +37,7 @@
+ 
+     client = _InputHTTPHandler(timeout)
+     try:
+-        response = await litellm.acompletion(
++        return await litellm.acompletion(
+             model=model, api_key=settings.gemini_api_key, client=client,
+             messages=messages, temperature=0, timeout=timeout, num_retries=0, max_retries=0,
+             max_tokens=settings.max_output_tokens('E2'), response_format=response_format,
+@@ -59,10 +46,5 @@
+             extra_body={'generationConfig': {'thinkingConfig': {
+                 'thinkingBudget': settings.thinking_budget_tokens}}},
+             **{'no-log': True})
+-        if (client.safety_content is not None and response.choices
+-                and response.choices[0].finish_reason == 'content_filter'):
+-            response.choices[0].message.content = client.safety_content
+-        return response
+     finally:
+-        client.safety_content = None
+         await client.close()
