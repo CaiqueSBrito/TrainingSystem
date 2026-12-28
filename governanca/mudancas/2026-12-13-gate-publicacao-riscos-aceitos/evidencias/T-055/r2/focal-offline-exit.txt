@@ -1,0 +1,6 @@
+command=/usr/bin/python3 -m unittest discover -s infra/tests -p test_dep_sup_t055_gate.py -v (via JUnit harness)
+exit_code=0
+tests=56
+failures=0
+errors=0
+elapsed_seconds=0.660353

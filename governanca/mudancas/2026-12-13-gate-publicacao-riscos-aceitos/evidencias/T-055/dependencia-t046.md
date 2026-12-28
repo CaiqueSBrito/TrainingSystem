@@ -1,0 +1,20 @@
+# T-055 — Dependência T-046 antes do despacho de implementação
+
+## O que T-046 já entregou
+
+O despacho local Google/Orca `ctx_2b0d05e43258` está `succeeded`/`settled`, com processo encerrado e terminal liberado. É conclusão do **despacho de prova local**, não da tarefa de governança [T-046](../../../2026-12-01-deploy-producao/tarefas/T-046.md), que segue `bloqueada`.
+
+| Evidência do predecessor | Situação que pode ser reaproveitada |
+| --- | --- |
+| [Prova local](../../../2026-12-01-deploy-producao/evidencias/T-046/prontidao-release/relatorio-prontidao-local.md) | **Passou** para os quatro builds, manifestos OCI, inventário sem `orjson`/`diskcache` e renderização do Compose por digest sem `build:`. É o snapshot anterior à correção ADK; a revisão independente dessa prova específica está pendente. |
+| [R4 dos lockfiles](../../../2026-12-01-deploy-producao/evidencias/T-046/relatorio-osv-lockfiles-r4.md) | **Falhou**: resultado bruto histórico preservado; ADR-0022 trata somente os cinco avisos das duas dependências de avaliação. Não repetir a varredura conhecida. |
+| [Quatro varreduras de imagem](../../../2026-12-01-deploy-producao/evidencias/T-046/prontidao-release/relatorio-prontidao-local.md#5-varredura-defensiva-das-4-imagens-com-o-scanner-fixado-do-ci) | **Falhou**, exit 1 em cada imagem. São achados fora da ADR-0022; o gate estrito de imagens segue independente e bloqueia o release. |
+| CI remoto, digests publicados, SBOM/proveniência, promoção e deploy | **Não executado** e fora da autorização desta etapa. Digests OCI locais não equivalem aos digests candidatos publicados. |
+
+## Marco local e repasse exclusivo — autorizado em 2026-12-13
+
+- A ordem «Continue a implementação» e a dispensa literal «Até o final de hoje, o G1, G2 e G3 estão dispensados» foram repassadas pelo coordenador, junto com a decisão de aplicar o marco local. A precedência de `[T-046]` foi atendida **neste recorte** pela entrega local encerrada, inspeção do baseline e repasse de arquivos; não foi satisfeita operacionalmente. Sem G4, sem novo aceite de risco e sem relaxar provas ou casos anteriormente aprovados.
+- **Revisão do baseline por inspeção antes do despacho:** `.github/workflows/ci.yml` SHA-256 `061940c087b8e6c3e76e9a02848b28995fcdf7dffeb8865d14a9d0ca3e58b5ba`; `.github/actions/osv-scan/action.yml` SHA-256 `0b1d762cfd2c0a9610827ca5c054c8b5c446c718f7933ad7fdb40760e7079a27`. O wrapper invoca o scanner por digest, os dois lockfiles continuam cobertos, `publish-candidates` depende dos gates de governança, Python, web, lockfiles e imagens, e o digest candidato é puxado e varrido antes de entregar seus dados à promoção. O baseline ainda não separa resultado bruto de elegibilidade, nem prova ausência vinculada ao candidato. A T-046 registra aprovação por inspeção das correções locais R3 (`ctx_4d064a1c7a6a`), não aprovação global da tarefa ou da prova recente.
+- **Ordem de trabalho:** Orca mostra o despacho T-046 encerrado e nenhum executor T-046 ativo no run. A T-055 detém exclusivamente os dois arquivos de CI acima e o novo suporte focal de lockfiles/promoção; a T-056 detém pins das imagens/modelos e seus próprios casos/provas, sem CI. Nenhuma operação de release é autorizada. Se outro trabalho alterar os insumos compartilhados, parar antes da integração.
+- **Casos:** hashes dos quatro arquivos G3 conferidos (**4/4**). O despacho anterior T-055 `ctx_a4be34a8d86b` preparou apenas os casos. A inspeção identificou que o teste histórico de C5/C6 presume o grafo de lockfiles e exercita a etapa de promoção separadamente com dublê de Docker; preservá-lo e a proteção de seus oráculos. Se uma premissa histórica conflitar com o delta, registrar o conflito sem contorno de teste nem enfraquecimento do gate.
+- A implementação e a focal offline não são prova de promoção: `CS-041` rejeita origem histórica da evidência, `CS-048` rejeita varredura reprovada e `CS-049` rejeita falta, incompletude ou erro de varredura. `DEP-SUP-004` exige os quatro digests candidatos da própria revisão e execução, sem enfraquecer os demais gates. Mantêm-se os históricos **Falhou**, e CI remoto, digests candidatos publicados e G4 não são inferidos.
