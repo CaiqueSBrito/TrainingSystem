@@ -5,6 +5,7 @@ from threading import Lock
 from uuid import UUID
 from importlib.resources import files
 import secrets
+import re
 import hmac
 
 from anyio import CapacityLimiter, to_thread
@@ -17,14 +18,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.exc import DBAPIError
 
-from .limits import digest, maybe_purge_expired
+from .limits import account_key, digest, maybe_purge_expired
 
 from .database import AccessToken, TokenDatabase, User, UserDatabase, get_session
 
 SESSION_COOKIE = '__Host-training_session'
 COMMON_PASSWORDS = frozenset(
-    line.casefold() for line in files('training_api').joinpath('data/common_passwords.txt').read_text().splitlines()
-    if line and not line.startswith('#')
+    line.casefold() for line in files('training_api').joinpath('data/common_passwords.txt').read_text(encoding='utf-8').splitlines()
+    if line
 )
 
 
@@ -81,8 +82,11 @@ class UserManager(UUIDIDMixin, BaseUserManager[User, UUID]):
             )
 
         folded = password.casefold()
+        email = user.email.casefold()
+        local = email.partition('@')[0]
+        context = {email, local} | {part for part in re.split(r'[\W_]+', local) if len(part) >= 4}
         if (folded in COMMON_PASSWORDS or 'training' in folded
-                or user.email.casefold() in folded):
+                or any(part and part in folded for part in context)):
             raise exceptions.InvalidPasswordException(reason='Senha fraca: escolha uma senha menos previsível.')
 
     async def hash_password(self, password):
@@ -192,12 +196,14 @@ async def current_user(
         raise HTTPException(401, 'Unauthorized')
     await maybe_purge_expired(request)
     user = await strategy.read_token(token, manager)
+    # Normaliza na transação já aberta; nenhuma consulta depois do commit.
+    key = (await account_key(request, manager.user_db.session, user.email)
+           if user is not None and user.is_active else None)
     # Fecha autenticação antes de entregar controle a rotas longas (SSE).
     await manager.user_db.session.commit()
     if user is None or not user.is_active:
         raise HTTPException(401, 'Unauthorized')
-    from .limits import attempt_key
-    request.state.security_user_key = attempt_key(request, user.email.lower())
+    request.state.security_user_key = key
     return user
 
 

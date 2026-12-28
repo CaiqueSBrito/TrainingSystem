@@ -58,10 +58,14 @@ a periodicidade/lotes descritos nas R4/R5 abaixo; sem tráfego, a limpeza fica p
 próxima chamada. Não há serviço ou scheduler novo.
 
 `/users/me` e o login enviam `Cache-Control: no-store`.
-`API_DOCS_ENABLED=false` desliga `/docs` e `/redoc`, preservando `/openapi.json`.
+`API_DOCS_ENABLED=false` desliga `/docs`, `/redoc` e `/openapi.json` (404).
+`GET /healthz` continua disponível com 200 e `{"status":"ok"}`, sem consultar o
+banco nem comprovar a prontidão do chat. Para gerar o contrato OpenAPI em
+desenvolvimento, habilite `API_DOCS_ENABLED=true`.
 A 0006 foi ajustada antes de aplicação em banco real; bancos descartáveis de teste
-são recriados. O humano autorizou o prefixo __Host- do cookie; a lista local
-de senhas comuns permanece adiada como risco aceito na tarefa T-024.
+são recriados. O humano autorizou o prefixo __Host- do cookie; a T-043 adicionou
+a lista embarcada de senhas comuns, aplicada no cadastro e na troca, com origem
+e licença em `src/training_api/data/`.
 
 Rodada R4: hash e verificação compartilham um `anyio.CapacityLimiter` exclusivo da
 aplicação. `API_PASSWORD_HASH_CONCURRENCY` define o máximo simultâneo; quando não
@@ -277,3 +281,11 @@ Risco residual aceito pelo coordenador nesta rodada: **408 não gasta a cota de
 envios por janela**. Múltiplas contas ainda podem ocupar as vagas globais até o
 prazo; o limite por dono, o prazo e o limite de cadastro reduzem esse cenário.
 Não há quota de recepção distribuída entre processos.
+
+### Captura dos eventos de segurança em testes (T-043)
+
+`conftest.py` em `apps/api/` conecta o handler do `caplog` diretamente ao logger
+`training_api.security` e o remove ao terminar cada teste. O pytest descobre essa
+fixture automaticamente, sem `-p`; o logger do produto mantém `propagate=False`
+e seu handler JSON próprio. Os casos e o conftest congelados em `tests/` são
+preservados.

@@ -1,0 +1,12 @@
+fa93e8ba7681760fab2b95ce1bf3f520a2f35f305edd70a6ee3873cc528abe8c  apps/api/src/training_api/auth.py
+8a4f3d6c98a1f96dce0857b7f9737043f498f88a0a9542d6625550873b9d00ea  apps/api/src/training_api/limits.py
+5c151888f8d6f8d6800228cb124f2cdc6fe33cc9f468e4a4733f92d2bd0322e4  apps/api/tests/test_security_f5_evidence_t043.py
+f730c8d3028620faa1559c1b1e006d4cc7d8a064d5bb0b985fe847008a22a9b4  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-043/f5-correcao/alteracao-f5.diff
+7020c77b5d32f6215fca93978bbac9f3bf245e42884d99dd922dd0789d456bfb  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-043/f5-correcao/antes.json
+0b826cad114b8586d1e3f76ab6e74f2b0d6f95dfd6f9bd740935a116af98f5d7  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-043/f5-correcao/auth.py.antes
+d9ebb95dd31da064e76eaaa131af2c4a59274fca80d604f09a7f019a811dd168  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-043/f5-correcao/commande.json
+5540887c11557df514c9e4024c869783cdcf44649d740dd587c90de65b8734e8  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-043/f5-correcao/depois.json
+247434e60a1e8286c5922cb2259c1272b59e4d2c6048f8cf5d21515c421f02c8  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-043/f5-correcao/limits.py.antes
+d8a129991701612511c574866ce80a9c7b943b0f161bd145bcdad58811ffb098  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-043/f5-correcao/pytest.txt
+6fe9c8b8e47ba8665365b3000ce28d7c39e2f347fc4888ab855bc1a30b1f6a3b  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-043/f5-correcao/relatorio.md
+4b8895f420099fea2ef30e2538f1320ac6f826ddd9c6678d6886a08a7e4d7a62  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-043/f5-correcao/validador.txt

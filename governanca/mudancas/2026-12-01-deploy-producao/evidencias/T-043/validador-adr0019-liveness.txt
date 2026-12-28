@@ -1,0 +1,4 @@
+2026-12-14 — integração seletiva da linha 108 da ADR-0019, sem runtime ou runbook.
+Comando: uv run --offline --no-sync validar-governanca
+Status: Passou (exit 0)
+Saída: governança OK: 17 mudança(s), 56 tarefa(s), 65 requisito(s) na spec viva

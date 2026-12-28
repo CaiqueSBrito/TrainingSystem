@@ -1,0 +1,52 @@
+Comando: uv run --no-sync pytest -v apps/api/tests/test_api_security_t043.py apps/api/tests/test_security_events_t043.py apps/api/tests/test_api_security_review_r3.py apps/api/tests/test_api_auth_hardening.py::test_I1_no_store_and_I2_docs_optional
+Segredos API_ATTEMPT_KEY_SECRET e API_CSRF_SECRET efêmeros distintos (32 bytes aleatórios cada, hexadecimal), apenas no ambiente do subprocesso.
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/Documentos/Caique/Training System
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 38 items
+
+apps/api/tests/test_api_security_t043.py::test_DEP_SEN_001_register_rejects_weak[123456789012] PASSED [  2%]
+apps/api/tests/test_api_security_t043.py::test_DEP_SEN_001_register_rejects_weak[Password123456] PASSED [  5%]
+apps/api/tests/test_api_security_t043.py::test_DEP_SEN_001_register_rejects_weak[xALICE@EXAMPLE.COMx] PASSED [  7%]
+apps/api/tests/test_api_security_t043.py::test_DEP_SEN_001_register_rejects_weak[zTrAiNiNg-7788] PASSED [ 10%]
+apps/api/tests/test_api_security_t043.py::test_DEP_SEN_001_change_rejects_weak[123456789012] PASSED [ 13%]
+apps/api/tests/test_api_security_t043.py::test_DEP_SEN_001_change_rejects_weak[Password123456] PASSED [ 15%]
+apps/api/tests/test_api_security_t043.py::test_DEP_SEN_001_change_rejects_weak[xALICE@EXAMPLE.COMx] PASSED [ 18%]
+apps/api/tests/test_api_security_t043.py::test_DEP_SEN_001_change_rejects_weak[zTrAiNiNg-7788] PASSED [ 21%]
+apps/api/tests/test_api_security_t043.py::test_DEP_SEN_001_logout_all_requires_csrf_and_preserves_current_and_other_owner PASSED [ 23%]
+apps/api/tests/test_api_security_t043.py::test_DEP_AUD_001_login_failure_limit_and_privacy PASSED [ 26%]
+apps/api/tests/test_api_security_t043.py::test_DEP_AUD_001_actions_and_refusals PASSED [ 28%]
+apps/api/tests/test_api_security_t043.py::test_C9_healthz_without_openapi PASSED [ 31%]
+apps/api/tests/test_security_events_t043.py::test_DEP_AUD_001_delete_events_closed_schema[204-/users/me-account_delete] PASSED [ 34%]
+apps/api/tests/test_security_events_t043.py::test_DEP_AUD_001_delete_events_closed_schema[204-/documents/{pedido_id}-document_delete] PASSED [ 36%]
+apps/api/tests/test_security_events_t043.py::test_DEP_AUD_001_delete_events_closed_schema[403-/users/me-account_delete] PASSED [ 39%]
+apps/api/tests/test_security_events_t043.py::test_DEP_AUD_001_delete_events_closed_schema[403-/documents/{pedido_id}-document_delete] PASSED [ 42%]
+apps/api/tests/test_security_events_t043.py::test_DEP_AUD_001_delete_events_closed_schema[404-/users/me-account_delete] PASSED [ 44%]
+apps/api/tests/test_security_events_t043.py::test_DEP_AUD_001_delete_events_closed_schema[404-/documents/{pedido_id}-document_delete] PASSED [ 47%]
+apps/api/tests/test_api_security_review_r3.py::test_A2_public_list_size_normalization_and_provenance PASSED [ 50%]
+apps/api/tests/test_api_security_review_r3.py::test_A2_public_common_passwords_rejected_http[123456789012-register] PASSED [ 52%]
+apps/api/tests/test_api_security_review_r3.py::test_A2_public_common_passwords_rejected_http[123456789012-change] PASSED [ 55%]
+apps/api/tests/test_api_security_review_r3.py::test_A2_public_common_passwords_rejected_http[PASSWORD123456-register] PASSED [ 57%]
+apps/api/tests/test_api_security_review_r3.py::test_A2_public_common_passwords_rejected_http[PASSWORD123456-change] PASSED [ 60%]
+apps/api/tests/test_api_security_review_r3.py::test_A2_public_common_passwords_rejected_http[qwertyuiop123-register] PASSED [ 63%]
+apps/api/tests/test_api_security_review_r3.py::test_A2_public_common_passwords_rejected_http[qwertyuiop123-change] PASSED [ 65%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_local_email_and_parts_rejected_http[aurora@example.com-s9-AuRoRa-k7!p2-register] PASSED [ 68%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_local_email_and_parts_rejected_http[aurora@example.com-s9-AuRoRa-k7!p2-change] PASSED [ 71%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_local_email_and_parts_rejected_http[ana.silva+estudos@example.com-s9-SiLvA-k7!p2-register] PASSED [ 73%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_local_email_and_parts_rejected_http[ana.silva+estudos@example.com-s9-SiLvA-k7!p2-change] PASSED [ 76%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_local_email_and_parts_rejected_http[ana.silva+estudos@example.com-s9-EsTuDoS-k7!p2-register] PASSED [ 78%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_local_email_and_parts_rejected_http[ana.silva+estudos@example.com-s9-EsTuDoS-k7!p2-change] PASSED [ 81%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_local_email_and_parts_rejected_http[maria-souza_ferreira@example.com-s9-FeRrEiRa-k7!p2-register] PASSED [ 84%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_local_email_and_parts_rejected_http[maria-souza_ferreira@example.com-s9-FeRrEiRa-k7!p2-change] PASSED [ 86%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_local_email_and_parts_rejected_http[bo@example.com-s9-Bo-k7!p2x8-register] PASSED [ 89%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_local_email_and_parts_rejected_http[bo@example.com-s9-Bo-k7!p2x8-change] PASSED [ 92%]
+apps/api/tests/test_api_security_review_r3.py::test_A3_short_parts_do_not_reject_unrelated_password PASSED [ 94%]
+apps/api/tests/test_api_security_review_r3.py::test_A4_json_own_handler_no_root_duplication PASSED [ 97%]
+apps/api/tests/test_api_auth_hardening.py::test_I1_no_store_and_I2_docs_optional PASSED [100%]
+
+============================= 38 passed in 20.85s ==============================
+
+Exit code: 0

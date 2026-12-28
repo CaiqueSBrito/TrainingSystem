@@ -1,0 +1,13 @@
+[
+  "uv",
+  "run",
+  "--no-sync",
+  "pytest",
+  "-v",
+  "apps/api/tests/test_security_f5_evidence_t043.py",
+  "apps/api/tests/test_api_auth_hardening.py::test_A5_account_hmac_uses_postgres_normalization",
+  "apps/api/tests/test_api_auth_r4.py::test_N2_authentication_dependencies_commit_before_return",
+  "apps/api/tests/test_api_auth.py::test_AUT_SES_001_login_cria_sessao_no_banco_e_cookie_seguro",
+  "apps/api/tests/test_api_security_t043.py::test_DEP_AUD_001_login_failure_limit_and_privacy",
+  "apps/api/tests/test_api_security_t043.py::test_DEP_AUD_001_actions_and_refusals"
+]

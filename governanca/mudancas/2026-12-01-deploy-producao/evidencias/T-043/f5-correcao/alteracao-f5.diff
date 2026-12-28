@@ -1,0 +1,54 @@
+--- apps/api/src/training_api/auth.py antes F5
++++ apps/api/src/training_api/auth.py depois F5
+@@ -18,7 +18,7 @@
+ from sqlalchemy import select
+ from sqlalchemy.exc import DBAPIError
+ 
+-from .limits import digest, maybe_purge_expired
++from .limits import account_key, digest, maybe_purge_expired
+ 
+ from .database import AccessToken, TokenDatabase, User, UserDatabase, get_session
+ 
+@@ -196,12 +196,14 @@
+         raise HTTPException(401, 'Unauthorized')
+     await maybe_purge_expired(request)
+     user = await strategy.read_token(token, manager)
++    # Normaliza na transação já aberta; nenhuma consulta depois do commit.
++    key = (await account_key(request, manager.user_db.session, user.email)
++           if user is not None and user.is_active else None)
+     # Fecha autenticação antes de entregar controle a rotas longas (SSE).
+     await manager.user_db.session.commit()
+     if user is None or not user.is_active:
+         raise HTTPException(401, 'Unauthorized')
+-    from .limits import attempt_key
+-    request.state.security_user_key = attempt_key(request, user.email.lower())
++    request.state.security_user_key = key
+     return user
+ 
+ 
+--- apps/api/src/training_api/limits.py antes F5
++++ apps/api/src/training_api/limits.py depois F5
+@@ -16,6 +16,12 @@
+ 
+ def attempt_key(request: Request, value: str) -> str:
+     return hmac.new(request.app.state.settings.attempt_key_secret.encode(), value.encode(), 'sha256').hexdigest()
++
++
++async def account_key(request: Request, session, email: str) -> str:
++    """Mesma expressão/collation PostgreSQL do orçamento por conta e da busca."""
++    normalized = await session.scalar(select(func.lower(email)))
++    return attempt_key(request, normalized)
+ 
+ 
+ def origin_key(request: Request) -> str:
+@@ -120,9 +126,7 @@
+     origin = origin_key(request)
+     await maybe_purge_expired(request)
+     async with request.app.state.auth_sessions.begin() as session:
+-        # Mesma função/collation usada pela busca e pelo índice único de app_user.
+-        normalized = await session.scalar(select(func.lower(email)))
+-        account = attempt_key(request, normalized)
++        account = await account_key(request, session, email)
+         request.state.security_user_key = account
+         await lock(session, 'login_failure', 'account', account)
+         await lock(session, 'login_failure', 'origin', origin)

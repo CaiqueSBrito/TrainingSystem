@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/Documentos/Caique/Training System
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 8 items
+
+apps/api/tests/test_security_f5_evidence_t043.py::test_DEP_AUD_001_F5_same_postgres_hmac_in_login_reservation_and_authenticated_actions[CaseSensitive@example.com] PASSED [ 12%]
+apps/api/tests/test_security_f5_evidence_t043.py::test_DEP_AUD_001_F5_same_postgres_hmac_in_login_reservation_and_authenticated_actions[V\u0130ctim@example.com] PASSED [ 25%]
+apps/api/tests/test_api_auth_hardening.py::test_A5_account_hmac_uses_postgres_normalization PASSED [ 37%]
+apps/api/tests/test_api_auth_r4.py::test_N2_authentication_dependencies_commit_before_return[False] PASSED [ 50%]
+apps/api/tests/test_api_auth_r4.py::test_N2_authentication_dependencies_commit_before_return[True] PASSED [ 62%]
+apps/api/tests/test_api_auth.py::test_AUT_SES_001_login_cria_sessao_no_banco_e_cookie_seguro PASSED [ 75%]
+apps/api/tests/test_api_security_t043.py::test_DEP_AUD_001_login_failure_limit_and_privacy PASSED [ 87%]
+apps/api/tests/test_api_security_t043.py::test_DEP_AUD_001_actions_and_refusals PASSED [100%]
+
+============================== 8 passed in 8.52s ===============================
+
+Exit code: 0

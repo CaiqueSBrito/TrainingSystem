@@ -9,8 +9,12 @@ from .limits import origin_key
 
 log = logging.getLogger('training_api.security')
 log.setLevel(logging.INFO)
-if not log.handlers:
-    log.addHandler(logging.StreamHandler())
+log.propagate = False
+if not any(handler.name == 'training_api.security.json' for handler in log.handlers):
+    handler = logging.StreamHandler()
+    handler.set_name('training_api.security.json')
+    handler.setFormatter(logging.Formatter('%(message)s'))
+    log.addHandler(handler)
 _ACTIONS = {
     ('POST', '/auth/login'): 'login',
     ('POST', '/auth/logout'): 'logout',

@@ -186,7 +186,7 @@ def test_I1_no_store_and_I2_docs_optional(api, alice, app):
     with TestClient(configured, base_url='https://testserver') as client:
         assert client.get('/docs').status_code == 404
         assert client.get('/redoc').status_code == 404
-        assert client.get('/openapi.json').status_code == 200
+        assert client.get('/openapi.json').status_code == 404
 
 
 def test_A8_all_credential_flows_hash_and_verify_in_threads(api, monkeypatch):

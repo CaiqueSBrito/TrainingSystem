@@ -18,6 +18,12 @@ def attempt_key(request: Request, value: str) -> str:
     return hmac.new(request.app.state.settings.attempt_key_secret.encode(), value.encode(), 'sha256').hexdigest()
 
 
+async def account_key(request: Request, session, email: str) -> str:
+    """Mesma expressão/collation PostgreSQL do orçamento por conta e da busca."""
+    normalized = await session.scalar(select(func.lower(email)))
+    return attempt_key(request, normalized)
+
+
 def origin_key(request: Request) -> str:
     if request.client is None:
         raise HTTPException(403, 'Client origin required')
@@ -120,9 +126,7 @@ async def reserve_login(request: Request, email: str):
     origin = origin_key(request)
     await maybe_purge_expired(request)
     async with request.app.state.auth_sessions.begin() as session:
-        # Mesma função/collation usada pela busca e pelo índice único de app_user.
-        normalized = await session.scalar(select(func.lower(email)))
-        account = attempt_key(request, normalized)
+        account = await account_key(request, session, email)
         request.state.security_user_key = account
         await lock(session, 'login_failure', 'account', account)
         await lock(session, 'login_failure', 'origin', origin)

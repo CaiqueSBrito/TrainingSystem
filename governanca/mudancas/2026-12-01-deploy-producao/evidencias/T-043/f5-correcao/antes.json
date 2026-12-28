@@ -1,0 +1,9 @@
+{
+  "apps/api/src/training_api/auth.py": "0b826cad114b8586d1e3f76ab6e74f2b0d6f95dfd6f9bd740935a116af98f5d7",
+  "apps/api/src/training_api/limits.py": "247434e60a1e8286c5922cb2259c1272b59e4d2c6048f8cf5d21515c421f02c8",
+  "apps/api/src/training_api/security.py": "40dbfb153356da5f4ff7da2bf25c90e5ac9c0912c861f88adedda77cd576f1e7",
+  "apps/api/tests/test_api_security_t043.py": "49a1a96d27721e6183652b72d5ca954033425b98d9a79d34dfc0fc234c3d2c36",
+  "apps/api/tests/test_security_events_t043.py": "e38264aae67b5bc779e8dc39236962e43109b231a14ccbebb75dfd0a43e02493",
+  "apps/api/tests/conftest.py": "c770ed17b86b91d3c32a872a14b1c859420b01b33883c228a67429cd78e8c4d5",
+  "apps/api/tests/test_security_context_t043.py": "957110ae363cd424050c815731099d95db7195c0eb436f3a6403096319c6c818"
+}
