@@ -1,0 +1,59 @@
+++ dirname -- /tmp/t044-0009-retificacao.pZ4wJa/run.sh
++ proof_dir=/tmp/t044-0009-retificacao.pZ4wJa
++ proof_main='/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python'
++ proof_name=t044-0009-retificacao-pZ4wJa
++ proof_image=postgres:17.11-alpine
++ docker image inspect postgres:17.11-alpine --format 'Image={{.Id}} Digests={{json .RepoDigests}}'
+Image=sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0 Digests=["postgres@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0"]
+++ docker run --pull=never --rm -d --name t044-0009-retificacao-pZ4wJa --tmpfs /var/lib/postgresql/data:rw,nosuid,size=256m -p 127.0.0.1::5432 -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17.11-alpine
++ proof_container=7fe2eff31e8425e75e8a3930c90f991e6c1e34b97d8213484157944d55155fdb
++ trap cleanup EXIT
+++ docker inspect 7fe2eff31e8425e75e8a3930c90f991e6c1e34b97d8213484157944d55155fdb --format '{{json .Mounts}}'
++ test '[]' = '[]'
++ docker inspect 7fe2eff31e8425e75e8a3930c90f991e6c1e34b97d8213484157944d55155fdb --format 'Mounts={{json .Mounts}} Tmpfs={{json .HostConfig.Tmpfs}} Ports={{json .HostConfig.PortBindings}}'
+Mounts=[] Tmpfs={"/var/lib/postgresql/data":"rw,nosuid,size=256m"} Ports={"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":""}]}
+++ docker port 7fe2eff31e8425e75e8a3930c90f991e6c1e34b97d8213484157944d55155fdb 5432/tcp
++ proof_bound=127.0.0.1:32776
++ [[ 127.0.0.1:32776 =~ ^127\.0\.0\.1:[0-9]+$ ]]
++ (( i = 0 ))
++ (( i < 30 ))
++ docker exec 7fe2eff31e8425e75e8a3930c90f991e6c1e34b97d8213484157944d55155fdb pg_isready -h 127.0.0.1 -U postgres -d postgres
+127.0.0.1:5432 - no response
++ sleep 1
++ (( i++ ))
++ (( i < 30 ))
++ docker exec 7fe2eff31e8425e75e8a3930c90f991e6c1e34b97d8213484157944d55155fdb pg_isready -h 127.0.0.1 -U postgres -d postgres
+127.0.0.1:5432 - accepting connections
++ break
++ ((  i < 30  ))
++ proof_pythonpath='/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/contracts/src:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/lineage/src'
++ env -i PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 'PYTHONPATH=/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/contracts/src:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/lineage/src' 'T044_ROOT=/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release' T044_PORT=32776 '/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python' -u /tmp/t044-0009-retificacao.pZ4wJa/proof.py
+Passou — PostgreSQL 17.11 descartável em 0009 como training_migrator não superusuário.
+Passou — catálogo das duas funções: lock do titular e pedidos, reservas por versão, jobs por ID, chunks por ID, versões por ID, turnos por ID; ordem dos DELETEs da ADR.
+Bloqueado — contrato global entre begin_reconciliation (versão antes de reserva) e create_reconciliation_job (reserva antes de versão); confirmado por leitura, sem disputa de locks.
+Passou — 55006 com pedido real processando sem versão e com bytes do SHA-256 da versão; estado, sinal e ausência de recibo conferidos após a recusa.
+Passou — pedido pendente sem versão removido isoladamente enquanto outro pedido sem versão do mesmo titular e hash permanecia processando.
+Traceback (most recent call last):
+  File "/tmp/t044-0009-retificacao.pZ4wJa/proof.py", line 235, in <module>
+    assert DocumentRequestRepository(c).finish(active, job_id=3, state='falhou', reason='erro_interno',
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                               document_version_id=None)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/lineage/src/training_lineage/documentos.py", line 120, in finish
+    .values(state=state.value, reason=reason.value if reason is not None else None,
+                                      ^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'value'
++ cleanup
++ local proof_status=1
++ local cleanup_status=0
++ trap - EXIT
++ docker rm -f 7fe2eff31e8425e75e8a3930c90f991e6c1e34b97d8213484157944d55155fdb
+7fe2eff31e8425e75e8a3930c90f991e6c1e34b97d8213484157944d55155fdb
++ docker container inspect 7fe2eff31e8425e75e8a3930c90f991e6c1e34b97d8213484157944d55155fdb
+[]
+Error response from daemon: No such container: 7fe2eff31e8425e75e8a3930c90f991e6c1e34b97d8213484157944d55155fdb
++ printf 'proof_exit=%s\ncleanup_exit=%s\n' 1 0
++ printf 'proof_exit=%s cleanup_exit=%s\n' 1 0
+proof_exit=1 cleanup_exit=0
++ ((  cleanup_status != 0 && proof_status == 0  ))
++ exit 1

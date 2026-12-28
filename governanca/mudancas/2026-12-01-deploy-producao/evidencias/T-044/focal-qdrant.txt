@@ -1,0 +1,111 @@
+worktree=/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure
+venv=/home/caique-brito/Documentos/Caique/Training System/.venv
+PYTHONPATH=/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/ingestion/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/contracts/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/generation/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/ingestion/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/lineage/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/llm/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/observability/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/retrieval/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/api/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/web/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/worker/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/tools/governanca/src
++ env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 'PYTHONPATH=/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/ingestion/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/contracts/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/generation/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/ingestion/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/lineage/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/llm/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/observability/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/retrieval/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/api/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/web/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/worker/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/tools/governanca/src' PYTHONDONTWRITEBYTECODE=1 DOCKER_HOST=unix:///var/run/docker.sock '/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python' -B -c 'import sys, importlib.util; from importlib.metadata import version; print("python=" + sys.version.split()[0]); print("qdrant-client=" + version("qdrant-client")); print("pytest=" + version("pytest")); print("adapter=" + importlib.util.find_spec("training_ingestion.erasure").origin)'
+python=3.13.18
+qdrant-client=1.20.0
+pytest=9.2.0
+adapter=/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/ingestion/src/training_ingestion/erasure.py
++ environment_exit_t044=0
++ docker --host unix:///var/run/docker.sock info --format 'server={{.ServerVersion}}'
+server=29.9.2
++ docker_exit_t044=0
++ docker --host unix:///var/run/docker.sock image inspect qdrant/qdrant:v1.20.2 --format 'cached_image={{.Id}}'
+cached_image=sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac
++ image_exit_t044=0
++ docker --host unix:///var/run/docker.sock ps -a --filter 'name=^/test-t044-' --format '{{.Names}}'
++ before_exit_t044=0
++ cat /tmp/t044-qdrant-erasure.ClMEpI9D/containers-before.txt
++ git diff --no-index --check -- /dev/null packages/ingestion/src/training_ingestion/erasure.py
++ diff_exit_t044=1
++ sha256sum packages/ingestion/src/training_ingestion/erasure.py
+6fc8d8bc6383b16f35c0eec89c8c7d6a573589251f77862f6ef40a253a6b2a3f  packages/ingestion/src/training_ingestion/erasure.py
+environment_exit=0 docker_exit=0 image_exit=0 containers_before_exit=0 diff_check_exit=1
++ env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 'PYTHONPATH=/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/ingestion/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/contracts/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/generation/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/ingestion/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/lineage/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/llm/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/observability/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/retrieval/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/api/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/web/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/worker/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/tools/governanca/src' PYTHONDONTWRITEBYTECODE=1 DOCKER_HOST=unix:///var/run/docker.sock '/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python' -B -m pytest -p no:cacheprovider -vv --basetemp /tmp/t044-qdrant-erasure.ClMEpI9D/pytest-tmp packages/ingestion/tests/test_erasure_qdrant_t044.py
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 6 items
+
+packages/ingestion/tests/test_erasure_qdrant_t044.py::test_DEP_LGPD_001_CQ04_CQ05_version_filter_preserves_new_uuid_and_other_owner PASSED [ 16%]
+packages/ingestion/tests/test_erasure_qdrant_t044.py::test_DEP_LGPD_001_API07_owner_filter_removes_orphans_but_not_new_account PASSED [ 33%]
+packages/ingestion/tests/test_erasure_qdrant_t044.py::test_DEP_LGPD_001_R2_06_invalid_version_filter_fails_closed[-version] PASSED [ 50%]
+packages/ingestion/tests/test_erasure_qdrant_t044.py::test_DEP_LGPD_001_R2_06_invalid_version_filter_fails_closed[owner-] PASSED [ 66%]
+packages/ingestion/tests/test_erasure_qdrant_t044.py::test_DEP_LGPD_001_R2_06_invalid_version_filter_fails_closed[None-version] PASSED [ 83%]
+packages/ingestion/tests/test_erasure_qdrant_t044.py::test_DEP_LGPD_001_R2_06_invalid_version_filter_fails_closed[owner-None] PASSED [100%]
+
+============================== 6 passed in 3.40s ===============================
++ focal_exit_t044=0
+focal_exit=0
++ docker --host unix:///var/run/docker.sock events --since 1797210723.047336001 --until 1797210727.371163395 --filter type=container --filter image=qdrant/qdrant:v1.20.2 --filter event=create --filter event=destroy --format '{{.Action}} {{index .Actor.Attributes "name"}}'
++ events_exit_t044=0
++ cat /tmp/t044-qdrant-erasure.ClMEpI9D/qdrant-events.txt
+create test-t044-963d5051958d4fab86bdc8065a90a088
+destroy test-t044-963d5051958d4fab86bdc8065a90a088
+create test-t044-b0c6285c6cf348fc8a6b806fccdc5bfa
+destroy test-t044-b0c6285c6cf348fc8a6b806fccdc5bfa
+create test-t044-fef5c3d93fdb4d79a94e77c10dabd9fd
+destroy test-t044-fef5c3d93fdb4d79a94e77c10dabd9fd
+create test-t044-10233372a6f84510bc92c602c770a8e1
+destroy test-t044-10233372a6f84510bc92c602c770a8e1
+create test-t044-b28061db43ad493184554a1bd218abcf
+destroy test-t044-b28061db43ad493184554a1bd218abcf
+create test-t044-4a32ec41f4254f8f8c65c2f9661e40d5
+destroy test-t044-4a32ec41f4254f8f8c65c2f9661e40d5
++ docker --host unix:///var/run/docker.sock ps -a --filter 'name=^/test-t044-' --format '{{.Names}}'
++ after_exit_t044=0
++ cat /tmp/t044-qdrant-erasure.ClMEpI9D/containers-after.txt
++ diff -u /tmp/t044-qdrant-erasure.ClMEpI9D/containers-before.txt /tmp/t044-qdrant-erasure.ClMEpI9D/containers-after.txt
++ cleanup_exit_t044=0
+docker_events_exit=0 containers_after_exit=0 cleanup_diff_exit=0
++ rg 'test_erasure_qdrant_t044|erasure_support_t044' governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/backend-g3.sha256
++ sha256sum -c
+packages/lineage/tests/erasure_support_t044.py: OK
+packages/ingestion/tests/test_erasure_qdrant_t044.py: OK
++ case_hash_exit_t044=0
++ env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 'PYTHONPATH=/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/ingestion/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/contracts/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/generation/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/ingestion/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/lineage/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/llm/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/observability/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/packages/retrieval/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/api/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/web/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/apps/worker/src:/home/caique-brito/orca/workspaces/Training System/T-044-qdrant-erasure/tools/governanca/src' PYTHONDONTWRITEBYTECODE=1 DOCKER_HOST=unix:///var/run/docker.sock '/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python' -B '/home/caique-brito/Documentos/Caique/Training System/.venv/bin/validar-governanca'
+governança OK: 10 mudança(s), 47 tarefa(s), 65 requisito(s) na spec viva
++ validator_exit_t044=0
++ git status --short
+ M docs/adr/0012-fila-procrastinate-postgres.md
+ M docs/adr/0020-papeis-banco.md
+ M governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-044.md
+ M packages/contracts/src/training_contracts/__init__.py
+ M packages/contracts/src/training_contracts/geracao.py
+ M packages/contracts/src/training_contracts/rendering.py
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/backend-g3.sha256
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/contratos-g3.sha256
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/focal-contratos-r2-15.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/migracao-0009/
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/pacote-g3-backend.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/pacote-g3-contratos.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/pacote-g3-release.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/reavaliacao-infra-g3-release.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/retomada-dispensa-release.md
+?? packages/contracts/src/training_contracts/erasure.py
+?? packages/ingestion/src/training_ingestion/erasure.py
+?? packages/ingestion/tests/test_erasure_qdrant_t044.py
+?? packages/lineage/tests/erasure_support_t044.py
+case_hash_exit=0 validator_exit=0
+report=/tmp/t044-qdrant-erasure.ClMEpI9D/execution.txt
+
+A focal saiu com 0 e rodou uma única vez. O wrapper inicial saiu com 1 por tratar como falha o código de diferença de git diff --no-index, que não emitiu diagnóstico de whitespace.
++ git diff --no-index -- /dev/null packages/ingestion/src/training_ingestion/erasure.py
++ expected_diff_t044=1
++ mkdir /tmp/t044-qdrant-erasure.ClMEpI9D/patch-check
++ cd /tmp/t044-qdrant-erasure.ClMEpI9D/patch-check
++ git apply --check --whitespace=error /tmp/t044-qdrant-erasure.ClMEpI9D/adapter.patch
++ patch_exit_t044=0
++ rmdir /tmp/t044-qdrant-erasure.ClMEpI9D/patch-check
++ awk '$1=="create" {created[$2]++; count++} $1=="destroy" {removed[$2]++} END {for (name in created) if (created[name] != 1 || removed[name] != 1) exit 1; for (name in removed) if (!(name in created)) exit 1; if (count != 6) exit 1; print count, "contêineres criados e removidos"}' /tmp/t044-qdrant-erasure.ClMEpI9D/qdrant-events.txt
+6 contêineres criados e removidos
++ pairs_exit_t044=0
++ sha256sum packages/ingestion/src/training_ingestion/erasure.py
+6fc8d8bc6383b16f35c0eec89c8c7d6a573589251f77862f6ef40a253a6b2a3f  packages/ingestion/src/training_ingestion/erasure.py
+no_index_diff_exit=1 patch_apply_check_exit=0 cleanup_pairs_exit=0
+
+Passou — focal Qdrant local, 6/6, exit 0; Qdrant v1.20.2 em loopback, sem pull, com descarte dos seis contêineres.
+Passou — validador local no ambiente existente, sem sync, exit 0; hashes do caso e suporte coincidem com o manifesto backend.
+Não executado — cenários de erro de transporte e resposta sem conclusão não integram esta focal; sem prova integral de DEP-LGPD-001. Revisão independente pendente.

@@ -1,0 +1,4 @@
+CD=/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release
+inspect: bash /tmp/t044-commit-versionado.2mx1Dn/run.sh --inspect
+proof: bash -x /tmp/t044-commit-versionado.2mx1Dn/run.sh > /tmp/t044-commit-versionado.2mx1Dn/proof.raw.log 2>&1
+validator: env -i PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/tools/governanca/src /home/caique-brito/Documentos/Caique/Training\ System/.venv/bin/python -m training_governanca.validador /home/caique-brito/orca/workspaces/Training System/T-044-migracao-release

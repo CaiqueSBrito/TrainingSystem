@@ -1,0 +1,23 @@
+ M apps/worker/src/training_worker/app.py
+ M docs/adr/0012-fila-procrastinate-postgres.md
+ M docs/adr/0020-papeis-banco.md
+ M governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-044.md
+ M packages/lineage/src/training_lineage/tables.py
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/backend-g3.sha256
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/deltas-desenho-r2.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/focal-contratos-r2-15.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/migracao-0009/relatorio-executor.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/migracao-0009/revisao-google-r1.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/migracao-0009/sonda-corrigida.txt
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/migracao-0009/sonda-original.txt
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/pacote-g3-backend.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/pacote-g3-infra.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/pacote-g3-release.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/plano-escopo-g3.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/proposta-oraculos-cabeca-0009.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/reavaliacao-infra-g3-release.md
+?? governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/retomada-dispensa-release.md
+?? infra/tests/test_dep_lgpd_grants_migrate_t044.py
+?? packages/lineage/src/training_lineage/migrations/versions/0009_erasure.py
+?? packages/lineage/tests/erasure_support_t044.py
+?? packages/lineage/tests/test_erasure_t044.py

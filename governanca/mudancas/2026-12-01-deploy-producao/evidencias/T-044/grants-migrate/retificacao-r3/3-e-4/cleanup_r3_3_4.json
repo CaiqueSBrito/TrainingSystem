@@ -1,0 +1,11 @@
+{
+  "container_name": "t044-r3-c34-7cecfa5a6f5f",
+  "image": "postgres:17.11-alpine",
+  "started": true,
+  "removed": true,
+  "remaining_containers": "",
+  "container_id": "3a1498ac63f69fccb88fb1242a76cdc6fe9f1a050ec3249564222c6d544d17f3",
+  "rm_returncode": 0,
+  "rm_stdout": "t044-r3-c34-7cecfa5a6f5f",
+  "rm_stderr": ""
+}

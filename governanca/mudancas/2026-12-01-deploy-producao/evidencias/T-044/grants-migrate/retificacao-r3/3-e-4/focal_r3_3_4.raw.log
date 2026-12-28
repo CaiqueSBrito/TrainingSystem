@@ -1,0 +1,30 @@
+=== PREFLIGHT ===
+python: /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+psycopg: 3.3.9 libpq: 180007
+sqlalchemy: 2.0.58
+training_lineage: /home/caique-brito/orca/workspaces/Training System/T-044-grants-migrate/packages/lineage/src/training_lineage/__init__.py
+_apply_grants_and_verify: (conn: 'psycopg.Connection', app_user: 'str', expected_head: 'str') -> 'None'
+
+=== SUBINDO PG 17.11 DESCARTAVEL (--pull=never, loopback, tmpfs) ===
+container: t044-r3-c34-7cecfa5a6f5f 3a1498ac63f6
+loopback_port: 32807
+
+=== SETUP BASE LEGITIMA (SEM REEXECUTAR 1A/1B/1C/2A/2B) ===
+acl_before_case3: {"alembic_version_select_for_app_user": false, "migrator_pg_default_acl_rows": 0}
+
+=== CASO 3: Rejeição causal por ownership de large object via pg_shdepend + rollback de ACL ===
+causal_identity: {"db_name": "db_main_7cecfa5a6f5f", "current_db_oid": 16386, "app_user": "app_7cecfa5a6f5f", "app_role_oid": 16385, "pg_authid_oid": 1260, "synthetic_lo_oid": 17148, "pg_largeobject_metadata": {"oid": 17148, "lomowner": 16385}, "pg_shdepend_observed": {"dbid": 16386, "classid": 2613, "class_relname": "pg_largeobject", "objid": 17148, "objsubid": 0, "refclassid": 1260, "refobjid": 16385, "deptype": "o"}}
+exit: 1 stdout:  stderr: migrate FALHOU: RuntimeError: Papel de execução 'app_7cecfa5a6f5f' possui objeto(s) no banco 'db_main_7cecfa5a6f5f': [('pg_largeobject', 17148, 0)]
+expected_diag: migrate FALHOU: RuntimeError: Papel de execução 'app_7cecfa5a6f5f' possui objeto(s) no banco 'db_main_7cecfa5a6f5f': [('pg_largeobject', 17148, 0)]
+acl_after_case3: {"alembic_version_select_for_app_user": false, "migrator_pg_default_acl_rows": 0}
+after_lo_unlink: {"remaining_shdepend_owner_rows": 0, "remaining_lo_metadata_rows": 0}
+CASO 3 PASSOU: identidade causal em pg_shdepend == diagnóstico e rollback de ACL preservado
+
+=== CASO 4: Revalidação da configuração legítima após remoção do desvio sintético ===
+exit: 0 stdout: migrate OK: alembic=0009, grants verificados para papel de execução stderr: 
+acl_after_case4: {"alembic_version_select_for_app_user": true, "migrator_pg_default_acl_rows": 1}
+CASO 4 PASSOU: configuração legítima aceita e ACL aplicada
+
+FOCAL_R3_CASES_3_4_PASSED
+
+=== CLEANUP === {"container_name": "t044-r3-c34-7cecfa5a6f5f", "image": "postgres:17.11-alpine", "started": true, "removed": true, "remaining_containers": "", "container_id": "3a1498ac63f69fccb88fb1242a76cdc6fe9f1a050ec3249564222c6d544d17f3", "rm_returncode": 0, "rm_stdout": "t044-r3-c34-7cecfa5a6f5f", "rm_stderr": ""}

@@ -1,0 +1,40 @@
+=== PREFLIGHT ===
+python: /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+psycopg: 3.3.9 libpq: 180007
+sqlalchemy: 2.0.58
+training_lineage: /home/caique-brito/orca/workspaces/Training System/T-044-grants-migrate/packages/lineage/src/training_lineage/__init__.py
+_apply_grants_and_verify: (conn: 'psycopg.Connection', app_user: 'str', expected_head: 'str') -> 'None'
+
+=== SUBINDO PG 17.11 DESCARTAVEL (--pull=never, loopback, tmpfs) ===
+container: t044-r3-focal-e341b5c3d09c 0f44e6a752ac
+loopback_port: 32806
+
+=== CASO 1B: Recusa de papel com CREATEDB antes de Alembic ===
+exit: 1 stderr: migrate FALHOU: RuntimeError: Atributos do papel de migração 'badmig_e341b5c3d09c' violam ADR-0020 §1
+CASO 1B PASSOU: zero tabelas após recusa de papel CREATEDB
+
+=== CASO 1C: Execução legítima com migrador (mesma conexão + db_other com objeto de app_user) ===
+exit: 0 stdout: migrate OK: alembic=0009, grants verificados para papel de execução stderr: 
+CASO 1C PASSOU: configuração legítima aceita (e objeto de app_user em outro banco não gerou falso positivo)
+
+=== CASO 2A: Rejeição por CREATE direto em outro esquema + rollback de ACL ===
+exit: 1 stderr: migrate FALHOU: RuntimeError: Papel de execução possui CREATE efetivo em esquema(s) do banco: ['extra_schema_r3']
+CASO 2A PASSOU: CREATE direto em extra_schema_r3 rejeitado e ACL preservada
+
+=== CASO 2B: Rejeição por CREATE via PUBLIC em outro esquema + rollback de ACL ===
+exit: 1 stderr: migrate FALHOU: RuntimeError: Papel de execução possui CREATE efetivo em esquema(s) do banco: ['extra_schema_r3']
+CASO 2B PASSOU: CREATE via PUBLIC em extra_schema_r3 rejeitado e ACL preservada
+
+=== CASO 3: Rejeição por ownership de large object via pg_shdepend + rollback de ACL ===
+large_object_oid: 17180
+exit: 1 stderr: migrate FALHOU: RuntimeError: Papel de execução 'app_e341b5c3d09c' possui objeto(s) no banco 'db_main_e341b5c3d09c': [('pg_largeobject', 17180, 0)]
+
+=== CLEANUP === {"container_name": "t044-r3-focal-e341b5c3d09c", "image": "postgres:17.11-alpine", "started": true, "removed": true, "remaining_containers": "", "container_id": "0f44e6a752ac87e331838445783192dc55d5c52721e01cb5d7a9bc23dac4d3b2", "rm_returncode": 0, "rm_stdout": "t044-r3-focal-e341b5c3d09c", "rm_stderr": ""}
+Traceback (most recent call last):
+  File "/home/caique-brito/.gemini/antigravity-cli/brain/c1d32b1f-2447-4016-8a79-36fa2f4d3515/scratch/focal_r3_1b_4_grants_migrate.py", line 485, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/caique-brito/.gemini/antigravity-cli/brain/c1d32b1f-2447-4016-8a79-36fa2f4d3515/scratch/focal_r3_1b_4_grants_migrate.py", line 405, in main
+    assert "pg_largeobject_metadata" in res_lo.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

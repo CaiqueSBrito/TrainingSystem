@@ -1,0 +1,2 @@
+uv run --no-sync validar-governanca
+exit=2 (executável ausente na .venv recém-criada deste worktree)

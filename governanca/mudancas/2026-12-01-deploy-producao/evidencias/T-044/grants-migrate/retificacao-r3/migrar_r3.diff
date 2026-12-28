@@ -1,0 +1,1142 @@
+diff --git a/infra/migrate/migrar.py b/infra/migrate/migrar.py
+index e0802e7..458ebaa 100644
+--- a/infra/migrate/migrar.py
++++ b/infra/migrate/migrar.py
+@@ -1,4 +1,4 @@
+-"""Serviço único de migração e verificação de privilégios (DEP-TOP-001, DEP-BD-001, ADR-0020)."""
++"""Serviço único de migração e verificação de privilégios (DEP-TOP-001, DEP-BD-001, DEP-LGPD-001, ADR-0020)."""
+ 
+ from __future__ import annotations
+ 
+@@ -11,27 +11,281 @@ from alembic.script import ScriptDirectory
+ import psycopg
+ from psycopg import sql
+ from sqlalchemy import create_engine
++from sqlalchemy.pool import StaticPool
+ import training_lineage
+ from training_lineage.config import database_url
+ from training_lineage.migration import migrate
+ 
+ GRANTS_PATH = Path(__file__).resolve().parents[1] / "postgres" / "grants.sql"
+ 
+-ALLOWED_FUNCTIONS = frozenset(
+-    {
+-        "procrastinate_defer_jobs_v2",
+-        "procrastinate_defer_periodic_job_v3",
+-        "procrastinate_fetch_job_v2",
+-        "procrastinate_finish_job_v1",
+-        "procrastinate_retry_job_v2",
+-        "procrastinate_cancel_job_v1",
+-        "procrastinate_register_worker_v1",
+-        "procrastinate_unregister_worker_v1",
+-        "procrastinate_update_heartbeat_v1",
+-        "procrastinate_prune_stalled_workers_v1",
+-    }
++TABLE_PRIVILEGES = (
++    "SELECT",
++    "INSERT",
++    "UPDATE",
++    "DELETE",
++    "TRUNCATE",
++    "TRIGGER",
++    "REFERENCES",
++    "MAINTAIN",
+ )
+ 
++SEQUENCE_PRIVILEGES = (
++    "USAGE",
++    "SELECT",
++    "UPDATE",
++)
++
++EXPECTED_TABLE_PRIVILEGES: dict[str, frozenset[str]] = {
++    # Controle do Alembic
++    "alembic_version": frozenset({"SELECT"}),
++    # Histórico imutável sem bloqueio de linha (somente leitura e inserção)
++    "canonical_text": frozenset({"SELECT", "INSERT"}),
++    "canonical_span": frozenset({"SELECT", "INSERT"}),
++    "chunk_provenance": frozenset({"SELECT", "INSERT"}),
++    "embedding_input": frozenset({"SELECT", "INSERT"}),
++    "ingestion_audit_event": frozenset({"SELECT", "INSERT"}),
++    "chat_turn": frozenset({"SELECT", "INSERT"}),
++    "chat_plan": frozenset({"SELECT", "INSERT"}),
++    "chat_retrieval": frozenset({"SELECT", "INSERT"}),
++    "chat_candidate": frozenset({"SELECT", "INSERT"}),
++    "chat_item": frozenset({"SELECT", "INSERT"}),
++    "chat_citation": frozenset({"SELECT", "INSERT"}),
++    "chat_verdict": frozenset({"SELECT", "INSERT"}),
++    "chat_input_audit": frozenset({"SELECT", "INSERT"}),
++    "chat_generation_call": frozenset({"SELECT", "INSERT"}),
++    "chat_generation_attempt": frozenset({"SELECT", "INSERT"}),
++    "chat_rate_event": frozenset({"SELECT", "INSERT"}),
++    # Histórico imutável bloqueado por linha (UPDATE somente para FOR UPDATE/FOR SHARE)
++    "document_version": frozenset({"SELECT", "INSERT", "UPDATE"}),
++    "chunk": frozenset({"SELECT", "INSERT", "UPDATE"}),
++    # Estado operacional com transições controladas
++    "document_request": frozenset({"SELECT", "INSERT", "UPDATE"}),
++    "ingestion_reservation": frozenset({"SELECT", "INSERT", "UPDATE"}),
++    "reconciliation_job": frozenset({"SELECT", "INSERT", "UPDATE"}),
++    "effective_chunk_decision": frozenset({"SELECT", "INSERT", "UPDATE"}),
++    "index_ack": frozenset({"SELECT", "INSERT", "UPDATE"}),
++    "chat_continuation": frozenset({"SELECT", "INSERT", "UPDATE"}),
++    "app_user": frozenset({"SELECT", "INSERT", "UPDATE"}),
++    # Estado efêmero com purga pela aplicação
++    "auth_access_token": frozenset({"SELECT", "INSERT", "UPDATE", "DELETE"}),
++    "auth_attempt": frozenset({"SELECT", "INSERT", "UPDATE", "DELETE"}),
++    "document_request_content": frozenset({"SELECT", "INSERT", "DELETE"}),
++    # Fila Procrastinate 3.12.0
++    "procrastinate_jobs": frozenset({"SELECT", "INSERT", "UPDATE", "DELETE"}),
++    "procrastinate_events": frozenset({"SELECT", "INSERT", "UPDATE", "DELETE"}),
++    "procrastinate_periodic_defers": frozenset({"SELECT", "INSERT", "UPDATE", "DELETE"}),
++    "procrastinate_workers": frozenset({"SELECT", "INSERT", "UPDATE", "DELETE"}),
++    # Recibo de exclusão LGPD (ADR-0020 §6.4): explicitamente sem privilégio
++    "erasure_receipt": frozenset(),
++}
++
++EXPECTED_SEQUENCE_PRIVILEGES: dict[str, frozenset[str]] = {
++    "auth_attempt_id_seq": frozenset({"USAGE", "SELECT"}),
++    "procrastinate_workers_id_seq": frozenset({"USAGE", "SELECT"}),
++    "procrastinate_jobs_id_seq": frozenset({"USAGE", "SELECT"}),
++    "procrastinate_periodic_defers_id_seq": frozenset({"USAGE", "SELECT"}),
++    "procrastinate_events_id_seq": frozenset({"USAGE", "SELECT"}),
++}
++
++# Assinatura canônica (independente de search_path):
++# (prokind, arg_types, result_type, proretset, proargmodes, all_arg_types)
++RoutineSignature = tuple[
++    str,
++    tuple[str, ...],
++    str,
++    bool,
++    tuple[str, ...] | None,
++    tuple[str, ...] | None,
++]
++
++_TRIGGER_SIGNATURE: RoutineSignature = ("f", (), "pg_catalog.trigger", False, None, None)
++
++PROCRASTINATE_ALLOWED_SIGNATURES: dict[str, RoutineSignature] = {
++    "procrastinate_defer_jobs_v2": (
++        "f",
++        ("public._procrastinate_job_to_defer_v2",),
++        "pg_catalog._int8",
++        False,
++        None,
++        None,
++    ),
++    "procrastinate_defer_periodic_job_v3": (
++        "f",
++        (
++            "pg_catalog.varchar",
++            "pg_catalog.varchar",
++            "public.procrastinate_lock_mode",
++            "pg_catalog.varchar",
++            "pg_catalog.varchar",
++            "pg_catalog.int4",
++            "pg_catalog.varchar",
++            "pg_catalog.int8",
++            "pg_catalog.jsonb",
++        ),
++        "pg_catalog.int8",
++        False,
++        None,
++        None,
++    ),
++    "procrastinate_fetch_job_v2": (
++        "f",
++        ("pg_catalog._varchar", "pg_catalog.int8"),
++        "public.procrastinate_jobs",
++        False,
++        None,
++        None,
++    ),
++    "procrastinate_finish_job_v1": (
++        "f",
++        ("pg_catalog.int8", "public.procrastinate_job_status", "pg_catalog.bool"),
++        "pg_catalog.void",
++        False,
++        None,
++        None,
++    ),
++    "procrastinate_retry_job_v2": (
++        "f",
++        (
++            "pg_catalog.int8",
++            "pg_catalog.timestamptz",
++            "pg_catalog.int4",
++            "pg_catalog.varchar",
++            "pg_catalog.varchar",
++        ),
++        "pg_catalog.void",
++        False,
++        None,
++        None,
++    ),
++    "procrastinate_cancel_job_v1": (
++        "f",
++        ("pg_catalog.int8", "pg_catalog.bool", "pg_catalog.bool"),
++        "pg_catalog.int8",
++        False,
++        None,
++        None,
++    ),
++    "procrastinate_register_worker_v1": (
++        "f",
++        (),
++        "pg_catalog.int8",
++        True,
++        ("t",),
++        ("pg_catalog.int8",),
++    ),
++    "procrastinate_unregister_worker_v1": (
++        "f",
++        ("pg_catalog.int8",),
++        "pg_catalog.void",
++        False,
++        None,
++        None,
++    ),
++    "procrastinate_update_heartbeat_v1": (
++        "f",
++        ("pg_catalog.int8",),
++        "pg_catalog.void",
++        False,
++        None,
++        None,
++    ),
++    "procrastinate_prune_stalled_workers_v1": (
++        "f",
++        ("pg_catalog.float8",),
++        "pg_catalog.int8",
++        True,
++        ("i", "t"),
++        ("pg_catalog.float8", "pg_catalog.int8"),
++    ),
++}
++
++ERASE_DEFINER_SIGNATURES: dict[str, RoutineSignature] = {
++    "erase_document": (
++        "f",
++        ("pg_catalog.text", "pg_catalog.uuid", "pg_catalog.text", "pg_catalog.text"),
++        "pg_catalog.uuid",
++        False,
++        None,
++        None,
++    ),
++    "erase_owner": (
++        "f",
++        ("pg_catalog.text", "pg_catalog.text"),
++        "pg_catalog.uuid",
++        False,
++        None,
++        None,
++    ),
++}
++
++DENIED_FUNCTION_SIGNATURES: dict[str, RoutineSignature] = {
++    # Funções internas/gatilhos da Procrastinate 3.12.0 sem EXECUTE para execução
++    "procrastinate_retry_job_v1": (
++        "f",
++        (
++            "pg_catalog.int8",
++            "pg_catalog.timestamptz",
++            "pg_catalog.int4",
++            "pg_catalog.varchar",
++            "pg_catalog.varchar",
++        ),
++        "pg_catalog.void",
++        False,
++        None,
++        None,
++    ),
++    "procrastinate_notify_queue_job_inserted_v1": _TRIGGER_SIGNATURE,
++    "procrastinate_notify_queue_abort_job_v1": _TRIGGER_SIGNATURE,
++    "procrastinate_trigger_function_status_events_insert_v1": _TRIGGER_SIGNATURE,
++    "procrastinate_trigger_function_status_events_update_v1": _TRIGGER_SIGNATURE,
++    "procrastinate_trigger_function_scheduled_events_v1": _TRIGGER_SIGNATURE,
++    "procrastinate_trigger_abort_requested_events_procedure_v1": _TRIGGER_SIGNATURE,
++    "procrastinate_unlink_periodic_defers_v1": _TRIGGER_SIGNATURE,
++    # Funções de gatilho do domínio (disparo não exige EXECUTE para o chamador)
++    "reject_chunk_mutation": _TRIGGER_SIGNATURE,
++    "reject_document_version_mutation": _TRIGGER_SIGNATURE,
++    "t011_immutable": _TRIGGER_SIGNATURE,
++    "t011_canonical_insert": _TRIGGER_SIGNATURE,
++    "t011_canonical_complete": _TRIGGER_SIGNATURE,
++    "t011_span_insert": _TRIGGER_SIGNATURE,
++    "t011_mapping_insert": _TRIGGER_SIGNATURE,
++    "t011_embedding_insert": _TRIGGER_SIGNATURE,
++    "t011_audit_insert": _TRIGGER_SIGNATURE,
++    "t011_effective_write": _TRIGGER_SIGNATURE,
++    "t011_reservation_write": _TRIGGER_SIGNATURE,
++    "t011_operational_scope": _TRIGGER_SIGNATURE,
++    "chat_reject_mutation": _TRIGGER_SIGNATURE,
++    "chat_check_owner": _TRIGGER_SIGNATURE,
++    "chat_check_citation": _TRIGGER_SIGNATURE,
++    "document_request_no_delete": _TRIGGER_SIGNATURE,
++    "document_request_transition": _TRIGGER_SIGNATURE,
++    "document_request_integrity": _TRIGGER_SIGNATURE,
++    "reject_erasure_receipt_mutation": _TRIGGER_SIGNATURE,
++}
++
++EXPECTED_ERASE_SEARCH_PATH = ("pg_catalog", "public", "pg_temp")
++
++PROCRASTINATE_ALLOWED_FUNCTIONS = frozenset(PROCRASTINATE_ALLOWED_SIGNATURES)
++ERASE_DEFINER_FUNCTIONS = frozenset(ERASE_DEFINER_SIGNATURES)
++ALLOWED_FUNCTIONS = PROCRASTINATE_ALLOWED_FUNCTIONS | ERASE_DEFINER_FUNCTIONS
++DENIED_FUNCTIONS = frozenset(DENIED_FUNCTION_SIGNATURES)
++EXPECTED_FUNCTION_SIGNATURES: dict[str, RoutineSignature] = {
++    **PROCRASTINATE_ALLOWED_SIGNATURES,
++    **ERASE_DEFINER_SIGNATURES,
++    **DENIED_FUNCTION_SIGNATURES,
++}
++KNOWN_FUNCTIONS = frozenset(EXPECTED_FUNCTION_SIGNATURES)
++
++
++def _has_exact_search_path(proconfig: list[str] | None) -> bool:
++    if not proconfig:
++        return False
++    matches = [entry for entry in proconfig if entry.startswith("search_path=")]
++    if len(matches) != 1:
++        return False
++    parts = [part.strip() for part in matches[0].split("=", 1)[1].split(",")]
++    return tuple(parts) == EXPECTED_ERASE_SEARCH_PATH
++
+ 
+ def _code_alembic_head() -> str:
+     cfg = Config()
+@@ -50,95 +304,723 @@ def _split_sql_statements(raw_sql: str) -> list[str]:
+     return [stmt.strip() for stmt in joined.split(";") if stmt.strip()]
+ 
+ 
++def _verify_roles_and_database_identity(
++    cur: psycopg.Cursor,
++    app_user: str,
++) -> tuple[str, int, int, int, str]:
++    """Valida identidade autenticada, atributos/memberships dos papéis e dono do banco/public (ADR-0020 §§1 e 4)."""
++    cur.execute("SELECT current_user, session_user")
++    migrator_user, session_user = cur.fetchone()
++    if migrator_user != session_user:
++        raise RuntimeError(
++            f"Identidade ativa {migrator_user!r} diverge da sessão autenticada {session_user!r}"
++        )
++    if migrator_user == app_user:
++        raise RuntimeError(
++            "Papel de execução não pode coincidir com o papel de migração autenticado"
++        )
++
++    cur.execute(
++        """
++        SELECT
++            oid,
++            rolcanlogin,
++            rolsuper,
++            rolcreatedb,
++            rolcreaterole,
++            rolreplication,
++            rolbypassrls
++        FROM pg_catalog.pg_roles
++        WHERE rolname = %s
++        """,
++        (migrator_user,),
++    )
++    mig_role_row = cur.fetchone()
++    if not mig_role_row:
++        raise RuntimeError(f"Papel de migração inexistente: {migrator_user}")
++    (
++        migrator_oid,
++        mig_canlogin,
++        mig_super,
++        mig_createdb,
++        mig_createrole,
++        mig_replication,
++        mig_bypassrls,
++    ) = mig_role_row
++    if (
++        not mig_canlogin
++        or mig_super
++        or mig_createdb
++        or mig_createrole
++        or mig_replication
++        or mig_bypassrls
++    ):
++        raise RuntimeError(
++            f"Atributos do papel de migração {migrator_user!r} violam ADR-0020 §1"
++        )
++
++    cur.execute(
++        """
++        SELECT
++            oid,
++            rolcanlogin,
++            rolsuper,
++            rolcreatedb,
++            rolcreaterole,
++            rolreplication,
++            rolbypassrls,
++            rolinherit
++        FROM pg_catalog.pg_roles
++        WHERE rolname = %s
++        """,
++        (app_user,),
++    )
++    app_role_row = cur.fetchone()
++    if not app_role_row:
++        raise RuntimeError(f"Papel de execução inexistente: {app_user}")
++    (
++        app_role_oid,
++        app_canlogin,
++        app_super,
++        app_createdb,
++        app_createrole,
++        app_replication,
++        app_bypassrls,
++        app_inherit,
++    ) = app_role_row
++    if (
++        not app_canlogin
++        or app_super
++        or app_createdb
++        or app_createrole
++        or app_replication
++        or app_bypassrls
++        or app_inherit
++    ):
++        raise RuntimeError(
++            f"Atributos do papel de execução {app_user!r} violam ADR-0020 §1"
++        )
++
++    cur.execute(
++        """
++        SELECT r.rolname
++        FROM pg_catalog.pg_auth_members m
++        JOIN pg_catalog.pg_roles r ON r.oid = m.roleid
++        WHERE m.member = %s::oid
++        ORDER BY r.rolname
++        """,
++        (app_role_oid,),
++    )
++    app_memberships = [row[0] for row in cur.fetchall()]
++    if app_memberships:
++        raise RuntimeError(
++            f"Papel de execução {app_user!r} não pode pertencer a outros papéis: {app_memberships}"
++        )
++
++    cur.execute(
++        """
++        SELECT d.oid, d.datname, r.rolname
++        FROM pg_catalog.pg_database d
++        JOIN pg_catalog.pg_roles r ON r.oid = d.datdba
++        WHERE d.datname = pg_catalog.current_database()
++        """
++    )
++    current_db_oid, current_db, db_owner = cur.fetchone()
++    if db_owner != migrator_user:
++        raise RuntimeError(
++            f"Banco {current_db!r} pertence a {db_owner!r}, esperado papel migrador {migrator_user!r}"
++        )
++
++    cur.execute(
++        """
++        SELECT r.rolname
++        FROM pg_catalog.pg_namespace n
++        JOIN pg_catalog.pg_roles r ON r.oid = n.nspowner
++        WHERE n.nspname = 'public'
++        """
++    )
++    public_owner_row = cur.fetchone()
++    if not public_owner_row:
++        raise RuntimeError("Esquema public inexistente")
++    public_owner = public_owner_row[0]
++    if public_owner not in (migrator_user, "pg_database_owner") or public_owner == app_user:
++        raise RuntimeError(
++            f"Esquema public pertence a {public_owner!r}, esperado {migrator_user!r} ou pg_database_owner"
++        )
++
++    return migrator_user, migrator_oid, app_role_oid, current_db_oid, current_db
++
++
++def _verify_pre_migration_identity(conn: psycopg.Connection, app_user: str) -> None:
++    """Valida identidade e atributos dos papéis/banco antes de Alembic ou qualquer escrita."""
++    with conn.transaction():
++        with conn.cursor() as cur:
++            _verify_roles_and_database_identity(cur, app_user)
++
++
+ def _apply_grants_and_verify(conn: psycopg.Connection, app_user: str, expected_head: str) -> None:
+     statements = _split_sql_statements(GRANTS_PATH.read_text(encoding="utf-8"))
+     app_ident = sql.Identifier(app_user)
+ 
++    # Grants, default ACL e verificação rodam na mesma transação (ou savepoint quando
++    # há transação externa aberta), garantindo rollback atômico em caso de rejeição.
+     with conn.transaction():
+         with conn.cursor() as cur:
++            # 1. Revalida identidade autenticada, atributos de papéis e dono do banco/public antes de qualquer escrita
++            migrator_user, migrator_oid, app_role_oid, current_db_oid, current_db = (
++                _verify_roles_and_database_identity(cur, app_user)
++            )
++
+             for stmt in statements:
+                 if "{app_role}" in stmt:
+                     cur.execute(sql.SQL(stmt).format(app_role=app_ident))
+                 else:
+                     cur.execute(stmt)
+ 
+-    with conn.cursor() as cur:
+-        # 1. Cabeça do Alembic igual à do código
+-        cur.execute("SELECT version_num FROM alembic_version")
+-        rows = cur.fetchall()
+-        if len(rows) != 1 or rows[0][0] != expected_head:
+-            raise RuntimeError(f"Revisão do Alembic divergente: esperado {expected_head}, obtido {rows}")
+-
+-        # 2. Papel de execução sem objeto próprio
+-        cur.execute(
+-            """
+-            SELECT count(*) FROM pg_class c
+-            JOIN pg_namespace n ON n.oid = c.relnamespace
+-            JOIN pg_roles r ON r.oid = c.relowner
+-            WHERE n.nspname = 'public' AND r.rolname = %s
+-            """,
+-            (app_user,),
+-        )
+-        if cur.fetchone()[0] != 0:
+-            raise RuntimeError("Papel de execução possui objetos no esquema public")
+-
+-        # 3. Sem TRUNCATE, TRIGGER ou REFERENCES em tabelas de public
+-        cur.execute(
+-            """
+-            SELECT table_name, privilege_type
+-            FROM information_schema.role_table_grants
+-            WHERE grantee = %s AND table_schema = 'public'
+-              AND privilege_type IN ('TRUNCATE', 'TRIGGER', 'REFERENCES')
+-            """,
+-            (app_user,),
+-        )
+-        forbidden_table_privs = cur.fetchall()
+-        if forbidden_table_privs:
+-            raise RuntimeError(f"Privilégios proibidos encontrados: {forbidden_table_privs}")
+-
+-        # 4. Sem CREATE em public e sem TEMPORARY no banco
+-        cur.execute("SELECT has_schema_privilege(%s, 'public', 'CREATE')", (app_user,))
+-        if cur.fetchone()[0]:
+-            raise RuntimeError("Papel de execução tem CREATE no esquema public")
+-
+-        cur.execute("SELECT has_database_privilege(%s, current_database(), 'TEMP')", (app_user,))
+-        if cur.fetchone()[0]:
+-            raise RuntimeError("Papel de execução tem TEMPORARY no banco")
+-
+-        # 5. Toda tabela de public coberta pela matriz (ao menos SELECT)
+-        cur.execute(
+-            """
+-            SELECT c.relname
+-            FROM pg_class c
+-            JOIN pg_namespace n ON n.oid = c.relnamespace
+-            WHERE n.nspname = 'public'
+-              AND c.relkind IN ('r', 'p')
+-              AND NOT has_table_privilege(%s, c.oid, 'SELECT')
+-            """,
+-            (app_user,),
+-        )
+-        uncovered = [r[0] for r in cur.fetchall()]
+-        if uncovered:
+-            raise RuntimeError(f"Tabelas em public sem decisão na matriz de grants: {uncovered}")
+-
+-        # 6. EXECUTE apenas nas funções autorizadas da ADR-0020
+-        cur.execute(
+-            """
+-            SELECT p.proname
+-            FROM pg_proc p
+-            JOIN pg_namespace n ON n.oid = p.pronamespace
+-            WHERE n.nspname = 'public'
+-              AND has_function_privilege(%s, p.oid, 'EXECUTE')
+-            """,
+-            (app_user,),
+-        )
+-        granted_funcs = {r[0] for r in cur.fetchall()}
+-        extra_funcs = granted_funcs - ALLOWED_FUNCTIONS
+-        missing_funcs = ALLOWED_FUNCTIONS - granted_funcs
+-        if extra_funcs or missing_funcs:
+-            raise RuntimeError(
+-                f"Conjunto de funções EXECUTE divergente (extras={sorted(extra_funcs)}, ausentes={sorted(missing_funcs)})"
++            # 2. Cabeça do Alembic igual à do código (fail-closed, qualificada por esquema)
++            if not expected_head:
++                raise RuntimeError("Cabeça esperada do Alembic vazia")
++            cur.execute("SELECT version_num FROM public.alembic_version")
++            rows = cur.fetchall()
++            if len(rows) != 1 or rows[0][0] != expected_head:
++                raise RuntimeError(
++                    f"Revisão do Alembic divergente: esperado {expected_head}, obtido {rows}"
++                )
++
++            # 3. Ausência total de ownership do papel de execução no banco atual via pg_shdepend (ADR-0020 §§1 e 4)
++            cur.execute(
++                """
++                SELECT COALESCE(c.relname, sd.classid::text), sd.objid, sd.objsubid
++                FROM pg_catalog.pg_shdepend sd
++                LEFT JOIN pg_catalog.pg_class c ON c.oid = sd.classid
++                WHERE sd.dbid = %s::oid
++                  AND sd.refclassid = 'pg_catalog.pg_authid'::regclass
++                  AND sd.refobjid = %s::oid
++                  AND sd.deptype = 'o'
++                ORDER BY 1, sd.objid, sd.objsubid
++                """,
++                (current_db_oid, app_role_oid),
+             )
++            owned_objects = cur.fetchall()
++            if owned_objects:
++                raise RuntimeError(
++                    f"Papel de execução {app_user!r} possui objeto(s) no banco {current_db!r}: {owned_objects}"
++                )
++
++            cur.execute(
++                """
++                SELECT c.relname, c.relkind, r.rolname
++                FROM pg_catalog.pg_class c
++                JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
++                JOIN pg_catalog.pg_roles r ON r.oid = c.relowner
++                WHERE n.nspname = 'public' AND c.relowner <> %s::oid
++                ORDER BY c.relname
++                """,
++                (migrator_oid,),
++            )
++            foreign_rels = cur.fetchall()
++            if foreign_rels:
++                raise RuntimeError(
++                    f"Relações em public não pertencem ao papel migrador {migrator_user!r}: {foreign_rels}"
++                )
++
++            cur.execute(
++                """
++                SELECT t.typname, r.rolname
++                FROM pg_catalog.pg_type t
++                JOIN pg_catalog.pg_namespace n ON n.oid = t.typnamespace
++                JOIN pg_catalog.pg_roles r ON r.oid = t.typowner
++                WHERE n.nspname = 'public' AND t.typowner <> %s::oid
++                ORDER BY t.typname
++                """,
++                (migrator_oid,),
++            )
++            foreign_types = cur.fetchall()
++            if foreign_types:
++                raise RuntimeError(
++                    f"Tipos em public não pertencem ao papel migrador {migrator_user!r}: {foreign_types}"
++                )
++
++            # 4. Privilégios efetivos de banco, esquema public, session_replication_role e default ACL
++            cur.execute(
++                "SELECT pg_catalog.has_database_privilege(%s, pg_catalog.current_database(), 'CONNECT')",
++                (app_user,),
++            )
++            if not cur.fetchone()[0]:
++                raise RuntimeError("Papel de execução não tem CONNECT no banco")
++
++            for db_priv in (
++                "TEMP",
++                "CREATE",
++                "CONNECT WITH GRANT OPTION",
++                "TEMP WITH GRANT OPTION",
++                "CREATE WITH GRANT OPTION",
++            ):
++                cur.execute(
++                    "SELECT pg_catalog.has_database_privilege(%s, pg_catalog.current_database(), %s)",
++                    (app_user, db_priv),
++                )
++                if cur.fetchone()[0]:
++                    raise RuntimeError(f"Papel de execução possui privilégio indevido no banco: {db_priv}")
++
++            for pub_db_priv in ("CONNECT", "TEMP", "CREATE"):
++                cur.execute(
++                    "SELECT pg_catalog.has_database_privilege('public', pg_catalog.current_database(), %s)",
++                    (pub_db_priv,),
++                )
++                if cur.fetchone()[0]:
++                    raise RuntimeError(f"PUBLIC possui privilégio indevido no banco: {pub_db_priv}")
++
++            cur.execute("SELECT pg_catalog.has_schema_privilege(%s, 'public', 'USAGE')", (app_user,))
++            if not cur.fetchone()[0]:
++                raise RuntimeError("Papel de execução não tem USAGE no esquema public")
++
++            for schema_priv in ("CREATE", "USAGE WITH GRANT OPTION", "CREATE WITH GRANT OPTION"):
++                cur.execute(
++                    "SELECT pg_catalog.has_schema_privilege(%s, 'public', %s)",
++                    (app_user, schema_priv),
++                )
++                if cur.fetchone()[0]:
++                    raise RuntimeError(
++                        f"Papel de execução possui privilégio indevido no esquema public: {schema_priv}"
++                    )
++
++            for pub_schema_priv in ("CREATE", "USAGE WITH GRANT OPTION", "CREATE WITH GRANT OPTION"):
++                cur.execute(
++                    "SELECT pg_catalog.has_schema_privilege('public', 'public', %s)",
++                    (pub_schema_priv,),
++                )
++                if cur.fetchone()[0]:
++                    raise RuntimeError(
++                        f"PUBLIC possui privilégio indevido no esquema public: {pub_schema_priv}"
++                    )
++
++            cur.execute(
++                """
++                SELECT n.nspname
++                FROM pg_catalog.pg_namespace n
++                WHERE pg_catalog.has_schema_privilege(%s, n.oid, 'CREATE')
++                   OR pg_catalog.has_schema_privilege(%s, n.oid, 'CREATE WITH GRANT OPTION')
++                ORDER BY n.nspname
++                """,
++                (app_user, app_user),
++            )
++            create_schemas = [row[0] for row in cur.fetchall()]
++            if create_schemas:
++                raise RuntimeError(
++                    f"Papel de execução possui CREATE efetivo em esquema(s) do banco: {create_schemas}"
++                )
++
++            for param_role in (app_user, "public"):
++                for param_priv in ("SET", "ALTER SYSTEM"):
++                    cur.execute(
++                        "SELECT pg_catalog.has_parameter_privilege(%s, 'session_replication_role', %s)",
++                        (param_role, param_priv),
++                    )
++                    if cur.fetchone()[0]:
++                        raise RuntimeError(
++                            f"Papel {param_role!r} possui privilégio indevido {param_priv} em session_replication_role"
++                        )
++
++            cur.execute(
++                """
++                SELECT d.defaclnamespace, d.defaclobjtype, a.grantee, a.privilege_type, a.is_grantable
++                FROM pg_catalog.pg_default_acl d
++                CROSS JOIN LATERAL pg_catalog.aclexplode(d.defaclacl) AS a
++                WHERE d.defaclrole = %s::oid
++                  AND (
++                      d.defaclnamespace = 0
++                      OR d.defaclnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = 'public')
++                  )
++                """,
++                (migrator_oid,),
++            )
++            default_acl_rows = cur.fetchall()
++            has_global_fn_default_acl = any(
++                row[0] == 0 and row[1] == "f" for row in default_acl_rows
++            )
++            if not has_global_fn_default_acl:
++                raise RuntimeError(
++                    "ALTER DEFAULT PRIVILEGES global para funções do papel migrador não foi aplicado"
++                )
++            undue_default_acl = [
++                row
++                for row in default_acl_rows
++                if row[2] in (0, app_role_oid) or (row[2] != migrator_oid and row[4])
++            ]
++            if undue_default_acl:
++                raise RuntimeError(
++                    f"Default ACL indevida para o papel migrador {migrator_user!r}: {undue_default_acl}"
++                )
++
++            # 5. Inventário de relações em public: recusar views/matviews/foreign tables não previstas
++            cur.execute(
++                """
++                SELECT c.relname, c.relkind
++                FROM pg_catalog.pg_class c
++                JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
++                WHERE n.nspname = 'public'
++                  AND c.relkind IN ('v', 'm', 'f')
++                ORDER BY c.relname
++                """
++            )
++            unexpected_relkinds = cur.fetchall()
++            if unexpected_relkinds:
++                raise RuntimeError(
++                    f"Relações não previstas na matriz em public: {unexpected_relkinds}"
++                )
++
++            # 6. Matriz de tabelas, MAINTAIN, grant options, aclexplode e ACL por coluna
++            cur.execute(
++                """
++                SELECT c.oid, c.relname, r.rolname AS owner_role, c.relowner
++                FROM pg_catalog.pg_class c
++                JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
++                JOIN pg_catalog.pg_roles r ON r.oid = c.relowner
++                WHERE n.nspname = 'public'
++                  AND c.relkind IN ('r', 'p')
++                ORDER BY c.relname
++                """
++            )
++            table_rows = cur.fetchall()
++            actual_tables = {row[1] for row in table_rows}
++            unknown_tables = actual_tables - set(EXPECTED_TABLE_PRIVILEGES)
++            missing_tables = set(EXPECTED_TABLE_PRIVILEGES) - actual_tables
++            if unknown_tables or missing_tables:
++                raise RuntimeError(
++                    "Tabelas em public divergentes da matriz de grants "
++                    f"(desconhecidas={sorted(unknown_tables)}, ausentes={sorted(missing_tables)})"
++                )
++
++            for table_oid, table_name, owner_role, owner_oid in table_rows:
++                if owner_role != migrator_user:
++                    raise RuntimeError(
++                        f"Tabela public.{table_name} pertence a {owner_role!r}, esperado papel migrador {migrator_user!r}"
++                    )
++
++                expected_privs = EXPECTED_TABLE_PRIVILEGES[table_name]
++                actual_app_privs = set()
++                actual_pub_privs = set()
++                for priv in TABLE_PRIVILEGES:
++                    cur.execute(
++                        "SELECT pg_catalog.has_table_privilege(%s, %s::oid, %s)",
++                        (app_user, table_oid, priv),
++                    )
++                    if cur.fetchone()[0]:
++                        actual_app_privs.add(priv)
++                    cur.execute(
++                        "SELECT pg_catalog.has_table_privilege(%s, %s::oid, %s)",
++                        (app_user, table_oid, f"{priv} WITH GRANT OPTION"),
++                    )
++                    if cur.fetchone()[0]:
++                        raise RuntimeError(
++                            f"Papel de execução possui WITH GRANT OPTION em public.{table_name} ({priv})"
++                        )
++                    cur.execute(
++                        "SELECT pg_catalog.has_table_privilege('public', %s::oid, %s)",
++                        (table_oid, priv),
++                    )
++                    if cur.fetchone()[0]:
++                        actual_pub_privs.add(priv)
++                    cur.execute(
++                        "SELECT pg_catalog.has_table_privilege('public', %s::oid, %s)",
++                        (table_oid, f"{priv} WITH GRANT OPTION"),
++                    )
++                    if cur.fetchone()[0]:
++                        raise RuntimeError(
++                            f"PUBLIC possui WITH GRANT OPTION em public.{table_name} ({priv})"
++                        )
++
++                if actual_pub_privs:
++                    raise RuntimeError(
++                        f"PUBLIC possui privilégios indevidos em public.{table_name}: {sorted(actual_pub_privs)}"
++                    )
++                if actual_app_privs != expected_privs:
++                    raise RuntimeError(
++                        f"Privilégios do papel de execução em public.{table_name} divergem da matriz "
++                        f"(esperado={sorted(expected_privs)}, obtido={sorted(actual_app_privs)})"
++                    )
++
++                allowed_grantees = {owner_oid} if not expected_privs else {owner_oid, app_role_oid}
++                cur.execute(
++                    """
++                    SELECT DISTINCT a.grantee, a.privilege_type, a.is_grantable
++                    FROM pg_catalog.pg_class c
++                    CROSS JOIN LATERAL pg_catalog.aclexplode(
++                        COALESCE(c.relacl, pg_catalog.acldefault('r', c.relowner))
++                    ) AS a
++                    WHERE c.oid = %s::oid
++                    """,
++                    (table_oid,),
++                )
++                undue_table_acl = [
++                    row
++                    for row in cur.fetchall()
++                    if row[0] not in allowed_grantees or (row[0] != owner_oid and row[2])
++                ]
++                if undue_table_acl:
++                    raise RuntimeError(
++                        f"Concessões efetivas indevidas na ACL de public.{table_name}: {undue_table_acl}"
++                    )
++
++            cur.execute(
++                """
++                SELECT c.relname, att.attname, a.grantee, a.privilege_type, a.is_grantable
++                FROM pg_catalog.pg_attribute att
++                JOIN pg_catalog.pg_class c ON c.oid = att.attrelid
++                JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
++                CROSS JOIN LATERAL pg_catalog.aclexplode(att.attacl) AS a
++                WHERE n.nspname = 'public'
++                  AND c.relkind IN ('r', 'p')
++                  AND att.attnum > 0
++                  AND NOT att.attisdropped
++                  AND att.attacl IS NOT NULL
++                ORDER BY c.relname, att.attnum
++                """
++            )
++            column_acls = cur.fetchall()
++            if column_acls:
++                raise RuntimeError(
++                    f"ACL por coluna não autorizada em tabelas de public: {column_acls}"
++                )
++
++            # 7. Inventário, dono, privilégios e grant options das sequências de public
++            cur.execute(
++                """
++                SELECT c.oid, c.relname, r.rolname AS owner_role, c.relowner
++                FROM pg_catalog.pg_class c
++                JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
++                JOIN pg_catalog.pg_roles r ON r.oid = c.relowner
++                WHERE n.nspname = 'public'
++                  AND c.relkind = 'S'
++                ORDER BY c.relname
++                """
++            )
++            seq_rows = cur.fetchall()
++            actual_seqs = {row[1] for row in seq_rows}
++            unknown_seqs = actual_seqs - set(EXPECTED_SEQUENCE_PRIVILEGES)
++            missing_seqs = set(EXPECTED_SEQUENCE_PRIVILEGES) - actual_seqs
++            if unknown_seqs or missing_seqs:
++                raise RuntimeError(
++                    "Sequências em public divergentes da matriz de grants "
++                    f"(desconhecidas={sorted(unknown_seqs)}, ausentes={sorted(missing_seqs)})"
++                )
++
++            for seq_oid, seq_name, owner_role, owner_oid in seq_rows:
++                if owner_role != migrator_user:
++                    raise RuntimeError(
++                        f"Sequência public.{seq_name} pertence a {owner_role!r}, esperado papel migrador {migrator_user!r}"
++                    )
++
++                expected_seq_privs = EXPECTED_SEQUENCE_PRIVILEGES[seq_name]
++                actual_app_seq_privs = set()
++                actual_pub_seq_privs = set()
++                for priv in SEQUENCE_PRIVILEGES:
++                    cur.execute(
++                        "SELECT pg_catalog.has_sequence_privilege(%s, %s::oid, %s)",
++                        (app_user, seq_oid, priv),
++                    )
++                    if cur.fetchone()[0]:
++                        actual_app_seq_privs.add(priv)
++                    cur.execute(
++                        "SELECT pg_catalog.has_sequence_privilege(%s, %s::oid, %s)",
++                        (app_user, seq_oid, f"{priv} WITH GRANT OPTION"),
++                    )
++                    if cur.fetchone()[0]:
++                        raise RuntimeError(
++                            f"Papel de execução possui WITH GRANT OPTION na sequência public.{seq_name} ({priv})"
++                        )
++                    cur.execute(
++                        "SELECT pg_catalog.has_sequence_privilege('public', %s::oid, %s)",
++                        (seq_oid, priv),
++                    )
++                    if cur.fetchone()[0]:
++                        actual_pub_seq_privs.add(priv)
++                    cur.execute(
++                        "SELECT pg_catalog.has_sequence_privilege('public', %s::oid, %s)",
++                        (seq_oid, f"{priv} WITH GRANT OPTION"),
++                    )
++                    if cur.fetchone()[0]:
++                        raise RuntimeError(
++                            f"PUBLIC possui WITH GRANT OPTION na sequência public.{seq_name} ({priv})"
++                        )
++
++                if actual_pub_seq_privs:
++                    raise RuntimeError(
++                        f"PUBLIC possui privilégios indevidos na sequência public.{seq_name}: {sorted(actual_pub_seq_privs)}"
++                    )
++                if actual_app_seq_privs != expected_seq_privs:
++                    raise RuntimeError(
++                        f"Privilégios do papel de execução na sequência public.{seq_name} divergem da matriz "
++                        f"(esperado={sorted(expected_seq_privs)}, obtido={sorted(actual_app_seq_privs)})"
++                    )
++
++                allowed_seq_grantees = {owner_oid} if not expected_seq_privs else {owner_oid, app_role_oid}
++                cur.execute(
++                    """
++                    SELECT DISTINCT a.grantee, a.privilege_type, a.is_grantable
++                    FROM pg_catalog.pg_class c
++                    CROSS JOIN LATERAL pg_catalog.aclexplode(
++                        COALESCE(c.relacl, pg_catalog.acldefault('s', c.relowner))
++                    ) AS a
++                    WHERE c.oid = %s::oid
++                    """,
++                    (seq_oid,),
++                )
++                undue_seq_acl = [
++                    row
++                    for row in cur.fetchall()
++                    if row[0] not in allowed_seq_grantees or (row[0] != owner_oid and row[2])
++                ]
++                if undue_seq_acl:
++                    raise RuntimeError(
++                        f"Concessões efetivas indevidas na ACL da sequência public.{seq_name}: {undue_seq_acl}"
++                    )
++
++            # 8. Matriz de rotinas em public com assinaturas exatas, EXECUTE, grant options, SECURITY DEFINER e search_path
++            cur.execute(
++                """
++                SELECT
++                    p.oid,
++                    p.proname,
++                    p.prokind,
++                    p.proretset,
++                    p.proargmodes::text[] AS proargmodes,
++                    COALESCE(
++                        (
++                            SELECT array_agg(tn.nspname || '.' || t.typname ORDER BY u.ord)
++                            FROM unnest(p.proargtypes) WITH ORDINALITY AS u(type_oid, ord)
++                            JOIN pg_catalog.pg_type t ON t.oid = u.type_oid
++                            JOIN pg_catalog.pg_namespace tn ON tn.oid = t.typnamespace
++                        ),
++                        ARRAY[]::text[]
++                    ) AS arg_types,
++                    CASE
++                        WHEN p.proallargtypes IS NULL THEN NULL
++                        ELSE (
++                            SELECT array_agg(tn.nspname || '.' || t.typname ORDER BY u.ord)
++                            FROM unnest(p.proallargtypes) WITH ORDINALITY AS u(type_oid, ord)
++                            JOIN pg_catalog.pg_type t ON t.oid = u.type_oid
++                            JOIN pg_catalog.pg_namespace tn ON tn.oid = t.typnamespace
++                        )
++                    END AS all_arg_types,
++                    rt_ns.nspname || '.' || rt.typname AS result_type,
++                    r.rolname AS owner_role,
++                    p.proowner,
++                    p.prosecdef,
++                    p.proconfig,
++                    pg_catalog.has_function_privilege(%s, p.oid, 'EXECUTE') AS app_exec,
++                    pg_catalog.has_function_privilege(%s, p.oid, 'EXECUTE WITH GRANT OPTION') AS app_exec_grantable,
++                    pg_catalog.has_function_privilege('public', p.oid, 'EXECUTE') AS pub_exec,
++                    pg_catalog.has_function_privilege('public', p.oid, 'EXECUTE WITH GRANT OPTION') AS pub_exec_grantable
++                FROM pg_catalog.pg_proc p
++                JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
++                JOIN pg_catalog.pg_roles r ON r.oid = p.proowner
++                JOIN pg_catalog.pg_type rt ON rt.oid = p.prorettype
++                JOIN pg_catalog.pg_namespace rt_ns ON rt_ns.oid = rt.typnamespace
++                WHERE n.nspname = 'public'
++                ORDER BY p.proname, p.oid
++                """,
++                (app_user, app_user),
++            )
++            func_rows = cur.fetchall()
++            actual_func_names = {row[1] for row in func_rows}
++            unknown_funcs = actual_func_names - KNOWN_FUNCTIONS
++            missing_funcs = KNOWN_FUNCTIONS - actual_func_names
++            if unknown_funcs or missing_funcs:
++                raise RuntimeError(
++                    "Funções em public divergentes da matriz "
++                    f"(desconhecidas={sorted(unknown_funcs)}, ausentes={sorted(missing_funcs)})"
++                )
++            if len(func_rows) != len(KNOWN_FUNCTIONS):
++                raise RuntimeError(
++                    f"Sobrecarga inesperada de funções em public: total={len(func_rows)}, esperado={len(KNOWN_FUNCTIONS)}"
++                )
++
++            for (
++                func_oid,
++                func_name,
++                prokind,
++                proretset,
++                proargmodes,
++                arg_types,
++                all_arg_types,
++                result_type,
++                owner_role,
++                owner_oid,
++                prosecdef,
++                proconfig,
++                app_exec,
++                app_exec_grantable,
++                pub_exec,
++                pub_exec_grantable,
++            ) in func_rows:
++                actual_sig: RoutineSignature = (
++                    prokind,
++                    tuple(arg_types),
++                    result_type,
++                    bool(proretset),
++                    tuple(proargmodes) if proargmodes is not None else None,
++                    tuple(all_arg_types) if all_arg_types is not None else None,
++                )
++                expected_sig = EXPECTED_FUNCTION_SIGNATURES[func_name]
++                if actual_sig != expected_sig:
++                    raise RuntimeError(
++                        f"Identidade/assinatura de public.{func_name} divergente da matriz "
++                        f"(esperado={expected_sig!r}, obtido={actual_sig!r})"
++                    )
++                if owner_role != migrator_user:
++                    raise RuntimeError(
++                        f"Função public.{func_name} pertence a {owner_role!r}, esperado papel migrador {migrator_user!r}"
++                    )
++                if pub_exec or pub_exec_grantable:
++                    raise RuntimeError(f"PUBLIC possui EXECUTE indevido em public.{func_name}")
++                if app_exec_grantable:
++                    raise RuntimeError(
++                        f"Papel de execução possui EXECUTE WITH GRANT OPTION em public.{func_name}"
++                    )
++
++                should_exec = func_name in ALLOWED_FUNCTIONS
++                if bool(app_exec) != should_exec:
++                    raise RuntimeError(
++                        f"EXECUTE em public.{func_name} divergente para papel de execução "
++                        f"(esperado={should_exec}, obtido={bool(app_exec)})"
++                    )
++
++                allowed_func_grantees = {owner_oid, app_role_oid} if should_exec else {owner_oid}
++                cur.execute(
++                    """
++                    SELECT DISTINCT a.grantee, a.privilege_type, a.is_grantable
++                    FROM pg_catalog.pg_proc p
++                    CROSS JOIN LATERAL pg_catalog.aclexplode(
++                        COALESCE(p.proacl, pg_catalog.acldefault('f', p.proowner))
++                    ) AS a
++                    WHERE p.oid = %s::oid
++                    """,
++                    (func_oid,),
++                )
++                undue_func_acl = [
++                    row
++                    for row in cur.fetchall()
++                    if row[0] not in allowed_func_grantees or (row[0] != owner_oid and row[2])
++                ]
++                if undue_func_acl:
++                    raise RuntimeError(
++                        f"Concessões efetivas indevidas na ACL de public.{func_name}: {undue_func_acl}"
++                    )
++
++                if func_name in ERASE_DEFINER_FUNCTIONS:
++                    if not prosecdef:
++                        raise RuntimeError(f"Função public.{func_name} deve ser SECURITY DEFINER")
++                    if not _has_exact_search_path(proconfig):
++                        raise RuntimeError(
++                            f"search_path de public.{func_name} divergente: obtido {proconfig!r}"
++                        )
++                else:
++                    if prosecdef:
++                        raise RuntimeError(
++                            f"Função não autorizada como SECURITY DEFINER em public: public.{func_name}"
++                        )
+ 
+ 
+ def main() -> int:
+@@ -149,16 +1031,6 @@ def main() -> int:
+ 
+     expected_head = _code_alembic_head()
+     sa_url = database_url(env_file="/nonexistent-env-file")
+-    engine = create_engine(
+-        sa_url,
+-        pool_pre_ping=True,
+-        hide_parameters=True,
+-        connect_args={"connect_timeout": 10, "options": "-c timezone=UTC"},
+-    )
+-    try:
+-        migrate(engine, "head")
+-    finally:
+-        engine.dispose()
+ 
+     with psycopg.connect(
+         host=sa_url.host,
+@@ -169,7 +1041,18 @@ def main() -> int:
+         connect_timeout=10,
+         options="-c timezone=UTC",
+     ) as conn:
+-        _apply_grants_and_verify(conn, app_user, expected_head)
++        _verify_pre_migration_identity(conn, app_user)
++        engine = create_engine(
++            "postgresql+psycopg://",
++            creator=lambda: conn,
++            poolclass=StaticPool,
++            hide_parameters=True,
++        )
++        try:
++            migrate(engine, "head")
++            _apply_grants_and_verify(conn, app_user, expected_head)
++        finally:
++            engine.dispose()
+ 
+     print(f"migrate OK: alembic={expected_head}, grants verificados para papel de execução")
+     return 0

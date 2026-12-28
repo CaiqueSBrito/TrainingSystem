@@ -1,0 +1,71 @@
+sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0 postgres:17.11-alpine
+sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac qdrant/qdrant:v1.20.2
+packages/lineage/tests/erasure_support_t044.py: OK
+packages/lineage/tests/test_erasure_t044.py: OK
+apps/worker/tests/test_worker_erasure_t044.py: OK
+apps/worker/tests/test_queue_logging_t044.py: OK
+governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/pacote-g3-backend.md: OK
+Python: /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python 3.13.18
+psycopg/libpq: 3.3.9 python 180007
+procrastinate 3.12.0
+qdrant-client 1.20.0
+pytest 9.2.0
+SQLAlchemy 2.0.58
+alembic 1.20.1
+httpx 0.28.1
+training_lineage.erasure packages/lineage/src/training_lineage/erasure.py
+training_lineage.fila packages/lineage/src/training_lineage/fila.py
+training_lineage.queue_logging packages/lineage/src/training_lineage/queue_logging.py
+training_worker.app apps/worker/src/training_worker/app.py
+training_worker.cli apps/worker/src/training_worker/cli.py
+training_worker.jobs apps/worker/src/training_worker/jobs.py
+training_worker.reconciliation apps/worker/src/training_worker/reconciliation.py
+training_worker.erasure apps/worker/src/training_worker/erasure.py
+training_ingestion.erasure packages/ingestion/src/training_ingestion/erasure.py
+training_lineage.repository packages/lineage/src/training_lineage/repository.py
+training_contracts.erasure packages/contracts/src/training_contracts/erasure.py
+training_observability packages/observability/src/training_observability/__init__.py
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app [16]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD05_valid_pending_events_are_checked_before_cascade [1]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_FIL03_enqueue_failure_rolls_back_entire_operation [1]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_R2_01_reupload_uses_fresh_version_after_reservation_removed [1]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_FIL03_real_commit_failure_rolls_back_job_receipt_and_cascade [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL05_account_gone_worker_finishes_without_session [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_05_none_does_not_access_qdrant [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL06_FIL07_post_commit_network_failure_is_durable [2]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL10_retry_budget_preserves_failed_for_admin [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_01_late_version_cleanup_preserves_reupload [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL09_purge_only_successful_cleanup [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_10_admin_replaces_failed_atomically [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_11_admin_rollback_keeps_original [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_12_admin_refuses_nonfailed [3]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_11_admin_concurrency_has_one_atomic_winner [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_12_admin_refuses_altered_identity [3]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_11_admin_queueing_conflict_keeps_failed [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_04_old_ingestion_job_after_erasure_cannot_resurrect [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_06_invalid_envelope_never_enters_queue [5]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_06_worker_revalidates_corrupt_persisted_payload [1]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL08_crash_after_qdrant_before_ack_is_recovered [1]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments [18]
+usage: cli.py [-h] [--env-file ENV_FILE] [--once] {requeue-failed-cleanup} ...
+
+Worker de documentos e limpeza (ADR-0012)
+
+positional arguments:
+  {requeue-failed-cleanup}
+    requeue-failed-cleanup
+                        Retoma uma obrigação de limpeza falha
+
+options:
+  -h, --help            show this help message and exit
+  --env-file ENV_FILE
+  --once                Drena somente os jobs já vencidos e encerra
+usage: cli.py requeue-failed-cleanup [-h] --job-id JOB_ID
+                                     --receipt-id RECEIPT_ID
+                                     --reason {manual_retry,infrastructure_recovered}
+
+options:
+  -h, --help            show this help message and exit
+  --job-id JOB_ID
+  --receipt-id RECEIPT_ID
+  --reason {manual_retry,infrastructure_recovered}

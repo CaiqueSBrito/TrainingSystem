@@ -1,0 +1,11 @@
+{
+  "container_name": "t044-r3-focal-4fc56ef21e4e",
+  "image": "postgres:17.11-alpine",
+  "started": true,
+  "removed": true,
+  "remaining_containers": "",
+  "container_id": "b88056be1e8b3229faf41c01f4610bab1d8f90e122049e4014cdb41848575aa7",
+  "rm_returncode": 0,
+  "rm_stdout": "t044-r3-focal-4fc56ef21e4e",
+  "rm_stderr": ""
+}

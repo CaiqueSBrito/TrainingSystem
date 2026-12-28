@@ -1,0 +1,150 @@
+--- governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/grants-migrate/retificacao-r2/t044_r2_defensive_tx_check.py	2026-12-14 08:15:04.538466841 -0300
++++ /home/caique-brito/.gemini/antigravity-cli/brain/24f2be8c-0239-412d-996e-2f7ef027bafd/scratch/t044_r2_b2_savepoint_check.py	2026-12-14 16:24:29.984596559 -0300
+@@ -1,9 +1,13 @@
+-"""Verificação defensiva focal R2: rollback atômico de ACL/default ACL e fronteira de transação/savepoint.
++"""Verificação defensiva focal R2 (somente B2): savepoint em transação externa.
++
++Derivada de t044_r2_defensive_tx_check.py removendo B1 (transação autônoma) e usando
++conexões psycopg físicas dedicadas (autocommit=False para a transação externa, sem
++reaproveitar conexão mutada de pool).
+ 
+ Executa fora do repositório (scratch) contra PG 17.11 descartável próprio.
+ Não cria exploração ofensiva; valida somente o comportamento fail-closed do verificador
+-em erro de configuração conhecido (cabeça divergente e sequência não decidida), tanto em
+-transação autônoma quanto em transação externa preservada via savepoint.
++em erro de configuração conhecido (cabeça divergente e sequência não decidida) dentro de
++savepoint, preservando a transação externa ativa e utilizável.
+ """
+ 
+ from __future__ import annotations
+@@ -15,6 +19,7 @@
+ import secrets
+ from uuid import uuid4
+ 
++import psycopg
+ from psycopg.pq import TransactionStatus
+ from sqlalchemy import create_engine, text
+ from training_lineage import create_lineage_engine, migrate
+@@ -60,9 +65,9 @@
+ 
+     admin = create_lineage_engine(env_file="/nonexistent-env-file")
+     suffix = uuid4().hex
+-    db = f"t044_r2_tx_{suffix}"
+-    migrator = f"t044_r2_m_{suffix}"
+-    app_role = f"t044_r2_a_{suffix}"
++    db = f"t044_r2_b2_{suffix}"
++    migrator = f"t044_r2_b2_m_{suffix}"
++    app_role = f"t044_r2_b2_a_{suffix}"
+     password = secrets.token_hex(24)
+ 
+     engines = []
+@@ -82,10 +87,8 @@
+             conn.execute(text(f'CREATE DATABASE "{db}" OWNER "{migrator}" TEMPLATE template0'))
+             database_created = True
+ 
+-        mig_engine = create_engine(
+-            admin.url.set(database=db, username=migrator, password=password),
+-            hide_parameters=True,
+-        )
++        mig_url = admin.url.set(database=db, username=migrator, password=password)
++        mig_engine = create_engine(mig_url, hide_parameters=True)
+         engines.append(mig_engine)
+ 
+         with mig_engine.begin() as conn:
+@@ -97,41 +100,19 @@
+             head = str(conn.scalar(text("SELECT version_num FROM public.alembic_version")))
+         assert head == "0009", f"head inesperado: {head!r}"
+ 
+-        # 1. Transação autônoma: erro de configuração conhecido (expected_head divergente)
+-        # deve reverter tanto ACLs concedidas quanto ALTER DEFAULT PRIVILEGES.
+-        raw1 = mig_engine.raw_connection()
+-        try:
+-            pg_conn1 = raw1.driver_connection
+-            pg_conn1.autocommit = True
+-            with pg_conn1.cursor() as cur:
+-                before_standalone = _inspect_acl_state(cur, migrator, app_role)
+-            assert before_standalone == {
+-                "app_select_app_user": False,
+-                "app_exec_erase_owner": False,
+-                "migrator_default_acl_rows": 0,
+-            }, f"Estado inicial inesperado: {before_standalone}"
+-
+-            try:
+-                apply_fn(pg_conn1, app_role, "0008")
+-                raise AssertionError("Esperado RuntimeError por cabeça divergente (0008 vs 0009)")
+-            except RuntimeError as exc:
+-                standalone_error = str(exc)
+-
+-            with pg_conn1.cursor() as cur:
+-                after_standalone_fail = _inspect_acl_state(cur, migrator, app_role)
+-            assert after_standalone_fail == before_standalone, (
+-                f"Rollback autônomo falhou: antes={before_standalone}, depois={after_standalone_fail}"
+-            )
+-        finally:
+-            raw1.close()
+-
+-        # 2. Transação externa aberta + savepoint: rejeição por erro de configuração
+-        # (cabeça divergente e sequência não decidida) deve reverter apenas o savepoint,
+-        # preservando a transação externa ativa (INTRANS) e sem vazar ACL/default ACL.
+-        raw2 = mig_engine.raw_connection()
+-        try:
+-            pg_conn2 = raw2.driver_connection
++        # B2. Transação externa aberta + savepoint em conexão psycopg física dedicada (autocommit=False):
++        # rejeição por erro de configuração (cabeça divergente e sequência não decidida) deve reverter
++        # apenas o savepoint, preservando a transação externa ativa (INTRANS) e sem vazar ACL/default ACL.
++        with psycopg.connect(
++            host=mig_url.host,
++            port=mig_url.port or 5432,
++            dbname=db,
++            user=migrator,
++            password=password,
++            autocommit=False,
++        ) as pg_conn2:
+             assert pg_conn2.autocommit is False
++            assert pg_conn2.info.transaction_status == TransactionStatus.IDLE
+             with pg_conn2.cursor() as cur:
+                 cur.execute("SELECT 1")
+                 assert cur.fetchone()[0] == 1
+@@ -180,13 +161,16 @@
+             apply_fn(pg_conn2, app_role, head)
+             assert pg_conn2.info.transaction_status == TransactionStatus.INTRANS
+             pg_conn2.commit()
+-        finally:
+-            raw2.close()
+ 
+-        # 3. Nova conexão confirma estado aplicado após commit válido
+-        raw3 = mig_engine.raw_connection()
+-        try:
+-            pg_conn3 = raw3.driver_connection
++        # Nova conexão psycopg física dedicada confirma estado aplicado após commit válido
++        with psycopg.connect(
++            host=mig_url.host,
++            port=mig_url.port or 5432,
++            dbname=db,
++            user=migrator,
++            password=password,
++            autocommit=True,
++        ) as pg_conn3:
+             with pg_conn3.cursor() as cur:
+                 after_valid_commit = _inspect_acl_state(cur, migrator, app_role)
+             assert after_valid_commit == {
+@@ -194,15 +178,14 @@
+                 "app_exec_erase_owner": True,
+                 "migrator_default_acl_rows": 1,
+             }, f"Estado após commit válido inesperado: {after_valid_commit}"
+-        finally:
+-            raw3.close()
+ 
+         summary = {
+             "status": "PASS",
++            "part": "B2",
+             "alembic_head": head,
+-            "before_standalone": before_standalone,
+-            "after_standalone_fail": after_standalone_fail,
+-            "standalone_error": standalone_error,
++            "dedicated_psycopg_connection": True,
++            "initial_autocommit": False,
++            "before_outer": before_outer,
+             "after_outer_head_fail": after_outer_head_fail,
+             "outer_head_error": outer_head_error,
+             "after_outer_seq_fail": after_outer_seq_fail,

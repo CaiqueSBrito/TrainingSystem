@@ -1,0 +1,116 @@
+--- a/packages/lineage/src/training_lineage/migrations/versions/0009_erasure.py
++++ b/packages/lineage/src/training_lineage/migrations/versions/0009_erasure.py
+@@ -195,16 +195,26 @@
+         invalid_hmac += " OR p_target_hmac IS NULL OR p_target_hmac !~ '^[0-9a-f]{64}$'"
+     owner_requests = 'r.owner_id = p_owner'
+     request_scope = owner_requests
++    request_lock_scope = request_scope
+     if document:
+-        request_scope += """
+-           AND CASE WHEN target_version IS NULL THEN r.request_id = p_request
+-                    ELSE r.document_version_id = target_version END"""
++        request_match = """CASE WHEN target_version IS NULL THEN r.request_id = p_request
++                                 ELSE r.document_version_id = target_version END"""
++        request_scope += f' AND ({request_match})'
++        # claim não usa o advisory lock de upload. Trava também os pedidos que
++        # ainda podem passar de pendente a processando, sem incluí-los no DELETE.
++        request_lock_scope += f"""
++           AND ({request_match}
++                OR (r.sha256 = target_sha256 AND r.state IN ('pendente', 'processando')))"""
+         first_lock = f"""
+     SELECT r.document_version_id INTO target_version
+       FROM public.document_request r
+      WHERE {owner_requests} AND r.request_id = p_request FOR UPDATE;
+     IF NOT FOUND THEN
+         RAISE EXCEPTION 'pedido ausente' USING ERRCODE = 'P0002';
++    END IF;
++    IF target_version IS NOT NULL THEN
++        SELECT v.sha256 INTO target_sha256 FROM public.document_version v
++         WHERE v.owner_id = p_owner AND v.document_version_id = target_version;
+     END IF;"""
+     else:
+         first_lock = """
+@@ -212,26 +222,32 @@
+     IF NOT FOUND THEN
+         RAISE EXCEPTION 'usuário ausente' USING ERRCODE = 'P0002';
+     END IF;"""
+-    version_scope = 'v.owner_id = p_owner'
+-    if document:
+-        version_scope += ' AND v.document_version_id = target_version'
+-    # FKs das versões/chunks impedem novos vínculos enquanto o escopo é apurado.
+-    version_locks = f"""
+-    PERFORM 1 FROM public.document_version v WHERE {version_scope}
+-     ORDER BY v.document_version_id FOR UPDATE;
++    version_filter = ' AND {alias}.document_version_id = target_version' if document else ''
++    # A barreira do chat trava todas as reservas por versão antes dos chunks por ID.
++    # checkpoint_job trava o job entre a reserva e os chunks. A auditoria sem
++    # reserva toma o chunk antes do KEY SHARE da versão pela FK do evento.
++    # begin_reconciliation ainda toma a versão antes da reserva. Esse caminho
++    # precisa ser alinhado antes de compartilhar a barreira de exclusão.
++    lineage_locks = f"""
++    PERFORM 1 FROM public.ingestion_reservation r WHERE r.owner_id = p_owner{version_filter.format(alias='r')}
++     ORDER BY r.document_version_id FOR UPDATE;
++    PERFORM 1 FROM public.reconciliation_job j WHERE j.owner_id = p_owner{version_filter.format(alias='j')}
++     ORDER BY j.job_id FOR UPDATE;
+     PERFORM 1 FROM public.chunk c JOIN public.document_version v USING (document_version_id)
+-     WHERE {version_scope} ORDER BY c.chunk_id FOR UPDATE OF c;
++     WHERE v.owner_id = p_owner{version_filter.format(alias='v')} ORDER BY c.chunk_id FOR UPDATE OF c;
++    PERFORM 1 FROM public.document_version v WHERE v.owner_id = p_owner{version_filter.format(alias='v')}
++     ORDER BY v.document_version_id FOR UPDATE;
+ """
+     ingestion = _ingestion_scope(document=document)
+     before_requests = ''.join(_delete_and_count(*step) for step in ingestion[:-2])
+     after_requests = ''.join(_delete_and_count(*step) for step in ingestion[-2:])
+     if document:
+         signature = 'p_owner text, p_request uuid, p_owner_hmac text, p_target_hmac text'
+-        declarations = 'target_version text; target_turns text[];'
++        declarations = 'target_version text; target_sha256 text; target_turns text[];'
+         target_hmac = 'p_target_hmac'
+-        cascade = f"""
++        lock_scope = f"""
+     IF target_version IS NOT NULL THEN
+-        {version_locks}
++        {lineage_locks}
+         SELECT ARRAY(
+             SELECT t.chat_turn_id FROM public.chat_turn t
+              WHERE t.owner_id = p_owner
+@@ -243,6 +259,9 @@
+                                AND c.document_version_id = target_version))
+              ORDER BY t.chat_turn_id FOR UPDATE
+         ) INTO target_turns;
++    END IF;"""
++        cascade = f"""
++    IF target_version IS NOT NULL THEN
+         {_delete_chat(document=True)}
+         {before_requests}
+     END IF;
+@@ -254,8 +273,11 @@
+         signature = 'p_owner text, p_owner_hmac text'
+         declarations = 'target_user uuid;'
+         target_hmac = 'NULL'
++        lock_scope = f"""
++    {lineage_locks}
++    PERFORM 1 FROM public.chat_turn t WHERE t.owner_id = p_owner
++     ORDER BY t.chat_turn_id FOR UPDATE;"""
+         cascade = f"""
+-    {version_locks}
+     {_delete_chat(document=False)}
+     {before_requests}
+     {_delete_requests(request_scope)}
+@@ -284,12 +306,14 @@
+     -- Mesmo lock de DocumentRequestRepository.lock_owner, antes dos locks de linhas.
+     PERFORM pg_catalog.pg_advisory_xact_lock(28001, pg_catalog.hashtext(p_owner));
+     {first_lock}
+-    PERFORM 1 FROM public.document_request r WHERE {request_scope}
++    PERFORM 1 FROM public.document_request r WHERE {request_lock_scope}
+      ORDER BY r.request_id FOR UPDATE;
+-    IF EXISTS (SELECT 1 FROM public.document_request r WHERE {request_scope} AND r.state = 'processando') THEN
++    IF EXISTS (SELECT 1 FROM public.document_request r WHERE {request_lock_scope} AND r.state = 'processando') THEN
+         RAISE EXCEPTION 'pedido em processamento' USING ERRCODE = '55006';
+     END IF;
+ 
++    {lock_scope}
++
+     PERFORM pg_catalog.set_config('training.erasure', '', true);
+     SET CONSTRAINTS public.canonical_partition_complete, public.document_request_integrity,
+                     public.document_request_content_integrity IMMEDIATE;

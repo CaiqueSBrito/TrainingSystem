@@ -1,0 +1,78 @@
+docker run --pull=never --rm -d --name t044-fila-pg-qpiCysuw --tmpfs /var/lib/postgresql/data:rw\,size=256m -p 127.0.0.1::5432 -e POSTGRES_PASSWORD postgres:17.11-alpine 
+8123cc34ddb40fb196e4df005fe4d298cc449dc54613599bf313a9d4ed8fd661
+127.0.0.1:5432 - accepting connections
+Mounts=[] tmpfs={"/var/lib/postgresql/data":"rw,size=256m"} image=sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0
+postgres (PostgreSQL) 17.11
+PostgreSQL loopback 127.0.0.1:32808
+/home/caique-brito/Documentos/Caique/Training\ System/.venv/bin/python -m pytest -p no:cacheprovider -v --tb=short packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD05_valid_pending_events_are_checked_before_cascade packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_FIL03_enqueue_failure_rolls_back_entire_operation packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_R2_01_reupload_uses_fresh_version_after_reservation_removed packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_FIL03_real_commit_failure_rolls_back_job_receipt_and_cascade apps/worker/tests/test_worker_erasure_t044.py apps/worker/tests/test_queue_logging_t044.py 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-044-fila-erasure
+configfile: pyproject.toml
+collecting ... collected 63 items
+
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[True-pendente-document] PASSED [  1%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[True-pendente-owner] PASSED [  3%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[True-recusado-document] PASSED [  4%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[True-recusado-owner] PASSED [  6%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[True-falhou-document] PASSED [  7%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[True-falhou-owner] PASSED [  9%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[True-pronto-document] PASSED [ 11%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[True-pronto-owner] PASSED [ 12%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[False-pendente-document] PASSED [ 14%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[False-pendente-owner] PASSED [ 15%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[False-recusado-document] PASSED [ 17%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[False-recusado-owner] PASSED [ 19%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[False-falhou-document] PASSED [ 20%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[False-falhou-owner] PASSED [ 22%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[False-pronto-document] PASSED [ 23%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD03_BD04_commit_and_rollback_as_training_app[False-pronto-owner] PASSED [ 25%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_BD05_valid_pending_events_are_checked_before_cascade PASSED [ 26%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_FIL03_enqueue_failure_rolls_back_entire_operation PASSED [ 28%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_R2_01_reupload_uses_fresh_version_after_reservation_removed PASSED [ 30%]
+packages/lineage/tests/test_erasure_t044.py::test_DEP_LGPD_001_FIL03_real_commit_failure_rolls_back_job_receipt_and_cascade PASSED [ 31%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL05_account_gone_worker_finishes_without_session PASSED [ 33%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_05_none_does_not_access_qdrant PASSED [ 34%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL06_FIL07_post_commit_network_failure_is_durable[False] PASSED [ 36%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL06_FIL07_post_commit_network_failure_is_durable[True] PASSED [ 38%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL10_retry_budget_preserves_failed_for_admin PASSED [ 39%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_01_late_version_cleanup_preserves_reupload PASSED [ 41%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL09_purge_only_successful_cleanup PASSED [ 42%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_10_admin_replaces_failed_atomically PASSED [ 44%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_11_admin_rollback_keeps_original PASSED [ 46%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_12_admin_refuses_nonfailed[todo] PASSED [ 47%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_12_admin_refuses_nonfailed[doing] PASSED [ 49%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_12_admin_refuses_nonfailed[succeeded] PASSED [ 50%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_11_admin_concurrency_has_one_atomic_winner PASSED [ 52%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_12_admin_refuses_altered_identity[task] PASSED [ 53%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_12_admin_refuses_altered_identity[receipt] PASSED [ 55%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_12_admin_refuses_altered_identity[payload] PASSED [ 57%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_11_admin_queueing_conflict_keeps_failed PASSED [ 58%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_04_old_ingestion_job_after_erasure_cannot_resurrect PASSED [ 60%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_06_invalid_envelope_never_enters_queue[invalid0] PASSED [ 61%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_06_invalid_envelope_never_enters_queue[invalid1] PASSED [ 63%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_06_invalid_envelope_never_enters_queue[invalid2] PASSED [ 65%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_06_invalid_envelope_never_enters_queue[invalid3] PASSED [ 66%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_06_invalid_envelope_never_enters_queue[invalid4] PASSED [ 68%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_R2_06_worker_revalidates_corrupt_persisted_payload PASSED [ 69%]
+apps/worker/tests/test_worker_erasure_t044.py::test_DEP_LGPD_001_FIL08_crash_after_qdrant_before_ack_is_recovered PASSED [ 71%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[defer-10] PASSED [ 73%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[defer-20] PASSED [ 74%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[defer-40] PASSED [ 76%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[claim-10] PASSED [ 77%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[claim-20] PASSED [ 79%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[claim-40] PASSED [ 80%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[retry-10] PASSED [ 82%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[retry-20] PASSED [ 84%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[retry-40] PASSED [ 85%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[failed-10] PASSED [ 87%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[failed-20] PASSED [ 88%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[failed-40] PASSED [ 90%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[ack-10] PASSED [ 92%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[ack-20] PASSED [ 93%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[ack-40] PASSED [ 95%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[recovery-10] PASSED [ 96%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[recovery-20] PASSED [ 98%]
+apps/worker/tests/test_queue_logging_t044.py::test_DEP_LGPD_001_R2_08_queue_logging_never_serializes_raw_arguments[recovery-40] PASSED [100%]
+
+============================= 63 passed in 19.97s ==============================

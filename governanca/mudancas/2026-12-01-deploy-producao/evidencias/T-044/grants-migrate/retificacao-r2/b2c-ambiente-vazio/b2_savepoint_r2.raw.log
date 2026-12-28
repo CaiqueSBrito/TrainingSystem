@@ -1,0 +1,6 @@
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Traceback (most recent call last):
+  File "/home/caique-brito/.gemini/antigravity-cli/brain/24f2be8c-0239-412d-996e-2f7ef027bafd/scratch/t044_r2_b2_savepoint_check.py", line 22, in <module>
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'

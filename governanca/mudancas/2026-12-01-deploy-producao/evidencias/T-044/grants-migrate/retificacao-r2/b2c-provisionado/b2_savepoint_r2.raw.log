@@ -1,0 +1,30 @@
+{
+  "after_outer_head_fail": {
+    "app_exec_erase_owner": false,
+    "app_select_app_user": false,
+    "migrator_default_acl_rows": 0
+  },
+  "after_outer_seq_fail": {
+    "app_exec_erase_owner": false,
+    "app_select_app_user": false,
+    "migrator_default_acl_rows": 0
+  },
+  "after_valid_commit": {
+    "app_exec_erase_owner": true,
+    "app_select_app_user": true,
+    "migrator_default_acl_rows": 1
+  },
+  "alembic_head": "0009",
+  "before_outer": {
+    "app_exec_erase_owner": false,
+    "app_select_app_user": false,
+    "migrator_default_acl_rows": 0
+  },
+  "dedicated_psycopg_connection": true,
+  "initial_autocommit": false,
+  "outer_head_error": "Revis\u00e3o do Alembic divergente: esperado 0008, obtido [('0009',)]",
+  "outer_seq_error": "Sequ\u00eancias em public divergentes da matriz de grants (desconhecidas=['seq_nao_decidida_r2'], ausentes=[])",
+  "outer_tx_preserved_intrans": true,
+  "part": "B2",
+  "status": "PASS"
+}

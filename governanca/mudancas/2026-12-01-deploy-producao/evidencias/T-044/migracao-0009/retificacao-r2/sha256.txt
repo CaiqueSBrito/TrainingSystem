@@ -1,0 +1,16 @@
+b942485f65b228ece708a7ca3f7483bf1ed02ed4dcd41af6b20f18234d6b6a8e  packages/lineage/src/training_lineage/migrations/versions/0009_erasure.py
+372107cef690732bd37e35fa7fa6740f5f5eeeb315a256a32e11bea62d42d4d2  /tmp/t044-0009-retificacao.pZ4wJa/0009-original.py
+880d1168c7bb6e585e7f241c1e51b0fea433c01051d127212572e5d441bc38ff  /tmp/t044-0009-retificacao.pZ4wJa/0009-retificacao.patch
+c4d43d83c00c5ad09d5e835c3d8e1eecd1581e8b0e68988578c69a94ad236845  /tmp/t044-0009-retificacao.pZ4wJa/proof.py
+5f19e14cf901880081f7524dde52bf60f369dfceb5873ecdbf7aa71183977ef5  /tmp/t044-0009-retificacao.pZ4wJa/run.sh
+4fefe88702a9c248ddc292f0b76a6f19671792c7bc1019907dfae431d14388c9  /tmp/t044-0009-retificacao.pZ4wJa/proof.raw.log
+4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  /tmp/t044-0009-retificacao.pZ4wJa/exit.txt
+93ca6049bbb8d86bfb5e39c9b8ca480b819ecb51be5f137b1d91fe1a72f01f6d  /tmp/t044-0009-retificacao.pZ4wJa/exit-cleanup.txt
+4b8895f420099fea2ef30e2538f1320ac6f826ddd9c6678d6886a08a7e4d7a62  /tmp/t044-0009-retificacao.pZ4wJa/validator.raw.log
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/t044-0009-retificacao.pZ4wJa/validator-exit.txt
+9269deabcb224084cb59ee0ce5ef67d7a0460fb563688c5971490731566fb1ee  /tmp/t044-0009-retificacao.pZ4wJa/validator-initial.txt
+fbcd66fd5719b78a5aa66c4f840fb5abb0a16e42c6361bae2ef2d480aefccecf  /tmp/t044-0009-retificacao.pZ4wJa/sources-before.sha256
+b5523f69ac22bbad6a160722d22c2f05fec264e3b252bb0b34851d96211afef7  /tmp/t044-0009-retificacao.pZ4wJa/preservacao.txt
+22df72e003752bab73b1f01b838f073466377a23e47bd03ba300bf1a6bfa2e33  /tmp/t044-0009-retificacao.pZ4wJa/status-before.txt
+22df72e003752bab73b1f01b838f073466377a23e47bd03ba300bf1a6bfa2e33  /tmp/t044-0009-retificacao.pZ4wJa/status-after.txt
+c3201eaf524e2c1c110a92204359b6a765b2568adf35b461b822eecbbdf092cd  /tmp/t044-0009-retificacao.pZ4wJa/relatorio.md

@@ -1,0 +1,77 @@
+--- governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/grants-migrate/retificacao-r3/focal_r3_grants_migrate.py	2026-12-14 16:38:44.746423467 -0300
++++ /home/caique-brito/.gemini/antigravity-cli/brain/c1d32b1f-2447-4016-8a79-36fa2f4d3515/scratch/focal_r3_1b_4_grants_migrate.py	2026-12-14 16:39:53.592742281 -0300
+@@ -20,7 +20,7 @@
+ 
+ REPO_ROOT = Path("/home/caique-brito/orca/workspaces/Training System/T-044-grants-migrate")
+ MIGRAR_PY = REPO_ROOT / "infra" / "migrate" / "migrar.py"
+-SCRATCH_DIR = Path("/home/caique-brito/.gemini/antigravity-cli/brain/c178d1ae-ffb4-4b66-8c36-6a296bcd9d67/scratch")
++SCRATCH_DIR = Path("/home/caique-brito/.gemini/antigravity-cli/brain/c1d32b1f-2447-4016-8a79-36fa2f4d3515/scratch")
+ PG_IMAGE = "postgres:17.11-alpine"
+ 
+ 
+@@ -203,6 +203,11 @@
+                         sql.Identifier(db_main), sql.Identifier(app_user)
+                     )
+                 )
++                cur.execute(
++                    sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(
++                        sql.Identifier(db_main), sql.Identifier(bad_migrator_user)
++                    )
++                )
+ 
+         with psycopg.connect(
+             host="127.0.0.1",
+@@ -222,43 +227,7 @@
+                 )
+ 
+         # === FECHAMENTO 1: Recusa de papel inadequado ANTES de Alembic / qualquer escrita ===
+-        print("\n=== CASO 1A: Recusa de superuser antes de Alembic ===")
+-        res_super = _run_migrar_cli(
+-            port=host_port,
+-            dbname=db_main,
+-            user=admin_user,
+-            password=admin_pass,
+-            app_user=app_user,
+-        )
+-        print("exit:", res_super.returncode, "stderr:", res_super.stderr.strip())
+-        assert res_super.returncode != 0, "Superuser deveria ser recusado antes da migração"
+-        assert "Atributos do papel de migração" in res_super.stderr
+-
+-        with psycopg.connect(
+-            host="127.0.0.1",
+-            port=host_port,
+-            dbname=db_main,
+-            user=admin_user,
+-            password=admin_pass,
+-            connect_timeout=10,
+-        ) as chk_conn:
+-            with chk_conn.cursor() as cur:
+-                cur.execute(
+-                    "SELECT count(*) FROM pg_catalog.pg_class c "
+-                    "JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace "
+-                    "WHERE n.nspname = 'public'"
+-                )
+-                assert cur.fetchone()[0] == 0, "Alembic ou DDL executou indevidamente com superuser"
+-                cur.execute(
+-                    "SELECT count(*) FROM pg_catalog.pg_proc p "
+-                    "JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace "
+-                    "WHERE n.nspname = 'public'"
+-                )
+-                assert cur.fetchone()[0] == 0, "Funções criadas indevidamente com superuser"
+-                cur.execute("SELECT count(*) FROM pg_catalog.pg_default_acl")
+-                assert cur.fetchone()[0] == 0, "Default ACL alterada indevidamente com superuser"
+-        print("CASO 1A PASSOU: zero tabelas/funções/default_acl após recusa de superuser")
+-
++        # Caso 1A (superuser) omitido nesta contraprova: já Passou na execução histórica R3.
+         print("\n=== CASO 1B: Recusa de papel com CREATEDB antes de Alembic ===")
+         res_bad = _run_migrar_cli(
+             port=host_port,
+@@ -505,7 +474,7 @@
+             )
+             cleanup_info["remaining_containers"] = chk_rm.stdout.strip()
+             cleanup_info["removed"] = rm_res.returncode == 0 and chk_rm.stdout.strip() == ""
+-        (SCRATCH_DIR / "cleanup_r3.json").write_text(
++        (SCRATCH_DIR / "cleanup_r3_1b_4.json").write_text(
+             json.dumps(cleanup_info, indent=2, ensure_ascii=False) + "\n",
+             encoding="utf-8",
+         )

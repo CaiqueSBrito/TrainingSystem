@@ -1,0 +1,18 @@
+# T-044 — proposta operacional: autenticidade do Qdrant
+
+**Não executado.** O [parecer defensivo](fila-worker/revisao-seguranca-llm.md) achou que o cleanup aceita confirmação por `http://qdrant:6333` em rede `backend` interna; a API key autentica o cliente, não o Qdrant. `COMPLETED` é significativo somente quando vinculado ao servidor Qdrant correto. Os 6/6 do adaptador sobre resposta/filtro e os 63/63 de fila/worker não provam identidade do peer da produção. Não alterar topologia, compose, segredos, CI, imagens ou banco nesta tarefa.
+
+## Recomendação e alternativas
+
+- **Recomendado: TLS nativo no Qdrant existente** (verificar suporte do digest/versionamento já previsto e do SDK fixado), sem adicionar serviço ou expor porta externa. Usar nome estável da rede privada presente no SAN do certificado do servidor, cadeia comprovada e validação obrigatória de servidor/hostname pelo cliente. Chave privada só no serviço Qdrant, via mecanismo de segredo aprovado e com rotação explícita; cadeia/CA pública autêntica provisionada apenas nos trust stores necessários, sem `verify=false`, `-k`, TOFU ou fallback HTTP. API key atual continua distinta da identidade do servidor; não copiar chave privada para consumidores, logs, respaldos ou `.env`.
+- TLS em proxy interno é alternativa somente se houver decisão de topologia e garantia de canal protegido e identificável até o Qdrant. Não basta TLS no Caddy público nem no primeiro salto. Não adicionar serviço/dependência/confiança sem autorização.
+- Sem certificado/CA aprovados e compatibilidade demonstrada, manter **Bloqueado** o release da configuração autenticada e o fechamento da revisão T-044. Não anunciar confirmação Qdrant com o canal atual. Não alterar a política de retry/retomada para compensar erro de certificado.
+
+## Pré-condições antes de alterar algo operacional
+
+1. Decisão da identidade e raiz de confiança confiável (PKI/custódia aprovadas, SAN, cadeia, validade, rotação e tratamento de revogação). Artefatos verificáveis sem segredos no repositório ou no relatório. Confirmar acesso somente local ao endpoint privado, DNS coerente e política de proxy/redirect sem bypass de verificação.
+2. Inventariar e coordenar **todos** os consumidores do mesmo endpoint. `infra/compose.prod.yaml` configura API, worker e backup por HTTP hoje, e usa `healthcheck` HTTP em Qdrant. Incluir ingestão/reconciliação, recuperação, API de exclusão antes do SQL, cleanup, `curl` de backup/restore, healthcheck e kit separado da ADR §6.6; todos precisam validar a CA/hostname ou, no caso de healthcheck, selecionar método local suportado sem desabilitar verificação externa. Confirmar compatibilidade de digests restaurados e manter pré-0009 isolado. Não trocar os quatro digests do backup ou criar fallback de protocolo para compatibilidade.
+3. Aprovação operacional separada, mais prova única local isolada com Qdrant real e certificados sintéticos transitórios: cadeia/hostname válidos permitem confirmação; CA desconhecida, hostname errado, conexão HTTP, ausência/expiração do material não passam por configuração ou não confirmam operação, sem `succeeded`/purga e sem logs de IDs/segredos. Cobrir snapshot/upload e caminho de reabertura bloqueado em restore. Sem tráfego/host reais, sem novo serviço durante a prova, sem simular resposta de produto.
+4. Definir ação em falha: não confirmar limpeza nem aceitar definição insegura de endpoint de produção; preservar obrigação `todo`/`failed` conforme política delegada, sempre sem fallback. Não rotular confirmação Qdrant como exclusão integral. Teste local `--pull=never` não é evidência de equivalência do material real de produção.
+
+Esta proposta não provisiona certificados, muda política operacional, executa piloto ou autoriza publicação/deploy.

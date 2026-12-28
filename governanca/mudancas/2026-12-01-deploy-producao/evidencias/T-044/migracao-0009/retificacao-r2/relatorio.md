@@ -1,0 +1,40 @@
+# T-044 — retificação da migração 0009
+
+Prova **Falhou** com exit 1 e cleanup com exit 0. O contrato global de locks está **Bloqueado** pela ordem divergente dos escritores de reconciliação. Candidata isolada na base `6c1df76f956b0b61526a0de7ac0ea0c29ce247ff`. A origem OpenAI `ctx_7b4b07373baa`, os resultados históricos e a revisão Google R1 `ctx_459270afc964` permanecem registrados com seus resultados originais. A prorrogação literal da dispensa de G1–G4 deixa os casos sem aprovação, a revisão independente pendente e as operações fora do recorte.
+
+## Diff
+
+[Patch exato contra a candidata revisada](0009-retificacao.patch). O único arquivo de produto alterado foi `packages/lineage/src/training_lineage/migrations/versions/0009_erasure.py`. A versão anterior era um arquivo ainda não rastreado. `git apply --reverse --check --whitespace=error` conferiu o patch contra a candidata atual, `git diff --check` passou e a listagem de alterações do worktree ficou idêntica. `sources-before.sha256` e `preservacao.txt` registram os arquivos da origem e as fontes conferidas, incluindo metadados, revisão do worker, migrações anteriores, SQL vendorizado, testes e evidências anteriores.
+
+- A exclusão de versão usa o SHA-256 de `document_version` e trava pedidos vinculados e pedidos ativos do mesmo titular e hash antes da recusa `55006`. Incluir o pedido `pendente` na trava serializa a transição feita por `claim`. A condição de DELETE continua limitada aos pedidos vinculados à versão ou ao pedido individual quando ele está sem versão.
+- Ambas as funções preservam o lock consultivo do titular e o `FOR UPDATE` da versão. Adquirem reservas ordenadas por versão, jobs ordenados por ID, chunks ordenados por ID, versões ordenadas por ID e turnos ordenados por ID. A sequência comum à barreira do chat e aos escritores fenced é reserva antes de chunk. `checkpoint_job` adquire o job entre ambos. Na auditoria sem reserva, o chunk vem antes da FK que referencia a versão. As travas antecedem a validação dos eventos diferidos e a sequência filho→pai dos DELETEs segue a ADR §6.3.
+- `begin_reconciliation` toma `document_version FOR UPDATE` antes de `ingestion_reservation FOR UPDATE`, enquanto `create_reconciliation_job` toma a reserva primeiro. As duas ordens são incompatíveis com uma única ordem de travas bloqueantes que inclua reserva e versão. A versão continua travada na candidata, e a ordem revisada cobre o contrato comum de ingestão/chat e a auditoria. A compatibilidade com a abertura de reconciliação permanece pendente de alinhamento dos escritores ou de uma coordenação de escopo aprovada. Nenhuma disputa de locks foi construída ou executada.
+- A opção de preservar o `FOR UPDATE` da versão e adquiri-lo após os chunks pressupõe o fencing existente nos escritores de linhagem. Em particular, `commit_parsed` adquire a reserva antes de persistir chunks. O `app_user` e o lock de upload são necessários e escritores antigos sem esse protocolo ainda precisam do fencing de aplicação da ADR §6.5. A migração não implementa uma barreira de conta para todos os escritores nem sobrepõe o lock de sessão do chat.
+
+## Prova PostgreSQL delimitada
+
+Execução única com `bash run.sh` e `pipefail`, registrada em [saída bruta](proof.raw.log), [script de ambiente](run.sh), [oráculos](proof.py), [exit](exit.txt) e [cleanup](exit-cleanup.txt). PostgreSQL `17.11`, imagem cacheada `postgres:17.11-alpine` com `--pull=never`, banco novo no container próprio, tmpfs, `Mounts=[]` e publicação em `127.0.0.1`. O código da candidata foi importado do worktree e as dependências instaladas foram lidas do ambiente principal com variáveis limpas. A prova usa o papel não superusuário `training_migrator`, repositórios reais, dados sintéticos e nenhuma operação de fila. A inicialização aplicou a cadeia Alembic diretamente até `0009`.
+
+| Status | Verificação |
+| --- | --- |
+| Passou | Catálogo de ambas as funções confirma ordem e escopo das travas, sequência de DELETEs da ADR e posição da validação dos eventos diferidos. Oráculo defensivo, sem sessões em disputa. |
+| Passou | `55006` para pedido real `processando` do mesmo titular e SHA-256, com `document_version_id IS NULL` e bytes verificados. O snapshot de todas as tabelas alvo, o sinal da transação e a ausência de recibo foram verificados após a recusa. O snapshot também incluía processamento de outro hash e de outro titular. |
+| Passou | Um pedido pendente sem versão foi apagado sozinho, com seu conteúdo, enquanto outro pedido do mesmo titular e hash estava processando. O snapshot das demais linhas e o recibo foram verificados após commit. |
+| Falhou | O suporte da prova chamou `DocumentRequestRepository.finish` com a string `'erro_interno'` como `reason`. O método acessa `reason.value` e levantou `AttributeError` antes da segunda chamada de exclusão versionada. A preparação deveria passar `MotivoPedido.ERRO_INTERNO`. Script original preservado, sem reexecução. |
+| Não executado | Commit da exclusão versionada na presença de pedidos ativos de outro hash/titular e comprovação de que pedidos do mesmo hash sem vínculo sobrevivem à cascata versionada. O predicado de DELETE foi conferido no catálogo. |
+| Bloqueado | Compatibilidade global da abertura de reconciliação, por inversão de contrato com os outros escritores da versão. |
+| Passou | Cleanup automático confirmou a remoção do container próprio. O inspect posterior retornou `No such container`. |
+| Passou | Validador final no worktree com o Python já instalado no ambiente principal, usando `PYTHONPATH` local, sem sync, exit 0 (10 mudanças, 47 tarefas, 65 requisitos). A tentativa de retomada com `uv run --no-sync validar-governanca` saiu 2 por ausência do entrypoint no worktree e criou uma .venv local vazia, removida. [Saída final](validator.raw.log). |
+
+## Próximas etapas e fontes para revisão Google
+
+- Encaminhar a revisão independente com o patch, o manifesto SHA-256, o catálogo/oráculos, a saída bruta com falha e os logs históricos. A incompatibilidade da abertura de reconciliação e a etapa funcional pendente precisam ser decididas antes de tratar o recorte como liberado. A prova consumiu a única execução autorizada.
+- O recorte de grants/migrate continua dependente de revisão. As duas assinaturas previstas para `EXECUTE` seguem as da ADR, e a matriz deve verificar ausência de grants ao papel de execução em `erasure_receipt`. A validação com commit real como `training_app` pertence à etapa posterior. A API e a fila ainda precisam usar o mesmo lock de upload, validar a conta e fazer fencing contra escritores antigos, coordenar cancelamentos e preservar a aceitação durável na mesma conexão. Os oráculos históricos que fixam `0008` seguem pendentes em recorte próprio.
+- ADR-0020 §6.1–6.5, `docs/adr/0020-papeis-banco.md:97`.
+- `packages/lineage/src/training_lineage/repository.py:246` (`append_assessment`), `:389` (`commit_parsed`), `:406` (`create_reconciliation_job`), `:441` (`begin_reconciliation`), `:489` (`checkpoint_job`), `:535` (`record_index_ack`), `:555` (`_projection_complete`) e `:610` (`authorize_candidates`).
+- `packages/lineage/src/training_lineage/chat.py:125` (`save_turn`), `:158` (persistência e vínculos) e `:392` (continuação); `packages/generation/src/training_generation/chat.py:231` (ordem do fence de sessão de chat no chamador real).
+- `packages/lineage/src/training_lineage/documentos.py:60` (upload), `:90` (`claim`) e `:109` (`finish`); `apps/worker/src/training_worker/jobs.py:146` (transação de claim), `:185` (transação de finish).
+- `packages/lineage/src/training_lineage/migrations/versions/0003_canonical_audit_protocol.py:106` (FKs da auditoria), `:143` (job/cursor) e `0008_document_request.py:15` (pedidos e transição).
+- Histórico em `governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/migracao-0009/{revisao-google-r1,relatorio-executor}.md`.
+
+O [manifesto SHA-256](sha256.txt) cobre a candidata, a origem e os artefatos da rodada. Nenhuma integração, alteração em casos históricos, operação compartilhada, publicação ou deploy foi feita.

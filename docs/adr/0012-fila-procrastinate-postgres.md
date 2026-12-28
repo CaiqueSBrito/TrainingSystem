@@ -29,6 +29,16 @@ Restrições:
    - a carga da fila (conexões, bloqueios, tabelas de job) degrada a latência da API ou da gravação da linhagem;
    - surge um fluxo de alto volume (ex.: avaliação de todos os turnos, ingestão em lote de muitos usuários) que exija vazão sustentada acima do que o Postgres entrega sem afetar a aplicação.
 
+### Emenda T-044 — limpeza durável após exclusão pelo titular
+
+Escopo autorizado pelo humano (“Sim, autorizo o escopo da T-044, continue em loop”), com decisão documental em `evidencias/T-044/deltas-desenho-r2.md` revisada por Google (`ctx_f8492bb75397`). O detalhamento está na ADR-0020 §6.1, §6.5 e §6.6; esta emenda não aprova casos nem comprova implementação.
+
+A exclusão pelo titular acrescenta `training.erasure.cleanup`, na fila lógica `erasure` da Procrastinate do Postgres existente, consumida pelo serviço worker existente. Para esse fluxo, o enqueue e a exclusão PostgreSQL são obrigatoriamente atômicos na mesma conexão física e transação, junto com o recibo; não ficam como detalhe opcional do item 3. Não há broker, serviço ou dependência nova. A entrega é ao menos uma vez e o efeito é idempotente, independente da sessão ou conta excluída.
+
+O HTTP 202 com `cleanup_pending` confirma aceitação durável após commit; o recibo confirma exclusão PostgreSQL. Confirmação Qdrant e ack persistido são etapas distintas: a obrigação só está finalizada quando o ack é observado no banco. O worker recupera `doing` órfão e preserva `failed` para alerta e intervenção. Payload mínimo de cleanup só é purgado após `succeeded`, na passagem periódica/partida seguinte, sem apagar o job antes do ack ou mudar a retenção dos jobs de ingestão. Ausência de job após purga não prova sozinha conclusão. Logs seguem o esquema fechado da ADR-0020 §6.5, sem args brutos ou traceback.
+
+A retomada administrativa de `failed` é manutenção restrita a essa tarefa: valida e trava o job, enfileira cópia validada com o mesmo recibo e locks, e só depois remove o job antigo na mesma conexão/transação. Falha preserva a obrigação antiga; concorrência é serializada e cada retomada abre ciclo explícito limitado. Não cria endpoint do titular, função privilegiada ou concessão geral de SQL; a restrição é da ferramenta e do acesso do operador. Backup inclui obrigações ainda retidas e seus IDs operacionais sob a retenção cifrada; restauração exige reconciliar recibos recentes e obrigações e comprovar limpeza antes de abrir tráfego (ADR-0020 §6.6).
+
 ## Alternativas consideradas
 
 | Opção | Por que não |

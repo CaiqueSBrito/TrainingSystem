@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-044-grants-migrate
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 3 items
+
+infra/tests/test_dep_lgpd_grants_migrate_t044.py::test_DEP_LGPD_001_BD11_grants_e_assinaturas_erase_e_recibo_sem_privilegio PASSED [ 33%]
+infra/tests/test_dep_lgpd_grants_migrate_t044.py::test_DEP_LGPD_001_BD12_migrar_falha_fechado_em_definer_extra_search_path_recibo_e_tabela_desconhecida PASSED [ 66%]
+infra/tests/test_dep_lgpd_grants_migrate_t044.py::test_DEP_LGPD_001_R2_13_procrastinate_vendorizado_intacto_e_catalogo_real PASSED [100%]
+
+============================== 3 passed in 1.42s ===============================

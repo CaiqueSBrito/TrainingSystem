@@ -1,0 +1,72 @@
++ set -euo pipefail
++++ dirname -- /tmp/t044-commit-versionado.2mx1Dn/run.sh
+++ cd -- /tmp/t044-commit-versionado.2mx1Dn
+++ pwd
++ proof_dir=/tmp/t044-commit-versionado.2mx1Dn
+++ pwd -P
++ proof_root='/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release'
++ proof_image=postgres:17.11-alpine
++ proof_name=t044-commit-versionado-2mx1Dn
++ proof_python='/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python'
++ proof_pythonpath='/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/contracts/src:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/lineage/src:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/llm/src'
++ sha256sum -c /tmp/t044-ordem-fencing.33gGhu/candidate.sha256
+packages/lineage/src/training_lineage/repository.py: OK
+packages/lineage/src/training_lineage/migrations/versions/0009_erasure.py: OK
++ cd -- /tmp/t044-commit-versionado.2mx1Dn
++ [[ '' == --inspect ]]
++ [[ 0 == 0 ]]
++ proof_container=
++ proof_exit=not_run
++ trap cleanup EXIT
++ docker image inspect postgres:17.11-alpine --format 'Image={{.Id}} Digests={{json .RepoDigests}}'
+Image=sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0 Digests=["postgres@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0"]
+++ docker run --pull=never --rm -d --name t044-commit-versionado-2mx1Dn --tmpfs /var/lib/postgresql/data:rw,nosuid,size=256m -p 127.0.0.1::5432 -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17.11-alpine
++ proof_container=3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909
++ docker container inspect 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909 --format 'Mounts={{json .Mounts}} Tmpfs={{json .HostConfig.Tmpfs}} Ports={{json .HostConfig.PortBindings}}'
+Mounts=[] Tmpfs={"/var/lib/postgresql/data":"rw,nosuid,size=256m"} Ports={"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":""}]}
+++ docker container inspect 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909 --format '{{json .Mounts}}'
++ [[ [] == \[\] ]]
+++ docker port 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909 5432/tcp
++ bound=127.0.0.1:32799
++ [[ 127.0.0.1:32799 =~ ^127\.0\.0\.1:[0-9]+$ ]]
++ (( i = 0 ))
++ (( i < 30 ))
++ docker exec 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909 pg_isready -h 127.0.0.1 -U postgres -d postgres
+127.0.0.1:5432 - no response
++ sleep 1
++ (( i++ ))
++ (( i < 30 ))
++ docker exec 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909 pg_isready -h 127.0.0.1 -U postgres -d postgres
+127.0.0.1:5432 - accepting connections
++ break
++ ((  i < 30  ))
++ proof_exit=0
++ env -i PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 'PYTHONPATH=/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/contracts/src:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/lineage/src:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/llm/src' 'T044_ROOT=/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release' T044_PORT=32799 '/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python' -u /tmp/t044-commit-versionado.2mx1Dn/proof.py
+PostgreSQL 17.11, migração 0009 aplicada, sessão training_migrator sem superusuário.
+Dados confirmados antes da exclusão: uma versão, dois pedidos vinculados, quatro sem vínculo e primeira decisão persistida com supersedes_decision_id NULL.
+COMMIT da chamada única de erase_document confirmado. Recibo retornado: 8af237ed-ffb5-40c4-8579-1973054de396
+Contagens exatas do recibo conferidas contra o delta persistido:
+{"canonical_span": 3, "canonical_text": 1, "chat_candidate": 0, "chat_citation": 0, "chat_continuation": 0, "chat_generation_attempt": 0, "chat_generation_call": 0, "chat_input_audit": 0, "chat_item": 0, "chat_plan": 0, "chat_retrieval": 0, "chat_turn": 0, "chat_verdict": 0, "chunk": 1, "chunk_provenance": 1, "document_request": 2, "document_request_content": 0, "document_version": 1, "effective_chunk_decision": 1, "embedding_input": 1, "index_ack": 0, "ingestion_audit_event": 3, "ingestion_reservation": 0, "reconciliation_job": 0}
+Passou — versão e dois pedidos vinculados removidos. Pedidos ativos de outro hash e de outro titular, pedidos pendente e falho do mesmo hash sem vínculo, e os três conteúdos ativos foram preservados.
++ exit 0
++ cleanup
++ local run_exit=0 cleanup_exit=0
++ trap - EXIT
++ [[ -n 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909 ]]
++ docker rm -f 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909
+3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909
++ local removed
+++ docker container inspect 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909
++ removed=$'[]\nError response from daemon: No such container: 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909'
++ [[ []
+Error response from daemon: No such container: 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909 != *No such container* ]]
++ printf '%s\n' $'[]\nError response from daemon: No such container: 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909'
+[]
+Error response from daemon: No such container: 3ad914e5c5a33522b87f7e5a6dfd55de7d9d9d519a0d425c7f3c3ae7bdff7909
++ printf 'proof_exit=%s\ncleanup_exit=%s\nrunner_exit_before_cleanup=%s\n' 0 0 0
++ cat /tmp/t044-commit-versionado.2mx1Dn/exit-cleanup.txt
+proof_exit=0
+cleanup_exit=0
+runner_exit_before_cleanup=0
++ ((  run_exit == 0 && cleanup_exit != 0  ))
++ exit 0

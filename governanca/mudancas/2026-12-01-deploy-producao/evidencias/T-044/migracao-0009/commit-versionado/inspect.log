@@ -1,0 +1,7 @@
+packages/lineage/src/training_lineage/repository.py: OK
+packages/lineage/src/training_lineage/migrations/versions/0009_erasure.py: OK
+Fonte local: packages/lineage/src/training_lineage/repository.py
+Fonte local: packages/lineage/src/training_lineage/documentos.py
+Fonte local: packages/contracts/src/training_contracts/ingestao.py
+Fonte local: packages/lineage/src/training_lineage/migration.py
+Preparação sem banco: primeira decisão com supersedes_decision_id=None, referências do construtor e assinatura dos enums conferidas.

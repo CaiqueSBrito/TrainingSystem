@@ -1,0 +1,28 @@
+=== PREFLIGHT ===
+python: /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+psycopg: 3.3.9 libpq: 180007
+sqlalchemy: 2.0.58
+training_lineage: /home/caique-brito/orca/workspaces/Training System/T-044-grants-migrate/packages/lineage/src/training_lineage/__init__.py
+_apply_grants_and_verify: (conn: 'psycopg.Connection', app_user: 'str', expected_head: 'str') -> 'None'
+
+=== SUBINDO PG 17.11 DESCARTAVEL (--pull=never, loopback, tmpfs) ===
+container: t044-r3-focal-4fc56ef21e4e b88056be1e8b
+loopback_port: 32805
+
+=== CASO 1A: Recusa de superuser antes de Alembic ===
+exit: 1 stderr: migrate FALHOU: RuntimeError: Atributos do papel de migração 'pgadm_4fc56ef21e4e' violam ADR-0020 §1
+CASO 1A PASSOU: zero tabelas/funções/default_acl após recusa de superuser
+
+=== CASO 1B: Recusa de papel com CREATEDB antes de Alembic ===
+exit: 1 stderr: migrate FALHOU: OperationalError: connection failed: connection to server at "127.0.0.1", port 32805 failed: FATAL:  permission denied for database "db_main_4fc56ef21e4e"
+DETAIL:  User does not have CONNECT privilege.
+
+=== CLEANUP === {"container_name": "t044-r3-focal-4fc56ef21e4e", "image": "postgres:17.11-alpine", "started": true, "removed": true, "remaining_containers": "", "container_id": "b88056be1e8b3229faf41c01f4610bab1d8f90e122049e4014cdb41848575aa7", "rm_returncode": 0, "rm_stdout": "t044-r3-focal-4fc56ef21e4e", "rm_stderr": ""}
+Traceback (most recent call last):
+  File "/home/caique-brito/.gemini/antigravity-cli/brain/c178d1ae-ffb4-4b66-8c36-6a296bcd9d67/scratch/focal_r3_grants_migrate.py", line 516, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/caique-brito/.gemini/antigravity-cli/brain/c178d1ae-ffb4-4b66-8c36-6a296bcd9d67/scratch/focal_r3_grants_migrate.py", line 272, in main
+    assert "Atributos do papel de migração" in res_bad.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

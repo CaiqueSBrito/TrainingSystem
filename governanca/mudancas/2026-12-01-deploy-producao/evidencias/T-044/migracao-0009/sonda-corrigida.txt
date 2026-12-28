@@ -1,0 +1,53 @@
++ t044_dir=/tmp/t044-0009-t897QS
++ t044_name=t044-0009-t897qs-r2
++ t044_main='/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python'
++ docker image inspect postgres:17.11-alpine --format '{{.Id}}'
+sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0
+++ docker run --pull=never --rm -d --name t044-0009-t897qs-r2 --tmpfs /var/lib/postgresql/data:rw,nosuid,size=256m -p 127.0.0.1::5432 -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17.11-alpine
++ t044_container=4b7674964abbac52ed4b8d48c1b7d991a8391d24c4e255797f7db43a2ef85115
++ trap cleanup EXIT
++ docker inspect 4b7674964abbac52ed4b8d48c1b7d991a8391d24c4e255797f7db43a2ef85115 --format 'Mounts={{json .Mounts}} Tmpfs={{json .HostConfig.Tmpfs}}'
+Mounts=[] Tmpfs={"/var/lib/postgresql/data":"rw,nosuid,size=256m"}
+++ docker port 4b7674964abbac52ed4b8d48c1b7d991a8391d24c4e255797f7db43a2ef85115 5432/tcp
++ t044_bound=127.0.0.1:32769
++ [[ 127.0.0.1:32769 == 127.0.0.1:* ]]
++ (( i = 0 ))
++ (( i < 30 ))
++ docker exec 4b7674964abbac52ed4b8d48c1b7d991a8391d24c4e255797f7db43a2ef85115 pg_isready -h 127.0.0.1 -U postgres -d postgres
+127.0.0.1:5432 - no response
++ sleep 1
++ (( i++ ))
++ (( i < 30 ))
++ docker exec 4b7674964abbac52ed4b8d48c1b7d991a8391d24c4e255797f7db43a2ef85115 pg_isready -h 127.0.0.1 -U postgres -d postgres
+127.0.0.1:5432 - accepting connections
++ break
++ ((  i < 30  ))
++ t044_pythonpath='/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/contracts/src:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/lineage/src:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/lineage/tests:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/llm/src'
++ env -i PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 'PYTHONPATH=/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/contracts/src:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/lineage/src:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/lineage/tests:/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release/packages/llm/src' 'T044_ROOT=/home/caique-brito/orca/workspaces/Training System/T-044-migracao-release' T044_PORT=32769 '/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python' -u /tmp/t044-0009-t897QS/probe-corrigida.py
+Catálogo SECURITY DEFINER: [('erase_document', 'p_owner text, p_request uuid, p_owner_hmac text, p_target_hmac text', 'uuid', 'plpgsql', 'training_migrator', ['search_path=pg_catalog, public, pg_temp'], '{training_migrator=X/training_migrator}', False, False), ('erase_owner', 'p_owner text, p_owner_hmac text', 'uuid', 'plpgsql', 'training_migrator', ['search_path=pg_catalog, public, pg_temp'], '{training_migrator=X/training_migrator}', False, False)]
+Gatilhos diferíveis: [('canonical_partition_complete', True, True), ('document_request_content_integrity', True, True), ('document_request_integrity', True, True)]
+ACL recibo (privilégio, PUBLIC, papel sonda): [('SELECT', False, False), ('INSERT', False, False), ('UPDATE', False, False), ('DELETE', False, False), ('TRUNCATE', False, False), ('REFERENCES', False, False), ('TRIGGER', False, False)]
+Passou — PostgreSQL 17.11; upgrade 0008 → 0009 como migrador não superusuário, catálogo, metadados e ACL sem grants de app
+Passou — downgrade vazio repôs 0008, removeu objetos 0009 e preservou guardas de pedido e bytes
+Passou — fixture SQL real com grafo canônico, auditoria, reconciliação, pedidos duplicados, chats e tokens
+Passou — P0002 uniforme; HMAC inválido 22023; lock de upload respeitado (55P03 sob lock_timeout da sonda)
+Passou — conta com pedido processando recusada com 55006 e rollback
+Passou — eventos diferidos inválidos recusados antes da cascata com 23514; sinal não autoriza UPDATE, TRUNCATE nem outro dono
+Contagens documento: {'chunk': 1, 'chat_item': 1, 'chat_plan': 2, 'chat_turn': 2, 'index_ack': 1, 'chat_verdict': 2, 'chat_citation': 1, 'canonical_span': 3, 'canonical_text': 1, 'chat_candidate': 2, 'chat_retrieval': 2, 'embedding_input': 1, 'chat_input_audit': 2, 'chunk_provenance': 1, 'document_request': 2, 'document_version': 1, 'chat_continuation': 2, 'reconciliation_job': 1, 'chat_generation_call': 4, 'ingestion_audit_event': 3, 'ingestion_reservation': 1, 'chat_generation_attempt': 1, 'document_request_content': 0, 'effective_chunk_decision': 1}
+Passou — rollback restituiu grafo e recibo; commit de erase_document removeu versão, duplicata e chats dependentes sem tocar versão independente
+Passou — pedido sem versão com bytes e eventos válidos na mesma transação confirmou commit; contagens 1/1
+Contagens conta: {'chunk': 1, 'app_user': 1, 'chat_item': 0, 'chat_plan': 1, 'chat_turn': 1, 'index_ack': 1, 'chat_verdict': 0, 'chat_citation': 0, 'canonical_span': 3, 'canonical_text': 1, 'chat_candidate': 1, 'chat_retrieval': 1, 'chat_rate_event': 4, 'embedding_input': 1, 'chat_input_audit': 1, 'chunk_provenance': 1, 'document_request': 2, 'document_version': 1, 'auth_access_token': 1, 'chat_continuation': 1, 'reconciliation_job': 1, 'chat_generation_call': 2, 'ingestion_audit_event': 3, 'ingestion_reservation': 1, 'chat_generation_attempt': 0, 'document_request_content': 1, 'effective_chunk_decision': 1}
+Passou — commit de erase_owner removeu conta, token, bytes e os dois formatos de chave de chat; outro titular preservado
+Downgrade com recibos: recibos de exclusão existentes impedem downgrade
+Passou — recibo imutável inclusive como dono com sinal; downgrade com recibos recusado, esquema e dados preservados
++ cleanup
++ local status=0
++ trap - EXIT
++ docker rm -f 4b7674964abbac52ed4b8d48c1b7d991a8391d24c4e255797f7db43a2ef85115
+4b7674964abbac52ed4b8d48c1b7d991a8391d24c4e255797f7db43a2ef85115
++ docker container inspect 4b7674964abbac52ed4b8d48c1b7d991a8391d24c4e255797f7db43a2ef85115
+[]
+Error response from daemon: No such container: 4b7674964abbac52ed4b8d48c1b7d991a8391d24c4e255797f7db43a2ef85115
++ printf 'Exit focal com cleanup: %s\n' 0
+Exit focal com cleanup: 0
++ exit 0

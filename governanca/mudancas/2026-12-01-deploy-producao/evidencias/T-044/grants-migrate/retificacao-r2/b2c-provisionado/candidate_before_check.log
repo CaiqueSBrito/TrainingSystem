@@ -1,0 +1,5 @@
+infra/postgres/grants.sql: OK
+infra/migrate/migrar.py: OK
+packages/lineage/src/training_lineage/migrations/versions/0009_erasure.py: OK
+packages/lineage/src/training_lineage/repository.py: OK
+infra/tests/test_dep_lgpd_grants_migrate_t044.py: OK

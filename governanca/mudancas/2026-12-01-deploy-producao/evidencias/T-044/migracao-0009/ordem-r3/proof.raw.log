@@ -1,0 +1,57 @@
+Image=sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0 Digests=["postgres@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0"]
+Mounts=[] Tmpfs={"/var/lib/postgresql/data":"rw,nosuid,size=256m"} Ports={"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":""}]}
+127.0.0.1:5432 - no response
+127.0.0.1:5432 - accepting connections
+Assinatura real: (self, request_id: uuid.UUID, *, job_id: int, state: training_contracts.documentos.EstadoPedido, reason: training_contracts.documentos.MotivoPedido | None, document_version_id: str | None, allow_pending: bool = False, attempt: int = 0) -> bool
+Passou — PostgreSQL 17.11 descartável em 0009 como training_migrator não superusuário.
+Passou — catálogo 0009, ordem das travas e DELETEs, vínculo e SHA do bloqueio R2, FKs e ponto de uso do chat.
+begin_reconciliation sem reserva
+    SELECT pg_advisory_xact_lock(28001, hashtext(%(owner)s))
+    INSERT INTO ingestion_reservation (reservation_id, owner_id, source_sha256, document_version_id, phase, generation, lease_until, attempt_id, error_code)
+    ingestion_reservation FOR UPDATE
+    document_version FOR NO KEY UPDATE
+    UPDATE ingestion_reservation
+    ingestion_reservation FOR UPDATE
+    document_version FOR NO KEY UPDATE
+    INSERT INTO reconciliation_job (job_id, owner_id, document_version_id, embedding_key, desired_revision, cursor, attempt, state, error_code, created_at, reservation_id, generation)
+begin_reconciliation com reserva ativa
+    SELECT pg_advisory_xact_lock(28001, hashtext(%(owner)s))
+    INSERT INTO ingestion_reservation (reservation_id, owner_id, source_sha256, document_version_id, phase, generation, lease_until, attempt_id, error_code)
+    ingestion_reservation FOR UPDATE
+    document_version FOR NO KEY UPDATE
+create_reconciliation_job idempotente
+    ingestion_reservation FOR UPDATE
+    document_version FOR NO KEY UPDATE
+commit_parsed com a versão já presente
+    ingestion_reservation FOR UPDATE
+    document_version FOR NO KEY UPDATE
+    document_version FOR KEY SHARE
+    INSERT INTO canonical_text (canonical_id, document_version_id, canonical_version, parser_version, text, text_sha256, created_at)
+    INSERT INTO canonical_span (span_id, canonical_id, start, "end", page, section_path, h1_id, kind, provenance)
+    INSERT INTO chunk (chunk_id, document_version_id, chunker_version, page, section_path, start_offset, end_offset, text, injection_flagged, injection_reason)
+    INSERT INTO chunk (chunk_id, document_version_id, chunker_version, page, section_path, start_offset, end_offset, text, injection_flagged, injection_reason)
+    INSERT INTO chunk_provenance (chunk_id, canonical_id, start, "end", span_ids, overlap_ranges, mapping_status, created_at)
+    INSERT INTO chunk_provenance (chunk_id, canonical_id, start, "end", span_ids, overlap_ranges, mapping_status, created_at)
+    INSERT INTO embedding_input (input_id, chunk_id, title, section_context, text_sha256, format_version, embedding_key, input_sha256, created_at)
+    INSERT INTO embedding_input (input_id, chunk_id, title, section_context, text_sha256, format_version, embedding_key, input_sha256, created_at)
+    ingestion_reservation FOR UPDATE
+    document_version FOR NO KEY UPDATE
+    UPDATE ingestion_reservation
+Traceback (most recent call last):
+  File "/tmp/t044-ordem-fencing.33gGhu/proof.py", line 304, in <module>
+    events, evaluated = assessment(item)
+                        ~~~~~~~~~~^^^^^^
+  File "/tmp/t044-ordem-fencing.33gGhu/proof.py", line 214, in assessment
+    triage = IngestionAuditEvent(**common, event_id=f'{item.chunk_id}-triage', sequence=1,
+                                stage='triage', outcome='clean', reason_code='no_suspicion')
+  File "/home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for IngestionAuditEvent
+supersedes_decision_id
+  Field required [type=missing, input_value={'attempt_id': 'audit-chu...n_code': 'no_suspicion'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+5344dbe36ed72a1e04f4ad4b1e8290e96412ad06a0697259b1a867f8c5bf4ac5
+[]
+Error response from daemon: No such container: 5344dbe36ed72a1e04f4ad4b1e8290e96412ad06a0697259b1a867f8c5bf4ac5
+proof_exit=1
+cleanup_exit=0

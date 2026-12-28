@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/caique-brito/.gemini/antigravity-cli/brain/5009ea16-baab-4035-96be-502a63537b59/scratch/t044_r2_defensive_tx_check.py", line 227, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/caique-brito/.gemini/antigravity-cli/brain/5009ea16-baab-4035-96be-502a63537b59/scratch/t044_r2_defensive_tx_check.py", line 134, in main
+    assert pg_conn2.autocommit is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

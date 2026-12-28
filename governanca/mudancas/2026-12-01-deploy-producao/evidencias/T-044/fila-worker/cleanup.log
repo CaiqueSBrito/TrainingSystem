@@ -1,0 +1,7 @@
+postgres=t044-fila-pg-qpiCysuw
+t044-fila-pg-qpiCysuw
+postgres_rm_exit=0
+
+postgres_inspect_after_exit=1
+qdrant_ps_exit=0
+qdrant_inventory_diff_exit=0

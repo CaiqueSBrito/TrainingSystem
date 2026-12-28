@@ -1,0 +1,7 @@
+container=t044-grants-r2-b2c-pg-1797276481-1233770
+image_name=postgres:17.11-alpine
+image_id=sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0
+port=127.0.0.1:32804
+mounts=[]
+tmpfs={"/var/lib/postgresql/data":"rw,size=512m"}
+pg_version=PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit

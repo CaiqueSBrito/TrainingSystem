@@ -1,0 +1,4 @@
+container=t044-grants-pg-r2-1797246235-902992 image=sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0 port=127.0.0.1:32801 mounts=[]
+pg_ready=1
+t044-grants-pg-r2-1797246235-902992
+docker_rm_exit=0 docker_inspect_after_exit=1

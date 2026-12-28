@@ -1,0 +1,5 @@
+packages/lineage/tests/erasure_support_t044.py: OK
+packages/lineage/tests/test_erasure_t044.py: OK
+apps/worker/tests/test_worker_erasure_t044.py: OK
+apps/worker/tests/test_queue_logging_t044.py: OK
+governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/pacote-g3-backend.md: OK

@@ -1,0 +1,3 @@
+infra/tests/test_dep_lgpd_grants_migrate_t044.py: OK
+infra/tests/test_dep_lgpd_restore_t044.py: OK
+governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-044/pacote-g3-infra.md: OK

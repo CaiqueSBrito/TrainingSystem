@@ -1,0 +1,8 @@
+# T-044 — contraprova única dos commits como papel de execução
+
+Google `ctx_cf0a57fca020` (`task_34761daf4d95`), mesma candidata de grants/migrate `ctx_5628723d501e`. SHA-256 conferidos no worktree: `grants.sql` `920c80adef621e6fc6e2ca3c6d63e8b0ff99d093d9269e77d2541e32302300d3`; `migrar.py` `4011cda587afb80b7f065910e9fd6ab23ded58fc6f15e8b50acc3154b74b1e0e`. Nenhuma alteração de produto neste recorte.
+
+- **Passou**, [exit 0](app_commit_proof_r2.exit): [oráculo](t044_app_commit_proof_r2.py) com sessões sintéticas distintas preparadas segundo o contrato de `csrf_token`, LOGIN real (`session_user` igual ao papel de execução, sem superusuário, propriedade ou SET ROLE). Com o verificador e os grants candidatos em 0009, `erase_document` confirmou commit do pedido sem versão e seu conteúdo; `erase_owner` confirmou commit da conta com sessão, versão e linhagem. O migrador observou os dois recibos e contagens; outro titular preservado. `SELECT` de recibo e `DELETE` direto recusados por privilégios, exclusão de documento de outro titular recusada como ausência. [Saída bruta](app_commit_proof_r2.raw.log).
+- **Passou**, [cleanup](container_and_cleanup.log): PostgreSQL local descartável, mounts vazios, porta loopback, remoção exit 0, inspect posterior exit 1 (ausente).
+- **Falhou** histórico, não repetido nem substituído: primeira tentativa omitiu `csrf_token`. Os [três casos de ACL/catálogo](../pytest_bd11_bd12_r213.raw.log) anteriores mantêm **Passou**, 3/3 exit 0; não foram reexecutados.
+- **Não executado** nesta contraprova: commit versionado como papel restrito (coberto como migrador em recorte distinto), enqueue atômico, API, fila e Qdrant. Não equivale à prova integral de DEP-LGPD-001 nem aceite individual.

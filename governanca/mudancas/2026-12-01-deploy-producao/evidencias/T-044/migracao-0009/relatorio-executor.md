@@ -1,0 +1,35 @@
+# T-044 — migração 0009 isolada
+
+Worktree `T-044-migracao-release`, revisão Alembic `0009`, ancestral `0008`.
+
+| Estado | Verificação |
+| --- | --- |
+| Passou | PostgreSQL 17.11, upgrade explícito a partir de 0008 com `training_migrator` não superusuário. Duas funções SECURITY DEFINER exatas, ownership do migrador, retorno UUID, path fixado, nenhum EXECUTE para PUBLIC e para um LOGIN sem concessões especiais. Recibo sem privilégios para ambos; metadados sem divergências no Alembic. |
+| Passou | Três gatilhos inicialmente diferidos do catálogo; downgrade vazio restaurou 0008 e as guardas de pedido e bytes com 23514. A sonda voltou a subir 0009 na mesma execução para preparar os fluxos de exclusão. |
+| Passou | Fixture real com versão, canônico, auditoria, reconciliação, pedidos duplicados, chat, tokens e outro titular. Ausente e outro dono com o mesmo P0002 e mensagem; HMAC inválido com 22023; exclusão esperou lock de upload (55P03 sob lock_timeout da sonda). |
+| Falhou | A única sonda saiu com código 1 durante a preparação de um pedido processando. A sonda usou uma conexão sem iniciar transação antes do helper real de enqueue de ingestão. O erro `ValueError: Enfileiramento exige transação aberta` vem da preparação; a chamada de exclusão correspondente nem começou. |
+| Não executado | Commit da cascata, contagens em recibo, prova das exceções no sinal, rollback da cascata, recusa de downgrade com recibo e proteção de dados vizinhos. A sonda corrigida está salva separadamente; não foi executada. |
+| Passou | Container descartável removido, sem volumes, `tmpfs` próprio, porta publicada somente no loopback. `docker container inspect` retornou `No such container`. |
+| Passou | Validador pelo interpretador do principal com `PYTHONPATH` no worktree, sem sync, exit 0: `governança OK: 10 mudança(s), 47 tarefa(s), 65 requisito(s) na spec viva`. A tentativa inicial `uv run --no-sync validar-governanca` retornou 2 porque o executável não estava no ambiente local; o ambiente local vazio criado nesse passo foi removido. |
+| Passou | `git diff --check` e parsing Python. Os SHA-256 dos dois testes históricos e do SQL vendorizado coincidem com os registrados. |
+| Não executado | Focais históricas com cabeça 0008, pacotes T-044 dependentes de grants/fila/API, revisão independente e prova operacional. |
+
+Comando executado no worktree: `set -o pipefail` seguido de `bash /tmp/t044-0009-t897QS/run.sh 2>&1 | tee /tmp/t044-0009-t897QS/focal.log`. O log contém os comandos expandidos, catálogo e ACL reais, falha e limpeza. A sonda usa o .venv do principal para o Python e dependências já instaladas, com imports do worktree via PYTHONPATH e ambiente limpo. Usa o papel de migração para os fluxos SQL e um papel autenticável sem grants para negativas de ACL. Os helpers de dados existentes foram usados sem executar pytest, grants de produção, Qdrant ou futuro cleanup. A versão da sonda executada é `probe.py`; `probe-corrigida.py` inicia a transação antes da preparação que falhou.
+
+Arquivos do candidato: `packages/lineage/src/training_lineage/migrations/versions/0009_erasure.py`, `packages/lineage/src/training_lineage/tables.py`, `apps/worker/src/training_worker/app.py` (somente WORKER_REVISION). A conta inclui os registros de limite de chat identificados diretamente pelo titular e pelo namespace `api-chat:`. A migração usa o lock de upload existente, também a ser respeitado no início da futura operação transacional de API; a aplicação deve fechar o fencing dos escritores antigos e a aceitação durável. Próximo handoff após prova focal e revisão independente é o recorte de grants e verificação de migrate. A candidata permanece no worktree isolado.
+
+## Sonda corrigida autorizada
+
+O coordenador autorizou uma nova execução única, registrada em `msg_4955cf79d26d`. A evidência de exit 1 acima permanece. O candidato 0009 não mudou entre as duas execuções. A segunda sonda só acrescentou a abertura explícita de transação antes do helper de preparação. Comando executado desde o worktree: `set -o pipefail` seguido de `bash /tmp/t044-0009-t897QS/run-corrigida.sh 2>&1 | tee /tmp/t044-0009-t897QS/focal-corrigida.log`. Exit 0, inclusive cleanup.
+
+| Estado | Verificação da sonda corrigida |
+| --- | --- |
+| Passou | Upgrade 0008 → 0009 em PostgreSQL 17.11 descartável como `training_migrator` não superusuário. Catálogo, dois definer e search_path, três constraints inicialmente diferidas, ACL do recibo e desautorização efetiva de EXECUTE de ambos os erase_* para o LOGIN sonda. Alembic sem diferenças de metadados. |
+| Passou | SQLSTATE P0002 idêntico para pedido ausente/de outro dono, 22023 para HMAC inválido, 55006 para conta com pedido em processamento e 55P03 ao tentar adquirir o lock de upload sob lock_timeout da sonda. Eventos inválidos de bytes e canônico recusados com 23514 antes da cascata; UPDATE, TRUNCATE e DELETE de outro dono rejeitados com sinal. |
+| Passou | Commit de `erase_document`: 2 pedidos da mesma versão, 2 turnos, 1 versão, 1 chunk, 3 spans e 3 eventos de auditoria apagados, entre as demais contagens conferidas pelo delta observado. Versão/turno independentes e pedido alheio preservados. Documento sem versão com eventos válidos pendentes na mesma transação: 1 pedido e 1 linha de bytes. |
+| Passou | Commit de `erase_owner`: conta, token, bytes, as duas representações das chaves de limite de chat e histórico restantes removidos, outro titular preservado. Contagens dos recibos conferidas por tabela, HMACs conferidos com os rótulos e chave sintética do helper, sinal vazio antes de ambos os commits. |
+| Passou | Rollback explícito de exclusão bem-sucedida restituiu o grafo e descartou o recibo. Eventos diferidos inválidos preservaram os dados após rejeição. Guardas recusaram UPDATE/DELETE/TRUNCATE do recibo pelo dono com sinal. Downgrade vazio restaurou 0008 e suas guardas; com recibos retornou 23514 e preservou a revisão 0009 e os dados. |
+| Passou | Container próprio removido. `Mounts=[]`, armazenamento em tmpfs próprio, rede publicada só em 127.0.0.1 e imagem cacheada com `--pull=never`. Após `docker rm -f`, inspect retornou `No such container`. Validador final exit 0 e hashes históricos preservados. |
+| Não executado | Commit/rollback como `training_app` com grants de release, falha durante ou após enqueue e a suíte integral. A sonda invocou a exclusão como o migrador e usou o segundo papel somente para checar ACL. Sem revisão independente, G3/G4 ou integração nesta entrega. |
+
+Handoff: encaminhar os três arquivos e estes logs à revisão independente Anthropic. O recorte infra seguinte precisa conceder EXECUTE das duas assinaturas ao papel de execução, registrar `erasure_receipt` como sem privilégio e atualizar a verificação de `migrate`. A integração precisa resolver separadamente os oráculos dos dois testes históricos que fixam 0008 e a etapa da API deve casar a ordem do lock do titular com o lock de upload já usado na migração, além de verificar a validade da conta sob lock antes de escritores antigos agirem.

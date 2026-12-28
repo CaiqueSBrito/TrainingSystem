@@ -1,0 +1,2 @@
+proof_exit=1
+cleanup_exit=0

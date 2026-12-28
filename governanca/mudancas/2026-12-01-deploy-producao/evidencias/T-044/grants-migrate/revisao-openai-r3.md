@@ -1,0 +1,9 @@
+# T-044 — revisão independente OpenAI dos grants/migrate R3
+
+**Passou** no recorte Google `ctx_c9b7a01e9684`, por inspeção. Revisor `ctx_dd650b1fc6b4` (`task_ce64359ae50d`, mensagem `msg_97717c32f4dc`). Sem achados de código bloqueantes; hashes `migrar.py` `903bd7de907282c8fedd9e20889a8aa7ff0da59d3a9c198b6cc4ccb2b19b0c09` e `grants.sql` `f599655d1212f05b5ebeba2c931e069d7f24f7ac9bea47068691f8db904cc7dd` conferidos.
+
+- Identidade/atributos antes do Alembic, na própria conexão física que o SQLAlchemy entrega à migração (`migrar.py:307,454,1035`, `migration.py:33,53`, `migrations/env.py:18`). O vínculo físico é conclusão por inspeção; 1C prova aceitação legítima e ausência de falso positivo em outro banco.
+- `CREATE` efetivo em todos os esquemas (`migrar.py:598`), ownership por dependência do catálogo no banco atual (`:490`, dono do banco/`public` em `:420`) e grants/default ACL na transação ou savepoint do verificador (`:461,1052`). Matriz da ADR preservada.
+- Evidência separada: 1A **Passou** no primeiro processo, que **Falhou** no preparo de 1B; 1B/1C/2A/2B **Passou** no segundo processo, que **Falhou** no oráculo do caso 3. Em [3-e-4](retificacao-r3/3-e-4/relatorio_r3_3_4.md), casos 3 e 4 **Passou**, exit 0, mesma candidata; `pg_largeobject` (classe real em PG17) e OID causal ligados ao diagnóstico, rollback ACL/default confirmado e aceitação após retirar o desvio. Divergência antiga do nome do catálogo é nota informativa, não motivo para reclassificar falha histórica.
+
+A/B1/B2/C são provas históricas R2, não reexecutadas por este revisor ou como parte de R3. 0009 e repository são dependências já revisadas por Google. Política de backup, memberships adicionais do migrador, enforcement de limite de conexões e endurecimento geral de search_path fora deste recorte. Sem aprovação do requisito integral, fila/API, migração integrada, release, G4 ou operação compartilhada.
