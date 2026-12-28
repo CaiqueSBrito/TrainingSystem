@@ -1,0 +1,573 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/Documentos/Caique/Training System
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 7 items
+
+infra/tests/test_dep_img_imagens.py::test_imagem_construida_nao_roda_como_root_nem_contem_segredos_ou_testes[api] PASSED [ 14%]
+infra/tests/test_dep_img_imagens.py::test_imagem_construida_nao_roda_como_root_nem_contem_segredos_ou_testes[worker] PASSED [ 28%]
+infra/tests/test_dep_img_imagens.py::test_imagem_construida_nao_roda_como_root_nem_contem_segredos_ou_testes[web] FAILED [ 42%]
+infra/tests/test_dep_img_imagens.py::test_imagem_api_carrega_reranker_sem_rede_externa PASSED [ 57%]
+infra/tests/test_dep_top_compose.py::test_migrate_sobe_banco_vazio_ate_head_e_termina_com_zero PASSED [ 71%]
+infra/tests/test_dep_top_compose.py::test_migracao_com_falha_impede_subida_de_api_e_worker PASSED [ 85%]
+infra/tests/test_dep_bkp_backup.py::test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_imagem_construida_nao_roda_como_root_nem_contem_segredos_ou_testes[web] _
+
+tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-12/test_imagem_construida_nao_rod2')
+service = 'web'
+
+    @pytest.mark.image_build
+    @pytest.mark.parametrize("service", ["api", "worker", "web"])
+    def test_imagem_construida_nao_roda_como_root_nem_contem_segredos_ou_testes(
+        tmp_path: Path, service: str
+    ) -> None:
+        """DEP-IMG-001 (cenário 1): imagem construída roda sem root, sem .env/segredos, sem testes e sem ferramentas de build."""
+        require_compose_prod()
+        env_file = write_env_file(tmp_path, sample_prod_env())
+    
+        build = run_compose(env_file, ["build", service], extra_files=(COMPOSE_DEV,), check=False, timeout=1200)
+>       assert build.returncode == 0, f"Build de {service} falhou:\nSTDOUT:\n{build.stdout}\nSTDERR:\n{build.stderr}"
+E       AssertionError: Build de web falhou:
+E         STDOUT:
+E         #1 [internal] load local bake definitions
+E         #1 reading from stdin 1.58kB done
+E         #1 DONE 0.0s
+E         
+E         #2 [internal] load build definition from Dockerfile
+E         #2 transferring dockerfile: 2.72kB done
+E         #2 DONE 0.0s
+E         
+E         #3 [internal] load metadata for docker.io/library/python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0
+E         #3 DONE 0.1s
+E         
+E         #4 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+E         #4 DONE 0.1s
+E         
+E         #5 [internal] load metadata for docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+E         #5 DONE 0.9s
+E         
+E         #6 [internal] load .dockerignore
+E         #6 transferring context: 624B done
+E         #6 DONE 0.0s
+E         
+E         #7 [builder  1/18] FROM docker.io/library/python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0
+E         #7 resolve docker.io/library/python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0 0.0s done
+E         #7 DONE 0.0s
+E         
+E         #8 [node_bin 1/1] FROM docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+E         #8 resolve docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+E         #8 DONE 0.0s
+E         
+E         #9 [uv_bin 1/1] FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+E         #9 resolve ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff 0.0s done
+E         #9 DONE 0.0s
+E         
+E         #10 [internal] load build context
+E         #10 transferring context: 1.43MB 0.8s done
+E         #10 DONE 0.8s
+E         
+E         #11 [builder  6/18] WORKDIR /repo
+E         #11 CACHED
+E         
+E         #12 [builder  2/18] COPY --from=uv_bin /uv /uvx /usr/local/bin/
+E         #12 CACHED
+E         
+E         #13 [builder  3/18] COPY --from=node_bin /usr/local/bin/node /usr/local/bin/node
+E         #13 CACHED
+E         
+E         #14 [builder  4/18] COPY --from=node_bin /usr/local/lib/node_modules /usr/local/lib/node_modules
+E         #14 CACHED
+E         
+E         #15 [builder  5/18] RUN apt-get update &&     apt-get install -y --no-install-recommends libpq5 &&     rm -rf /var/lib/apt/lists/* &&     ln -sf /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm &&     ln -sf /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+E         #15 CACHED
+E         
+E         #16 [builder  7/18] COPY pyproject.toml uv.lock ./
+E         #16 CACHED
+E         
+E         #17 [builder  8/18] COPY packages ./packages
+E         #17 DONE 0.4s
+E         
+E         #18 [builder  9/18] COPY apps/api ./apps/api
+E         #18 DONE 0.1s
+E         
+E         #19 [builder 10/18] COPY apps/worker/pyproject.toml ./apps/worker/pyproject.toml
+E         #19 DONE 0.0s
+E         
+E         #20 [builder 11/18] COPY tools/governanca/pyproject.toml ./tools/governanca/pyproject.toml
+E         #20 DONE 0.1s
+E         
+E         #21 [builder 12/18] COPY evals/pyproject.toml ./evals/pyproject.toml
+E         #21 DONE 0.0s
+E         
+E         #22 [builder 13/18] RUN uv sync --frozen --no-dev --no-editable       --package training-api       --package training-observability
+E         #22 0.481 Using CPython 3.13.11 interpreter at: /usr/local/bin/python3
+E         #22 0.482 Creating virtual environment at: .venv
+E         #22 0.510    Building training-contracts @ file:///repo/packages/contracts
+E         #22 0.510    Building training-observability @ file:///repo/packages/observability
+E         #22 0.511    Building training-api @ file:///repo/apps/api
+E         #22 0.511    Building training-lineage @ file:///repo/packages/lineage
+E         #22 0.520       Built training-observability @ file:///repo/packages/observability
+E         #22 0.520       Built training-contracts @ file:///repo/packages/contracts
+E         #22 0.522       Built training-lineage @ file:///repo/packages/lineage
+E         #22 0.531       Built training-api @ file:///repo/apps/api
+E         #22 0.683 Downloading cryptography (4.5MiB)
+E         #22 0.684 Downloading pydantic-core (2.2MiB)
+E         #22 0.684 Downloading uvloop (4.3MiB)
+E         #22 0.685 Downloading sqlalchemy (3.3MiB)
+E         #22 1.559  Downloaded pydantic-core
+E         #22 1.619  Downloaded sqlalchemy
+E         #22 1.663  Downloaded uvloop
+E         #22 1.674  Downloaded cryptography
+E         #22 1.675 Prepared 75 packages in 1.18s
+E         #22 2.099 Installed 75 packages in 424ms
+E         #22 2.683 Bytecode compiled 2693 files in 583ms
+E         #22 2.683  + alembic==1.20.1
+E         #22 2.683  + annotated-doc==0.0.6
+E         #22 2.683  + annotated-types==0.8.0
+E         #22 2.683  + anyio==4.16.0
+E         #22 2.683  + argon2-cffi==25.1.0
+E         #22 2.683  + argon2-cffi-bindings==26.2.0
+E         #22 2.683  + asgiref==3.13.0
+E         #22 2.684  + attrs==26.1.0
+E         #22 2.684  + backoff==2.2.1
+E         #22 2.684  + bcrypt==5.0.0
+E         #22 2.684  + certifi==2026.10.23
+E         #22 2.684  + cffi==2.1.1
+E         #22 2.684  + charset-normalizer==3.5.2
+E         #22 2.684  + click==8.5.1
+E         #22 2.684  + croniter==7.0.0
+E         #22 2.684  + cryptography==50.0.2
+E         #22 2.684  + dnspython==2.9.2
+E         #22 2.684  + email-validator==2.3.0
+E         #22 2.684  + fastapi==0.163.2
+E         #22 2.684  + fastapi-users==15.0.5
+E         #22 2.684  + fastapi-users-db-sqlalchemy==7.0.0
+E         #22 2.684  + googleapis-common-protos==1.76.0
+E         #22 2.684  + greenlet==3.5.6
+E         #22 2.684  + h11==0.16.0
+E         #22 2.684  + httpcore==1.0.9
+E         #22 2.684  + httptools==0.9.0
+E         #22 2.684  + httpx==0.28.1
+E         #22 2.684  + idna==3.20
+E         #22 2.684  + langfuse==5.2.0
+E         #22 2.684  + makefun==1.16.0
+E         #22 2.684  + mako==1.4.3
+E         #22 2.684  + markupsafe==3.0.4
+E         #22 2.684  + openinference-instrumentation==0.1.79
+E         #22 2.684  + openinference-instrumentation-google-adk==1.1.6
+E         #22 2.684  + openinference-semantic-conventions==0.1.46
+E         #22 2.684  + opentelemetry-api==1.45.2
+E         #22 2.684  + opentelemetry-exporter-http-transport==0.66b2
+E         #22 2.684  + opentelemetry-exporter-otlp-common==0.66b2
+E         #22 2.684  + opentelemetry-exporter-otlp-proto-common==1.45.2
+E         #22 2.684  + opentelemetry-exporter-otlp-proto-http==1.45.2
+E         #22 2.684  + opentelemetry-instrumentation==0.66b2
+E         #22 2.684  + opentelemetry-proto==1.45.2
+E         #22 2.684  + opentelemetry-sdk==1.45.2
+E         #22 2.684  + opentelemetry-semantic-conventions==0.66b2
+E         #22 2.684  + packaging==26.3
+E         #22 2.684  + procrastinate==3.12.0
+E         #22 2.684  + protobuf==7.36.2
+E         #22 2.684  + psycopg==3.3.9
+E         #22 2.684  + psycopg-pool==3.3.3
+E         #22 2.684  + pwdlib==0.3.0
+E         #22 2.684  + pycparser==3.12
+E         #22 2.684  + pydantic==2.14.3
+E         #22 2.685  + pydantic-core==2.50.4
+E         #22 2.685  + pyjwt==2.15.1
+E         #22 2.685  + python-dateutil==2.9.0.post0
+E         #22 2.685  + python-dotenv==1.2.4
+E         #22 2.685  + python-multipart==0.0.34
+E         #22 2.685  + pyyaml==6.0.3
+E         #22 2.685  + requests==2.34.2
+E         #22 2.685  + six==1.17.0
+E         #22 2.685  + sqlalchemy==2.0.58
+E         #22 2.685  + starlette==1.10.0
+E         #22 2.685  + training-api==0.1.0 (from file:///repo/apps/api)
+E         #22 2.685  + training-contracts==0.1.0 (from file:///repo/packages/contracts)
+E         #22 2.685  + training-lineage==0.1.0 (from file:///repo/packages/lineage)
+E         #22 2.685  + training-observability==0.1.0 (from file:///repo/packages/observability)
+E         #22 2.685  + typing-extensions==4.16.0
+E         #22 2.685  + typing-inspection==0.4.5
+E         #22 2.685  + tzdata==2026.6
+E         #22 2.685  + urllib3==2.8.0
+E         #22 2.685  + uvicorn==0.54.0
+E         #22 2.685  + uvloop==0.23.0
+E         #22 2.685  + watchfiles==1.3.0
+E         #22 2.685  + websockets==15.0.1
+E         #22 2.685  + wrapt==2.5.2
+E         #22 DONE 2.8s
+E         
+E         #23 [builder 14/18] WORKDIR /repo/apps/web
+E         #23 DONE 0.1s
+E         
+E         #24 [builder 15/18] COPY apps/web/package.json apps/web/package-lock.json apps/web/.npmrc ./
+E         #24 DONE 0.0s
+E         
+E         #25 [builder 16/18] RUN npm ci
+E         #25 2.458 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+E         #25 8.391 
+E         #25 8.391 added 457 packages, and audited 458 packages in 8s
+E         #25 8.391 
+E         #25 8.391 168 packages are looking for funding
+E         #25 8.391   run `npm fund` for details
+E         #25 8.392 
+E         #25 8.392 1 critical severity vulnerability
+E         #25 8.392 
+E         #25 8.392 To address all issues, run:
+E         #25 8.392   npm audit fix
+E         #25 8.392 
+E         #25 8.392 Run `npm audit` for details.
+E         #25 8.409 npm notice
+E         #25 8.409 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+E         #25 8.409 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+E         #25 8.409 npm notice To update run: npm install -g npm@12.2.3
+E         #25 8.409 npm notice
+E         #25 DONE 11.9s
+E         
+E         #26 [builder 17/18] COPY apps/web ./
+E         #26 DONE 0.2s
+E         
+E         #27 [builder 18/18] RUN mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build
+E         #27 0.176 
+E         #27 0.176 > training-web@0.1.0 prebuild
+E         #27 0.176 > node scripts/check-openapi.mjs
+E         #27 0.176 
+E         #27 1.585 Erro (WEB-TIP-001): /repo/apps/web/openapi.json diverge do OpenAPI atual da apps/api. Rode "npm run openapi:generate" e revise os tipos.
+E         #27 ERROR: process "/bin/sh -c mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build" did not complete successfully: exit code: 1
+E         ------
+E          > [builder 18/18] RUN mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build:
+E         0.176 
+E         0.176 > training-web@0.1.0 prebuild
+E         0.176 > node scripts/check-openapi.mjs
+E         0.176 
+E         1.585 Erro (WEB-TIP-001): /repo/apps/web/openapi.json diverge do OpenAPI atual da apps/api. Rode "npm run openapi:generate" e revise os tipos.
+E         ------
+E         
+E         STDERR:
+E          Image ghcr.io/caiquesbrito/training-system/web:t046-r3-comp Building 
+E         Dockerfile:43
+E         
+E         --------------------
+E         
+E           41 |     
+E         
+E           42 |     COPY apps/web ./
+E         
+E           43 | >>> RUN mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build
+E         
+E           44 |     
+E         
+E           45 |     FROM docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS runtime
+E         
+E         --------------------
+E         
+E         failed to solve: process "/bin/sh -c mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build" did not complete successfully: exit code: 1
+E         
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['docker', 'compose', '-f', '/home/caique-brito/Documentos/Caique/Training System/infra/compose.prod.yaml', '-f', '/home/caique-brito/Documentos/Caique/Training System/infra/compose.dev.yaml', '--env-file', '/tmp/pytest-of-caique-brito/pytest-12/test_imagem_construida_nao_rod2/.env.prod.test', 'build', 'web'], returncode=1, stdout='#1 [internal] load local bake definitions\n#1 reading from stdin 1.58kB done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 2.72kB done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0\n#3 DONE 0.1s\n\n#4 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff\n#4 DONE 0.1s\n\n#5 [internal] load metadata for docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb\n#5 DONE 0.9s\n\n#6 [internal] load .dockerignore\n#6 transferring context: 624B done\n#6 DONE 0.0s\n\n#7 [builder  1/18] FROM docker.io/library/python:3.13.11-slim-bookwor... \n#27 1.585 Erro (WEB-TIP-001): /repo/apps/web/openapi.json diverge do OpenAPI atual da apps/api. Rode "npm run openapi:generate" e revise os tipos.\n#27 ERROR: process "/bin/sh -c mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build" did not complete successfully: exit code: 1\n------\n > [builder 18/18] RUN mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build:\n0.176 \n0.176 > training-web@0.1.0 prebuild\n0.176 > node scripts/check-openapi.mjs\n0.176 \n1.585 Erro (WEB-TIP-001): /repo/apps/web/openapi.json diverge do OpenAPI atual da apps/api. Rode "npm run openapi:generate" e revise os tipos.\n------\n', stderr=' Image ghcr.io/caiquesbrito/training-system/web:t046-r3-comp Building \nDockerfile:43\n\n--------------------\n\n  41 |     \n\n  42 |     COPY apps/web ./\n\n  43 | >>> RUN mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build\n\n  44 |     \n\n  45 |     FROM docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS runtime\n\n--------------------\n\nfailed to solve: process "/bin/sh -c mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build" did not complete successfully: exit code: 1\n\n').returncode
+
+infra/tests/test_dep_img_imagens.py:108: AssertionError
+_____ test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados _____
+
+tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-12/test_backup_gera_manifesto_e_r0')
+
+    @pytest.mark.stack
+    def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_path: Path) -> None:
+        """DEP-BKP-001: gera artefatos de backup (Postgres + Qdrant + manifest.json) e restaura numa pilha vazia nova."""
+        ensure_api_image_built(tmp_path)
+        backup_root = tmp_path / "backups"
+        backup_root.mkdir(mode=0o777)
+        os.chmod(backup_root, 0o777)
+    
+        env = sample_prod_env(BACKUP_HOST_DIR=str(backup_root))
+        env_file = write_env_file(tmp_path, env)
+    
+        build_bkp = run_compose(env_file, ["build", "backup"], extra_files=(COMPOSE_DEV,), profiles=("ops",), check=False, timeout=600)
+        assert build_bkp.returncode == 0, f"Build de backup falhou:\n{build_bkp.stdout}\n{build_bkp.stderr}"
+    
+        # Gera par de chaves age efêmero para esta prova (pública no backup; privada só na decifragem/restauração)
+        with disposable_compose_project("dep-bkp-keygen", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_kg:
+            kg = run_compose(
+                env_file,
+                ["run", "--rm", "--no-deps", "--entrypoint", "age-keygen", "backup"],
+                project=project_kg,
+                extra_files=(COMPOSE_DEV,),
+                profiles=("ops",),
+                check=False,
+                timeout=60,
+            )
+        assert kg.returncode == 0, f"age-keygen falhou:\n{kg.stdout}\n{kg.stderr}"
+        age_recipient = ""
+        age_identity = ""
+        for line in f"{kg.stdout}\n{kg.stderr}".splitlines():
+            if line.startswith("# public key: "):
+                age_recipient = line.split(": ", 1)[1].strip()
+            elif line.startswith("AGE-SECRET-KEY-1"):
+                age_identity = line.strip()
+        assert age_recipient.startswith("age1") and age_identity.startswith("AGE-SECRET-KEY-1")
+    
+        env = sample_prod_env(BACKUP_HOST_DIR=str(backup_root), BACKUP_AGE_RECIPIENT=age_recipient)
+        env_file = write_env_file(tmp_path, env)
+    
+        db = env["APP_POSTGRES_DB"]
+        app_user = env["APP_POSTGRES_APP_USER"]
+        app_pass = env["APP_POSTGRES_APP_PASSWORD"]
+        mig_user = env["APP_POSTGRES_MIGRATOR_USER"]
+        mig_pass = env["APP_POSTGRES_MIGRATOR_PASSWORD"]
+        qdrant_key = env["QDRANT_API_KEY"]
+    
+        # --- Pilha A: popula conta, documento pronto, turno de chat e ponto no Qdrant, depois faz backup ---
+        with disposable_compose_project("dep-bkp-src", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_a:
+            up_a = run_compose(
+                env_file,
+                ["up", "-d", "--wait", "app-postgres", "qdrant"],
+                project=project_a,
+                extra_files=(COMPOSE_DEV,),
+                check=False,
+                timeout=180,
+            )
+            assert up_a.returncode == 0, f"Subida da pilha A falhou:\n{up_a.stdout}\n{up_a.stderr}"
+    
+            mig_a = run_compose(
+                env_file,
+                ["run", "--rm", "--no-deps", "migrate"],
+                project=project_a,
+                extra_files=(COMPOSE_DEV,),
+                check=False,
+                timeout=180,
+            )
+            assert mig_a.returncode == 0, f"migrate da pilha A falhou:\n{mig_a.stdout}\n{mig_a.stderr}"
+    
+            seed_pg = run_compose(
+                env_file,
+                [
+                    "exec",
+                    "-T",
+                    "-e",
+                    f"PGPASSWORD={app_pass}",
+                    "app-postgres",
+                    "psql",
+                    "-v",
+                    "ON_ERROR_STOP=1",
+                    "-U",
+                    app_user,
+                    "-d",
+                    db,
+                    "-c",
+                    _SEED_POSTGRES_SQL,
+                ],
+                project=project_a,
+                extra_files=(COMPOSE_DEV,),
+                check=False,
+                timeout=60,
+            )
+            assert seed_pg.returncode == 0, f"Seed Postgres falhou:\n{seed_pg.stdout}\n{seed_pg.stderr}"
+    
+            seed_qd = run_compose(
+                env_file,
+                [
+                    "run",
+                    "--rm",
+                    "--no-deps",
+                    "-e",
+                    f"QDRANT_API_KEY={qdrant_key}",
+                    "--entrypoint",
+                    "python",
+                    "migrate",
+                    "-c",
+                    _SEED_QDRANT_PY,
+                ],
+                project=project_a,
+                extra_files=(COMPOSE_DEV,),
+                check=False,
+                timeout=60,
+            )
+            assert seed_qd.returncode == 0 and "QDRANT_SEEDED" in seed_qd.stdout, (
+                f"Seed Qdrant falhou:\n{seed_qd.stdout}\n{seed_qd.stderr}"
+            )
+    
+            bkp = run_compose(
+                env_file,
+                ["run", "--rm", "-v", f"{backup_root}:/backup", "backup"],
+                project=project_a,
+                extra_files=(COMPOSE_DEV,),
+                profiles=("ops",),
+                check=False,
+                timeout=180,
+            )
+            assert bkp.returncode == 0, f"Serviço backup falhou:\nSTDOUT:\n{bkp.stdout}\nSTDERR:\n{bkp.stderr}"
+    
+        # Pilha A já foi destruída (`down -v`); confere artefatos cifrados, modos 0700/0600, SHA-256 e decifragem sob USER 70:70 (:ro)
+        audit_backup_sh = (
+            "set -euo pipefail; set -f; "
+            "dirs=$(find /backup -mindepth 1 -maxdepth 1 -type d); "
+            "test \"$(printf '%s\\n' \"$dirs\" | grep -c .)\" -eq 1; "
+            "d=\"$dirs\"; "
+            "test \"$(stat -c '%a' \"$d\")\" = '700'; "
+            "test ! -e \"$d/app-postgres.dump\"; "
+            "test -s \"$d/app-postgres.dump.age\" && test \"$(stat -c '%a' \"$d/app-postgres.dump.age\")\" = '600'; "
+            "test -s \"$d/manifest.json\" && test \"$(stat -c '%a' \"$d/manifest.json\")\" = '600'; "
+            "jq -e '.encryption == \"age\"' \"$d/manifest.json\" >/dev/null; "
+            "head -c 5 \"$d/app-postgres.dump.age\" | grep -qv '^PGDMP$'; "
+            "snaps=$(find \"$d/qdrant\" -type f -name '*.snapshot.age'); "
+            "test -n \"$snaps\"; "
+            "for f in \"$d/app-postgres.dump.age\" $snaps; do "
+            "  test -s \"$f\" && test \"$(stat -c '%a' \"$f\")\" = '600'; "
+            "  sha=$(sha256sum \"$f\" | awk '{print $1}'); "
+            "  jq -e --arg s \"$sha\" '.files | to_entries | any(.value == $s)' \"$d/manifest.json\" >/dev/null; "
+            "done; "
+            "keyfile=$(mktemp /tmp/audit-age-XXXXXX); decfile=$(mktemp /tmp/audit-dec-XXXXXX); "
+            "trap 'rm -f \"$keyfile\" \"$decfile\"' EXIT; "
+            "chmod 0600 \"$keyfile\" \"$decfile\"; "
+            "printf '%s\\n' \"$BACKUP_AGE_IDENTITY\" > \"$keyfile\"; "
+            "age -d -i \"$keyfile\" -o \"$decfile\" \"$d/app-postgres.dump.age\"; "
+            "test \"$(head -c 5 \"$decfile\")\" = 'PGDMP'; "
+            "basename \"$d\""
+        )
+        with disposable_compose_project("dep-bkp-audit", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_audit:
+            audit = run_compose(
+                env_file,
+                [
+                    "run",
+                    "--rm",
+                    "--no-deps",
+                    "-e",
+                    f"BACKUP_AGE_IDENTITY={age_identity}",
+                    "-v",
+                    f"{backup_root}:/backup:ro",
+                    "--entrypoint",
+                    "sh",
+                    "backup",
+                    "-c",
+                    audit_backup_sh,
+                ],
+                project=project_audit,
+                extra_files=(COMPOSE_DEV,),
+                profiles=("ops",),
+                check=False,
+                timeout=60,
+            )
+        assert audit.returncode == 0, f"Auditoria de backup (age + 0700/0600 + SHA-256) falhou:\nSTDOUT:\n{audit.stdout}\nSTDERR:\n{audit.stderr}"
+        backup_dir_name = audit.stdout.strip().splitlines()[-1]
+    
+        # --- Pilha B: nova e vazia; restaura via serviço backup (`restaurar.sh`) + `migrate` e confere os dados ---
+        with disposable_compose_project("dep-bkp-dst", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_b:
+            up_b = run_compose(
+                env_file,
+                ["up", "-d", "--wait", "app-postgres", "qdrant"],
+                project=project_b,
+                extra_files=(COMPOSE_DEV,),
+                check=False,
+                timeout=180,
+            )
+            assert up_b.returncode == 0, f"Subida da pilha B falhou:\n{up_b.stdout}\n{up_b.stderr}"
+    
+            restore = run_compose(
+                env_file,
+                [
+                    "run",
+                    "--rm",
+                    "-e",
+                    f"PGUSER={mig_user}",
+                    "-e",
+                    f"PGPASSWORD={mig_pass}",
+                    "-e",
+                    f"BACKUP_AGE_IDENTITY={age_identity}",
+                    "-v",
+                    f"{backup_root}:/backup:ro",
+                    "backup",
+                    "restaurar.sh",
+                    f"/backup/{backup_dir_name}",
+                ],
+                project=project_b,
+                extra_files=(COMPOSE_DEV,),
+                profiles=("ops",),
+                check=False,
+                timeout=240,
+            )
+            assert restore.returncode == 0, (
+                f"Restauração falhou (exit {restore.returncode}):\nSTDOUT:\n{restore.stdout}\nSTDERR:\n{restore.stderr}"
+            )
+    
+            mig_b = run_compose(
+                env_file,
+                ["run", "--rm", "--no-deps", "migrate"],
+                project=project_b,
+                extra_files=(COMPOSE_DEV,),
+                check=False,
+                timeout=180,
+            )
+            assert mig_b.returncode == 0, f"migrate pós-restauração falhou:\n{mig_b.stdout}\n{mig_b.stderr}"
+    
+            # Confere conta, documento pronto e linhagem do turno como papel de execução
+            verify_pg = run_compose(
+                env_file,
+                [
+                    "exec",
+                    "-T",
+                    "-e",
+                    f"PGPASSWORD={app_pass}",
+                    "app-postgres",
+                    "psql",
+                    "-v",
+                    "ON_ERROR_STOP=1",
+                    "-U",
+                    app_user,
+                    "-d",
+                    db,
+                    "-tAc",
+                    (
+                        "SELECT (SELECT email FROM app_user WHERE id = '11111111-1111-1111-1111-111111111111') "
+                        "|| '|' || (SELECT state FROM document_request WHERE request_id = '22222222-2222-2222-2222-222222222222') "
+                        "|| '|' || (SELECT chat_turn_id FROM chat_turn WHERE chat_turn_id = 'turn-bkp-001')"
+                    ),
+                ],
+                project=project_b,
+                check=False,
+                timeout=30,
+            )
+            assert verify_pg.returncode == 0, f"Consulta pós-restauração falhou: {verify_pg.stderr}"
+            assert verify_pg.stdout.strip() == "backup.teste@example.invalid|pronto|turn-bkp-001"
+    
+            # Confere Qdrant restaurado
+            verify_qd = run_compose(
+                env_file,
+                [
+                    "run",
+                    "--rm",
+                    "--no-deps",
+                    "-e",
+                    f"QDRANT_API_KEY={qdrant_key}",
+                    "--entrypoint",
+                    "python",
+                    "migrate",
+                    "-c",
+                    _CHECK_QDRANT_PY,
+                ],
+                project=project_b,
+                check=False,
+                timeout=60,
+            )
+>           assert verify_qd.returncode == 0 and "QDRANT_RESTORED_OK" in verify_qd.stdout, (
+                f"Qdrant pós-restauração falhou:\n{verify_qd.stdout}\n{verify_qd.stderr}"
+            )
+E           AssertionError: Qdrant pós-restauração falhou:
+E             
+E              Image ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111 Pulling 
+E              Image ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111 Error failed to resolve reference "ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111": ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111: not found
+E             Error response from daemon: failed to resolve reference "ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111": ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111: not found
+E             
+E           assert (1 == 0)
+E            +  where 1 = CompletedProcess(args=['docker', 'compose', '-p', 'ts-t033-dep-bkp-dst-15beb8ba', '-f', '/home/caique-brito/Documentos/Caique/Training System/infra/compose.prod.yaml', '--env-file', '/tmp/pytest-of-caique-brito/pytest-12/test_backup_gera_manifesto_e_r0/.env.prod.test', 'run', '--rm', '--no-deps', '-e', 'QDRANT_API_KEY=test-qdrant-api-key-synthetic-09', '--entrypoint', 'python', 'migrate', '-c', '\nimport json, os, urllib.parse, urllib.request\n\nCOL = urllib.parse.quote("gemini-embedding-2@3072@fmt-v1", safe="")\nreq = urllib.request.Request(\n    f"http://qdrant:6333/collections/{COL}/points/1",\n    headers={"api-key": os.environ["QDRANT_API_KEY"]},\n)\nwith urllib.request.urlopen(req, timeout=15) as resp:\n    assert resp.status == 200, resp.status\n    body = json.loads(resp.read().decode())\n    assert body["result"]["payload"]["chunk_id"] == "chk-bkp-001", body\nprint("QDRANT_RESTORED_OK")\n'], returncode=1, stdout='', stderr=' Image ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111 Pulling \n Image ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111 Error failed to resolve reference "ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111": ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111: not found\nError response from daemon: failed to resolve reference "ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111": ghcr.io/caiquesbrito/training-system/api@sha256:1111111111111111111111111111111111111111111111111111111111111111: not found\n').returncode
+
+infra/tests/test_dep_bkp_backup.py:444: AssertionError
+=========================== short test summary info ============================
+FAILED infra/tests/test_dep_img_imagens.py::test_imagem_construida_nao_roda_como_root_nem_contem_segredos_ou_testes[web]
+FAILED infra/tests/test_dep_bkp_backup.py::test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados
+=================== 2 failed, 5 passed in 636.59s (0:10:36) ====================

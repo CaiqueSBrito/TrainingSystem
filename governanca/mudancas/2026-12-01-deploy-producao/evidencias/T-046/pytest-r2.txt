@@ -1,0 +1,291 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/Documentos/Caique/Training System
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 85 items / 15 deselected / 70 selected
+
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c1_caddy_adapt_compila_rotacao_e_remocao_de_grupos PASSED [  1%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c1_caddy_real_emite_json_sanitizado_sem_canarios_em_nenhum_campo PASSED [  2%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c1_runbook_descreve_limites_reais_retencao_e_alerta_externo PASSED [  4%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c5_c6_ci_grafo_scanner_oci_candidata_e_promocao_sem_rebuild PASSED [  5%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c5_npmrc_carencia_e_rotina_no_runbook PASSED [  7%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c6_compose_prod_puro_exige_digests_sem_build_e_passa_digests_ao_backup PASSED [  8%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c6_restaurar_host_falha_fechado_sem_derrubar_pilha_e_repassa_quatro_digests FAILED [ 10%]
+infra/tests/test_dep_bd_papeis.py::test_artefatos_papeis_e_grants_existem PASSED [ 11%]
+infra/tests/test_dep_bkp_backup.py::test_scripts_backup_e_restaurar_existem_e_backup_nao_monta_docker_sock PASSED [ 12%]
+infra/tests/test_dep_ci_workflow.py::test_workflow_existe_e_e_valido PASSED [ 14%]
+infra/tests/test_dep_ci_workflow.py::test_workflow_dispara_em_push_e_pull_request_para_main PASSED [ 15%]
+infra/tests/test_dep_ci_workflow.py::test_workflow_configura_concurrency PASSED [ 17%]
+infra/tests/test_dep_ci_workflow.py::test_job_validador_governanca PASSED [ 18%]
+infra/tests/test_dep_ci_workflow.py::test_job_pytest_com_servicos_postgres_17_e_qdrant PASSED [ 20%]
+infra/tests/test_dep_ci_workflow.py::test_job_web_lint_test_build_com_npm_ci_e_carencia PASSED [ 21%]
+infra/tests/test_dep_ci_workflow.py::test_jobs_constroem_as_tres_imagens_das_apps FAILED [ 22%]
+infra/tests/test_dep_ci_workflow.py::test_publicacao_ghcr_so_em_push_para_main_apos_verificacoes FAILED [ 24%]
+infra/tests/test_dep_ci_workflow.py::test_todas_actions_fixadas_por_sha_40_caracteres PASSED [ 25%]
+infra/tests/test_dep_ci_workflow.py::test_permissions_minimas_por_job FAILED [ 27%]
+infra/tests/test_dep_ci_workflow.py::test_workflows_sem_segredos_em_claro_nem_chaves_llm PASSED [ 28%]
+infra/tests/test_dep_img_imagens.py::test_dockerfiles_existem_multi_stage_com_digest_e_usuario_nao_root[api-dockerfile0] PASSED [ 30%]
+infra/tests/test_dep_img_imagens.py::test_dockerfiles_existem_multi_stage_com_digest_e_usuario_nao_root[worker-dockerfile1] PASSED [ 31%]
+infra/tests/test_dep_img_imagens.py::test_dockerfiles_existem_multi_stage_com_digest_e_usuario_nao_root[web-dockerfile2] PASSED [ 32%]
+infra/tests/test_dep_img_imagens.py::test_dockerfiles_python_configuram_modo_offline_e_revisao_reranker PASSED [ 34%]
+infra/tests/test_dep_jornada_prod.py::test_runbook_deploy_existe_e_cobre_secoes_obrigatorias PASSED [ 35%]
+infra/tests/test_dep_jornada_prod.py::test_runbook_registra_medicoes_empiricas_da_prova_local PASSED [ 37%]
+infra/tests/test_dep_jornada_prod.py::test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao SKIPPED [ 38%]
+infra/tests/test_dep_obs_langfuse.py::test_harness_sanitiza_credenciais_em_diagnosticos_e_nao_passa_segredos_em_args PASSED [ 40%]
+infra/tests/test_dep_obs_langfuse.py::test_falha_de_canario_nao_expoe_valor_nem_saida_bruta PASSED [ 41%]
+infra/tests/test_dep_obs_langfuse.py::test_overlay_langfuse_exige_todas_variaveis_init_e_mapeia_em_langfuse_web PASSED [ 42%]
+infra/tests/test_dep_obs_langfuse.py::test_limites_memoria_e_node_options_langfuse_coerentes_com_medido_e_adr0019 PASSED [ 44%]
+infra/tests/test_dep_prx_caddy.py::test_caddyfile_existe_e_configura_sse_sem_buffer_timeouts_e_hsts PASSED [ 45%]
+infra/tests/test_dep_r2_hardening.py::test_r2_m2_langfuse_sem_segredos_padrao_e_redis_sem_senha_em_cli PASSED [ 47%]
+infra/tests/test_dep_r2_hardening.py::test_r4_overlay_langfuse_conecta_api_e_worker_e_base_segue_isolada PASSED [ 48%]
+infra/tests/test_dep_r2_hardening.py::test_r5_b10_backup_dockerfile_fixa_versoes_curl_jq_age PASSED [ 50%]
+infra/tests/test_dep_r2_hardening.py::test_m3_m4_m5_b1_b2_b3_b4_b5_b6_b7_b12_endurecimento_estatico PASSED [ 51%]
+infra/tests/test_dep_r2_hardening.py::test_r3_b8_b9_restaurar_host_preserva_caddy_e_valida_image_tag PASSED [ 52%]
+infra/tests/test_dep_r2_n1_n2.py::test_n1_pilha_basica_resolve_com_todas_variaveis_langfuse_vazias_e_overlay_recusa PASSED [ 54%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_models_requirements_corresponde_exatamente_ao_export_do_uv_lock[api] PASSED [ 55%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_models_requirements_corresponde_exatamente_ao_export_do_uv_lock[worker] PASSED [ 57%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_estagio_models_instala_com_require_hashes_no_deps_sem_unsafe_best_match[api-dockerfile0] PASSED [ 58%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_estagio_models_instala_com_require_hashes_no_deps_sem_unsafe_best_match[worker-dockerfile1] PASSED [ 60%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_run_compose_isola_segredos_herdados_do_ambiente_do_processo[QDRANT_API_KEY] PASSED [ 61%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_run_compose_isola_segredos_herdados_do_ambiente_do_processo[API_ATTEMPT_KEY_SECRET] PASSED [ 62%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_run_compose_isola_segredos_herdados_do_ambiente_do_processo[API_CSRF_SECRET] PASSED [ 64%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_restaurar_host_nao_passa_pgpassword_em_argv_e_falha_fechado_na_remocao_de_volumes PASSED [ 65%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_scripts_backup_validam_colecao_com_arroba_percent_encode_e_recusam_invalidas[script_path0] PASSED [ 67%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_scripts_backup_validam_colecao_com_arroba_percent_encode_e_recusam_invalidas[script_path1] PASSED [ 68%]
+infra/tests/test_dep_runbook_consistencia.py::test_runbook_nao_usa_tmp_para_chave_privada_age PASSED [ 70%]
+infra/tests/test_dep_runbook_consistencia.py::test_toda_chamada_restaurar_host_tem_preparo_uid70_e_conferencia_previa PASSED [ 71%]
+infra/tests/test_dep_runbook_consistencia.py::test_reversao_9_2_reutiliza_secao_7_4_sem_comando_divergente PASSED [ 72%]
+infra/tests/test_dep_runbook_consistencia.py::test_rotacao_postgres_expande_no_conteiner_sem_senha_em_argv PASSED [ 74%]
+infra/tests/test_dep_seg_env.py::test_env_production_example_existe_sem_valores_de_segredo PASSED [ 75%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[APP_POSTGRES_ADMIN_PASSWORD] PASSED [ 77%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[APP_POSTGRES_MIGRATOR_PASSWORD] PASSED [ 78%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[APP_POSTGRES_APP_PASSWORD] PASSED [ 80%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[APP_POSTGRES_BACKUP_PASSWORD] PASSED [ 81%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[QDRANT_API_KEY] PASSED [ 82%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[GEMINI_API_KEY] PASSED [ 84%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[OPENROUTER_API_KEY] PASSED [ 85%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[API_ATTEMPT_KEY_SECRET] PASSED [ 87%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[API_CSRF_SECRET] PASSED [ 88%]
+infra/tests/test_dep_seg_env.py::test_compose_isola_segredos_por_servico_sem_env_file PASSED [ 90%]
+infra/tests/test_dep_seg_env.py::test_api_fixa_cookie_secure_true_e_recusa_false PASSED [ 91%]
+infra/tests/test_dep_seg_env.py::test_dockerignore_bloqueia_env_e_artefatos_sensiveis PASSED [ 92%]
+infra/tests/test_dep_top_compose.py::test_compose_prod_config_valido_e_servicos_obrigatorios PASSED [ 94%]
+infra/tests/test_dep_top_compose.py::test_apenas_caddy_publica_portas_80_e_443 PASSED [ 95%]
+infra/tests/test_dep_top_compose.py::test_redes_isolamento_backend_interno_e_proxy_confiavel PASSED [ 97%]
+infra/tests/test_dep_top_compose.py::test_limites_de_memoria_healthchecks_restart_e_endurecimento PASSED [ 98%]
+infra/tests/test_dep_top_compose.py::test_ordem_dependencias_migrate_antes_de_api_e_worker PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_c6_restaurar_host_falha_fechado_sem_derrubar_pilha_e_repassa_quatro_digests _
+
+tmp_path = PosixPath('/tmp/pytest-of-caique-brito/pytest-8/test_c6_restaurar_host_falha_f0')
+
+    def test_c6_restaurar_host_falha_fechado_sem_derrubar_pilha_e_repassa_quatro_digests(tmp_path: Path) -> None:
+        """DEP-SUP-001 (C6): restaurar-host.sh recusa manifesto sem/com digests inválidos antes do down (sem fallback por tag) e repassa os 4 digests no up final."""
+        # Cria stub gravador de `docker` em PATH temporário (dublê dentro do teste)
+        bin_dir = tmp_path / "fake-bin"
+        bin_dir.mkdir()
+        docker_log = tmp_path / "docker-calls.jsonl"
+        fake_docker = bin_dir / "docker"
+        fake_docker.write_text(
+            "#!/usr/bin/env python3\n"
+            "import json, os, sys\n"
+            f"log_path = {str(docker_log)!r}\n"
+            "entry = {\n"
+            "    'argv': sys.argv[1:],\n"
+            "    'env': {\n"
+            "        k: os.environ.get(k)\n"
+            "        for k in ('IMAGE_TAG', 'API_IMAGE_DIGEST', 'WORKER_IMAGE_DIGEST', 'WEB_IMAGE_DIGEST', 'BACKUP_IMAGE_DIGEST')\n"
+            "        if k in os.environ\n"
+            "    },\n"
+            "}\n"
+            "with open(log_path, 'a', encoding='utf-8') as f:\n"
+            "    f.write(json.dumps(entry) + '\\n')\n"
+            "args = sys.argv[1:]\n"
+            "if 'config' in args and '--format' in args:\n"
+            "    print('{\"name\": \"ts-stub-proj\"}')\n"
+            "elif len(args) >= 2 and args[0] == 'volume' and args[1] == 'inspect':\n"
+            "    sys.exit(1)\n"
+            "sys.exit(0)\n",
+            encoding="utf-8",
+        )
+        os.chmod(fake_docker, stat.S_IRWXU)
+    
+        key_file = tmp_path / "dummy.key"
+        key_file.write_text("AGE-SECRET-KEY-1DUMMY\n", encoding="utf-8")
+        env_file = write_env_file(tmp_path, sample_prod_env(), name=".env.restore-stub")
+        backups_dir = tmp_path / "backups"
+        backups_dir.mkdir()
+    
+        def _run_restore(backup_name: str, manifest: dict[str, Any]) -> tuple[subprocess.CompletedProcess[str], list[dict[str, Any]]]:
+            docker_log.unlink(missing_ok=True)
+            bdir = backups_dir / backup_name
+            bdir.mkdir(parents=True, exist_ok=True)
+            (bdir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            sub_env = os.environ.copy()
+            sub_env.update(
+                {
+                    "PATH": f"{bin_dir}:{os.environ.get('PATH', '')}",
+                    "ENV_FILE": str(env_file),
+                    "BACKUP_HOST_DIR": str(backups_dir),
+                    "BACKUP_AGE_IDENTITY_FILE": str(key_file),
+                    "CONFIRM_WIPE_VOLUMES": "SIM",
+                }
+            )
+            proc = subprocess.run(
+                [str(RESTORE_HOST_SCRIPT), backup_name],
+                cwd=REPO_ROOT,
+                env=sub_env,
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=30,
+            )
+            calls = (
+                [json.loads(ln) for ln in docker_log.read_text(encoding="utf-8").splitlines() if ln.strip()]
+                if docker_log.is_file()
+                else []
+            )
+            return proc, calls
+    
+        valid_sha40 = "a" * 40
+        valid_digests = {
+            "api": "sha256:" + "1" * 64,
+            "worker": "sha256:" + "2" * 64,
+            "web": "sha256:" + "3" * 64,
+            "backup": "sha256:" + "4" * 64,
+        }
+    
+        # 1. Manifesto legado (só image_tag SHA-40, sem image_digests): falha fechado sem fallback e sem chamar docker down/volume rm
+        proc_legacy, calls_legacy = _run_restore(
+            "20261202T010000Z",
+            {"image_tag": valid_sha40, "files": {}},
+        )
+        assert proc_legacy.returncode != 0, "restaurar-host.sh deveria recusar manifesto legado sem image_digests"
+        assert not any("down" in c["argv"] or "rm" in c["argv"] for c in calls_legacy), (
+            f"restaurar-host.sh derrubou pilha/volume apesar de manifesto legado sem digests: {calls_legacy}"
+        )
+    
+        # 2. Manifesto com 1 digest inválido: falha fechado sem chamar docker down/volume rm
+        bad_digests = {**valid_digests, "web": "latest"}
+        proc_bad, calls_bad = _run_restore(
+            "20261202T020000Z",
+            {"image_tag": valid_sha40, "image_digests": bad_digests, "files": {}},
+        )
+        assert proc_bad.returncode != 0, "restaurar-host.sh deveria recusar digest inválido"
+        assert not any("down" in c["argv"] or "rm" in c["argv"] for c in calls_bad), (
+            f"restaurar-host.sh derrubou pilha/volume apesar de digest inválido: {calls_bad}"
+        )
+    
+        # 3. Manifesto completo com os 4 digests válidos: completa e repassa os 4 *_IMAGE_DIGEST no `up -d --wait` final
+        proc_ok, calls_ok = _run_restore(
+            "20261202T030000Z",
+            {"image_tag": valid_sha40, "image_digests": valid_digests, "files": {}},
+        )
+>       assert proc_ok.returncode == 0, (
+            f"restaurar-host.sh falhou com manifesto completo:\nSTDOUT:\n{proc_ok.stdout}\nSTDERR:\n{proc_ok.stderr}"
+        )
+E       AssertionError: restaurar-host.sh falhou com manifesto completo:
+E         STDOUT:
+E         
+E         STDERR:
+E         ERRO: não foi possível determinar o nome do projeto Compose
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/infra/backup/restaurar-host.sh', '20261202T030000Z'], returncode=1, stdout='', stderr='ERRO: não foi possível determinar o nome do projeto Compose\n').returncode
+
+infra/tests/test_dep_aud_sup_borda_ci.py:725: AssertionError
+_________________ test_jobs_constroem_as_tres_imagens_das_apps _________________
+
+    def test_jobs_constroem_as_tres_imagens_das_apps() -> None:
+        """DEP-CI-001: CI constrói as imagens Docker de api, worker e web em push e pull_request (sem push)."""
+        jobs = _all_jobs(_load_workflows())
+        build_jobs = [
+            (path, job_id, job)
+            for path, job_id, job in jobs
+            if _is_docker_build_job(job_id, job) and not _is_publish_job(job_id, job)
+        ]
+>       assert build_jobs, "Nenhum job de build de imagens Docker (sem publicação) encontrado para push/PR"
+E       AssertionError: Nenhum job de build de imagens Docker (sem publicação) encontrado para push/PR
+E       assert []
+
+infra/tests/test_dep_ci_workflow.py:354: AssertionError
+_________ test_publicacao_ghcr_so_em_push_para_main_apos_verificacoes __________
+
+    def test_publicacao_ghcr_so_em_push_para_main_apos_verificacoes() -> None:
+        """DEP-CI-001: publicação no GHCR só roda em push para main, com SHA do commit e após os checks."""
+        workflows = _load_workflows()
+        publish_entries: list[tuple[Path, str, dict[str, Any], dict[str, dict[str, Any]]]] = []
+        for path, wf in workflows:
+            jobs_map = wf.get("jobs") or {}
+            for job_id, job_cfg in jobs_map.items():
+                if _is_publish_job(str(job_id), job_cfg):
+                    publish_entries.append((path, str(job_id), job_cfg, jobs_map))
+    
+        assert publish_entries, "Nenhum job de publicação no GHCR encontrado"
+    
+        for path, job_id, job, jobs_map in publish_entries:
+            cond = str(job.get("if") or "")
+>           assert "github.event_name == 'push'" in cond or 'github.event_name == "push"' in cond, (
+                f"Job de publicação {job_id!r} em {path.name} deve restringir `if` a `github.event_name == 'push'`"
+            )
+E           AssertionError: Job de publicação 'osv-scan' em ci.yml deve restringir `if` a `github.event_name == 'push'`
+E           assert ("github.event_name == 'push'" in '' or 'github.event_name == "push"' in '')
+
+infra/tests/test_dep_ci_workflow.py:379: AssertionError
+_______________________ test_permissions_minimas_por_job _______________________
+
+    def test_permissions_minimas_por_job() -> None:
+        """DEP-CI-001: permissions mínimas por job (`contents: read`; `packages: write` só na publicação)."""
+        workflows = _load_workflows()
+        for path, wf in workflows:
+            top_perms = wf.get("permissions")
+            if top_perms is not None:
+                assert isinstance(top_perms, dict), (
+                    f"`permissions` no topo de {path.name} não pode ser string ampla (ex.: write-all): {top_perms!r}"
+                )
+                for scope, level in top_perms.items():
+                    assert level != "write", (
+                        f"`permissions` no topo de {path.name} não pode conceder escrita ({scope}: write)"
+                    )
+    
+        jobs = _all_jobs(workflows)
+        publish_count = 0
+        for path, job_id, job in jobs:
+            perms = job.get("permissions")
+            assert isinstance(perms, dict) and perms, (
+                f"Job {job_id!r} em {path.name} deve declarar `permissions:` explícito"
+            )
+            assert perms.get("contents") == "read", (
+                f"Job {job_id!r} em {path.name} deve declarar `contents: read`, encontrado: {perms!r}"
+            )
+    
+            if _is_publish_job(job_id, job):
+                publish_count += 1
+>               assert perms.get("packages") == "write", (
+                    f"Job de publicação {job_id!r} em {path.name} deve declarar `packages: write`"
+                )
+E               AssertionError: Job de publicação 'osv-scan' em ci.yml deve declarar `packages: write`
+E               assert None == 'write'
+E                +  where None = <built-in method get of dict object at 0x7ccc90fb4080>('packages')
+E                +    where <built-in method get of dict object at 0x7ccc90fb4080> = {'contents': 'read'}.get
+
+infra/tests/test_dep_ci_workflow.py:471: AssertionError
+=============================== warnings summary ===============================
+infra/tests/test_dep_jornada_prod.py:299
+  /home/caique-brito/Documentos/Caique/Training System/infra/tests/test_dep_jornada_prod.py:299: PytestUnknownMarkWarning: Unknown pytest.mark.jornada_prod - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.jornada_prod
+
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c1_caddy_real_emite_json_sanitizado_sem_canarios_em_nenhum_campo
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/httpx/_config.py:51: DeprecationWarning: `verify=<str>` is deprecated. Use `verify=ssl.create_default_context(cafile=...)` or `verify=ssl.create_default_context(capath=...)` instead.
+    warnings.warn(message, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED infra/tests/test_dep_aud_sup_borda_ci.py::test_c6_restaurar_host_falha_fechado_sem_derrubar_pilha_e_repassa_quatro_digests
+FAILED infra/tests/test_dep_ci_workflow.py::test_jobs_constroem_as_tres_imagens_das_apps
+FAILED infra/tests/test_dep_ci_workflow.py::test_publicacao_ghcr_so_em_push_para_main_apos_verificacoes
+FAILED infra/tests/test_dep_ci_workflow.py::test_permissions_minimas_por_job
+===== 4 failed, 65 passed, 1 skipped, 15 deselected, 2 warnings in 16.38s ======

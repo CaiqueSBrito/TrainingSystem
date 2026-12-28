@@ -1,0 +1,513 @@
+Scanning local image tarball "/scan/api.tar"
+skipping file "app/.cache/huggingface/hub/blobs/9e/9ed473ea2f42f1bab57bc585c3a90e9eb52ad04c8c15607e59006635dd305847" because its size (2271071852 bytes) is larger than the max size (1073741824 bytes)
+Starting filesystem walk for root: 
+End status: 11864 dirs visited, 87116 inodes visited, 57148 Extract calls, 1.837819448s elapsed, 1.837819492s wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 16.458µs elapsed, 16.485µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 14.98µs elapsed, 15.02µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 13.012µs elapsed, 13.052µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.584µs elapsed, 9.611µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.855µs elapsed, 7.885µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.338µs elapsed, 11.372µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 14.413µs elapsed, 14.448µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.051µs elapsed, 12.091µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 16.829µs elapsed, 16.856µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 25.371µs elapsed, 25.398µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 552.979µs elapsed, 553.022µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 491.184µs elapsed, 491.215µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 470.063µs elapsed, 470.121µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 428.704µs elapsed, 428.732µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.484µs elapsed, 12.512µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 16.124µs elapsed, 16.15µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.054µs elapsed, 9.079µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.648µs elapsed, 8.676µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.819µs elapsed, 10.846µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.18µs elapsed, 8.207µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.008µs elapsed, 10.037µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.715µs elapsed, 10.749µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.389µs elapsed, 9.416µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.736µs elapsed, 10.763µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 13.397µs elapsed, 13.431µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.278µs elapsed, 7.306µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.863µs elapsed, 7.889µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.025µs elapsed, 8.052µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.214µs elapsed, 9.243µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.447µs elapsed, 8.473µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.856µs elapsed, 11.883µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.185µs elapsed, 8.212µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.867µs elapsed, 9.894µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.253µs elapsed, 8.281µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.555µs elapsed, 7.582µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.069µs elapsed, 10.097µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.45µs elapsed, 7.477µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.436µs elapsed, 7.462µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.885µs elapsed, 10.912µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.012µs elapsed, 7.039µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.124µs elapsed, 10.151µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.321µs elapsed, 9.347µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.989µs elapsed, 10.014µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.773µs elapsed, 7.808µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 13.497µs elapsed, 13.527µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.658µs elapsed, 9.685µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.437µs elapsed, 12.466µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 16.827µs elapsed, 16.854µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.033µs elapsed, 10.06µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.213µs elapsed, 8.239µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 54.957µs elapsed, 54.984µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.235µs elapsed, 9.261µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.168µs elapsed, 10.194µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 23.753µs elapsed, 23.781µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.455µs elapsed, 8.481µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.463µs elapsed, 7.503µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.597µs elapsed, 7.624µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.555µs elapsed, 7.581µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.446µs elapsed, 7.474µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.774µs elapsed, 8.8µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 31.526µs elapsed, 31.559µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 50.383µs elapsed, 50.409µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 17.709µs elapsed, 17.736µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.002µs elapsed, 11.03µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.005µs elapsed, 8.031µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.19µs elapsed, 12.215µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.89µs elapsed, 10.918µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.254µs elapsed, 8.28µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.584µs elapsed, 8.614µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.26µs elapsed, 7.286µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.665µs elapsed, 9.69µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.026µs elapsed, 8.053µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.164µs elapsed, 11.191µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.115µs elapsed, 11.142µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.644µs elapsed, 8.67µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.022µs elapsed, 12.048µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.969µs elapsed, 12.996µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 25.841µs elapsed, 25.868µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 5.715µs elapsed, 5.743µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.938µs elapsed, 9.965µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.746µs elapsed, 10.773µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.982µs elapsed, 9.008µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.093µs elapsed, 11.119µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.298µs elapsed, 9.325µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.036µs elapsed, 10.062µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.177µs elapsed, 8.205µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.86µs elapsed, 7.887µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.964µs elapsed, 11.989µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.24µs elapsed, 8.268µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 5.584µs elapsed, 5.611µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.905µs elapsed, 11.932µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.282µs elapsed, 8.31µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 14.902µs elapsed, 14.928µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.205µs elapsed, 8.232µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 6.764µs elapsed, 6.793µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 44.657µs elapsed, 44.922µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 15.583µs elapsed, 15.609µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.687µs elapsed, 12.714µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.479µs elapsed, 11.547µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.455µs elapsed, 12.483µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.282µs elapsed, 8.308µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.499µs elapsed, 7.526µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.727µs elapsed, 7.755µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.593µs elapsed, 11.621µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.313µs elapsed, 9.34µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.122µs elapsed, 8.15µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.905µs elapsed, 11.933µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.68µs elapsed, 11.707µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 18.105µs elapsed, 18.132µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 15.473µs elapsed, 15.508µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.452µs elapsed, 9.479µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.557µs elapsed, 11.594µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.427µs elapsed, 10.453µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.194µs elapsed, 9.221µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 14.681µs elapsed, 14.707µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.398µs elapsed, 8.425µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 6.216µs elapsed, 6.245µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.085µs elapsed, 8.11µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.812µs elapsed, 8.84µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.906µs elapsed, 8.934µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.459µs elapsed, 7.486µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 6.775µs elapsed, 6.803µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.177µs elapsed, 9.204µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.046µs elapsed, 7.073µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 6.363µs elapsed, 6.39µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.039µs elapsed, 7.066µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.005µs elapsed, 7.033µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.67µs elapsed, 7.697µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.971µs elapsed, 8.001µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 21.24µs elapsed, 21.267µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 14.994µs elapsed, 15.022µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 141.538µs elapsed, 141.565µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.95µs elapsed, 10.978µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.109µs elapsed, 10.136µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.385µs elapsed, 9.41µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 13.608µs elapsed, 13.634µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.519µs elapsed, 12.547µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.172µs elapsed, 10.198µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.226µs elapsed, 11.254µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 6.106µs elapsed, 6.134µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 17.383µs elapsed, 17.408µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 13.281µs elapsed, 13.306µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.658µs elapsed, 9.685µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.003µs elapsed, 8.031µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.342µs elapsed, 9.371µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.51µs elapsed, 9.535µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.92µs elapsed, 9.955µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.587µs elapsed, 10.613µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.433µs elapsed, 10.471µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.434µs elapsed, 11.464µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.712µs elapsed, 8.74µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.393µs elapsed, 8.42µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.811µs elapsed, 12.841µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.269µs elapsed, 9.297µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.084µs elapsed, 7.111µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.626µs elapsed, 7.651µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.628µs elapsed, 7.656µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.43µs elapsed, 7.457µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.716µs elapsed, 7.743µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.517µs elapsed, 10.552µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.92µs elapsed, 9.947µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 13.113µs elapsed, 13.148µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.781µs elapsed, 7.811µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 14.429µs elapsed, 14.455µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.66µs elapsed, 11.704µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.483µs elapsed, 8.514µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.767µs elapsed, 8.808µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.667µs elapsed, 12.696µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 21.303µs elapsed, 21.338µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 20.812µs elapsed, 20.848µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 5.743µs elapsed, 5.785µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 12.628µs elapsed, 12.662µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 13.772µs elapsed, 13.799µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 21.563µs elapsed, 21.589µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.223µs elapsed, 7.25µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.107µs elapsed, 8.133µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 5.641µs elapsed, 5.667µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.797µs elapsed, 9.824µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.666µs elapsed, 7.694µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.412µs elapsed, 9.44µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.03µs elapsed, 11.057µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.462µs elapsed, 8.488µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.98µs elapsed, 8.006µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 6.426µs elapsed, 6.451µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 5.049µs elapsed, 5.077µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.53µs elapsed, 10.557µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.544µs elapsed, 7.571µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 17.898µs elapsed, 17.925µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 6.783µs elapsed, 6.81µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 14.076µs elapsed, 14.103µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 5.555µs elapsed, 5.582µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 5.353µs elapsed, 5.379µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 6.315µs elapsed, 6.342µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 5.351µs elapsed, 5.378µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 4.967µs elapsed, 4.994µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 4.512µs elapsed, 4.537µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 4.523µs elapsed, 4.55µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 5.007µs elapsed, 5.035µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 47.047µs elapsed, 47.074µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.547µs elapsed, 9.579µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 6.132µs elapsed, 6.161µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.123µs elapsed, 8.15µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.193µs elapsed, 7.219µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 6.489µs elapsed, 6.514µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.634µs elapsed, 11.664µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.013µs elapsed, 9.039µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.123µs elapsed, 7.15µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.121µs elapsed, 11.155µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.781µs elapsed, 8.817µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.589µs elapsed, 10.617µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 13.866µs elapsed, 13.894µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 11.854µs elapsed, 11.881µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.195µs elapsed, 10.221µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.857µs elapsed, 10.883µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.896µs elapsed, 7.922µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 8.849µs elapsed, 8.876µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.953µs elapsed, 10.978µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 7.793µs elapsed, 7.819µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.261µs elapsed, 10.287µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.901µs elapsed, 10.931µs wall time
+Starting filesystem walk for root: 
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 9.579µs elapsed, 9.608µs wall time
+
+
+Container Scanning Result (Debian GNU/Linux 12 (bookworm)) (Based on "python" image):
+Total 36 packages affected by 234 known vulnerabilities (13 Critical, 79 High, 93 Medium, 20 Low, 29 Unknown) from 2 ecosystems.
+123 vulnerabilities can be fixed.
+
+
+PyPI
++---------------------------------------------------------------------------------------------+
+| Source:artifact:/usr/local/lib/python3.13/ensurepip/_bundled/pip-25.3-py3-none-any.whl      |
++---------+-------------------+---------------+------------+------------------+---------------+
+| PACKAGE | INSTALLED VERSION | FIX AVAILABLE | VULN COUNT | INTRODUCED LAYER | IN BASE IMAGE |
++---------+-------------------+---------------+------------+------------------+---------------+
+| pip     | 25.3              | Fix Available |          5 | # 6 Layer        | python        |
++---------+-------------------+---------------+------------+------------------+---------------+
++---------------------------------------------------------------------------------------------+
+| Source:artifact:/usr/local/lib/python3.13/site-packages/pip-25.3.dist-info/METADATA         |
++---------+-------------------+---------------+------------+------------------+---------------+
+| PACKAGE | INSTALLED VERSION | FIX AVAILABLE | VULN COUNT | INTRODUCED LAYER | IN BASE IMAGE |
++---------+-------------------+---------------+------------+------------------+---------------+
+| pip     | 25.3              | Fix Available |          5 | # 6 Layer        | python        |
++---------+-------------------+---------------+------------+------------------+---------------+
+Debian:12
++----------------------------------------------------------------------------------------------------------------------------------------------+
+| Source:os:/var/lib/dpkg/status                                                                                                               |
++-----------------+------------------------+-------------------------+------------+-------------------------+------------------+---------------+
+| SOURCE PACKAGE  | INSTALLED VERSION      | FIX AVAILABLE           | VULN COUNT | BINARY PACKAGES (COUNT) | INTRODUCED LAYER | IN BASE IMAGE |
++-----------------+------------------------+-------------------------+------------+-------------------------+------------------+---------------+
+| acl             | 2.3.1-3                | No fix available        |          2 | libacl1                 | # 0 Layer        | debian        |
+| apt             | 2.6.1                  | Fix Available           |          2 | apt, libapt-pkg6.0      | # 0 Layer        | debian        |
+| attr            | 1:2.5.1-4              | No fix available        |          1 | libattr1                | # 0 Layer        | debian        |
+| bzip2           | 1.0.8-5+b1             | No fix available        |          1 | libbz2-1.0              | # 0 Layer        | debian        |
+| ca-certificates | 20230311+deb12u1       | Fix Available           |          2 | ca-certificates         | # 2 Layer        | python        |
+| coreutils       | 9.1-1                  | No fix available        |          1 | coreutils               | # 0 Layer        | debian        |
+| dpkg            | 1.21.22                | Partial fixes Available |          3 | dpkg                    | # 0 Layer        | debian        |
+| gcc-12          | 12.2.0-14+deb12u1      | No fix available        |          6 | gcc-12-base... (3)      | # 0 Layer        | debian        |
+| glibc           | 2.36-9+deb12u13        | Partial fixes Available |         35 | libc-bin, libc6         | # 0 Layer        | debian        |
+| gnupg2          | 2.2.40-1.1+deb12u2     | No fix available        |          4 | gpgv                    | # 0 Layer        | debian        |
+| gnutls28        | 3.7.9-2+deb12u5        | Partial fixes Available |         19 | libgnutls30             | # 0 Layer        | debian        |
+| gzip            | 1.12-1                 | No fix available        |          2 | gzip                    | # 0 Layer        | debian        |
+| krb5            | 1.20.1-2+deb12u5       | No fix available        |         19 | libgssapi-krb5-2... (4) | # 9 Layer        | --            |
+| libcap2         | 1:2.66-4+deb12u2+b2    | Fix Available           |          1 | libcap2                 | # 0 Layer        | debian        |
+| libgcrypt20     | 1.10.1-3               | Fix Available           |          2 | libgcrypt20             | # 0 Layer        | debian        |
+| libtasn1-6      | 4.19.0-2+deb12u1       | No fix available        |          1 | libtasn1-6              | # 0 Layer        | debian        |
+| libzstd         | 1.5.4+dfsg2-5          | Fix Available           |          2 | libzstd1                | # 0 Layer        | debian        |
+| ncurses         | 6.4-4                  | No fix available        |          3 | libncursesw6... (4)     | # 6 Layer        | python        |
+| openldap        | 2.5.13+dfsg-5          | No fix available        |          1 | libldap-2.5-0           | # 9 Layer        | --            |
+| openssl         | 3.0.18-1~deb12u2       | Partial fixes Available |         37 | libssl3, openssl        | # 2 Layer        | python        |
+| p11-kit         | 0.24.1-2               | No fix available        |          2 | libp11-kit0             | # 0 Layer        | debian        |
+| pam             | 1.5.2-6+deb12u2        | Partial fixes Available |          6 | libpam-modules... (4)   | # 0 Layer        | debian        |
+| pcre2           | 10.42-1                | Fix Available           |          9 | libpcre2-8-0            | # 0 Layer        | debian        |
+| perl            | 5.36.0-7+deb12u3       | Partial fixes Available |         19 | perl-base               | # 0 Layer        | debian        |
+| sed             | 4.9-1                  | Fix Available           |          1 | sed                     | # 0 Layer        | debian        |
+| shadow          | 1:4.13+dfsg1-1+deb12u2 | No fix available        |          1 | login, passwd           | # 0 Layer        | debian        |
+| sqlite3         | 3.40.1-2+deb12u2       | No fix available        |         17 | libsqlite3-0            | # 6 Layer        | python        |
+| systemd         | 252.39-1~deb12u1       | Partial fixes Available |          6 | libsystemd0... (2)      | # 0 Layer        | debian        |
+| tar             | 1.34+dfsg-1.2+deb12u1  | No fix available        |          3 | tar                     | # 0 Layer        | debian        |
+| tzdata          | 2025b-0+deb12u2        | Fix Available           |          3 | tzdata                  | # 0 Layer        | debian        |
+| util-linux      | 1:2.38.1-5+deb12u3     | No fix available        |          1 | bsdutils                | # 0 Layer        | debian        |
+| util-linux      | 2.38.1-5+deb12u3       | Partial fixes Available |          6 | libblkid1... (7)        | # 0 Layer        | debian        |
+| xz-utils        | 5.4.1-1                | Fix Available           |          2 | liblzma5                | # 0 Layer        | debian        |
+| zlib            | 1:1.2.13.dfsg-1        | Partial fixes Available |          4 | zlib1g                  | # 0 Layer        | debian        |
++-----------------+------------------------+-------------------------+------------+-------------------------+------------------+---------------+
+
+Hiding 52 number of vulnerabilities deemed unimportant, use --all-vulns to show them.
+For the most comprehensive scan results, we recommend using the HTML output: `osv-scanner scan image --serve <image_name>`.
+You can also view the full vulnerability list in your terminal with: `osv-scanner scan image --format vertical <image_name>`.

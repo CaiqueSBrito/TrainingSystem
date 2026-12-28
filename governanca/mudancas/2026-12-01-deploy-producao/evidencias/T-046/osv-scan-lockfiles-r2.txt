@@ -1,0 +1,59 @@
+=== Varredura OSV-Scanner de lockfiles — R2 (pós-patch cross-spawn 7.1.1, isolada, somente leitura) ===
+Data: 2026-12-07T14:31:48-03:00
+Imagem OCI: ghcr.io/google/osv-scanner-action:v2.7.1@sha256:3fa25659351c9a5527b30d73b6f3c2ee0bcac106d6220948211d87379d08f243
+Entrypoint: /root/osv-scanner
+Args: scan source --lockfile=uv.lock --lockfile=apps/web/package-lock.json
+Escopo: somente lockfiles (distinto da prova dos 4 digests de imagens, que permanece pendente)
+
+=== SHA-256 dos lockfiles varridos ===
+cfc7564ae1fe14679771202f7ceabc71240356816196842516ca5bbdab3b8cc4  uv.lock
+8fa40225439e4570ce0c7a04c780d39b1d63e94e7f4d30d805b8d5102eaa5440  apps/web/package-lock.json
+
+=== Saída do scanner ===
+Starting filesystem walk for root: /
+Scanned /work/uv.lock file and found 243 packages
+Scanned /work/apps/web/package-lock.json file and found 525 packages
+End status: 0 dirs visited, 2 inodes visited, 2 Extract calls, 44.555036ms elapsed, 44.555086ms wall time
+
+Total 3 packages affected by 32 known vulnerabilities (0 Critical, 0 High, 6 Medium, 26 Low, 0 Unknown) from 2 ecosystems.
+31 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+-----------------+---------+---------------+----------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE         | VERSION | FIXED VERSION | SOURCE                     |
++-------------------------------------+------+-----------+-----------------+---------+---------------+----------------------------+
+| https://osv.dev/PYSEC-2026-2447     | 5.2  | PyPI      | diskcache       | 5.6.3   | --            | uv.lock                    |
+| https://osv.dev/GHSA-w8v5-vhqr-4h9v |      |           |                 |         |               |                            |
+| https://osv.dev/GHSA-22wc-j8c9-7gxg | 4.4  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-386w-3w6q-9c53 | 2.5  | PyPI      | filelock        | 4.2.11  | 4.2.12        | uv.lock                    |
+| https://osv.dev/GHSA-57mc-wxv7-332q | 2.5  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-5qxg-3g64-7g62 | 3.3  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-69rv-9gxw-r2jh | 3.6  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-6hxh-7x44-pwfg | 2.5  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-6w8w-m5rc-xhvp | 2.5  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-7mx6-8qvh-pvc4 | 3.6  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-8f2v-28m2-26xx | 2.5  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-8gxc-gmm5-cjc4 | 3.6  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-c7vg-7rqj-fjhq | 4.7  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-cx2x-xp53-fq3w | 4.7  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-f37p-fqrx-f498 | 3.3  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-f65c-c2qh-wf3m | 3.3  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-fff3-xpx8-wvvv | 2.2  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-fmp2-7mgr-gp5h | 4.7  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-gqj6-5294-r46r | 3.6  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-gvhc-qmqx-22pq | 3.6  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-h4mc-mqxc-5vrm | 2.5  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-hjx8-83j4-9x3q | 3.3  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-j77v-qg7h-37qr | 3.3  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-jcf5-mpj4-xfg8 | 4.4  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-jcqr-c9r9-vgjh | 2.5  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-jw9g-h6rh-jp8v | 2.5  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-q5j8-xrw5-8mhf | 3.6  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-qg3h-xpfc-449f | 3.3  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-qhq2-c99f-cqjv | 3.3  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-v72p-9mx4-gh3c | 3.6  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-vggp-mrgc-7g8j | 3.6  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-x3f4-g3q6-f985 | 2.5  | PyPI      | filelock        | 4.2.11  | 4.3.0         | uv.lock                    |
+| https://osv.dev/GHSA-3924-r96c-gp9w | 3.7  | npm       | minimatch (dev) | 11.0.9  | 11.0.10       | apps/web/package-lock.json |
++-------------------------------------+------+-----------+-----------------+---------+---------------+----------------------------+
+
+EXIT_CODE_OSV_SCAN=1

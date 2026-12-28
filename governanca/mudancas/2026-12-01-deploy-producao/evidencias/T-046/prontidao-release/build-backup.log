@@ -1,0 +1,42 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 852B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 624B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0
+#4 resolve docker.io/library/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 11.63kB done
+#5 DONE 0.0s
+
+#6 [2/5] RUN apk add --no-cache curl=8.23.0-r0 jq=1.8.2-r0 age=1.3.2-r1
+#6 CACHED
+
+#7 [3/5] COPY infra/backup/backup.sh /usr/local/bin/backup.sh
+#7 CACHED
+
+#8 [4/5] COPY infra/backup/restaurar.sh /usr/local/bin/restaurar.sh
+#8 DONE 0.0s
+
+#9 [5/5] RUN chmod 0755 /usr/local/bin/backup.sh /usr/local/bin/restaurar.sh
+#9 DONE 0.2s
+
+#10 exporting to image
+#10 exporting layers 0.0s done
+#10 exporting manifest sha256:2c6a1e649e1e15662c50db14d5736adb69f02dd032318f99e2841918b7f06270 done
+#10 exporting config sha256:073227a8aab9b0052254384e3375acd1bdfd256b7555615903a6317fae7a8e97 done
+#10 exporting attestation manifest sha256:82e95d563b97dcf6f5239d7677fd09fe9e8713876a1a90d5891c9eb56cbfead7 done
+#10 exporting manifest list sha256:3cc938e7342c95ff5b21bb2094bed43429846a8b90b6a8e906b82ea97ee2d105 done
+#10 naming to docker.io/training-local-t046-prontidao/backup:20261213-6c1df76 done
+#10 unpacking to docker.io/training-local-t046-prontidao/backup:20261213-6c1df76 0.0s done
+#10 DONE 0.1s

@@ -1,0 +1,703 @@
+{
+  "generated_at_utc": "2026-12-13T18:03:02Z",
+  "worktree": "/home/caique-brito/orca/workspaces/Training System/T-046-prontidao-local",
+  "branch": "CaiqueSBrito/T-046-prontidao-local",
+  "baseline_commit": "6c1df76f956b0b61526a0de7ac0ea0c29ce247ff",
+  "baseline_subject": "docs(governanca): registra revisão google das ADRs 0021 e 0020",
+  "scope_notes": [
+    "Worktree novo a partir do baseline com copia seletiva das alteracoes reais do checkout.",
+    "Fallback T-049 desabilitado por padrao (GEMINI_OPENROUTER_FALLBACK_ENABLED=false), sem relaxar ZDR (zdr=True, data_collection=deny, only=['google-vertex/global']).",
+    "Casos de teste pre-G3 de T-044, T-047 e T-050 excluidos apenas desta copia; esta prova nao equivale a prova da arvore total.",
+    "Nenhum arquivo .env ou .env.production copiado ou lido."
+  ],
+  "env_files_present": false,
+  "copied_or_modified_files_count": 96,
+  "copied_or_modified_files": [
+    {
+      "status": "M",
+      "path": ".env.example",
+      "size_bytes": 4964,
+      "sha256": "8648d107203517bb1d14cf8e550a63563ac5286051060b87a69dd4195724dba3"
+    },
+    {
+      "status": "M",
+      "path": ".env.production.example",
+      "size_bytes": 3708,
+      "sha256": "b9db17de9e60e0a8b7a9fdc524e85ee6c28b793a9277b344dda512b1677b7d5c"
+    },
+    {
+      "status": "??",
+      "path": ".github/actions/osv-scan/action.yml",
+      "size_bytes": 647,
+      "sha256": "0b1d762cfd2c0a9610827ca5c054c8b5c446c718f7933ad7fdb40760e7079a27"
+    },
+    {
+      "status": "M",
+      "path": ".github/workflows/ci.yml",
+      "size_bytes": 13471,
+      "sha256": "061940c087b8e6c3e76e9a02848b28995fcdf7dffeb8865d14a9d0ca3e58b5ba"
+    },
+    {
+      "status": "M",
+      "path": "apps/api/README.md",
+      "size_bytes": 18380,
+      "sha256": "533faad2c625c455ee9e0a7bc00ae10591a5d5f4fe1bb7d3067a0471045ad3a9"
+    },
+    {
+      "status": "??",
+      "path": "apps/api/conftest.py",
+      "size_bytes": 574,
+      "sha256": "9c644b9fd200a901d8cb200c298c072d96104fdab793f3efcb6337625795e770"
+    },
+    {
+      "status": "M",
+      "path": "apps/api/src/training_api/auth.py",
+      "size_bytes": 8459,
+      "sha256": "fa93e8ba7681760fab2b95ce1bf3f520a2f35f305edd70a6ee3873cc528abe8c"
+    },
+    {
+      "status": "M",
+      "path": "apps/api/src/training_api/chat_runtime.py",
+      "size_bytes": 3304,
+      "sha256": "1a87523a2b842ada0948657416c05b4975d47909a11db7541c74bcb971fb89ba"
+    },
+    {
+      "status": "??",
+      "path": "apps/api/src/training_api/data/SecLists.LICENSE",
+      "size_bytes": 1072,
+      "sha256": "3dbdc93d5f8829de0941744841730a09c106d0732e5ae0e98ca1d77be7ded66c"
+    },
+    {
+      "status": "??",
+      "path": "apps/api/src/training_api/data/common_passwords.provenance.json",
+      "size_bytes": 1598,
+      "sha256": "7019b0f46b5a0b2d885edd7db62e36e185e8a200a46ddac5995757ac2459ff84"
+    },
+    {
+      "status": "M",
+      "path": "apps/api/src/training_api/data/common_passwords.txt",
+      "size_bytes": 685516,
+      "sha256": "b804b931849b34194b433da04c825408563d80830e8057577b0aa102d9dec181"
+    },
+    {
+      "status": "M",
+      "path": "apps/api/src/training_api/limits.py",
+      "size_bytes": 6437,
+      "sha256": "8a4f3d6c98a1f96dce0857b7f9737043f498f88a0a9542d6625550873b9d00ea"
+    },
+    {
+      "status": "M",
+      "path": "apps/api/src/training_api/security.py",
+      "size_bytes": 2887,
+      "sha256": "40dbfb153356da5f4ff7da2bf25c90e5ac9c0912c861f88adedda77cd576f1e7"
+    },
+    {
+      "status": "M",
+      "path": "apps/api/tests/test_api_auth_hardening.py",
+      "size_bytes": 11094,
+      "sha256": "578d9b7c7f7a92605efb09c133bac0c62d0b98cbc2a1a2bcefa38663cb78f061"
+    },
+    {
+      "status": "??",
+      "path": "apps/api/tests/test_api_security_review_r3.py",
+      "size_bytes": 4327,
+      "sha256": "ab6b08dcf7aec970bff53217bd039728e7740492e16647d5d6fc1f46c71aaf72"
+    },
+    {
+      "status": "??",
+      "path": "apps/api/tests/test_security_context_t043.py",
+      "size_bytes": 11495,
+      "sha256": "957110ae363cd424050c815731099d95db7195c0eb436f3a6403096319c6c818"
+    },
+    {
+      "status": "??",
+      "path": "apps/api/tests/test_security_f5_evidence_t043.py",
+      "size_bytes": 2628,
+      "sha256": "5c151888f8d6f8d6800228cb124f2cdc6fe33cc9f468e4a4733f92d2bd0322e4"
+    },
+    {
+      "status": "M",
+      "path": "apps/web/.npmrc",
+      "size_bytes": 222,
+      "sha256": "f9b8d772bc0fdfb202f5d11cd1b93c94a7a1d074104c4347b846267e60fd8cd0"
+    },
+    {
+      "status": "M",
+      "path": "apps/web/openapi.json",
+      "size_bytes": 37470,
+      "sha256": "e13eda6d13a0f03141ab3f9b316a9faa90710286661f4e0b56c0616b21628cf1"
+    },
+    {
+      "status": "M",
+      "path": "apps/web/package-lock.json",
+      "size_bytes": 282413,
+      "sha256": "05d2568886626a6eb8bf2dacd52878ebacd0cb3d158c3c9edd3006c9cb4deb5a"
+    },
+    {
+      "status": "??",
+      "path": "docs/adr/0022-riscos-aceitos-dependencias-avaliacao.md",
+      "size_bytes": 14653,
+      "sha256": "eec9d3005c6f5310e2b8c1eba666689ab297159b9df84cfccc6f5655beba22bc"
+    },
+    {
+      "status": "M",
+      "path": "docs/operacao/deploy.md",
+      "size_bytes": 41355,
+      "sha256": "8b5a3604b75c04948a75e2c2a9c9d545a84dcc5f5f2c41a2ae10943593aab011"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/alteracao-conftest.txt",
+      "size_bytes": 306,
+      "sha256": "19be9d5a0ec5185bb8e1ca9584862aea421ce6cb38a904cd1281438cc9f8d5d1"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/alteracao-test-dep-bkp-backup-verify-qd.txt",
+      "size_bytes": 6434,
+      "sha256": "c7e0169d1e6c1d4f8dac4f5ae54133d78e6bfb6d6d8dfa1b44188d0f42163e60"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/alteracao-test-dep-img-imagens-r3.txt",
+      "size_bytes": 2386,
+      "sha256": "3f314d132072ff47c6b21516b72287d0170167fb231b793f64cb49d77173d445"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/alteracoes-congelados-r2.txt",
+      "size_bytes": 21800,
+      "sha256": "d742bf74cd76b2c520045255f86518a11d1492736505bba130d950b66aa67ed3"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/analise-osv-lockfiles.md",
+      "size_bytes": 4725,
+      "sha256": "56097b39cd25405fb08fdb6390296ecb11fea21ef90f241c31d1343bfcaf2564"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/osv-scan-lockfiles-r2.txt",
+      "size_bytes": 6024,
+      "sha256": "302471837da07ca7cc9427ba019b317e1b6c72de84fbc09ecd43178d331ca281"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/osv-scan-lockfiles-r3.txt",
+      "size_bytes": 2256,
+      "sha256": "0b1834deabd226bf7f9a85efd63964011d68dbe1a58e57e2b579eac0862ddd9b"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/osv-scan-lockfiles-r4.txt",
+      "size_bytes": 2270,
+      "sha256": "74294fee7ea16977d7fc38f74447e8ad5692d9211b4ae1de010afa022c08268f"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/osv-scan-lockfiles.txt",
+      "size_bytes": 3843,
+      "sha256": "fd0eb9662dfac41983e69a7a9ca8aa596aa78fd286eed8712e2e24e2bf28be02"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/plano-correcao-r2.md",
+      "size_bytes": 17497,
+      "sha256": "944220befba9b85b7c443d07596055fb17c7aff2879ca75763be78bbdedb96fa"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/plano-correcao-r3.md",
+      "size_bytes": 10167,
+      "sha256": "c86000c7fda2682573f0ffdcb8a75f7e0b3aff3f0b911b32bf5757129f44d042"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/proposta-mitigacao-osv-lockfiles.md",
+      "size_bytes": 5804,
+      "sha256": "e213dcc89df1d658e5b9683247770ab68c7f2e90cb12a7f431f8b39c569ace6b"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/prova-candidato-web-r4-r2-build.txt",
+      "size_bytes": 10675,
+      "sha256": "5e780b5fe0834259e98ebe74142820292cdc70dfccc0b804a1c1bc719cd239bd"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/prova-candidato-web-r4-r2.md",
+      "size_bytes": 3952,
+      "sha256": "fdcf06951972fb5e083766ce9a63c7f60dae17bf43579736bced4ee2f9686e7c"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/prova-candidato-web-r4.md",
+      "size_bytes": 3146,
+      "sha256": "4f71fb2747d1f37e9efae00d13852f5b87af3c14659a5343ffe0f0fc53e0d494"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/prova-restaurar-host-env-tmp.txt",
+      "size_bytes": 675,
+      "sha256": "b374ea167cc018ce31afa81ca6ad7c2673e6ae13d42b24c0f2c15228933cbb39"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/prova-restaurar-host-sinais-r2.txt",
+      "size_bytes": 610,
+      "sha256": "26ebba97f2b29245f80247cf54ce876b1ad23392393fb4b11bb9950fe9f2e84e"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/pytest-r2-fix.txt",
+      "size_bytes": 9783,
+      "sha256": "f20c95707f5fc79d4436ab65cd444bb4780a7c3f693f88f4f1017f951e192dc0"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/pytest-r2.txt",
+      "size_bytes": 20284,
+      "sha256": "72c27e0c457e7ff45620255285bf7878c2aa2a827bb5949c7752ddd3a22bbfab"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/pytest-r3-backup-focal.txt",
+      "size_bytes": 617,
+      "sha256": "eee91057fc5d45d2327345d7a2a2988c4cc296a76a4eac7086683a8bddfa8e4a"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/pytest-r3-complementar.txt",
+      "size_bytes": 31861,
+      "sha256": "7a6f565804b4cbc51c4d947c8dfb4eac61a93041e1b9dd6aa2704bde3743f3eb"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/pytest-r3-fix.txt",
+      "size_bytes": 9783,
+      "sha256": "204e848385ea523755fd4c418318c5b08831cfba5f63f38d6297ddd29f1a6a0c"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/pytest-r3.txt",
+      "size_bytes": 20580,
+      "sha256": "518f61727a645124e403c652c83b462f9706e60be71c5db0099fbfb14f9187cb"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/pytest.txt",
+      "size_bytes": 10106,
+      "sha256": "22faf2f2f2b04c3b566218fcc2d2246ba28a01617a055ca47165e158f0d079e6"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/relatorio-complementar-r3.md",
+      "size_bytes": 2901,
+      "sha256": "b40664e1ab117ed394fa3bae4004196de68beb02f88f5659fa173566bf36c758"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/relatorio-osv-lockfiles-r2.md",
+      "size_bytes": 6015,
+      "sha256": "af8eefb19cb67f3c56bdd302529d6ab98a4aae69aab2c580504e67dddd2e99c7"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/relatorio-osv-lockfiles-r3.md",
+      "size_bytes": 13477,
+      "sha256": "05c82ab6e0558d1a692a5bfae7c781404c8bbbd3307116b039fca9e57a448254"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/relatorio-osv-lockfiles-r4.md",
+      "size_bytes": 11006,
+      "sha256": "6f568c6ac86b972e53a2e34698e6641b47fc9cbd12e1b77d4f9c7751e4db955e"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/relatorio.md",
+      "size_bytes": 6052,
+      "sha256": "21613c5194d1f1fded5baf72c2f02f162b466b7a6d0fdd94f89181b49f48cc38"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/revisao-openai.md",
+      "size_bytes": 2417,
+      "sha256": "59cfb796b25c69312e01a566d2e9776913de947aef5a7ca014a85e71b04a56b0"
+    },
+    {
+      "status": "??",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-046/verificacao-focal-r4.txt",
+      "size_bytes": 7037,
+      "sha256": "fb009f7228770e5360ddf64456019e5c57130a2db2dbc0d7c314c4b360925f15"
+    },
+    {
+      "status": "M",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-033.md",
+      "size_bytes": 19185,
+      "sha256": "56c8bf5b61da4cf30d77665a2e070418cd2bf8083fb02f8f85c9e4a35a1a40b9"
+    },
+    {
+      "status": "M",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-035.md",
+      "size_bytes": 9143,
+      "sha256": "bf85b63e563de2b58b24dcc995e2446d86f61eb17220774f638283b713f64d0a"
+    },
+    {
+      "status": "M",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-040.md",
+      "size_bytes": 11421,
+      "sha256": "0af43e7ee4be85162106f1bfb9611f5602f212e4d9dead6d20e86e81768bf101"
+    },
+    {
+      "status": "M",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-043.md",
+      "size_bytes": 7598,
+      "sha256": "5838327e5d9413b6984d8b096a3f3296c48be9fd69612576387cd4002d56366c"
+    },
+    {
+      "status": "M",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-044.md",
+      "size_bytes": 7632,
+      "sha256": "91bd68b22012583d92ac8fd84ea47ef2b131ba660ac6c3163439e95b85ced74b"
+    },
+    {
+      "status": "M",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-045.md",
+      "size_bytes": 11020,
+      "sha256": "a901ae829578eb1f942f9f03f8046708d48b91c97ab55764220c3f926cc51e05"
+    },
+    {
+      "status": "M",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-046.md",
+      "size_bytes": 14719,
+      "sha256": "10a9e570cb9ab725252ef8f6a81b59e0da7d2cdb57f399825d9895b6f15a1310"
+    },
+    {
+      "status": "M",
+      "path": "governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-047.md",
+      "size_bytes": 2627,
+      "sha256": "221bd61bdcf25aae6296478b1b9f318acad700c87640dd836f01bac6ad450ad2"
+    },
+    {
+      "status": "M",
+      "path": "infra/Caddyfile",
+      "size_bytes": 1425,
+      "sha256": "7135ffe04a60d18bedf56b01c5c471b8ab11a50f0381190becd01603554ea33d"
+    },
+    {
+      "status": "M",
+      "path": "infra/backup/backup.sh",
+      "size_bytes": 6870,
+      "sha256": "05d284e1ba861c76a123ebc1d2bd22474ffec1e6d7b6fd78c099957d53a292a5"
+    },
+    {
+      "status": "M",
+      "path": "infra/backup/restaurar-host.sh",
+      "size_bytes": 7157,
+      "sha256": "4e15eabf592caccacb4fba6756fe72c3a2f736fe4b8b2ce3445e5677b7cbced9"
+    },
+    {
+      "status": "??",
+      "path": "infra/compose.dev.yaml",
+      "size_bytes": 1237,
+      "sha256": "f334bc566a9d25cd49f7addbf372d5536baa05e2b7fe2c8e5dcbf54b2221fec1"
+    },
+    {
+      "status": "M",
+      "path": "infra/compose.prod.yaml",
+      "size_bytes": 19916,
+      "sha256": "83cba70b7340bd5eb6a34550aa06b9c3414ecc054b0c7beae778ac5a3ba4d341"
+    },
+    {
+      "status": "??",
+      "path": "infra/tests/test_dep_aud_sup_borda_ci.py",
+      "size_bytes": 40249,
+      "sha256": "e8e7918f4c0b94c643219540ca7faeb6b7e985e329f8017c52fd3324dedfcc91"
+    },
+    {
+      "status": "M",
+      "path": "infra/tests/test_dep_bd_papeis.py",
+      "size_bytes": 13406,
+      "sha256": "1bf6c3af9da2a19009ef7610b2e6171f54f6a941c07b13d2013e1f12e790ee10"
+    },
+    {
+      "status": "M",
+      "path": "infra/tests/test_dep_bkp_backup.py",
+      "size_bytes": 17054,
+      "sha256": "d467153d7bbea8bbe6b595237590ad73d1e7f686d3dc96931c69794c61fb4e6c"
+    },
+    {
+      "status": "M",
+      "path": "infra/tests/test_dep_img_imagens.py",
+      "size_bytes": 8454,
+      "sha256": "96681ed5e4a5695860c16fe74fe195be1724e452db0c834836c4343904512cb3"
+    },
+    {
+      "status": "M",
+      "path": "infra/tests/test_dep_jornada_prod.py",
+      "size_bytes": 35619,
+      "sha256": "c872de6226fe3b0007dbb27384d9e315bf299eae09906026cd9a1b29cd906552"
+    },
+    {
+      "status": "M",
+      "path": "infra/tests/test_dep_r2_hardening.py",
+      "size_bytes": 18319,
+      "sha256": "68520a4cc40179076eaf572d3eb3688735a1f58a291a6cf9c0212c9b958c6053"
+    },
+    {
+      "status": "M",
+      "path": "infra/tests/test_dep_r2_n1_n2.py",
+      "size_bytes": 7344,
+      "sha256": "ecef355ccef729c7481f43c95bd950a7996b111bead437c4126346879fc6707e"
+    },
+    {
+      "status": "M",
+      "path": "infra/tests/test_dep_top_compose.py",
+      "size_bytes": 12297,
+      "sha256": "64c611c23725b50da51016c3fe973d3a8ab283f6bf17214984cd8eb2b29e23b0"
+    },
+    {
+      "status": "M",
+      "path": "packages/contracts/src/training_contracts/__init__.py",
+      "size_bytes": 3718,
+      "sha256": "80a8b14aab0448cfdb94f5681a5adfdf879e93cf4bfa57f263044503288e6955"
+    },
+    {
+      "status": "M",
+      "path": "packages/contracts/src/training_contracts/geracao.py",
+      "size_bytes": 8323,
+      "sha256": "5059df2f1ce54092be4fea5cbb910e8317361a1d9d296c997384959e920621a0"
+    },
+    {
+      "status": "M",
+      "path": "packages/contracts/src/training_contracts/rendering.py",
+      "size_bytes": 985,
+      "sha256": "41cc95298939bd72662ef0668e9892d0b1b7db663c775e9eebcb3f6f9a9262bb"
+    },
+    {
+      "status": "M",
+      "path": "packages/generation/src/training_generation/agents.py",
+      "size_bytes": 32162,
+      "sha256": "32a0a9f517e758eb5ef15b91f1a37a2097d9cafac90cccadffc1c278a6d33b30"
+    },
+    {
+      "status": "M",
+      "path": "packages/generation/src/training_generation/chat.py",
+      "size_bytes": 44200,
+      "sha256": "7a29da38860f87a9827677df10a74195bbc4e60369bd599c3aca52d758f23355"
+    },
+    {
+      "status": "M",
+      "path": "packages/generation/src/training_generation/cli.py",
+      "size_bytes": 6174,
+      "sha256": "8effd5bfa16158962a2155eb63c93682ba5fb52dc925179f46144cf54ab5eb39"
+    },
+    {
+      "status": "??",
+      "path": "packages/generation/src/training_generation/fallback.py",
+      "size_bytes": 7267,
+      "sha256": "92d76c21dca7e97dd6138127fa40362dfb9f504b89939444ad9317f29738d8a2"
+    },
+    {
+      "status": "??",
+      "path": "packages/generation/src/training_generation/input_transport.py",
+      "size_bytes": 2380,
+      "sha256": "5c5dabcd60dd34141072fa9ba91c59b186942066ee04200a33f5202b551cbf11"
+    },
+    {
+      "status": "M",
+      "path": "packages/generation/src/training_generation/settings.py",
+      "size_bytes": 14378,
+      "sha256": "10ed8ee89ccf72c46977f41d5e69a85a0e6aecc28249885660d091c3cba0f6d7"
+    },
+    {
+      "status": "??",
+      "path": "packages/generation/tests/test_chat_limits_t045_r4.py",
+      "size_bytes": 12683,
+      "sha256": "cdb9c9a8d0c6a642f56d135f5b10f59915929c14f8c73c1911188c6309c73315"
+    },
+    {
+      "status": "??",
+      "path": "packages/generation/tests/test_chat_preflight_t045_r5.py",
+      "size_bytes": 9713,
+      "sha256": "389847cd342d157397b5f876b727df3e80ad3b4a8bc48049f421b7388c7d02b4"
+    },
+    {
+      "status": "??",
+      "path": "packages/generation/tests/test_e10_isolation_t045_r6.py",
+      "size_bytes": 6150,
+      "sha256": "fd7f30a7a7aceb9d6d4e7dfe6708d0b565b938e4f8dbbfa2a324e2f85ad07d8d"
+    },
+    {
+      "status": "M",
+      "path": "packages/generation/tests/test_output_limits_t045.py",
+      "size_bytes": 6843,
+      "sha256": "f64431acbbbb87b0f39e3e8f65467270c3183ebbe12dc2044e94102d1e74b51e"
+    },
+    {
+      "status": "??",
+      "path": "packages/generation/tests/test_output_limits_t045_r2.py",
+      "size_bytes": 7499,
+      "sha256": "e8a66bbe35843ab9cf06ae1ae6afb51d2860553fd1e434433a43d4895f18bc49"
+    },
+    {
+      "status": "??",
+      "path": "packages/generation/tests/test_output_limits_t045_r3.py",
+      "size_bytes": 2505,
+      "sha256": "001a25e90623b0b5ccb3f6e2cdb256e68a8b2d76996d0612313b7bd3af1b42bd"
+    },
+    {
+      "status": "??",
+      "path": "packages/generation/tests/test_output_limits_t045_r4.py",
+      "size_bytes": 5769,
+      "sha256": "eeaed961cdbe75de135dd1439e21bf02d4b152f1c7a7d09565664fd66484f7d7"
+    },
+    {
+      "status": "??",
+      "path": "packages/generation/tests/test_preflight_t045_r5.py",
+      "size_bytes": 3355,
+      "sha256": "3cbad1da3135f897208f72aa453bfe52df053bfeb4d50d7f45217cbcf3bb66f1"
+    },
+    {
+      "status": "??",
+      "path": "packages/generation/tests/test_ref_isolation_t045_r6.py",
+      "size_bytes": 6724,
+      "sha256": "2b58e0dad4d5a58ed548fd0f59d888fa5308065e1c0c95ab00da69c4e22eb1b8"
+    },
+    {
+      "status": "M",
+      "path": "packages/llm/src/training_llm/retry.py",
+      "size_bytes": 9104,
+      "sha256": "a8c00e9f6f3115509afc7775e91428b05dc07792ed7c4add9a51ec96b31fd0b0"
+    },
+    {
+      "status": "??",
+      "path": "packages/llm/src/training_llm/routing.py",
+      "size_bytes": 3099,
+      "sha256": "f5e588e406191c17b6c43721b9c39f978f3c3ae5f71cb88794076ef8d0cfd661"
+    },
+    {
+      "status": "M",
+      "path": "packages/observability/src/training_observability/setup.py",
+      "size_bytes": 10324,
+      "sha256": "30bb41ad7ed6e12a2c24b8f6866b316e44117deb3e40b18d14d0d0827724e304"
+    },
+    {
+      "status": "M",
+      "path": "uv.lock",
+      "size_bytes": 440535,
+      "sha256": "5f9affd20e40032241f23a0788bddd11cb7d13f5f8f2f77461d123607e776cf8"
+    }
+  ],
+  "key_build_and_ci_inputs": [
+    {
+      "path": "pyproject.toml",
+      "exists": true,
+      "size_bytes": 727,
+      "sha256": "37897ebd23bb65103758c8171579804c6fc1c78c1a64b59ab3f35da4a5c3703c"
+    },
+    {
+      "path": "uv.lock",
+      "exists": true,
+      "size_bytes": 440535,
+      "sha256": "5f9affd20e40032241f23a0788bddd11cb7d13f5f8f2f77461d123607e776cf8"
+    },
+    {
+      "path": "apps/api/Dockerfile",
+      "exists": true,
+      "size_bytes": 3408,
+      "sha256": "5645a84cb3d6ebd8ef1e6a8012827da5d18a88626880e4fef7f140d1188c8aa9"
+    },
+    {
+      "path": "apps/api/models-requirements.txt",
+      "exists": true,
+      "size_bytes": 7837,
+      "sha256": "81f838016081c68c08033e7702d632b29f4a92d2f339ac6cb3cd959a6937dd55"
+    },
+    {
+      "path": "apps/worker/Dockerfile",
+      "exists": true,
+      "size_bytes": 3254,
+      "sha256": "0e9d7175634df13c0dd882eae8ade6418e51985c3a302a6027ef15aab4382a58"
+    },
+    {
+      "path": "apps/worker/models-requirements.txt",
+      "exists": true,
+      "size_bytes": 52057,
+      "sha256": "0687450c35cc3757bdaf8da40838ccda34f76009aa2b91748da1e0d64384800a"
+    },
+    {
+      "path": "apps/web/Dockerfile",
+      "exists": true,
+      "size_bytes": 2684,
+      "sha256": "f981a95a7cc36ee4a6d8be60e756744c9d26ff9105b68afa28f773f34b58c925"
+    },
+    {
+      "path": "apps/web/package.json",
+      "exists": true,
+      "size_bytes": 1332,
+      "sha256": "95b022879e45a011eca48432dcf7561b5d76bfda174039a8a0f21787a21c1591"
+    },
+    {
+      "path": "apps/web/package-lock.json",
+      "exists": true,
+      "size_bytes": 282413,
+      "sha256": "05d2568886626a6eb8bf2dacd52878ebacd0cb3d158c3c9edd3006c9cb4deb5a"
+    },
+    {
+      "path": "apps/web/.npmrc",
+      "exists": true,
+      "size_bytes": 222,
+      "sha256": "f9b8d772bc0fdfb202f5d11cd1b93c94a7a1d074104c4347b846267e60fd8cd0"
+    },
+    {
+      "path": "apps/web/openapi.json",
+      "exists": true,
+      "size_bytes": 37470,
+      "sha256": "e13eda6d13a0f03141ab3f9b316a9faa90710286661f4e0b56c0616b21628cf1"
+    },
+    {
+      "path": "apps/web/src/api/schema.d.ts",
+      "exists": true,
+      "size_bytes": 32083,
+      "sha256": "1e15255f11be6794e7860dd42c2e5b979a2f902181c21ae500a0f2b0e895ad07"
+    },
+    {
+      "path": "infra/backup/Dockerfile",
+      "exists": true,
+      "size_bytes": 813,
+      "sha256": "dd924c6b11eddc30b77b210320de21ae307a469bbf92f910ca706cdc51bf9326"
+    },
+    {
+      "path": "infra/backup/backup.sh",
+      "exists": true,
+      "size_bytes": 6870,
+      "sha256": "05d284e1ba861c76a123ebc1d2bd22474ffec1e6d7b6fd78c099957d53a292a5"
+    },
+    {
+      "path": "infra/backup/restaurar.sh",
+      "exists": true,
+      "size_bytes": 4597,
+      "sha256": "6030fc76446591d402b0eafbe63ee3a7c76ebd11fa42f709065a59c58f4c9a4a"
+    },
+    {
+      "path": "infra/compose.prod.yaml",
+      "exists": true,
+      "size_bytes": 19916,
+      "sha256": "83cba70b7340bd5eb6a34550aa06b9c3414ecc054b0c7beae778ac5a3ba4d341"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "exists": true,
+      "size_bytes": 13471,
+      "sha256": "061940c087b8e6c3e76e9a02848b28995fcdf7dffeb8865d14a9d0ca3e58b5ba"
+    },
+    {
+      "path": ".github/actions/osv-scan/action.yml",
+      "exists": true,
+      "size_bytes": 647,
+      "sha256": "0b1d762cfd2c0a9610827ca5c054c8b5c446c718f7933ad7fdb40760e7079a27"
+    }
+  ]
+}

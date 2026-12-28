@@ -1,0 +1,262 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.72kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0
+#2 DONE 1.1s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#4 DONE 1.1s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#3 DONE 2.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 624B done
+#5 DONE 0.0s
+
+#6 [uv_bin 1/1] FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#6 resolve ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff 0.0s done
+#6 DONE 0.0s
+
+#7 [builder  1/18] FROM docker.io/library/python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0
+#7 resolve docker.io/library/python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0 0.0s done
+#7 DONE 0.0s
+
+#8 [node_bin 1/1] FROM docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#8 resolve docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 2.41MB 0.0s done
+#9 DONE 0.0s
+
+#10 [builder  5/18] RUN apt-get update &&     apt-get install -y --no-install-recommends libpq5 &&     rm -rf /var/lib/apt/lists/* &&     ln -sf /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm &&     ln -sf /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+#10 CACHED
+
+#11 [builder  2/18] COPY --from=uv_bin /uv /uvx /usr/local/bin/
+#11 CACHED
+
+#12 [builder  3/18] COPY --from=node_bin /usr/local/bin/node /usr/local/bin/node
+#12 CACHED
+
+#13 [builder  4/18] COPY --from=node_bin /usr/local/lib/node_modules /usr/local/lib/node_modules
+#13 CACHED
+
+#14 [builder  6/18] WORKDIR /repo
+#14 CACHED
+
+#15 [builder  7/18] COPY pyproject.toml uv.lock ./
+#15 DONE 0.0s
+
+#16 [builder  8/18] COPY packages ./packages
+#16 DONE 0.0s
+
+#17 [builder  9/18] COPY apps/api ./apps/api
+#17 DONE 0.0s
+
+#18 [builder 10/18] COPY apps/worker/pyproject.toml ./apps/worker/pyproject.toml
+#18 DONE 0.0s
+
+#19 [builder 11/18] COPY tools/governanca/pyproject.toml ./tools/governanca/pyproject.toml
+#19 DONE 0.0s
+
+#20 [builder 12/18] COPY evals/pyproject.toml ./evals/pyproject.toml
+#20 DONE 0.0s
+
+#21 [builder 13/18] RUN uv sync --frozen --no-dev --no-editable       --package training-api       --package training-observability
+#21 0.319 Using CPython 3.13.11 interpreter at: /usr/local/bin/python3
+#21 0.320 Creating virtual environment at: .venv
+#21 0.352    Building training-contracts @ file:///repo/packages/contracts
+#21 0.352    Building training-lineage @ file:///repo/packages/lineage
+#21 0.352    Building training-observability @ file:///repo/packages/observability
+#21 0.352    Building training-api @ file:///repo/apps/api
+#21 0.362       Built training-observability @ file:///repo/packages/observability
+#21 0.362       Built training-contracts @ file:///repo/packages/contracts
+#21 0.364       Built training-lineage @ file:///repo/packages/lineage
+#21 0.391       Built training-api @ file:///repo/apps/api
+#21 0.493 Downloading cryptography (4.5MiB)
+#21 0.493 Downloading sqlalchemy (3.3MiB)
+#21 0.494 Downloading pydantic-core (2.2MiB)
+#21 0.494 Downloading uvloop (4.3MiB)
+#21 1.053  Downloaded pydantic-core
+#21 1.113  Downloaded uvloop
+#21 1.122  Downloaded cryptography
+#21 2.147  Downloaded sqlalchemy
+#21 2.149 Prepared 75 packages in 1.81s
+#21 2.237 Installed 75 packages in 87ms
+#21 2.899 Bytecode compiled 2693 files in 661ms
+#21 2.899  + alembic==1.20.1
+#21 2.899  + annotated-doc==0.0.6
+#21 2.899  + annotated-types==0.8.0
+#21 2.899  + anyio==4.16.0
+#21 2.899  + argon2-cffi==25.1.0
+#21 2.899  + argon2-cffi-bindings==26.2.0
+#21 2.899  + asgiref==3.13.0
+#21 2.899  + attrs==26.1.0
+#21 2.899  + backoff==2.2.1
+#21 2.899  + bcrypt==5.0.0
+#21 2.899  + certifi==2026.10.23
+#21 2.899  + cffi==2.1.1
+#21 2.899  + charset-normalizer==3.5.2
+#21 2.899  + click==8.5.1
+#21 2.899  + croniter==7.0.0
+#21 2.899  + cryptography==50.0.2
+#21 2.899  + dnspython==2.9.2
+#21 2.899  + email-validator==2.3.0
+#21 2.899  + fastapi==0.163.2
+#21 2.899  + fastapi-users==15.0.5
+#21 2.899  + fastapi-users-db-sqlalchemy==7.0.0
+#21 2.899  + googleapis-common-protos==1.76.0
+#21 2.899  + greenlet==3.5.6
+#21 2.899  + h11==0.16.0
+#21 2.899  + httpcore==1.0.9
+#21 2.899  + httptools==0.9.0
+#21 2.899  + httpx==0.28.1
+#21 2.899  + idna==3.20
+#21 2.899  + langfuse==5.2.0
+#21 2.899  + makefun==1.16.0
+#21 2.899  + mako==1.4.3
+#21 2.899  + markupsafe==3.0.4
+#21 2.899  + openinference-instrumentation==0.1.79
+#21 2.899  + openinference-instrumentation-google-adk==1.1.6
+#21 2.899  + openinference-semantic-conventions==0.1.46
+#21 2.899  + opentelemetry-api==1.45.2
+#21 2.899  + opentelemetry-exporter-http-transport==0.66b2
+#21 2.899  + opentelemetry-exporter-otlp-common==0.66b2
+#21 2.899  + opentelemetry-exporter-otlp-proto-common==1.45.2
+#21 2.899  + opentelemetry-exporter-otlp-proto-http==1.45.2
+#21 2.899  + opentelemetry-instrumentation==0.66b2
+#21 2.899  + opentelemetry-proto==1.45.2
+#21 2.899  + opentelemetry-sdk==1.45.2
+#21 2.899  + opentelemetry-semantic-conventions==0.66b2
+#21 2.899  + packaging==26.3
+#21 2.899  + procrastinate==3.12.0
+#21 2.899  + protobuf==7.36.2
+#21 2.899  + psycopg==3.3.9
+#21 2.899  + psycopg-pool==3.3.3
+#21 2.899  + pwdlib==0.3.0
+#21 2.899  + pycparser==3.12
+#21 2.899  + pydantic==2.14.3
+#21 2.899  + pydantic-core==2.50.4
+#21 2.899  + pyjwt==2.15.1
+#21 2.899  + python-dateutil==2.9.0.post0
+#21 2.899  + python-dotenv==1.2.4
+#21 2.899  + python-multipart==0.0.34
+#21 2.899  + pyyaml==6.0.3
+#21 2.899  + requests==2.34.2
+#21 2.899  + six==1.17.0
+#21 2.899  + sqlalchemy==2.0.58
+#21 2.899  + starlette==1.10.0
+#21 2.899  + training-api==0.1.0 (from file:///repo/apps/api)
+#21 2.899  + training-contracts==0.1.0 (from file:///repo/packages/contracts)
+#21 2.899  + training-lineage==0.1.0 (from file:///repo/packages/lineage)
+#21 2.899  + training-observability==0.1.0 (from file:///repo/packages/observability)
+#21 2.899  + typing-extensions==4.16.0
+#21 2.899  + typing-inspection==0.4.5
+#21 2.900  + tzdata==2026.6
+#21 2.900  + urllib3==2.8.0
+#21 2.900  + uvicorn==0.54.0
+#21 2.900  + uvloop==0.23.0
+#21 2.900  + watchfiles==1.3.0
+#21 2.900  + websockets==15.0.1
+#21 2.900  + wrapt==2.5.2
+#21 DONE 3.0s
+
+#22 [builder 14/18] WORKDIR /repo/apps/web
+#22 DONE 0.0s
+
+#23 [builder 15/18] COPY apps/web/package.json apps/web/package-lock.json apps/web/.npmrc ./
+#23 DONE 0.0s
+
+#24 [builder 16/18] RUN npm ci
+#24 2.972 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#24 7.756 
+#24 7.756 added 457 packages, and audited 458 packages in 7s
+#24 7.756 
+#24 7.756 168 packages are looking for funding
+#24 7.756   run `npm fund` for details
+#24 7.757 
+#24 7.757 found 0 vulnerabilities
+#24 7.758 npm notice
+#24 7.758 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#24 7.758 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#24 7.758 npm notice To update run: npm install -g npm@12.2.3
+#24 7.758 npm notice
+#24 DONE 8.4s
+
+#25 [builder 17/18] COPY apps/web ./
+#25 DONE 0.2s
+
+#26 [builder 18/18] RUN mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build
+#26 0.234 
+#26 0.234 > training-web@0.1.0 prebuild
+#26 0.234 > node scripts/check-openapi.mjs
+#26 0.234 
+#26 2.302 OpenAPI e src/api/schema.d.ts conferidos com a apps/api.
+#26 2.306 
+#26 2.306 > training-web@0.1.0 build
+#26 2.306 > next build
+#26 2.306 
+#26 2.573 ▲ Next.js 16.4.6 (Turbopack)
+#26 2.595 ✓ Running next.config.ts took 21ms
+#26 2.601 
+#26 2.615   Creating an optimized production build ...
+#26 4.524 ✓ Compiled successfully in 1907ms
+#26 4.526   Running TypeScript ...
+#26 6.430   Finished TypeScript in 1905ms ...
+#26 6.432   Collecting page data using 10 workers ...
+#26 7.725   Generating static pages using 10 workers (0/8) ...
+#26 8.122   Generating static pages using 10 workers (2/8) 
+#26 8.123   Generating static pages using 10 workers (4/8) 
+#26 8.123   Generating static pages using 10 workers (6/8) 
+#26 8.123 ✓ Generating static pages using 10 workers (8/8) in 399ms
+#26 8.127   Finalizing page optimization ...
+#26 8.523 
+#26 8.524 Route (app)
+#26 8.524 ┌ ○ /
+#26 8.524 ├ ○ /_not-found
+#26 8.524 ├ ƒ /api/[...path]
+#26 8.524 ├ ○ /cadastro
+#26 8.524 ├ ○ /chat
+#26 8.524 ├ ○ /conta/senha
+#26 8.524 ├ ○ /documentos
+#26 8.524 └ ○ /entrar
+#26 8.524 
+#26 8.524 
+#26 8.524 ○  (Static)   prerendered as static content
+#26 8.524 ƒ  (Dynamic)  server-rendered on demand
+#26 8.524 
+#26 DONE 8.6s
+
+#27 [runtime 2/6] WORKDIR /app
+#27 CACHED
+
+#28 [runtime 3/6] RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn*
+#28 CACHED
+
+#29 [runtime 4/6] COPY --from=builder --chown=node:node /repo/apps/web/.next/standalone ./
+#29 DONE 0.2s
+
+#30 [runtime 5/6] COPY --from=builder --chown=node:node /repo/apps/web/.next/static ./.next/static
+#30 DONE 0.0s
+
+#31 [runtime 6/6] COPY --from=builder --chown=node:node /repo/apps/web/public ./public
+#31 DONE 0.0s
+
+#32 exporting to image
+#32 exporting layers
+#32 exporting layers 1.7s done
+#32 exporting manifest sha256:763af9c86918d0c643c17087753425585540ca6726bcfbd26f70d0a7932633c4 done
+#32 exporting config sha256:f2b6bd177e3717f64a8cdf7a1921b52365c820ab6da62fe03a864a0c516191e9 0.1s done
+#32 exporting attestation manifest sha256:4ec2b4c9197c4cc95d46285475343b2ff6064e5262a0fb707090091dc37557ab done
+#32 exporting manifest list sha256:b5eb3fa93e2b29987bd9143731d3504f6473c98db1866ae0d293ea17b1894fb1 done
+#32 naming to docker.io/training-local-t046-prontidao/web:20261213-6c1df76 done
+#32 unpacking to docker.io/training-local-t046-prontidao/web:20261213-6c1df76
+#32 unpacking to docker.io/training-local-t046-prontidao/web:20261213-6c1df76 0.3s done
+#32 DONE 2.1s

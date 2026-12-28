@@ -1,0 +1,33 @@
+{
+  "compose_config_exit_code": 0,
+  "zero_build_directives": true,
+  "services_with_build": [],
+  "all_app_refs_match_digest_pattern": true,
+  "migrate_and_api_share_same_digest": true,
+  "backup_env_digests_coherent": true,
+  "rendered_service_names": [
+    "api",
+    "app-postgres",
+    "backup",
+    "caddy",
+    "migrate",
+    "qdrant",
+    "web",
+    "worker"
+  ],
+  "rendered_app_image_refs": {
+    "migrate": "ghcr.io/caiquesbrito/training-system/api@sha256:6e082556a94bbd0f32ee061384748faabbb137d12228187351608067fd620fbe",
+    "api": "ghcr.io/caiquesbrito/training-system/api@sha256:6e082556a94bbd0f32ee061384748faabbb137d12228187351608067fd620fbe",
+    "worker": "ghcr.io/caiquesbrito/training-system/worker@sha256:4219ca18aa53e3828513e61c3cba1be014c5245e3470f7783f7f73b63d81adab",
+    "web": "ghcr.io/caiquesbrito/training-system/web@sha256:763af9c86918d0c643c17087753425585540ca6726bcfbd26f70d0a7932633c4",
+    "backup": "ghcr.io/caiquesbrito/training-system/backup@sha256:2c6a1e649e1e15662c50db14d5736adb69f02dd032318f99e2841918b7f06270"
+  },
+  "rendered_backup_digest_env": {
+    "IMAGE_TAG": "local-render-only-6c1df76",
+    "API_IMAGE_DIGEST": "sha256:6e082556a94bbd0f32ee061384748faabbb137d12228187351608067fd620fbe",
+    "WORKER_IMAGE_DIGEST": "sha256:4219ca18aa53e3828513e61c3cba1be014c5245e3470f7783f7f73b63d81adab",
+    "WEB_IMAGE_DIGEST": "sha256:763af9c86918d0c643c17087753425585540ca6726bcfbd26f70d0a7932633c4",
+    "BACKUP_IMAGE_DIGEST": "sha256:2c6a1e649e1e15662c50db14d5736adb69f02dd032318f99e2841918b7f06270"
+  },
+  "warning_not_remote": "Os digests injetados nesta renderizacao sao digests locais de manifesto OCI do snapshot original, usados exclusivamente para provar a sintaxe e coerencia do Compose sem build:. Nao sao RepoDigests remotos do GHCR e nao representam publicacao ou promocao."
+}

@@ -74,7 +74,7 @@ Preencha em `/etc/training-system/.env.production` (o `infra/compose.prod.yaml` 
 
 | Grupo | Variáveis | Regras |
 | --- | --- | --- |
-| Versão das imagens | `IMAGE_TAG` | SHA completo do commit publicado em `ghcr.io/caiquesbrito/training-system/{api,worker,web,backup}` |
+| Versão das imagens (`DEP-SUP-001`) | `IMAGE_TAG`, `API_IMAGE_DIGEST`, `WORKER_IMAGE_DIGEST`, `WEB_IMAGE_DIGEST`, `BACKUP_IMAGE_DIGEST` | `IMAGE_TAG` é o SHA completo do commit (usado em `manifest.json` e `LANGFUSE_RELEASE`). Os 4 `*_IMAGE_DIGEST` (`sha256:<64 hex>`) vêm do resumo do job `promote-release` no CI (declarados somente após as 4 varreduras pós-publicação com `provenance` e `sbom`) e fixam as imagens puxadas pelo `infra/compose.prod.yaml`. |
 | Borda Caddy | `SITE_ADDRESS`, `ACME_EMAIL`, `CADDY_TLS` | Em produção, deixe `CADDY_TLS=` vazio (ACME automático). Na prova local sem domínio, use `SITE_ADDRESS=localhost` e `CADDY_TLS=internal`. |
 | Postgres (4 papéis, ADR-0020) | `APP_POSTGRES_DB`, `APP_POSTGRES_ADMIN_USER`, `APP_POSTGRES_ADMIN_PASSWORD`, `APP_POSTGRES_MIGRATOR_USER`, `APP_POSTGRES_MIGRATOR_PASSWORD`, `APP_POSTGRES_APP_USER`, `APP_POSTGRES_APP_PASSWORD`, `APP_POSTGRES_BACKUP_USER`, `APP_POSTGRES_BACKUP_PASSWORD` | Quatro senhas distintas. `ADMIN` vai só para `app-postgres`; `MIGRATOR` para `migrate` e `pg_restore` na restauração; `APP` para `api`/`worker`; `BACKUP` (somente leitura) para o serviço `backup` no `pg_dump`. |
 | Qdrant | `QDRANT_API_KEY` | Obrigatória (`openssl rand -hex 32`); protege a API HTTP do Qdrant e é compartilhada apenas por `qdrant`, `api`, `worker` e `backup`. |
@@ -109,7 +109,7 @@ Ordem imposta pelo `infra/compose.prod.yaml`:
 1. `app-postgres` (executa `infra/postgres/initdb/10-papeis.sh` na inicialização de volume vazio) e `qdrant` atingem estado `healthy`.
 2. `migrate` executa `python /app/infra/migrate/migrar.py` (Alembic até `head` + grants + verificação) e encerra com código `0` (`service_completed_successfully`).
 3. `api` e `worker` sobem apenas após `migrate` concluir com sucesso e `qdrant` estar saudável.
-4. `web` sobe após `api` estar saudável (`GET http://127.0.0.1:8000/openapi.json` = 200).
+4. `web` sobe após `api` estar saudável (`GET http://127.0.0.1:8000/healthz` = 200). Em produção, `/docs`, `/redoc` e `/openapi.json` ficam desativados.
 5. `caddy` sobe após `api` e `web` estarem saudáveis.
 
 ### 4.3 Verificação de saúde e borda (`DEP-PRX-001`)
@@ -125,12 +125,12 @@ curl -I "http://${SITE_ADDRESS}/"
 curl -I "https://${SITE_ADDRESS}/"
 ```
 
-### 4.4 Prova local sem domínio público
+### 4.4 Prova local sem domínio público (stack local com override de desenvolvimento)
 
-Para validar a pilha localmente sem domínio público:
+Para validar a pilha localmente sem domínio público (construindo imagens locais por `IMAGE_TAG`, distinto do deploy real de produção por 4 digests do GHCR):
 
 1. Defina `SITE_ADDRESS=localhost` e `CADDY_TLS=internal` no arquivo de ambiente da prova.
-2. Suba a pilha com `docker compose -f infra/compose.prod.yaml --env-file <arquivo> up -d --wait`.
+2. Construa e suba a pilha **com o override de desenvolvimento** (`infra/compose.dev.yaml` — nunca usado na VM de produção): `docker compose -f infra/compose.prod.yaml -f infra/compose.dev.yaml --env-file <arquivo> up -d --build --wait`.
 3. Extraia a CA interna do Caddy para confiar no certificado local:
    ```bash
    docker compose -f infra/compose.prod.yaml --env-file <arquivo> exec -T caddy \
@@ -207,7 +207,7 @@ Todos os serviços permaneceram bem abaixo do limite de alerta de 85% do `mem_li
    ```bash
    /opt/training-system/infra/backup/backup-host.sh
    ```
-2. Atualize `IMAGE_TAG` em `/etc/training-system/.env.production` para o novo SHA completo publicado no GHCR.
+2. Atualize `IMAGE_TAG` e os 4 digests imutáveis (`API_IMAGE_DIGEST`, `WORKER_IMAGE_DIGEST`, `WEB_IMAGE_DIGEST`, `BACKUP_IMAGE_DIGEST`) em `/etc/training-system/.env.production` com o conjunto declarado no resumo do job `promote-release` do CI. Nunca execute `build` na VM de produção (`infra/compose.dev.yaml` é exclusivo para desenvolvimento/prova local).
 3. Baixe as novas imagens e reaplique a pilha:
    ```bash
    cd /opt/training-system
@@ -246,7 +246,7 @@ O script `/opt/training-system/infra/backup/backup-host.sh`:
    - cria `/backup/<AAAAMMDDTHHMMSSZ>/` com modo `0700`;
    - autentica no Qdrant com `QDRANT_API_KEY`, tira snapshot de cada coleção primeiro, valida checksum, cifra com `age -r "$BACKUP_AGE_RECIPIENT"` em `qdrant/<colecao>.snapshot.age` (`0600`), apaga o temporário e remove o snapshot remoto do Qdrant num `trap`;
    - executa `pg_dump -Fc | age -r "$BACKUP_AGE_RECIPIENT"` conectado com o papel somente leitura `APP_POSTGRES_BACKUP_USER` gravando direto em `app-postgres.dump.age` (`0600`, nunca em texto claro em `/backup`);
-   - grava `manifest.json` (`0600`) com `created_at_utc`, `image_tag`, `alembic_revision`, `qdrant_version`, `encryption: "age"`, `collections` e `files` (SHA-256 de cada arquivo `.age`);
+   - grava `manifest.json` (`0600`) com `created_at_utc`, `image_tag`, `image_digests` (`api`, `worker`, `web`, `backup`), `alembic_revision`, `qdrant_version`, `encryption: "age"`, `collections` e `files` (SHA-256 de cada arquivo `.age`);
    - aplica retenção portável (`BACKUP_KEEP_DAILY=7`, `BACKUP_KEEP_WEEKLY=4` para domingos);
 3. religa o `worker` automaticamente num `trap` (`EXIT INT TERM`), mesmo se o backup falhar.
 
@@ -303,15 +303,17 @@ O contêiner `backup` executa com **`USER 70:70`** (sem `root`) e o script `/opt
 
 Etapas executadas automaticamente por `restaurar-host.sh`:
 
-1. valida `BACKUP_AGE_IDENTITY_FILE`, `manifest.json` e `image_tag` (SHA-1 completo de 40 caracteres hexadecimais) antes de derrubar a pilha;
+1. valida `BACKUP_AGE_IDENTITY_FILE`, `manifest.json`, `image_tag` (SHA-1 completo de 40 hex) e os 4 `image_digests` (`api`, `worker`, `web`, `backup` no formato `sha256:<64 hex>`, sem fallback por tag em produção) **antes** de derrubar a pilha ou apagar volumes;
 2. executa `docker compose down --remove-orphans` (**nunca** `down -v`) e remove **apenas os 3 volumes de dados** (`app_postgres_data`, `qdrant_data`, `qdrant_snapshots`), preservando `caddy_data`, `caddy_config` e os volumes do Langfuse;
 3. sobe `app-postgres` e `qdrant` vazios (`10-papeis.sh` recria os papéis);
-4. executa `restaurar.sh` dentro do contêiner `backup` com `PGUSER`/`PGPASSWORD` do papel de migração (`APP_POSTGRES_MIGRATOR_*`), `QDRANT_API_KEY` e a chave privada montada `:ro` em `/run/secrets/backup-age.key`:
+4. executa `restaurar.sh` dentro do contêiner `backup` (usando o próprio `BACKUP_IMAGE_DIGEST` do manifesto para não misturar conjuntos) com `PGUSER`/`PGPASSWORD` do papel de migração (`APP_POSTGRES_MIGRATOR_*`), `QDRANT_API_KEY` e a chave privada montada `:ro` em `/run/secrets/backup-age.key`:
    - valida os SHA-256 de `app-postgres.dump.age` e de cada `qdrant/<colecao>.snapshot.age` declarados em `manifest.json`;
    - confere compatibilidade de versão do Qdrant (mesma minor ou minor seguinte);
    - decifra e restaura cada coleção via `POST /collections/{c}/snapshots/upload?priority=snapshot`;
    - decifra em streaming `age -d` diretamente para `pg_restore --no-owner --no-acl --exit-on-error --single-transaction`;
-5. sobe a pilha completa na `IMAGE_TAG` registrada no `manifest.json` (`migrate` reaplica e valida `grants.sql`, depois sobem `api`, `worker`, `web` e `caddy`).
+5. atualiza atomicamente (modo `0600`) `IMAGE_TAG` e os 4 `*_IMAGE_DIGEST` em `/etc/training-system/.env.production` (preservando os demais segredos) para que os próximos `docker compose up` e `backup-host.sh` usem exatamente o conjunto restaurado, e sobe a pilha completa (`migrate` reaplica e valida `grants.sql`, depois sobem `api`, `worker`, `web` e `caddy`).
+
+> **Backups legados (anteriores à T-046, contendo apenas `image_tag`):** o `restaurar-host.sh` recusa restaurar sem `image_digests` válidos (nenhum fallback automático por tag em produção). Para recuperar um backup legado, o operador deve primeiro obter e verificar os 4 digests (`sha256:<64 hex>`) correspondentes àquele commit em uma **fonte confiável** (resumo imutável do run `promote-release` no GitHub Actions ou inspeção autenticada no GHCR verificando a proveniência do commit SHA) e registrar esse objeto `image_digests` verificado na cópia auditada de `manifest.json` antes de acionar `restaurar-host.sh`.
 
 Após a restauração, confirme através do Caddy: login de um usuário existente, listagem de documentos prontos (`/api/documents`) e consulta à linhagem de um turno anterior (`/api/lineage/turns/{id}`).
 
@@ -390,7 +392,7 @@ Medição real obtida na prova completa R4 da T-035 em 2026-12-02 (commit `00385
 
 ### 9.1 Sem migração de esquema na versão nova
 
-1. Restaure `IMAGE_TAG` em `/etc/training-system/.env.production` para o SHA completo da versão anterior.
+1. Restaure `IMAGE_TAG` e o conjunto completo dos 4 digests (`API_IMAGE_DIGEST`, `WORKER_IMAGE_DIGEST`, `WEB_IMAGE_DIGEST`, `BACKUP_IMAGE_DIGEST`) em `/etc/training-system/.env.production` para os valores da versão anterior aprovada em `promote-release`.
 2. Reaplique a pilha:
    ```bash
    cd /opt/training-system
@@ -408,7 +410,7 @@ Downgrades de migração podem recusar apagar dados; portanto, o procedimento pa
 3. execute `/opt/training-system/infra/backup/restaurar-host.sh <backup_pre_atualizacao>` com `CONFIRM_WIPE_VOLUMES=SIM` e `BACKUP_AGE_IDENTITY_FILE=/run/training-restore/backup-age.key`;
 4. destrua imediatamente `/run/training-restore/backup-age.key` (`shred -u` / `rm -f` e `rmdir /run/training-restore`).
 
-O `restaurar-host.sh` restaura Postgres e Qdrant e sobe automaticamente a pilha com a `IMAGE_TAG` registrada no `manifest.json` do backup. Confirme login, `/api/documents` e `/api/lineage/turns/{id}` pelo Caddy ao final.
+O `restaurar-host.sh` restaura Postgres e Qdrant e sobe automaticamente a pilha com o conjunto dos 4 digests (`image_digests`) e a `IMAGE_TAG` registrados no `manifest.json` do backup (sem fallback por tag; para backups legados, siga a nota da seção 7.4 com verificação dos 4 digests em fonte confiável). Confirme login, `/api/documents` e `/api/lineage/turns/{id}` pelo Caddy ao final.
 
 ---
 
@@ -422,3 +424,38 @@ A topologia de VM única permanece válida até que **ao menos um** dos limites 
 - Atraso típico de fila do `worker` acima de 1 minuto com CPU ociosa no máximo de `WORKER_CONCURRENCY` que cabe em memória;
 - Requisito de disponibilidade com RTO menor que o tempo de restauração medido na seção 7.5;
 - Volumes acima de 70% de ocupação sem possibilidade de expandir o disco da VM.
+
+---
+
+## 11. Logs da borda, alertas de segurança e cadeia de suprimentos (`DEP-AUD-001`, `DEP-SUP-001`)
+
+### 11.1 Log de acesso do Caddy, minimização de campos e limites reais de rotação/retenção
+
+- O Caddy registra acessos em JSON estruturado no arquivo `/var/log/caddy/access.log` (volume dedicado `caddy_logs` montado em `/var/log/caddy`, mantendo o contêiner `read_only: true`).
+- O filtro em `infra/Caddyfile` remove grupos inteiros (`request>headers delete`, `resp_headers delete`, `request>remote_ip delete`, `request>client_ip delete`) e remove a query string de `request>uri`, eliminando `Cookie`, `Set-Cookie`, `X-CSRF-Token`, `X-File-Name`, `Authorization`, IPs em claro e parâmetros de URL — imune à canonicalização de capitalização de cabeçalhos do Go.
+- **Rotação e limites reais de retenção (`filewriter` do Caddy):**
+  - `roll_size 10MiB` rotaciona por tamanho e `roll_keep 10` limita o histórico a até `10` arquivos rotacionados (~`100 MiB`), o que pode **encurtar** a janela temporal abaixo de 30 dias sob tráfego intenso.
+  - `roll_keep_for 720h` (30 dias) remove **apenas arquivos já rotacionados**; o **arquivo ativo** `/var/log/caddy/access.log` não expira sozinho por tempo em baixo tráfego até atingir `10MiB`. Se houver exigência estrita de expiração temporal em baixo tráfego, configure rotação externa no host (ex.: `logrotate` com `copytruncate` sobre o volume `caddy_logs`).
+  - Os logs dos contêineres Docker (`logging: local`) rotacionam por tamanho (`10m` × `5` arquivos por serviço). Isso não garante retenção mínima nem expiração por idade. A pilha não mantém uma cópia independente dos logs da VM.
+
+### 11.2 Limiares objetivos de alerta de segurança (monitoramento externo)
+
+> **Importante:** não há motor ou agente de alerta instalado na pilha básica. Os limiares abaixo são referência operacional para configuração em monitoramento externo. Como o log da borda (`/var/log/caddy/access.log`) **não registra IP** (sem IP de origem), os limiares na borda são **agregados por status/rota**; a correlação **por origem (`origin_key` em HMAC)** é feita sobre o log estruturado de segurança da `api` (`docker compose logs api`):
+
+| Evento / sinal | Fonte | Limiar de alerta | Ação inicial |
+| --- | --- | --- | --- |
+| Respostas HTTP `429` ou falhas de login (`event=login`, `result=failure`) | `api` (por `origin_key`/`user_key` em HMAC); `429` também no Caddy (agregado sem IP) | **≥ 20 eventos em 5 minutos** (ou ≥ 50 em 1 hora) | Inspecionar chaves HMAC no log da `api`, verificar padrão de *credential stuffing* e confirmar bloqueio efetivo. |
+| Respostas HTTP `401` ou `403` (inclusive recusa de CSRF ou origem) | `api` (por `origin_key` HMAC) ou Caddy (agregado sem IP) | **≥ 30 eventos em 5 minutos** | Verificar padrão de abuso de sessão/CSRF ou quebra de cliente após rotação de `API_CSRF_SECRET`. |
+| Respostas HTTP `404` repetidas em `/api/documents/*` ou `/api/lineage/*` | `api` (por `origin_key` HMAC) ou Caddy (agregado por rota, sem IP) | **≥ 25 eventos em 5 minutos** | Investigar possível enumeração/varredura de IDs entre titulares correlacionando `origin_key` no log da `api`. |
+
+### 11.3 Varredura de vulnerabilidades, proveniência/SBOM, promoção sem rebuild e rotina de `apps/web/.npmrc`
+
+- **Varredura automática no CI (scanner OCI por digest):** a cada `push` e `pull_request`, `.github/workflows/ci.yml` executa a imagem OCI oficial do `osv-scanner` fixada por digest (`docker://ghcr.io/google/osv-scanner-action:v2.7.1@sha256:3fa25659351c9a5527b30d73b6f3c2ee0bcac106d6220948211d87379d08f243`, via `.github/actions/osv-scan/action.yml` invocando `/root/osv-scanner` diretamente para falhar fechado inclusive em `exit 128`) sobre `uv.lock`, `apps/web/package-lock.json` e as 4 imagens construídas (`api`, `worker`, `web`, `backup`).
+- **Publicação candidata → validação prévia e promoção sequencial dos 4 digests sem reconstruir:** em `push` para `main`, `publish-candidates` publica cada imagem apenas em tag candidata (`:candidate-<sha>`) com `provenance: mode=max` e `sbom: true`, puxa exatamente o digest publicado, varre-o com o OSV-Scanner por digest e envia o artefato visível `digests/digest-<svc>.txt` (`if-no-files-found: error`). Somente após as **4 varreduras** passarem, `promote-release` valida todos os 4 artefatos/digests **antes** de promover qualquer tag, executa a promoção sequencial para `:<sha>` e `:latest` via `docker buildx imagetools create` (sem rebuild) e declara o conjunto completo (`API_IMAGE_DIGEST`, `WORKER_IMAGE_DIGEST`, `WEB_IMAGE_DIGEST`, `BACKUP_IMAGE_DIGEST`) no resumo da execução.
+- **Produção vs desenvolvimento:** em produção, `infra/compose.prod.yaml` exige os 4 `*_IMAGE_DIGEST` e não declara `build:`. O arquivo `infra/compose.dev.yaml` só deve ser combinado (`-f infra/compose.prod.yaml -f infra/compose.dev.yaml`) em desenvolvimento ou provas locais por tag.
+- **Rotina de atualização de `apps/web/.npmrc` (carência de 7 dias, ADR-0007):**
+  - Atualize a linha `before=AAAA-MM-DD` em `apps/web/.npmrc` **no primeiro dia útil de cada mês** e sempre que for adicionar ou atualizar dependências npm, definindo a data para exatamente **7 dias antes de hoje (UTC)**:
+    ```bash
+    printf 'before=%s\n' "$(date -u -d '7 days ago' +%F)"
+    ```
+  - Após atualizar `before=` em `apps/web/.npmrc`, rode `npm ci` (ou a atualização de lockfile aprovada pelo humano) e abra PR para validar no CI (incluindo a varredura `osv-scanner`).

@@ -1,0 +1,11 @@
+=== Prova R2 sinais/EXIT infra/backup/restaurar-host.sh (dublê Docker, sem down real) ===
+Data: 2026-12-04T13:06:33-03:00
+sha256: 4e15eabf592caccacb4fba6756fe72c3a2f736fe4b8b2ce3445e5677b7cbced9
+
+[PASS] sh -n infra/backup/restaurar-host.sh
+[PASS] Caso A (SIGTERM antes de down): rc=143 sem_down=sim env_intacto=sim
+[PASS] Caso B (SIGTERM durante persistência): rc=143 env_tmp_mode=600 residuos_env_tmp=0 env_intacto=sim nao_continuou_up_final=sim
+[PASS] Caso C (EXIT preserva status de erro): rc=1
+
+=== uv run validar-governanca ===
+governança OK: 10 mudança(s), 47 tarefa(s), 65 requisito(s) na spec viva

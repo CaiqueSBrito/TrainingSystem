@@ -1,0 +1,475 @@
+# T-046 (R2) — Hashes antigo/novo e diff restrito dos 7 arquivos aprovados (Opção B)
+Autorização humana: "Sim, aprovo o plano da T-046 e autorizo o turno do Langfuse, continue em loop" (2026-12-03)
+
+| Arquivo | SHA-256 antigo | SHA-256 novo |
+| --- | --- | --- |
+| infra/tests/conftest.py | 25d48c1b3c504846dea0cb4cb8d4e29785a4b52229f8ec00034230fcfad968a6 | 25d48c1b3c504846dea0cb4cb8d4e29785a4b52229f8ec00034230fcfad968a6 |
+| infra/tests/test_dep_top_compose.py | 90b41247a9ab5f173e8d9b66e3cf8ccd3be4bf9f991a6fedddff8df323501cdb | 64c611c23725b50da51016c3fe973d3a8ab283f6bf17214984cd8eb2b29e23b0 |
+| infra/tests/test_dep_bd_papeis.py | bc59ad63c7e09cb689e9b013fc9f85c60031a83747aaf24bd879d69ad5d897a1 | 1bf6c3af9da2a19009ef7610b2e6171f54f6a941c07b13d2013e1f12e790ee10 |
+| infra/tests/test_dep_bkp_backup.py | 5971b85cedae18ee627b41428fba98c1c081cff61b6673e12f304146ee406fc3 | e8d7b7b892c666893b09d4ff914a4009e9d8295b13ceef73d7f73336832afa77 |
+| infra/tests/test_dep_r2_hardening.py | 241e510b7276e903518bda197f0c6a5489e9a663af2a4b9f9235c9530a42b9f2 | 68520a4cc40179076eaf572d3eb3688735a1f58a291a6cf9c0212c9b958c6053 |
+| infra/tests/test_dep_r2_n1_n2.py | 7ac706308513cd2ea45d242cc897b7511d674f998b61d4e93199a478a752f291 | ecef355ccef729c7481f43c95bd950a7996b111bead437c4126346879fc6707e |
+| infra/tests/test_dep_jornada_prod.py | d12cfd7b0b00abd1c404ea94e6fbb50de9642780bf212d91765075a162848440 | c872de6226fe3b0007dbb27384d9e315bf299eae09906026cd9a1b29cd906552 |
+
+=== git diff restrito dos 7 arquivos aprovados ===
+diff --git a/infra/tests/test_dep_bd_papeis.py b/infra/tests/test_dep_bd_papeis.py
+index ae10d50..280dda4 100644
+--- a/infra/tests/test_dep_bd_papeis.py
++++ b/infra/tests/test_dep_bd_papeis.py
+@@ -8,6 +8,7 @@ import re
+ import pytest
+ 
+ from conftest import (
++    COMPOSE_DEV,
+     MIGRATE_SCRIPT,
+     POSTGRES_GRANTS_SQL,
+     POSTGRES_INITDB_SCRIPT,
+@@ -100,11 +101,12 @@ def test_papel_execucao_bloqueia_ddl_truncate_disable_trigger_e_executa_dml_legi
+     mig_user = env["APP_POSTGRES_MIGRATOR_USER"]
+     mig_pass = env["APP_POSTGRES_MIGRATOR_PASSWORD"]
+ 
+-    with disposable_compose_project("dep-bd-papeis", env_file) as project:
++    with disposable_compose_project("dep-bd-papeis", env_file, extra_files=(COMPOSE_DEV,)) as project:
+         pg_up = run_compose(
+             env_file,
+             ["up", "-d", "--wait", "app-postgres"],
+             project=project,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=180,
+         )
+@@ -114,6 +116,7 @@ def test_papel_execucao_bloqueia_ddl_truncate_disable_trigger_e_executa_dml_legi
+             env_file,
+             ["run", "--rm", "--no-deps", "migrate"],
+             project=project,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=180,
+         )
+diff --git a/infra/tests/test_dep_bkp_backup.py b/infra/tests/test_dep_bkp_backup.py
+index f8d2681..b00cb18 100644
+--- a/infra/tests/test_dep_bkp_backup.py
++++ b/infra/tests/test_dep_bkp_backup.py
+@@ -11,6 +11,7 @@ import pytest
+ 
+ from conftest import (
+     BACKUP_SCRIPT,
++    COMPOSE_DEV,
+     REPO_ROOT,
+     RESTORE_SCRIPT,
+     disposable_compose_project,
+@@ -174,15 +175,16 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+     env = sample_prod_env(BACKUP_HOST_DIR=str(backup_root))
+     env_file = write_env_file(tmp_path, env)
+ 
+-    build_bkp = run_compose(env_file, ["build", "backup"], profiles=("ops",), check=False, timeout=600)
++    build_bkp = run_compose(env_file, ["build", "backup"], extra_files=(COMPOSE_DEV,), profiles=("ops",), check=False, timeout=600)
+     assert build_bkp.returncode == 0, f"Build de backup falhou:\n{build_bkp.stdout}\n{build_bkp.stderr}"
+ 
+     # Gera par de chaves age efêmero para esta prova (pública no backup; privada só na decifragem/restauração)
+-    with disposable_compose_project("dep-bkp-keygen", env_file, profiles=("ops",)) as project_kg:
++    with disposable_compose_project("dep-bkp-keygen", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_kg:
+         kg = run_compose(
+             env_file,
+             ["run", "--rm", "--no-deps", "--entrypoint", "age-keygen", "backup"],
+             project=project_kg,
++            extra_files=(COMPOSE_DEV,),
+             profiles=("ops",),
+             check=False,
+             timeout=60,
+@@ -208,11 +210,12 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+     qdrant_key = env["QDRANT_API_KEY"]
+ 
+     # --- Pilha A: popula conta, documento pronto, turno de chat e ponto no Qdrant, depois faz backup ---
+-    with disposable_compose_project("dep-bkp-src", env_file, profiles=("ops",)) as project_a:
++    with disposable_compose_project("dep-bkp-src", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_a:
+         up_a = run_compose(
+             env_file,
+             ["up", "-d", "--wait", "app-postgres", "qdrant"],
+             project=project_a,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=180,
+         )
+@@ -222,6 +225,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+             env_file,
+             ["run", "--rm", "--no-deps", "migrate"],
+             project=project_a,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=180,
+         )
+@@ -246,6 +250,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+                 _SEED_POSTGRES_SQL,
+             ],
+             project=project_a,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=60,
+         )
+@@ -266,6 +271,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+                 _SEED_QDRANT_PY,
+             ],
+             project=project_a,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=60,
+         )
+@@ -277,6 +283,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+             env_file,
+             ["run", "--rm", "-v", f"{backup_root}:/backup", "backup"],
+             project=project_a,
++            extra_files=(COMPOSE_DEV,),
+             profiles=("ops",),
+             check=False,
+             timeout=180,
+@@ -310,7 +317,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+         "test \"$(head -c 5 \"$decfile\")\" = 'PGDMP'; "
+         "basename \"$d\""
+     )
+-    with disposable_compose_project("dep-bkp-audit", env_file, profiles=("ops",)) as project_audit:
++    with disposable_compose_project("dep-bkp-audit", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_audit:
+         audit = run_compose(
+             env_file,
+             [
+@@ -328,6 +335,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+                 audit_backup_sh,
+             ],
+             project=project_audit,
++            extra_files=(COMPOSE_DEV,),
+             profiles=("ops",),
+             check=False,
+             timeout=60,
+@@ -336,11 +344,12 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+     backup_dir_name = audit.stdout.strip().splitlines()[-1]
+ 
+     # --- Pilha B: nova e vazia; restaura via serviço backup (`restaurar.sh`) + `migrate` e confere os dados ---
+-    with disposable_compose_project("dep-bkp-dst", env_file, profiles=("ops",)) as project_b:
++    with disposable_compose_project("dep-bkp-dst", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_b:
+         up_b = run_compose(
+             env_file,
+             ["up", "-d", "--wait", "app-postgres", "qdrant"],
+             project=project_b,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=180,
+         )
+@@ -364,6 +373,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+                 f"/backup/{backup_dir_name}",
+             ],
+             project=project_b,
++            extra_files=(COMPOSE_DEV,),
+             profiles=("ops",),
+             check=False,
+             timeout=240,
+@@ -376,6 +386,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
+             env_file,
+             ["run", "--rm", "--no-deps", "migrate"],
+             project=project_b,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=180,
+         )
+diff --git a/infra/tests/test_dep_jornada_prod.py b/infra/tests/test_dep_jornada_prod.py
+index 099c1ee..8f6a115 100644
+--- a/infra/tests/test_dep_jornada_prod.py
++++ b/infra/tests/test_dep_jornada_prod.py
+@@ -17,6 +17,7 @@ import pytest
+ import yaml
+ 
+ from conftest import (
++    COMPOSE_DEV,
+     REPO_ROOT,
+     disposable_compose_project,
+     find_free_port,
+@@ -331,8 +332,16 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+     attempt_secret = secrets.token_hex(32)
+     csrf_secret = secrets.token_hex(32)
+ 
++    # Distingue prova local com override de desenvolvimento (T035_IMAGE_TAG) de deploy por 4 digests reais
++    real_digests = {
++        k: os.environ.get(k, "").strip()
++        for k in ("API_IMAGE_DIGEST", "WORKER_IMAGE_DIGEST", "WEB_IMAGE_DIGEST", "BACKUP_IMAGE_DIGEST")
++    }
++    base_extra_files: tuple[Path, ...] = () if all(real_digests.values()) else (COMPOSE_DEV,)
++
+     env_overrides: dict[str, str | None] = {
+         "IMAGE_TAG": image_tag,
++        **({k: v for k, v in real_digests.items() if v}),
+         "SITE_ADDRESS": "localhost",
+         "CADDY_TLS": "internal",
+         "API_COOKIE_SECURE": "true",
+@@ -346,11 +355,12 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+     env_file = write_env_file(tmp_path, env, name=".env.prod.jornada")
+ 
+     # Gera par de chaves age efêmero via contêiner backup (pública no backup; privada só na auditoria/restauração)
+-    with disposable_compose_project("jornada-bkp-keygen", env_file, profiles=("ops",)) as project_kg:
++    with disposable_compose_project("jornada-bkp-keygen", env_file, extra_files=base_extra_files, profiles=("ops",)) as project_kg:
+         kg = run_compose(
+             env_file,
+             ["run", "--rm", "--no-deps", "--entrypoint", "age-keygen", "backup"],
+             project=project_kg,
++            extra_files=base_extra_files,
+             profiles=("ops",),
+             check=False,
+             timeout=60,
+@@ -394,14 +404,14 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+     with disposable_compose_project(
+         "jornada-src",
+         env_file,
+-        extra_files=(override_a,),
++        extra_files=(*base_extra_files, override_a),
+         profiles=("ops",),
+     ) as project_a:
+         up_a = run_compose(
+             env_file,
+             ["up", "-d", "--wait"],
+             project=project_a,
+-            extra_files=(override_a,),
++            extra_files=(*base_extra_files, override_a),
+             check=False,
+             timeout=480,
+         )
+@@ -597,7 +607,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+             env_file,
+             ["stop", "worker"],
+             project=project_a,
+-            extra_files=(override_a,),
++            extra_files=(*base_extra_files, override_a),
+             check=False,
+             timeout=120,
+         )
+@@ -607,7 +617,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+                 env_file,
+                 ["run", "--rm", "-v", f"{backup_root}:/backup", "backup"],
+                 project=project_a,
+-                extra_files=(override_a,),
++                extra_files=(*base_extra_files, override_a),
+                 profiles=("ops",),
+                 check=False,
+                 timeout=180,
+@@ -618,7 +628,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+                 env_file,
+                 ["start", "worker"],
+                 project=project_a,
+-                extra_files=(override_a,),
++                extra_files=(*base_extra_files, override_a),
+                 check=False,
+                 timeout=60,
+             )
+@@ -651,7 +661,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+         "jq -e '(.alembic_revision | type == \"string\" and length > 0) and (.collections | type == \"array\" and length > 0)' \"$d/manifest.json\" >/dev/null; "
+         "jq -c --arg name \"$(basename \"$d\")\" '{backup_name: $name, alembic_revision: .alembic_revision, collections: .collections}' \"$d/manifest.json\""
+     )
+-    with disposable_compose_project("jornada-bkp-audit", env_file, profiles=("ops",)) as project_audit:
++    with disposable_compose_project("jornada-bkp-audit", env_file, extra_files=base_extra_files, profiles=("ops",)) as project_audit:
+         audit = run_compose(
+             env_file,
+             [
+@@ -669,6 +679,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+                 audit_backup_sh,
+             ],
+             project=project_audit,
++            extra_files=base_extra_files,
+             profiles=("ops",),
+             check=False,
+             timeout=60,
+@@ -693,14 +704,14 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+     with disposable_compose_project(
+         "jornada-dst",
+         env_file,
+-        extra_files=(override_b,),
++        extra_files=(*base_extra_files, override_b),
+         profiles=("ops",),
+     ) as project_b:
+         up_data_b = run_compose(
+             env_file,
+             ["up", "-d", "--wait", "app-postgres", "qdrant"],
+             project=project_b,
+-            extra_files=(override_b,),
++            extra_files=(*base_extra_files, override_b),
+             check=False,
+             timeout=180,
+         )
+@@ -726,7 +737,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+                 f"/backup/{backup_name}",
+             ],
+             project=project_b,
+-            extra_files=(override_b,),
++            extra_files=(*base_extra_files, override_b),
+             profiles=("ops",),
+             check=False,
+             timeout=240,
+@@ -739,7 +750,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
+             env_file,
+             ["up", "-d", "--wait"],
+             project=project_b,
+-            extra_files=(override_b,),
++            extra_files=(*base_extra_files, override_b),
+             check=False,
+             timeout=480,
+         )
+diff --git a/infra/tests/test_dep_r2_hardening.py b/infra/tests/test_dep_r2_hardening.py
+index 9faf5f6..5c3cbff 100644
+--- a/infra/tests/test_dep_r2_hardening.py
++++ b/infra/tests/test_dep_r2_hardening.py
+@@ -14,6 +14,7 @@ import yaml
+ from conftest import (
+     BACKUP_SCRIPT,
+     CADDYFILE,
++    COMPOSE_DEV,
+     COMPOSE_PROD,
+     DOCKERIGNORE_ROOT,
+     INFRA_DIR,
+@@ -218,7 +219,7 @@ def test_r3_b8_b9_restaurar_host_preserva_caddy_e_valida_image_tag(tmp_path: Pat
+ def test_r1_retencao_semanal_preserva_4_domingos_no_alpine(tmp_path: Path) -> None:
+     """R1: prova real no contêiner Alpine backup preservando 7 diários + 4 domingos semanais."""
+     env_file = write_env_file(tmp_path, sample_prod_env())
+-    build = run_compose(env_file, ["build", "backup"], profiles=("ops",), check=False, timeout=600)
++    build = run_compose(env_file, ["build", "backup"], extra_files=(COMPOSE_DEV,), profiles=("ops",), check=False, timeout=600)
+     assert build.returncode == 0, f"Build backup falhou:\n{build.stdout}\n{build.stderr}"
+ 
+     bkp_dir = tmp_path / "retention"
+@@ -261,7 +262,7 @@ def test_r1_retencao_semanal_preserva_4_domingos_no_alpine(tmp_path: Path) -> No
+         + "ls -1 /backup | sort"
+     )
+ 
+-    with disposable_compose_project("dep-r1-ret", env_file, profiles=("ops",)) as project:
++    with disposable_compose_project("dep-r1-ret", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project:
+         proc = run_compose(
+             env_file,
+             [
+@@ -277,6 +278,7 @@ def test_r1_retencao_semanal_preserva_4_domingos_no_alpine(tmp_path: Path) -> No
+                 retention_script,
+             ],
+             project=project,
++            extra_files=(COMPOSE_DEV,),
+             profiles=("ops",),
+             check=False,
+             timeout=60,
+@@ -316,7 +318,7 @@ def test_m1_restaurar_recusa_manifesto_sem_files_e_colecao_traversal(tmp_path: P
+         encoding="utf-8",
+     )
+ 
+-    with disposable_compose_project("dep-m1-neg", env_file, profiles=("ops",)) as project:
++    with disposable_compose_project("dep-m1-neg", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project:
+         for case_name in ("no_files", "traversal"):
+             res = run_compose(
+                 env_file,
+@@ -333,6 +335,7 @@ def test_m1_restaurar_recusa_manifesto_sem_files_e_colecao_traversal(tmp_path: P
+                     f"/backup/{case_name}",
+                 ],
+                 project=project,
++                extra_files=(COMPOSE_DEV,),
+                 profiles=("ops",),
+                 check=False,
+                 timeout=60,
+@@ -347,11 +350,12 @@ def test_b6_b7_b12_qdrant_exige_api_key_e_postgres_recusa_admin_tcp_e_bancos_pad
+     env = sample_prod_env()
+     env_file = write_env_file(tmp_path, env)
+ 
+-    with disposable_compose_project("dep-b6712", env_file) as project:
++    with disposable_compose_project("dep-b6712", env_file, extra_files=(COMPOSE_DEV,)) as project:
+         up = run_compose(
+             env_file,
+             ["up", "-d", "--wait", "app-postgres", "qdrant"],
+             project=project,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=180,
+         )
+@@ -408,6 +412,7 @@ def test_b6_b7_b12_qdrant_exige_api_key_e_postgres_recusa_admin_tcp_e_bancos_pad
+                 probe_py,
+             ],
+             project=project,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=60,
+         )
+diff --git a/infra/tests/test_dep_r2_n1_n2.py b/infra/tests/test_dep_r2_n1_n2.py
+index 2116511..752dd5c 100644
+--- a/infra/tests/test_dep_r2_n1_n2.py
++++ b/infra/tests/test_dep_r2_n1_n2.py
+@@ -9,6 +9,7 @@ import subprocess
+ import pytest
+ 
+ from conftest import (
++    COMPOSE_DEV,
+     COMPOSE_PROD,
+     INFRA_DIR,
+     REPO_ROOT,
+@@ -165,7 +166,7 @@ def test_n2_redis_endurecido_inicia_saudavel_le_conf_0600_e_exige_auth_sem_senha
+ def test_worker_contem_opentelemetry_e_observabilidade_para_record_attempts(tmp_path: Path) -> None:
+     """Regressão T-035/T-039: imagem worker inclui training-observability/opentelemetry exigido por training_llm.retry.record_attempts."""
+     env_file = write_env_file(tmp_path, sample_prod_env())
+-    build = run_compose(env_file, ["build", "worker"], check=False, timeout=1200)
++    build = run_compose(env_file, ["build", "worker"], extra_files=(COMPOSE_DEV,), check=False, timeout=1200)
+     assert build.returncode == 0, f"Build de worker falhou:\nSTDOUT:\n{build.stdout}\nSTDERR:\n{build.stderr}"
+ 
+     probe = (
+diff --git a/infra/tests/test_dep_top_compose.py b/infra/tests/test_dep_top_compose.py
+index 0d51cc3..b18bd78 100644
+--- a/infra/tests/test_dep_top_compose.py
++++ b/infra/tests/test_dep_top_compose.py
+@@ -12,6 +12,7 @@ import training_lineage
+ import yaml
+ 
+ from conftest import (
++    COMPOSE_DEV,
+     disposable_compose_project,
+     ensure_api_image_built,
+     parse_duration_seconds,
+@@ -181,11 +182,12 @@ def test_migrate_sobe_banco_vazio_ate_head_e_termina_com_zero(tmp_path: Path) ->
+     env = sample_prod_env()
+     env_file = write_env_file(tmp_path, env)
+ 
+-    with disposable_compose_project("dep-top-mig", env_file) as project:
++    with disposable_compose_project("dep-top-mig", env_file, extra_files=(COMPOSE_DEV,)) as project:
+         pg_up = run_compose(
+             env_file,
+             ["up", "-d", "--wait", "app-postgres"],
+             project=project,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=180,
+         )
+@@ -195,6 +197,7 @@ def test_migrate_sobe_banco_vazio_ate_head_e_termina_com_zero(tmp_path: Path) ->
+             env_file,
+             ["run", "--rm", "--no-deps", "migrate"],
+             project=project,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=180,
+         )
+@@ -217,6 +220,7 @@ def test_migrate_sobe_banco_vazio_ate_head_e_termina_com_zero(tmp_path: Path) ->
+                 "SELECT version_num FROM alembic_version",
+             ],
+             project=project,
++            extra_files=(COMPOSE_DEV,),
+             check=False,
+             timeout=30,
+         )
+@@ -252,12 +256,12 @@ def test_migracao_com_falha_impede_subida_de_api_e_worker(tmp_path: Path) -> Non
+         encoding="utf-8",
+     )
+ 
+-    with disposable_compose_project("dep-top-fail", env_file, extra_files=(override,)) as project:
++    with disposable_compose_project("dep-top-fail", env_file, extra_files=(COMPOSE_DEV, override)) as project:
+         up = run_compose(
+             env_file,
+             ["up", "-d", "api", "worker"],
+             project=project,
+-            extra_files=(override,),
++            extra_files=(COMPOSE_DEV, override),
+             check=False,
+             timeout=180,
+         )
+@@ -267,7 +271,7 @@ def test_migracao_com_falha_impede_subida_de_api_e_worker(tmp_path: Path) -> Non
+             env_file,
+             ["ps", "-a", "--format", "json"],
+             project=project,
+-            extra_files=(override,),
++            extra_files=(COMPOSE_DEV, override),
+             check=True,
+             timeout=30,
+         )

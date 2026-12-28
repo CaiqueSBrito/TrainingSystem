@@ -1,0 +1,13 @@
+=== Prova isolada infra/backup/restaurar-host.sh (dublê Docker, sem down real) ===
+Data: 2026-12-04T13:03:53-03:00
+sha256: d681a29e439b3c554f511a3908ea9127357f18d7e174f795f43f04db1a166364
+
+[PASS] sh -n infra/backup/restaurar-host.sh
+[PASS] C1 credenciais ausentes: rc=1 docker_calls=0 (nenhum down/volume rm)
+[PASS] falha em awk: rc=1 env_intacto=sim residuos_env_tmp=0
+[PASS] falha em chmod: rc=1 env_intacto=sim residuos_env_tmp=0
+[PASS] falha em mv: rc=1 env_intacto=sim residuos_env_tmp=0
+[PASS] C5 sucesso: mode=600 residuos_env_tmp=0 digests_persistidos=sim
+
+=== uv run validar-governanca ===
+governança OK: 10 mudança(s), 47 tarefa(s), 65 requisito(s) na spec viva

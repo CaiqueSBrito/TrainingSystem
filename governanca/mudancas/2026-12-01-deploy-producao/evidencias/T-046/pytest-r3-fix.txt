@@ -1,0 +1,90 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/caique-brito/Documentos/Caique/Training System
+configfile: pyproject.toml
+plugins: langsmith-0.15.0, anyio-4.16.0, Faker-40.54.0
+collecting ... collected 85 items / 15 deselected / 70 selected
+
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c1_caddy_adapt_compila_rotacao_e_remocao_de_grupos PASSED [  1%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c1_caddy_real_emite_json_sanitizado_sem_canarios_em_nenhum_campo PASSED [  2%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c1_runbook_descreve_limites_reais_retencao_e_alerta_externo PASSED [  4%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c5_c6_ci_grafo_scanner_oci_candidata_e_promocao_sem_rebuild PASSED [  5%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c5_npmrc_carencia_e_rotina_no_runbook PASSED [  7%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c6_compose_prod_puro_exige_digests_sem_build_e_passa_digests_ao_backup PASSED [  8%]
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c6_restaurar_host_falha_fechado_sem_derrubar_pilha_e_repassa_quatro_digests PASSED [ 10%]
+infra/tests/test_dep_bd_papeis.py::test_artefatos_papeis_e_grants_existem PASSED [ 11%]
+infra/tests/test_dep_bkp_backup.py::test_scripts_backup_e_restaurar_existem_e_backup_nao_monta_docker_sock PASSED [ 12%]
+infra/tests/test_dep_ci_workflow.py::test_workflow_existe_e_e_valido PASSED [ 14%]
+infra/tests/test_dep_ci_workflow.py::test_workflow_dispara_em_push_e_pull_request_para_main PASSED [ 15%]
+infra/tests/test_dep_ci_workflow.py::test_workflow_configura_concurrency PASSED [ 17%]
+infra/tests/test_dep_ci_workflow.py::test_job_validador_governanca PASSED [ 18%]
+infra/tests/test_dep_ci_workflow.py::test_job_pytest_com_servicos_postgres_17_e_qdrant PASSED [ 20%]
+infra/tests/test_dep_ci_workflow.py::test_job_web_lint_test_build_com_npm_ci_e_carencia PASSED [ 21%]
+infra/tests/test_dep_ci_workflow.py::test_jobs_constroem_as_tres_imagens_das_apps PASSED [ 22%]
+infra/tests/test_dep_ci_workflow.py::test_publicacao_ghcr_so_em_push_para_main_apos_verificacoes PASSED [ 24%]
+infra/tests/test_dep_ci_workflow.py::test_todas_actions_fixadas_por_sha_40_caracteres PASSED [ 25%]
+infra/tests/test_dep_ci_workflow.py::test_permissions_minimas_por_job PASSED [ 27%]
+infra/tests/test_dep_ci_workflow.py::test_workflows_sem_segredos_em_claro_nem_chaves_llm PASSED [ 28%]
+infra/tests/test_dep_img_imagens.py::test_dockerfiles_existem_multi_stage_com_digest_e_usuario_nao_root[api-dockerfile0] PASSED [ 30%]
+infra/tests/test_dep_img_imagens.py::test_dockerfiles_existem_multi_stage_com_digest_e_usuario_nao_root[worker-dockerfile1] PASSED [ 31%]
+infra/tests/test_dep_img_imagens.py::test_dockerfiles_existem_multi_stage_com_digest_e_usuario_nao_root[web-dockerfile2] PASSED [ 32%]
+infra/tests/test_dep_img_imagens.py::test_dockerfiles_python_configuram_modo_offline_e_revisao_reranker PASSED [ 34%]
+infra/tests/test_dep_jornada_prod.py::test_runbook_deploy_existe_e_cobre_secoes_obrigatorias PASSED [ 35%]
+infra/tests/test_dep_jornada_prod.py::test_runbook_registra_medicoes_empiricas_da_prova_local PASSED [ 37%]
+infra/tests/test_dep_jornada_prod.py::test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao SKIPPED [ 38%]
+infra/tests/test_dep_obs_langfuse.py::test_harness_sanitiza_credenciais_em_diagnosticos_e_nao_passa_segredos_em_args PASSED [ 40%]
+infra/tests/test_dep_obs_langfuse.py::test_falha_de_canario_nao_expoe_valor_nem_saida_bruta PASSED [ 41%]
+infra/tests/test_dep_obs_langfuse.py::test_overlay_langfuse_exige_todas_variaveis_init_e_mapeia_em_langfuse_web PASSED [ 42%]
+infra/tests/test_dep_obs_langfuse.py::test_limites_memoria_e_node_options_langfuse_coerentes_com_medido_e_adr0019 PASSED [ 44%]
+infra/tests/test_dep_prx_caddy.py::test_caddyfile_existe_e_configura_sse_sem_buffer_timeouts_e_hsts PASSED [ 45%]
+infra/tests/test_dep_r2_hardening.py::test_r2_m2_langfuse_sem_segredos_padrao_e_redis_sem_senha_em_cli PASSED [ 47%]
+infra/tests/test_dep_r2_hardening.py::test_r4_overlay_langfuse_conecta_api_e_worker_e_base_segue_isolada PASSED [ 48%]
+infra/tests/test_dep_r2_hardening.py::test_r5_b10_backup_dockerfile_fixa_versoes_curl_jq_age PASSED [ 50%]
+infra/tests/test_dep_r2_hardening.py::test_m3_m4_m5_b1_b2_b3_b4_b5_b6_b7_b12_endurecimento_estatico PASSED [ 51%]
+infra/tests/test_dep_r2_hardening.py::test_r3_b8_b9_restaurar_host_preserva_caddy_e_valida_image_tag PASSED [ 52%]
+infra/tests/test_dep_r2_n1_n2.py::test_n1_pilha_basica_resolve_com_todas_variaveis_langfuse_vazias_e_overlay_recusa PASSED [ 54%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_models_requirements_corresponde_exatamente_ao_export_do_uv_lock[api] PASSED [ 55%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_models_requirements_corresponde_exatamente_ao_export_do_uv_lock[worker] PASSED [ 57%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_estagio_models_instala_com_require_hashes_no_deps_sem_unsafe_best_match[api-dockerfile0] PASSED [ 58%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_estagio_models_instala_com_require_hashes_no_deps_sem_unsafe_best_match[worker-dockerfile1] PASSED [ 60%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_run_compose_isola_segredos_herdados_do_ambiente_do_processo[QDRANT_API_KEY] PASSED [ 61%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_run_compose_isola_segredos_herdados_do_ambiente_do_processo[API_ATTEMPT_KEY_SECRET] PASSED [ 62%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_run_compose_isola_segredos_herdados_do_ambiente_do_processo[API_CSRF_SECRET] PASSED [ 64%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_restaurar_host_nao_passa_pgpassword_em_argv_e_falha_fechado_na_remocao_de_volumes PASSED [ 65%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_scripts_backup_validam_colecao_com_arroba_percent_encode_e_recusam_invalidas[script_path0] PASSED [ 67%]
+infra/tests/test_dep_r4_models_lock_e_isolamento.py::test_scripts_backup_validam_colecao_com_arroba_percent_encode_e_recusam_invalidas[script_path1] PASSED [ 68%]
+infra/tests/test_dep_runbook_consistencia.py::test_runbook_nao_usa_tmp_para_chave_privada_age PASSED [ 70%]
+infra/tests/test_dep_runbook_consistencia.py::test_toda_chamada_restaurar_host_tem_preparo_uid70_e_conferencia_previa PASSED [ 71%]
+infra/tests/test_dep_runbook_consistencia.py::test_reversao_9_2_reutiliza_secao_7_4_sem_comando_divergente PASSED [ 72%]
+infra/tests/test_dep_runbook_consistencia.py::test_rotacao_postgres_expande_no_conteiner_sem_senha_em_argv PASSED [ 74%]
+infra/tests/test_dep_seg_env.py::test_env_production_example_existe_sem_valores_de_segredo PASSED [ 75%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[APP_POSTGRES_ADMIN_PASSWORD] PASSED [ 77%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[APP_POSTGRES_MIGRATOR_PASSWORD] PASSED [ 78%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[APP_POSTGRES_APP_PASSWORD] PASSED [ 80%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[APP_POSTGRES_BACKUP_PASSWORD] PASSED [ 81%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[QDRANT_API_KEY] PASSED [ 82%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[GEMINI_API_KEY] PASSED [ 84%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[OPENROUTER_API_KEY] PASSED [ 85%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[API_ATTEMPT_KEY_SECRET] PASSED [ 87%]
+infra/tests/test_dep_seg_env.py::test_compose_recusa_segredo_obrigatorio_ausente[API_CSRF_SECRET] PASSED [ 88%]
+infra/tests/test_dep_seg_env.py::test_compose_isola_segredos_por_servico_sem_env_file PASSED [ 90%]
+infra/tests/test_dep_seg_env.py::test_api_fixa_cookie_secure_true_e_recusa_false PASSED [ 91%]
+infra/tests/test_dep_seg_env.py::test_dockerignore_bloqueia_env_e_artefatos_sensiveis PASSED [ 92%]
+infra/tests/test_dep_top_compose.py::test_compose_prod_config_valido_e_servicos_obrigatorios PASSED [ 94%]
+infra/tests/test_dep_top_compose.py::test_apenas_caddy_publica_portas_80_e_443 PASSED [ 95%]
+infra/tests/test_dep_top_compose.py::test_redes_isolamento_backend_interno_e_proxy_confiavel PASSED [ 97%]
+infra/tests/test_dep_top_compose.py::test_limites_de_memoria_healthchecks_restart_e_endurecimento PASSED [ 98%]
+infra/tests/test_dep_top_compose.py::test_ordem_dependencias_migrate_antes_de_api_e_worker PASSED [100%]
+
+=============================== warnings summary ===============================
+infra/tests/test_dep_jornada_prod.py:299
+  /home/caique-brito/Documentos/Caique/Training System/infra/tests/test_dep_jornada_prod.py:299: PytestUnknownMarkWarning: Unknown pytest.mark.jornada_prod - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.jornada_prod
+
+infra/tests/test_dep_aud_sup_borda_ci.py::test_c1_caddy_real_emite_json_sanitizado_sem_canarios_em_nenhum_campo
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/httpx/_config.py:51: DeprecationWarning: `verify=<str>` is deprecated. Use `verify=ssl.create_default_context(cafile=...)` or `verify=ssl.create_default_context(capath=...)` instead.
+    warnings.warn(message, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========== 69 passed, 1 skipped, 15 deselected, 2 warnings in 13.43s ===========

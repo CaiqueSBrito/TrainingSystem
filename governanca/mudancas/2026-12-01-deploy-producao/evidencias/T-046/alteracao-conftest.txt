@@ -1,0 +1,6 @@
+Arquivo: infra/tests/conftest.py
+Autorizacao: msg_ce9db841f0db (delegacao do coordenador em 2026-12-03)
+SHA256 antigo: 5c2f28e1f6218cd10781c7e8ad8f23d1fb361784cd6d2fe5782c11ad8683a58e
+SHA256 novo:   25d48c1b3c504846dea0cb4cb8d4e29785a4b52229f8ec00034230fcfad968a6
+
+=== git diff infra/tests/conftest.py ===

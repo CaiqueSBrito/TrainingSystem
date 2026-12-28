@@ -1,0 +1,336 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.29kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 624B done
+#4 DONE 0.0s
+
+#5 [models 1/4] FROM docker.io/library/python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0
+#5 resolve docker.io/library/python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0 done
+#5 DONE 0.0s
+
+#6 [uv_bin 1/1] FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#6 resolve ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 100.17kB done
+#7 DONE 0.0s
+
+#8 [models 2/4] COPY --from=uv_bin /uv /uvx /usr/local/bin/
+#8 CACHED
+
+#9 [builder  3/10] WORKDIR /app
+#9 CACHED
+
+#10 [builder  4/10] COPY pyproject.toml uv.lock ./
+#10 CACHED
+
+#11 [builder  5/10] COPY packages ./packages
+#11 CACHED
+
+#12 [builder  6/10] COPY apps/worker ./apps/worker
+#12 DONE 0.8s
+
+#13 [builder  7/10] COPY apps/api/pyproject.toml ./apps/api/pyproject.toml
+#13 DONE 0.0s
+
+#14 [builder  8/10] COPY tools/governanca/pyproject.toml ./tools/governanca/pyproject.toml
+#14 DONE 0.0s
+
+#15 [builder  9/10] COPY evals/pyproject.toml ./evals/pyproject.toml
+#15 DONE 0.0s
+
+#16 [builder 10/10] RUN uv sync --frozen --no-dev --no-editable       --package training-worker       --package training-ingestion       --package training-llm       --package training-observability
+#16 0.336 Using CPython 3.13.11 interpreter at: /usr/local/bin/python3
+#16 0.336 Creating virtual environment at: .venv
+#16 0.370    Building training-llm @ file:///app/packages/llm
+#16 0.370    Building training-observability @ file:///app/packages/observability
+#16 0.370    Building training-contracts @ file:///app/packages/contracts
+#16 0.370    Building training-lineage @ file:///app/packages/lineage
+#16 0.370    Building training-worker @ file:///app/apps/worker
+#16 0.370    Building training-ingestion @ file:///app/packages/ingestion
+#16 0.374       Built training-llm @ file:///app/packages/llm
+#16 0.375       Built training-worker @ file:///app/apps/worker
+#16 0.375       Built training-observability @ file:///app/packages/observability
+#16 0.375       Built training-ingestion @ file:///app/packages/ingestion
+#16 0.376       Built training-contracts @ file:///app/packages/contracts
+#16 0.380       Built training-lineage @ file:///app/packages/lineage
+#16 0.433 Downloading numpy (15.0MiB)
+#16 0.454 Downloading opencv-python-headless (60.8MiB)
+#16 0.454 Downloading botocore (15.7MiB)
+#16 0.454 Downloading litellm (39.2MiB)
+#16 0.454 Downloading scipy (33.7MiB)
+#16 0.454 Downloading rapidocr (26.0MiB)
+#16 0.593 Downloading torch (199.8MiB)
+#16 0.607 Downloading torchvision (1.6MiB)
+#16 0.982  Downloaded torchvision
+#16 1.050 Downloading transformers (12.7MiB)
+#16 1.997  Downloaded numpy
+#16 2.096 Downloading pandas (11.4MiB)
+#16 2.196  Downloaded botocore
+#16 2.318 Downloading docling-parse (10.5MiB)
+#16 3.304  Downloaded transformers
+#16 3.376 Downloading grpcio (7.0MiB)
+#16 3.634  Downloaded rapidocr
+#16 3.752 Downloading pillow (6.8MiB)
+#16 3.833  Downloaded docling-parse
+#16 3.838  Downloaded pandas
+#16 3.899 Downloading sympy (6.0MiB)
+#16 3.988 Downloading lxml (5.0MiB)
+#16 4.204  Downloaded grpcio
+#16 4.305 Downloading cryptography (4.5MiB)
+#16 4.452  Downloaded scipy
+#16 4.502  Downloaded pillow
+#16 4.560  Downloaded lxml
+#16 4.576  Downloaded sympy
+#16 4.579 Downloading hf-xet (4.1MiB)
+#16 4.660 Downloading pypdfium2 (3.8MiB)
+#16 4.660 Downloading sqlalchemy (3.3MiB)
+#16 4.739 Downloading tokenizers (3.2MiB)
+#16 4.846  Downloaded cryptography
+#16 4.937 Downloading shapely (2.2MiB)
+#16 5.169  Downloaded sqlalchemy
+#16 5.181  Downloaded litellm
+#16 5.204  Downloaded pypdfium2
+#16 5.217  Downloaded tokenizers
+#16 5.219  Downloaded hf-xet
+#16 5.238  Downloaded shapely
+#16 5.285 Downloading networkx (2.0MiB)
+#16 5.286 Downloading openai (1.6MiB)
+#16 5.287 Downloading pydantic-core (2.2MiB)
+#16 5.287 Downloading aiohttp (1.8MiB)
+#16 5.287 Downloading faker (2.0MiB)
+#16 5.382 Downloading google-genai (1.2MiB)
+#16 5.565  Downloaded aiohttp
+#16 5.622  Downloaded pydantic-core
+#16 5.652 Downloading docling-slim (1.2MiB)
+#16 5.703 Downloading pygments (1.2MiB)
+#16 5.706  Downloaded networkx
+#16 5.765 Downloading tiktoken (1.1MiB)
+#16 5.851  Downloaded faker
+#16 5.855  Downloaded tiktoken
+#16 5.930  Downloaded google-genai
+#16 6.005  Downloaded docling-slim
+#16 6.007  Downloaded pygments
+#16 6.019  Downloaded openai
+#16 6.428  Downloaded opencv-python-headless
+#16 10.50  Downloaded torch
+#16 10.51 Prepared 172 packages in 10.15s
+#16 21.36 Installed 172 packages in 10.85s
+#16 29.18 Bytecode compiled 22681 files in 7.81s
+#16 29.18  + accelerate==1.16.0
+#16 29.18  + aiohappyeyeballs==2.7.1
+#16 29.18  + aiohttp==3.14.5
+#16 29.18  + aiosignal==1.4.0
+#16 29.18  + alembic==1.20.1
+#16 29.18  + annotated-doc==0.0.6
+#16 29.18  + annotated-types==0.8.0
+#16 29.18  + anyio==4.16.0
+#16 29.18  + asgiref==3.13.0
+#16 29.18  + attrs==26.1.0
+#16 29.18  + backoff==2.2.1
+#16 29.18  + beautifulsoup4==4.15.0
+#16 29.18  + boto3==1.44.4
+#16 29.18  + botocore==1.44.4
+#16 29.18  + certifi==2026.10.23
+#16 29.18  + cffi==2.1.1
+#16 29.18  + charset-normalizer==3.5.2
+#16 29.18  + click==8.5.1
+#16 29.18  + colorlog==6.12.0
+#16 29.18  + croniter==7.0.0
+#16 29.18  + cryptography==50.0.2
+#16 29.18  + defusedxml==0.7.1
+#16 29.18  + dill==0.4.1
+#16 29.18  + distro==1.9.0
+#16 29.18  + doclang==0.9.0
+#16 29.18  + docling==2.150.1
+#16 29.18  + docling-core==2.107.1
+#16 29.18  + docling-ibm-models==4.0.4
+#16 29.18  + docling-parse==7.26.0
+#16 29.18  + docling-slim==2.150.1
+#16 29.18  + et-xmlfile==2.0.0
+#16 29.18  + faker==40.54.0
+#16 29.18  + fastuuid==0.14.0
+#16 29.18  + filelock==4.3.3
+#16 29.18  + filetype==1.2.0
+#16 29.18  + frozenlist==1.8.0
+#16 29.18  + fsspec==2026.9.0
+#16 29.18  + google-auth==2.62.2
+#16 29.18  + google-genai==2.34.0
+#16 29.18  + googleapis-common-protos==1.76.0
+#16 29.18  + greenlet==3.5.6
+#16 29.18  + grpcio==1.85.1
+#16 29.18  + h11==0.16.0
+#16 29.18  + h2==4.4.1
+#16 29.18  + hf-xet==1.8.0
+#16 29.18  + hpack==4.2.0
+#16 29.18  + httpcore==1.0.9
+#16 29.18  + httpcore2==2.16.2
+#16 29.18  + httpx==0.28.1
+#16 29.18  + httpx2==2.16.2
+#16 29.18  + huggingface-hub==1.33.0
+#16 29.18  + hyperframe==6.1.0
+#16 29.18  + idna==3.20
+#16 29.18  + importlib-metadata==8.9.0
+#16 29.18  + jinja2==3.1.6
+#16 29.18  + jiter==0.14.0
+#16 29.18  + jmespath==1.1.0
+#16 29.18  + jsonref==1.1.0
+#16 29.18  + jsonschema==4.26.0
+#16 29.18  + jsonschema-specifications==2025.9.1
+#16 29.18  + langcodes==3.5.1
+#16 29.18  + langfuse==5.2.0
+#16 29.18  + latex2mathml==3.81.1
+#16 29.18  + litellm==1.109.1
+#16 29.18  + lxml==6.1.3
+#16 29.18  + mail-parser==4.11.0
+#16 29.18  + mako==1.4.3
+#16 29.18  + markdown-it-py==4.3.0
+#16 29.18  + marko==2.2.5
+#16 29.18  + markupsafe==3.0.4
+#16 29.18  + mdurl==0.1.2
+#16 29.18  + mpire==2.10.2
+#16 29.18  + mpmath==1.3.0
+#16 29.18  + multidict==7.2.1
+#16 29.18  + multiprocess==0.70.19
+#16 29.18  + networkx==3.7
+#16 29.18  + numpy==2.5.5
+#16 29.18  + olefile==0.47
+#16 29.18  + omegaconf==2.4.0
+#16 29.18  + openai==3.3.0
+#16 29.18  + opencv-python-headless==5.1.0.95
+#16 29.18  + openinference-instrumentation==0.1.79
+#16 29.18  + openinference-instrumentation-google-adk==1.1.6
+#16 29.18  + openinference-semantic-conventions==0.1.46
+#16 29.18  + openpyxl==3.1.5
+#16 29.18  + opentelemetry-api==1.45.2
+#16 29.18  + opentelemetry-exporter-http-transport==0.66b2
+#16 29.18  + opentelemetry-exporter-otlp-common==0.66b2
+#16 29.18  + opentelemetry-exporter-otlp-proto-common==1.45.2
+#16 29.18  + opentelemetry-exporter-otlp-proto-http==1.45.2
+#16 29.18  + opentelemetry-instrumentation==0.66b2
+#16 29.18  + opentelemetry-proto==1.45.2
+#16 29.18  + opentelemetry-sdk==1.45.2
+#16 29.18  + opentelemetry-semantic-conventions==0.66b2
+#16 29.18  + packaging==26.3
+#16 29.18  + pandas==3.1.1
+#16 29.18  + pillow==13.0.0
+#16 29.18  + pluggy==1.7.0
+#16 29.18  + polyfactory==3.5.0
+#16 29.18  + portalocker==4.4.2
+#16 29.18  + procrastinate==3.12.0
+#16 29.18  + propcache==0.5.4
+#16 29.18  + protobuf==7.36.2
+#16 29.18  + psutil==7.2.2
+#16 29.18  + psycopg==3.3.9
+#16 29.18  + psycopg-pool==3.3.3
+#16 29.18  + pyasn1==0.6.5
+#16 29.18  + pyasn1-modules==0.4.2
+#16 29.18  + pyclipper==1.4.0
+#16 29.18  + pycparser==3.12
+#16 29.18  + pydantic==2.14.3
+#16 29.18  + pydantic-core==2.50.4
+#16 29.18  + pydantic-settings==2.16.3
+#16 29.18  + pygments==2.21.0
+#16 29.18  + pylatexenc==2.11
+#16 29.18  + pypdfium2==5.15.2
+#16 29.18  + python-dateutil==2.9.0.post0
+#16 29.18  + python-docx==1.2.0
+#16 29.18  + python-dotenv==1.2.4
+#16 29.18  + python-oxmsg==0.0.2
+#16 29.18  + python-pptx==1.0.2
+#16 29.18  + pyyaml==6.0.3
+#16 29.18  + qdrant-client==1.20.0
+#16 29.18  + rapidocr==3.10.0
+#16 29.18  + referencing==0.37.0
+#16 29.18  + regex==2026.11.15
+#16 29.18  + requests==2.34.2
+#16 29.18  + rich==14.3.4
+#16 29.18  + rpds-py==2026.9.1
+#16 29.18  + rtree==1.4.1
+#16 29.18  + s3transfer==0.19.3
+#16 29.18  + safetensors==0.8.0
+#16 29.18  + scipy==1.18.1
+#16 29.18  + semchunk==3.2.5
+#16 29.18  + setuptools==84.2.1
+#16 29.18  + shapely==2.2.0
+#16 29.18  + shellingham==1.5.4
+#16 29.18  + six==1.17.0
+#16 29.18  + sniffio==1.3.1
+#16 29.18  + soupsieve==4.1.1
+#16 29.18  + sqlalchemy==2.0.58
+#16 29.18  + sympy==1.14.0
+#16 29.18  + tabulate==0.10.0
+#16 29.18  + tenacity==9.1.4
+#16 29.18  + tiktoken==0.14.0
+#16 29.18  + tokenizers==0.23.3
+#16 29.18  + torch==2.15.0+cpu
+#16 29.18  + torchvision==0.29.2+cpu
+#16 29.18  + tqdm==4.70.1
+#16 29.18  + training-contracts==0.1.0 (from file:///app/packages/contracts)
+#16 29.18  + training-ingestion==0.1.0 (from file:///app/packages/ingestion)
+#16 29.18  + training-lineage==0.1.0 (from file:///app/packages/lineage)
+#16 29.18  + training-llm==0.1.0 (from file:///app/packages/llm)
+#16 29.18  + training-observability==0.1.0 (from file:///app/packages/observability)
+#16 29.18  + training-worker==0.1.0 (from file:///app/apps/worker)
+#16 29.18  + transformers==5.23.0
+#16 29.18  + tree-sitter==0.26.1
+#16 29.18  + tree-sitter-c==0.24.2
+#16 29.18  + tree-sitter-javascript==0.25.0
+#16 29.18  + tree-sitter-python==0.25.0
+#16 29.18  + tree-sitter-typescript==0.23.2
+#16 29.18  + truststore==0.10.5
+#16 29.18  + typer==0.27.3
+#16 29.18  + typing-extensions==4.16.0
+#16 29.18  + typing-inspection==0.4.5
+#16 29.18  + tzdata==2026.6
+#16 29.18  + urllib3==2.8.0
+#16 29.18  + websockets==15.0.1
+#16 29.18  + wrapt==2.5.2
+#16 29.18  + xlsxwriter==3.3.1
+#16 29.18  + yarl==1.25.1
+#16 29.18  + zipp==4.1.2
+#16 DONE 30.0s
+
+#17 [runtime 2/6] RUN apt-get update &&     apt-get install -y --no-install-recommends libglib2.0-0 libgomp1 libpq5 &&     rm -rf /var/lib/apt/lists/* &&     groupadd --gid 10001 app &&     useradd --uid 10001 --gid 10001 --shell /usr/sbin/nologin --no-create-home app
+#17 CACHED
+
+#18 [models 3/4] COPY apps/worker/models-requirements.txt /tmp/models-requirements.txt
+#18 CACHED
+
+#19 [models 4/4] RUN mkdir -p /models/huggingface /models/docling &&     uv venv /opt/docling-venv &&     uv pip install --python /opt/docling-venv/bin/python       --require-hashes --no-deps       --default-index https://pypi.org/simple       --index https://download.pytorch.org/whl/cpu       --index-strategy unsafe-first-match       -r /tmp/models-requirements.txt &&     rm -f /tmp/models-requirements.txt &&     /opt/docling-venv/bin/python -c "import pathlib, docling.utils.model_downloader as md; md.download_models(output_dir=pathlib.Path('/models/docling'), with_layout=True, with_tableformer=True, with_rapidocr=True, with_easyocr=False, with_code_formula=False, with_picture_classifier=False)"
+#19 CACHED
+
+#20 [runtime 3/6] WORKDIR /app
+#20 CACHED
+
+#21 [runtime 4/6] COPY --from=builder --chown=10001:10001 /app/.venv /app/.venv
+#21 DONE 17.1s
+
+#22 [runtime 5/6] COPY --from=models --chown=10001:10001 /models/huggingface /app/.cache/huggingface
+#22 DONE 0.3s
+
+#23 [runtime 6/6] COPY --from=models --chown=10001:10001 /models/docling /app/.cache/docling
+#23 DONE 5.0s
+
+#24 exporting to image
+#24 exporting layers
+#24 exporting layers 58.5s done
+#24 exporting manifest sha256:4219ca18aa53e3828513e61c3cba1be014c5245e3470f7783f7f73b63d81adab done
+#24 exporting config sha256:b4f1f1aa7f6276758f59576b708e4dd5d900cb260971e11e96825e8a06cda1f0 done
+#24 exporting attestation manifest sha256:f65798916d69e6e8be619c169c867983a4e6530b2b16c7ff37293cc67b7b56be done
+#24 exporting manifest list sha256:44db2e9302e4e716e6092cf7aa9a95e377462f2386eda15519dad94bb594716d done
+#24 naming to docker.io/training-local-t046-prontidao/worker:20261213-6c1df76 done
+#24 unpacking to docker.io/training-local-t046-prontidao/worker:20261213-6c1df76
+#24 unpacking to docker.io/training-local-t046-prontidao/worker:20261213-6c1df76 17.5s done
+#24 DONE 76.0s
