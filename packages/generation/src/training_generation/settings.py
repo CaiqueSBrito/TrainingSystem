@@ -12,6 +12,7 @@ import os
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from training_contracts.geracao import minimum_item_output_tokens
 from training_llm.retry import RetryPolicy
 from training_llm import InjectionJudgeError, _guard_sdk_logging, read_settings
 
@@ -28,6 +29,10 @@ _ADK_LOGGERS = ("google_adk", "google.adk")
 
 class ConfiguracaoInvalida(ValueError):
     """Configuração ausente ou proibida. A mensagem nunca contém valores de credencial."""
+
+    def __init__(self, message: str, *, setting: str | None = None):
+        self.setting = setting
+        super().__init__(message)
 
 
 class LoggingInseguro(RuntimeError):
@@ -143,12 +148,19 @@ class GenerationSettings:
     e2_max_output_tokens: int = 512
     e3_max_output_tokens: int = 1024
     e4_max_output_tokens: int = 2048
-    e10_max_output_tokens: int = 4096
+    e10_max_output_tokens: int = 256
     # Orçamento máximo por item, incluindo JSON, alternativas e citações.
-    # E8 recebe max_items * este teto, inclusive nas chamadas de reparo.
-    max_item_output_tokens: int = 2048
+    # E8 recebe este teto por item do lote, inclusive no reparo único.
+    max_item_output_tokens: int = field(default_factory=minimum_item_output_tokens)
+    thinking_budget_tokens: int = 1024
+    generation_model_max_output_tokens: int = 65536
+    gemini_openrouter_fallback_enabled: bool = False
+    openrouter_fallback_data_collection: str = ""
+    openrouter_fallback_require_zdr: str = ""
+    openrouter_fallback_allow_providers: str = ""
 
     def __post_init__(self) -> None:
+        self.validate_fallback_policy()
         if self.prompt_source != PROMPT_SOURCE_OFFLINE:
             raise ConfiguracaoInvalida(
                 "PROMPT_SOURCE deve ser escolhida explicitamente; suportada: offline (ADR-0016)"
@@ -174,24 +186,69 @@ class GenerationSettings:
             if getattr(self, nome) < 1:
                 raise ConfiguracaoInvalida(f"{nome} deve ser positivo")
         for nome in ("e2_max_output_tokens", "e3_max_output_tokens", "e4_max_output_tokens",
-                     "e10_max_output_tokens", "max_item_output_tokens"):
+                     "e10_max_output_tokens", "max_item_output_tokens",
+                     "thinking_budget_tokens", "generation_model_max_output_tokens"):
             valor = getattr(self, nome)
             if type(valor) is not int or valor < 1:
                 raise ConfiguracaoInvalida(f"{nome} deve ser inteiro positivo")
+        if self.max_item_output_tokens < minimum_item_output_tokens():
+            raise ConfiguracaoInvalida("GENERATION_MAX_ITEM_OUTPUT_TOKENS abaixo do mínimo derivado do contrato")
+        if self.e8_batch_size < 1:
+            raise ConfiguracaoInvalida(
+                "GENERATION_MODEL_MAX_OUTPUT_TOKENS não comporta um item e a reserva")
+        if any(self.max_output_tokens(stage) > self.generation_model_max_output_tokens
+               for stage in ("E3", "E4", "E8")):
+            raise ConfiguracaoInvalida(
+                "limite da etapa com raciocínio excede GENERATION_MODEL_MAX_OUTPUT_TOKENS")
         if not self.timeout_seconds > 0:
             raise ConfiguracaoInvalida("timeout_seconds deve ser positivo")
+
+    def validate_fallback_policy(self) -> None:
+        """Opt-in exige política explícita; nunca alarga a rota por conveniência."""
+        if not self.gemini_openrouter_fallback_enabled:
+            return
+        for setting, actual, required in (
+            ("OPENROUTER_FALLBACK_DATA_COLLECTION", self.openrouter_fallback_data_collection, "deny"),
+            ("OPENROUTER_FALLBACK_REQUIRE_ZDR", self.openrouter_fallback_require_zdr, "true"),
+            ("OPENROUTER_FALLBACK_ALLOW_PROVIDERS", self.openrouter_fallback_allow_providers, "google-vertex/global"),
+        ):
+            if actual != required:
+                raise ConfiguracaoInvalida("Política do fallback incompatível", setting=setting)
+
+    def fallback_eligible(self, model: str) -> bool:
+        return self.gemini_openrouter_fallback_enabled and model in {
+            "gemini-3.1-flash-lite", "gemini/gemini-3.1-flash-lite"}
 
     def max_output_tokens(self, stage: str) -> int:
         """Teto de saída por etapa; nunca há chamada com orçamento implícito."""
         if stage == "E8":
-            return self.max_items * self.max_item_output_tokens
+            return self.e8_batch_size * self.max_item_output_tokens + self.thinking_budget_tokens
         if stage not in {"E2", "E3", "E4", "E10"}:
             raise ValueError("etapa de geração desconhecida")
-        return getattr(self, f"{stage.lower()}_max_output_tokens")
+        output = getattr(self, f"{stage.lower()}_max_output_tokens")
+        if stage == "E10":
+            output *= self.max_items
+        return output + self.thinking_budget_tokens
+
+    @property
+    def e8_batch_size(self) -> int:
+        """Até seis itens por chamada, dentro do teto total remoto configurado.
+
+        A reserva é de dimensionamento; não garante um teto separado de thinking.
+        """
+        capacity = (self.generation_model_max_output_tokens - self.thinking_budget_tokens) // self.max_item_output_tokens
+        return min(6, self.max_items, capacity)
 
     @classmethod
     def from_mapping(cls, env: Mapping[str, str]) -> GenerationSettings:
+        enabled = env.get("GEMINI_OPENROUTER_FALLBACK_ENABLED", "false").strip().lower()
+        if enabled not in {"true", "false"}:
+            raise ConfiguracaoInvalida("Flag do fallback inválida", setting="GEMINI_OPENROUTER_FALLBACK_ENABLED")
         return cls(
+            gemini_openrouter_fallback_enabled=enabled == "true",
+            openrouter_fallback_data_collection=env.get("OPENROUTER_FALLBACK_DATA_COLLECTION", "").strip(),
+            openrouter_fallback_require_zdr=env.get("OPENROUTER_FALLBACK_REQUIRE_ZDR", "").strip().lower(),
+            openrouter_fallback_allow_providers=env.get("OPENROUTER_FALLBACK_ALLOW_PROVIDERS", "").strip(),
             prompt_source=env.get("PROMPT_SOURCE", "").strip(),
             generation_model=env.get("GENERATION_MODEL", "").strip(),
             input_judge_model=env.get("INPUT_JUDGE_MODEL", "").strip(),
@@ -204,8 +261,10 @@ class GenerationSettings:
             e2_max_output_tokens=_positive_int(env, "GENERATION_E2_MAX_OUTPUT_TOKENS", 512),
             e3_max_output_tokens=_positive_int(env, "GENERATION_E3_MAX_OUTPUT_TOKENS", 1024),
             e4_max_output_tokens=_positive_int(env, "GENERATION_E4_MAX_OUTPUT_TOKENS", 2048),
-            e10_max_output_tokens=_positive_int(env, "GENERATION_E10_MAX_OUTPUT_TOKENS", 4096),
-            max_item_output_tokens=_positive_int(env, "GENERATION_MAX_ITEM_OUTPUT_TOKENS", 2048),
+            e10_max_output_tokens=_positive_int(env, "GENERATION_E10_MAX_OUTPUT_TOKENS", 256),
+            max_item_output_tokens=_positive_int(env, "GENERATION_MAX_ITEM_OUTPUT_TOKENS", minimum_item_output_tokens()),
+            thinking_budget_tokens=_positive_int(env, "GENERATION_THINKING_BUDGET_TOKENS", 1024),
+            generation_model_max_output_tokens=_positive_int(env, "GENERATION_MODEL_MAX_OUTPUT_TOKENS", 65536),
             retry=RetryPolicy.from_mapping(env),
             turn_timeout_seconds=_positive_float(env,"CHAT_TURN_TIMEOUT_SECONDS",180.0),
         )

@@ -141,6 +141,10 @@ def _event_error(codigo: str, stage: Stage) -> GenerationError:
     Código fora da lista vira `provider` com `provider_code="unknown"`: o valor externo não vai
     para a exceção, o repr nem o span, mesmo que pareça um código válido.
     """
+    local = {'TRAINING_TIMEOUT': 'timeout', 'TRAINING_INVALID_JSON': 'invalid_json',
+             'TRAINING_INVALID_OUTPUT': 'invalid_output'}
+    if codigo in local:
+        return GenerationError(local[codigo], stage=stage, retryable=False)
     conhecido = _known_code(codigo)
     if conhecido == UNKNOWN_PROVIDER_CODE:
         return GenerationError("provider", stage=stage, provider_code=UNKNOWN_PROVIDER_CODE)
@@ -203,6 +207,18 @@ def generation_response_schema(item_type: ItemType) -> dict[str, Any]:
     chaves que a API ou o conversor do google-genai rejeitam (ver `gemini_response_schema`).
     """
     schema = GenerationOutput.model_json_schema()
+    # Nomes públicos estáveis no schema do provedor; classes de geração separadas
+    # dos contratos históricos, que não aplicam limites retroativamente.
+    aliases = {"GeneratedFlashcard": "Flashcard", "GeneratedQuestion": "Question",
+               "GeneratedCitation": "Citation"}
+    def rename(node):
+        if isinstance(node, dict):
+            return {aliases.get(k, k): (f"#/$defs/{aliases.get(v.rsplit('/', 1)[-1], v.rsplit('/', 1)[-1])}"
+                    if k == "$ref" else rename(v)) for k, v in node.items()}
+        if isinstance(node, list):
+            return [rename(v) for v in node]
+        return node
+    schema = rename(schema)
     alvo = "Flashcard" if item_type == "flashcard" else "Question"
     schema["properties"]["itens"]["items"] = {"$ref": f"#/$defs/{alvo}"}
     defs = schema["$defs"]
@@ -286,7 +302,7 @@ class GenerationService:
         for chave, (nome, prompt, schema) in specs.items():
             agente = LlmAgent(
                 name=nome,
-                model=self._gemini_model(),
+                model=self._gemini_model(chave.split("_")[0], schema),
                 instruction=self._instruction(self.prompts[prompt].text),
                 output_schema=schema,
                 before_model_callback=self._transport_config,
@@ -302,15 +318,21 @@ class GenerationService:
 
     # Construção do ADK
 
-    def _gemini_model(self):
+    def _gemini_model(self, stage, schema):
         from google.adk.models.google_llm import Gemini
-        from google.genai import types
+        from training_llm.retry import RetryPolicy
+        from training_generation.fallback import RoutedGemini
 
         # Chave só no cliente do modelo (campo excluído de repr/serialização), nunca no prompt.
-        return Gemini(model=self.settings.generation_model,
-                      retry_options=self.settings.retry.native(),
+        single = RetryPolicy(attempts=1) if self.settings.gemini_openrouter_fallback_enabled else self.settings.retry
+        primary = Gemini(model=self.settings.generation_model,
+                      retry_options=single.native(),
                       client_kwargs={"api_key": self.settings.gemini_api_key, "vertexai": False,
-                          "http_options": client_http_options(self.settings.retry,self.settings.timeout_seconds)})
+                          "http_options": client_http_options(single,self.settings.timeout_seconds)})
+        if not self.settings.gemini_openrouter_fallback_enabled:
+            return primary
+        return RoutedGemini(model=self.settings.generation_model, primary=primary,
+                            settings=self.settings, stage=stage, schema_=schema)
 
     def _transport_config(self, callback_context, llm_request):
         llm_request.config.http_options=request_http_options(self.settings.retry)
@@ -319,7 +341,9 @@ class GenerationService:
         from google.genai import types
 
         return types.GenerateContentConfig(temperature=0,
-                                           max_output_tokens=self.settings.max_output_tokens(stage))
+                                           max_output_tokens=self.settings.max_output_tokens(stage),
+                                           thinking_config=types.ThinkingConfig(
+                                               thinking_budget=self.settings.thinking_budget_tokens))
 
     @staticmethod
     def _instruction(texto: str):
@@ -415,15 +439,44 @@ class GenerationService:
             from training_llm.retry import _CURRENT
             budget=_CURRENT.get()
             async def operation(remaining):
+                if stage == 'E2' and model == 'gemini/gemini-3.1-flash-lite':
+                    from training_generation.input_transport import gemini_input_completion
+                    return await gemini_input_completion(settings=self.settings, model=model,
+                        messages=[{'role':'system','content':system},{'role':'user','content':user}],
+                        response_format={'type':'json_schema','json_schema':{
+                            'name':schema_name,'strict':True,'schema':_strict_json_schema(schema_model)}},
+                        timeout=remaining)
                 return await litellm.acompletion(
                     model=model,api_key=chave,
                     messages=[{'role':'system','content':system},{'role':'user','content':user}],
                     temperature=0,timeout=remaining,num_retries=0,max_retries=0,
                     max_tokens=self.settings.max_output_tokens(stage),
+                    thinking={"type": "enabled", "budget_tokens": self.settings.thinking_budget_tokens},
                     response_format={'type':'json_schema','json_schema':{
                         'name':schema_name,'strict':True,'schema':_strict_json_schema(schema_model)}},
                     **{'no-log':True})
-            resposta=await retry_async(operation,self.settings.retry,budget)
+            if stage == 'E2' and self.settings.gemini_openrouter_fallback_enabled:
+                from training_generation.fallback import can_switch, provider_policy
+                from training_llm.routing import FALLBACK_MODEL, routed_call
+
+                async def routed_operation(route, remaining):
+                    if route == 'primary':
+                        return await operation(remaining)
+                    can_switch(self.settings, model, stage)
+                    return await litellm.acompletion(
+                        model=FALLBACK_MODEL, api_key=self.settings.openrouter_api_key,
+                        messages=[{'role':'system','content':system},{'role':'user','content':user}],
+                        temperature=0,timeout=remaining,num_retries=0,max_retries=0,
+                        max_tokens=self.settings.max_output_tokens(stage),
+                        thinking={'type':'enabled','budget_tokens':self.settings.thinking_budget_tokens},
+                        response_format={'type':'json_schema','json_schema':{
+                            'name':schema_name,'strict':True,'schema':_strict_json_schema(schema_model)}},
+                        extra_body={'provider':provider_policy()}, **{'no-log':True})
+
+                resposta = await routed_call(routed_operation, self.settings.retry, budget,
+                    primary_model=model, can_switch=lambda: can_switch(self.settings, model, stage))
+            else:
+                resposta=await retry_async(operation,self.settings.retry,budget)
 
         except TimeoutError:
             raise GenerationError("timeout", stage=stage) from None
@@ -435,6 +488,11 @@ class GenerationService:
             conteudo = choice.message.content
         except Exception:
             raise GenerationError("invalid_output", stage=stage) from None
+        # Recusa semântica E2 é terminal em qualquer rota/configuração, mesmo
+        # com JSON válido. Fora do controlador de transporte, não gera retry
+        # nem troca; HTTP 200 continua sendo sucesso na auditoria de transporte.
+        if stage == "E2" and getattr(finish_reason, "value", finish_reason) in {"SAFETY", "content_filter"}:
+            raise GenerationError("blocked", stage=stage, provider_code="SAFETY", retryable=False)
         # LiteLLM normaliza o corte de Gemini/OpenAI para `length`.
         if finish_reason in {"length", "MAX_TOKENS", "max_tokens"}:
             raise GenerationError("invalid_output", stage=stage, provider_code="MAX_TOKENS")
@@ -506,8 +564,8 @@ class GenerationService:
         Devolve no máximo `count` itens brutos; a validação item a item é do E9.
         """
         tipo = self._item_type(classification, item_type)
-        if not 1 <= count <= self.settings.max_items:
-            raise ValueError(f"quantidade deve estar entre 1 e {self.settings.max_items}")
+        if not 1 <= count <= self.settings.e8_batch_size:
+            raise ValueError(f"quantidade por lote deve estar entre 1 e {self.settings.e8_batch_size}")
         if repair_items is not None and len(repair_items) != count:
             raise ValueError("no reparo, a quantidade é o número de itens reprovados")
 
