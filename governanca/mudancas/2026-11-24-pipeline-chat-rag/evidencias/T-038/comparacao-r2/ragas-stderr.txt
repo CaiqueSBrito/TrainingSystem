@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/t038-eval-6c1df76/evals/runner_ressalvas.py", line 2077, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/t038-eval-6c1df76/evals/runner_ressalvas.py", line 2054, in main
+    result_report = execute_isolated_evaluation_or_calibration(
+        mode=mode,
+    ...<9 lines>...
+        reranker_calibration_path=args.reranker_calibration,
+    )
+  File "/tmp/t038-eval-6c1df76/evals/runner_ressalvas.py", line 1768, in execute_isolated_evaluation_or_calibration
+    records = execute_scope_ingestion_and_retrieval(
+        dataset_spec,
+    ...<5 lines>...
+        reranker_calibration_path=reranker_calibration_path,
+    )
+  File "/tmp/t038-eval-6c1df76/evals/runner_ressalvas.py", line 842, in execute_scope_ingestion_and_retrieval
+    result = _ingest_document_with_resumable_retries(
+        ingestor, doc_path, doc.owner_id, document_id=doc.doc_id
+    )
+  File "/tmp/t038-eval-6c1df76/evals/runner_ressalvas.py", line 129, in _ingest_document_with_resumable_retries
+    raise EvalProviderError(
+    ...<3 lines>...
+    ) from None
+EvalProviderError: Falha sanitizada no juiz RAGAS: provider

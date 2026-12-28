@@ -1,0 +1,22 @@
+Snapshot commitado avaliado: 6c1df76f956b0b61526a0de7ac0ea0c29ce247ff (inclui T-038: 81eefab, 7da1002, 6e8aede), em worktree isolado (/tmp/t038-eval-6c1df76, removido no teardown) e sandbox descartável (PostgreSQL temporário + Qdrant descartável).
+Sem alteração de modelo, limiares, prompt, dataset ou casos; sem repetição após erro de provedor.
+
+1) Pré-flight sem modelos:
+PYTHONPATH="$WT:$WT/packages/retrieval/src:$WT/packages/contracts/src:$WT/packages/ingestion/src:$WT/packages/lineage/src:$WT/packages/llm/src:$WT/packages/observability/src" \
+"$MAIN_REPO/.venv/bin/python" -m evals.runner_ressalvas --preflight \
+  --env-file "$MAIN_REPO/.env" \
+  --approval-ref governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-015/aprovacao-calibracao.md \
+  --calibration-report governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-015/calibracao-real-v1.0.1.json \
+  --output "$EVIDENCE_DIR/preflight.json"
+
+2) Execução real única da comparação (mesmas opções de evidencias/T-038/comando.txt, destino novo):
+T038_E7_EVIDENCE="$EVIDENCE_DIR/e7-vizinhos.jsonl" \
+PYTHONPATH="$MAIN_REPO/governanca/mudancas/2026-11-24-pipeline-chat-rag/evidencias/T-038/trace_setup:$WT:$WT/packages/retrieval/src:$WT/packages/contracts/src:$WT/packages/ingestion/src:$WT/packages/lineage/src:$WT/packages/llm/src:$WT/packages/observability/src" \
+"$MAIN_REPO/.venv/bin/python" -m evals.runner_ressalvas --execute \
+  --env-file "$WT/.env" \
+  --retrieval-backend retrieval_service \
+  --reranker-calibration packages/retrieval/calibration/bge-v1.json \
+  --approval-ref governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-015/aprovacao-calibracao.md \
+  --calibration-report governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-015/calibracao-real-v1.0.1.json \
+  --baseline-report governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-015/baseline-inicial-v1.0.1.json \
+  --output "$EVIDENCE_DIR/comparacao.json"
