@@ -1,0 +1,41 @@
+{
+  "scenario": "historical_route",
+  "socket_attempts": 0,
+  "paid_calls": 0,
+  "synthetic_input": true,
+  "snapshot_origin": "packages/llm/src/training_llm/__init__.py",
+  "judge_spec": {
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "config_version": "litellm-json-schema-retry-v2",
+    "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+    "prompt_version": "indirect-injection-approved-v3",
+    "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+  },
+  "inference_response_provided": false,
+  "exception_type": "InjectionJudgeError",
+  "kind": "provider",
+  "frames": [
+    {
+      "file": "test_runtime_scenarios.py",
+      "line": 78,
+      "function": "run"
+    },
+    {
+      "file": "__init__.py",
+      "line": 292,
+      "function": "judge_injection"
+    }
+  ],
+  "captured_routes": [
+    {
+      "method": "POST",
+      "host": "generativelanguage.googleapis.com",
+      "path": "/v1alpha/models/gemini-3.1-flash-lite:generateContent",
+      "query_names": []
+    }
+  ],
+  "admitted": 0,
+  "expected_failure_reproduced": true,
+  "status": "Passou"
+}

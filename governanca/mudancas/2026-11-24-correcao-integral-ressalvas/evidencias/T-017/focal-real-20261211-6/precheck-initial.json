@@ -1,0 +1,7 @@
+{
+  "status": "Falhou",
+  "reason": "generic runner candidate required read-only classification",
+  "network_started": false,
+  "candidate_pid": 34435,
+  "classification_file": "process-candidate-classification.json"
+}

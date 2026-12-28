@@ -1,0 +1,29 @@
+{
+  "dispatch": "ctx_3704107e2176",
+  "task_id": "task_caf62b354645",
+  "status": "Passou",
+  "scope": "external harness focal offline only",
+  "focal_tests": 23,
+  "real_http_posts": 0,
+  "new_probes": 0,
+  "inference_cost_usd": "0",
+  "cumulative_historical_charged_usd": "0.00000050",
+  "budget_limit_usd": "5",
+  "socket_attempts_in_final_tests": 0,
+  "independent_review": "N\u00e3o executado",
+  "inference_resume": "Bloqueado",
+  "historical_r4": "Falhou",
+  "versions": {
+    "litellm": "1.109.1",
+    "google-genai": "2.34.0",
+    "pytest": "9.2.0",
+    "httpx": "0.28.1"
+  },
+  "source_files": [
+    "financial_harness.py",
+    "execution_guard.py",
+    "test_snapshot_boundary.py",
+    "test_runtime_scenarios.py"
+  ],
+  "changes_outside_new_evidence_directory": false
+}

@@ -1,0 +1,7 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+rootdir: /tmp/t017-corpus-focal-k_qudbw5/snapshot
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+packages/ingestion/tests/test_indexing.py::test_ING_INJ_001_each_r3_case_with_configured_real_judge 

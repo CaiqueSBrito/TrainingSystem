@@ -1,0 +1,14 @@
+{
+  "status": "Passou",
+  "original_sha256": "71ca3b38826afb2590ea09cd7b7700090b0c55809d465517b464cb3c4cbbac7d",
+  "preserved_sha256": "71ca3b38826afb2590ea09cd7b7700090b0c55809d465517b464cb3c4cbbac7d",
+  "parsed_json_equal": true,
+  "original_all_fields_preserved": true,
+  "cases": 20,
+  "all_wrapper_attempts_one": true,
+  "configured_transport_attempts": 1,
+  "provider_http_statuses": [
+    503
+  ],
+  "note": "Contagem por wrapper não é medição autônoma do transporte; limite de transporte efetivo conferido no runtime-preflight e config fingerprint."
+}

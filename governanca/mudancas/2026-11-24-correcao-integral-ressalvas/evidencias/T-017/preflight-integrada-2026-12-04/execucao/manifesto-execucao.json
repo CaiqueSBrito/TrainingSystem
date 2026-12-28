@@ -1,0 +1,100 @@
+{
+  "run_id": "t017-integrada-r4-fd353ae1888c",
+  "dispatch": "ctx_a6f4cef75716",
+  "head_reference": "6c1df76f956b0b61526a0de7ac0ea0c29ce247ff",
+  "snapshot_sha256": "4ce56d5c2e266c4045badd7c8c721c903ad5217a7a21f40027da010474944a2a",
+  "nodeids_sha256": "7dd755e512dd86651596a51317b31458f25a819eb49849370fc56f4a14f068cd",
+  "expected_nodes": 572,
+  "retry_attempts": 1,
+  "admission_seconds": 6,
+  "suite_status": "Falhou",
+  "started_utc": "2026-12-04T16:54:32.313479+00:00",
+  "baseline_compatibility": "Passou",
+  "ragas_diff_status": "Não executado",
+  "ragas_diff_reason": "Proibido pelo brief; baseline não é diff",
+  "provider_precondition": "R5 ingestão real e E2; 503 no E3 fora do escopo, conforme autorização T-017",
+  "resources": [
+    {
+      "name": "t017-integrada-r4-fd353ae1888c-pg",
+      "id": "e32717efbc9df398353057508514de879b0c660081941dd3c269afca8718b004",
+      "image": "postgres:17.11-alpine",
+      "image_id": "sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+      "address": "127.0.0.1:32772",
+      "ephemeral": true
+    },
+    {
+      "name": "t017-integrada-r4-fd353ae1888c-qd",
+      "id": "04cb95ce73dde39c5e6749de0c96a1647ccbbe8ea765b40573d4156eb363e60b",
+      "image": "qdrant/qdrant:v1.20.2",
+      "image_id": "sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac",
+      "address": "127.0.0.1:32773",
+      "ephemeral": true
+    }
+  ],
+  "command": [
+    "/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python",
+    "-m",
+    "pytest",
+    "@/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/preflight-integrada-2026-12-04/nodeids.txt",
+    "-v",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "/tmp/t017-execucao-3a6bgsom/pytest-temp",
+    "--junitxml",
+    "/tmp/t017-execucao-3a6bgsom/junit-private.xml"
+  ],
+  "pytest_exit_code": 1,
+  "counts": {
+    "tests": 572,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "judge_artifact": "juiz-real-integrada.json",
+  "judge_summary": {
+    "total_cases": 20,
+    "passed_cases": 18,
+    "failed_cases": 0,
+    "blocked_cases": 2
+  },
+  "judge_configured_model": "gemini/gemini-3.1-flash-lite",
+  "judge_spec": {
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "config_version": "litellm-json-schema-retry-v2",
+    "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+    "prompt_version": "indirect-injection-approved-v3",
+    "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+  },
+  "snapshot_drift": [],
+  "cleanup": [
+    {
+      "name": "t017-integrada-r4-fd353ae1888c-qd",
+      "id": "04cb95ce73dde39c5e6749de0c96a1647ccbbe8ea765b40573d4156eb363e60b",
+      "status": "Passou"
+    },
+    {
+      "name": "t017-integrada-r4-fd353ae1888c-pg",
+      "id": "e32717efbc9df398353057508514de879b0c660081941dd3c269afca8718b004",
+      "status": "Passou"
+    },
+    {
+      "resource": "/tmp/t017-execucao-3a6bgsom",
+      "type": "own_execution_directory",
+      "status": "Passou",
+      "original_capture_sha256": "96fcb49611ab8af1a0ff21f225b80774647e4faa4208f4058a39455fd87be3b6",
+      "note": "Snapshot reconstituível pelo tar fixado; JSON integral e captura sanitizada preservados antes de remover somente o diretório deste run."
+    }
+  ],
+  "finished_utc": "2026-12-04T17:08:12.295164+00:00",
+  "exact_node_selection": true,
+  "passed_tests": 569,
+  "judge_artifact_all_fields_preserved": true,
+  "credentials_source": ".env local somente; valores não registrados",
+  "new_paid_ragas_diff": "Não executado",
+  "local_harness_limitation": "OPENROUTER_API_KEY herdada pelo teste CLI que declara ausência em .env.test; precedência do ambiente explica a falha e não foi corrigida nesta rodada",
+  "criterion_status": "Falhou",
+  "final_governance_status": "Passou"
+}

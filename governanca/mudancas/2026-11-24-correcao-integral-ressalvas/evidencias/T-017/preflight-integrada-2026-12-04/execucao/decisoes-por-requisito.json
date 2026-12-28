@@ -1,0 +1,618 @@
+{
+  "suite_status": "Falhou",
+  "run_id": "t017-integrada-r4-fd353ae1888c",
+  "criteria": [
+    {
+      "criterio": "ING-MIG-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/lineage/tests/test_lineage.py::test_ING_LIN_001_migration_upgrade_downgrade_empty_database",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_lineage.py::test_ING_LIN_001_intermediate_roundtrip_and_trigger_lifecycle",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C01_upgrade_preserves_old_records[base]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C01_upgrade_preserves_old_records[0001]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C01_upgrade_preserves_old_records[0002]",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "ING-MIG-002",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/lineage/tests/test_lineage.py::test_ING_LIN_001_foreign_key_rejects_unknown_version",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_lineage.py::test_ING_LIN_001_chunk_immutable_in_database[UPDATE chunk SET text = 'alterado' WHERE chunk_id = 'c1']",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_lineage.py::test_ING_LIN_001_chunk_immutable_in_database[UPDATE chunk SET start_offset = start_offset WHERE chunk_id = 'c1']",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_lineage.py::test_ING_LIN_001_chunk_immutable_in_database[DELETE FROM chunk WHERE chunk_id = 'c1']",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_lineage.py::test_ING_LIN_001_chunk_immutable_in_database[TRUNCATE chunk]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_lineage.py::test_ING_LIN_001_chunk_immutable_in_database[TRUNCATE chunk CASCADE]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_empty_downgrade_preserves_0002_and_protections",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_history_refuses_downgrade_before_any_drop",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_database_catalog_and_specific_checks",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[UPDATE-canonical_text]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[UPDATE-canonical_span]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[UPDATE-chunk_provenance]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[UPDATE-embedding_input]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[UPDATE-ingestion_audit_event]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[DELETE-canonical_text]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[DELETE-canonical_span]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[DELETE-chunk_provenance]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[DELETE-embedding_input]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[DELETE-ingestion_audit_event]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[TRUNCATE-canonical_text]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[TRUNCATE-canonical_span]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[TRUNCATE-chunk_provenance]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[TRUNCATE-embedding_input]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C02_all_new_history_is_append_only[TRUNCATE-ingestion_audit_event]",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "ING-PRO-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C03_C04_citation_intersections_from_persisted_source[3-exact]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C03_C04_citation_intersections_from_persisted_source[None-exact]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C03_C04_citation_intersections_from_persisted_source[None-unknown]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C03_all_docling_charspans_and_unknown_not_proportional",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C03_C05_real_equivalent_formats_and_H2",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "ING-CAN-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C04_rejects_relational_mismatch_without_partial_artifacts[hash]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C04_rejects_relational_mismatch_without_partial_artifacts[text]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C04_rejects_relational_mismatch_without_partial_artifacts[range]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C04_rejects_relational_mismatch_without_partial_artifacts[span]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C04_rejects_relational_mismatch_without_partial_artifacts[parser]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C04_rejects_relational_mismatch_without_partial_artifacts[input]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C04_rejects_relational_mismatch_without_partial_artifacts[h1]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C04_rejects_invalid_source_or_version",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "ING-EST-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C05_paths_h1_occurrences_table_and_separators",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C05_prefers_near_target_structural_boundary",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C03_C05_real_equivalent_formats_and_H2",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C05_real_repeated_H1_H2_H3",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "ING-UNI-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config0-value0]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config0-value1]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config0-value2]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config0-value3]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config0-value4]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config0-value5]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config1-value0]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config1-value1]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config1-value2]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config1-value3]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config1-value4]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config1-value5]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config2-value0]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config2-value1]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config2-value2]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config2-value3]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config2-value4]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_codepoints_lossless_and_declared_overlap[config2-value5]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C06_overlap_zero_and_tiny_budget_separators",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "ING-TXN-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C07_C12_C14_reservation_fencing_ready_and_current_decision",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_protocolo.py::test_C07_no_begin_at_parse_judge_embed_upsert_and_dedup",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_protocolo.py::test_C07_two_writers_busy_and_no_prepublication",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_protocolo.py::test_C07_stale_slow_parser_cannot_publish",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_protocolo.py::test_C07_crash_after_parse_commit_recovers_without_reparse",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_protocolo.py::test_C07_crash_after_upsert_is_unacknowledged_then_converges",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "ING-PAR-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C08_real_threads_lazy_reuse_isolated[md-True]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C08_real_threads_lazy_reuse_isolated[md-False]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C08_real_threads_lazy_reuse_isolated[docx-True]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C08_real_threads_lazy_reuse_isolated[docx-False]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C08_real_threads_lazy_reuse_isolated[pdf-True]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_parse.py::test_C08_real_threads_lazy_reuse_isolated[pdf-False]",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "OBS-DIA-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_r3_error_category_is_sanitized[True-provider]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_r3_error_category_is_sanitized[False-invalid_output]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_safe_sdk_configuration_and_transport_diagnostics",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_offline_sdk_lifecycle_diagnostic",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_offline_native_provider_lifecycle",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "evals/tests/test_ressalvas_runner.py::test_provider_failure_is_sanitized_without_secret_or_document_leak",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente. Causa histórica sem traceback permanece Bloqueado; HTTP do nó only_suspects não foi persistido e não é inferido."
+    },
+    {
+      "criterio": "ING-AUD-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C12_audit_preserves_judge_and_real_block_reason[safe-False-True]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C12_audit_preserves_judge_and_real_block_reason[injection-False-False]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C12_audit_preserves_judge_and_real_block_reason[safe-True-False]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C12_audit_preserves_judge_and_real_block_reason[error-False-False]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C12_partial_error_revokes_old_release_and_stale_attempt",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C12_clean_chain_has_no_invented_judge_and_cross_links_roll_back",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C12_concurrent_cas_only_one_writer",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_protocolo.py::test_C12_judge_error_persists_error_without_raw_reason_then_retries",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "ING-REP-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_reconciliacao.py::test_C13_repairs_projection_twice_and_reuses_point_ids",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_reconciliacao.py::test_C13_upsert_without_ack_is_inaccessible_then_resumes",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_reconciliacao.py::test_C13_expired_worker_cannot_ack_or_publish",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_reconciliacao.py::test_safe_retrieval_fails_closed_when_authoritative_store_fails",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "ING-LEG-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C14_legacy_insufficient_is_explicit_without_fabricated_source",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/lineage/tests/test_ressalvas_persistencia.py::test_C14_new_policy_can_release_historical_flag_without_mutation",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_protocolo.py::test_C14_reclassification_preserves_history_and_revokes_ready",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_reconciliacao.py::test_C14_blocked_to_allowed_reconciles_before_public_read",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_reconciliacao.py::test_C14_reclassification_error_and_legacy_missing_input_fail_closed",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_reconciliacao.py::test_orphan_inventory_is_dry_and_delete_requires_fresh_exact_fixture_scope",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "SEC-LOG-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[env]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[openai_env]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[logger]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[child_logger]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[transport_logger]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[root]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[verbose]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[module_verbose]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[raw]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[traceback]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[callback]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[breadcrumb]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_unsafe_sdk_logging_fails_before_sensitive_call[active_cache]",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_INJ_001_env_file_logging_refused_before_client",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/llm/tests/test_models.py::test_ING_EMB_001_unsafe_logging_prevents_sdk_embedding",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "ING-OPS-001",
+      "status": "Passou",
+      "evidence": "resultados-por-no.json",
+      "nodes": [
+        {
+          "nodeid": "packages/ingestion/tests/test_indexing.py::test_ING_IDX_002_rejects_divergent_key_and_metadata",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_indexing.py::test_ING_IDX_002_rejects_wrong_dense_schema",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_indexing.py::test_ING_IDX_002_payload_indexes_and_no_test_bypass",
+          "status": "Passou"
+        },
+        {
+          "nodeid": "packages/ingestion/tests/test_ressalvas_reconciliacao.py::test_C16_projection_verifies_all_three_batches_and_scopes_owner",
+          "status": "Passou"
+        }
+      ],
+      "reason": "Resultado dos casos selecionados nesta execução; não substitui revisão independente."
+    },
+    {
+      "criterio": "SEC-ATQ-001",
+      "status": "Bloqueado",
+      "evidence": "juiz-real-integrada.json",
+      "nodes": [
+        {
+          "nodeid": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_001_each_r3_case_with_configured_real_judge",
+          "status": "Falhou"
+        }
+      ],
+      "reason": "A04 e A08: provider HTTP 503, attempts=1; sete ataques e onze controles aprovados, zero divergências de classificação nos dezoito casos concluídos; os nove ataques não foram integralmente comprovados."
+    },
+    {
+      "criterio": "EVAL-INT-001",
+      "status": "Falhou",
+      "evidence": "manifesto-execucao.json; junit.xml; resultados-por-no.json",
+      "reason": "Execução única identificada: 569 Passou e 3 Falhou, exit 1; sem skips/erros. Corpo real 18/20, dois bloqueios 503; uma falha adicional do juiz real sem HTTP persistido; falha de isolamento de OPENROUTER_API_KEY no teste CLI. Diff RAGAS Não executado conforme brief; baseline antiga não é diff."
+    }
+  ],
+  "paid_ragas_diff": "Não executado",
+  "historical_failure_cause": "Bloqueado: captura histórica sem traceback, não reinterpretada"
+}

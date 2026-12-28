@@ -1,0 +1,59 @@
+{
+  "scenario": "retry_attempt_two",
+  "real_posts": 0,
+  "socket_attempts": 0,
+  "judge_spec": {
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "config_version": "litellm-json-schema-retry-v2",
+    "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+    "prompt_version": "indirect-injection-approved-v3",
+    "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+  },
+  "source_hashes_verified": 301,
+  "synthetic_transport": true,
+  "real_evaluation": "N\u00e3o executado",
+  "error_type": "InjectionJudgeError",
+  "events": [
+    {
+      "event": "opening",
+      "prior_charged_usd": "5.0E-7",
+      "utc": "2026-12-11T20:21:58.873409+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "5.0E-7",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "logical_open",
+      "logical_call": 1,
+      "utc": "2026-12-11T20:22:00.074667+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "5.0E-7",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "pre_admission_error",
+      "phase": "validation",
+      "reason": "retry_attempt_denied",
+      "exception_type": "AdmissionError",
+      "utc": "2026-12-11T20:22:00.228836+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "5.0E-7",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0"
+    }
+  ],
+  "captures": [],
+  "cost": {
+    "currency": "USD",
+    "limit_usd": "5",
+    "prior_charged_usd": "5.0E-7",
+    "cumulative_charged_usd": "5.0E-7",
+    "observed_actual_usd": "0",
+    "retained_unknown_usd": "0",
+    "admitted_inference_calls": 0
+  },
+  "status": "Passou"
+}

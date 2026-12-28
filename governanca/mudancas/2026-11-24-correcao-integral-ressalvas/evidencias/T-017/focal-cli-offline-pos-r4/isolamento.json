@@ -1,0 +1,18 @@
+{
+  "credentials_absent": {
+    "OPENROUTER_API_KEY": true,
+    "GEMINI_API_KEY": true,
+    "GOOGLE_API_KEY": true,
+    "OPENAI_API_KEY": true,
+    "AWS_ACCESS_KEY_ID": true,
+    "AWS_SECRET_ACCESS_KEY": true,
+    "GOOGLE_APPLICATION_CREDENTIALS": true
+  },
+  "real_env_file_absent": true,
+  "network_attempts": [],
+  "network_blocked": true,
+  "origins": {
+    "training_llm": "/tmp/t017-focal-cli-8hsamaij/snapshot/packages/llm/src/training_llm/__init__.py",
+    "evals": "/tmp/t017-focal-cli-8hsamaij/snapshot/evals/__init__.py"
+  }
+}

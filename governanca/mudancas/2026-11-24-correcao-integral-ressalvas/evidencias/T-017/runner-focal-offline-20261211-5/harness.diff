@@ -1,0 +1,50 @@
+--- governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/financial_harness.py	2026-12-11 17:05:12.726658120 -0300
++++ governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/financial_harness.py	2026-12-11 17:14:22.988899362 -0300
+@@ -74,6 +74,7 @@
+         self.lock = threading.Lock()
+         self.events, self.sequence = [], 0
+         self.sent_fingerprints = set()
++        self.logical_calls = None
+         self.stage = 'corpus'
+         self.installed = False
+         with self.path.open('x'):
+@@ -107,6 +108,13 @@
+             raise AdmissionError('finite_timeout_required')
+         return max(timeout.values())
+ 
++    def _request_identity(self, fingerprint):
++        # Corpus default remains the exact previously reviewed hash guard.
++        # Only the runner for the ONE frozen only_suspects node binds a scope.
++        if self.logical_calls is None:
++            return fingerprint
++        return self.logical_calls.identity()
++
+     def _count(self, body, api_version):
+         # Same conservative measurement as the historical harness: native
+         # generateContentRequest plus a duplicated complete body as text.
+@@ -183,7 +191,8 @@
+             self._remaining(20 + timeout)
+             original_bytes = request.content
+             fingerprint = sha256(original_bytes).hexdigest()
+-            if fingerprint in self.sent_fingerprints:
++            identity = self._request_identity(fingerprint)
++            if identity in self.sent_fingerprints:
+                 raise AdmissionError('repeat_request_denied')
+             body = json.loads(original_bytes)
+             cfg = body.get('generationConfig', {})
+@@ -208,13 +217,14 @@
+             if request.content != original_bytes:
+                 raise AdmissionError('request_mutated')
+             self.sequence += 1
+-            self.sent_fingerprints.add(fingerprint)
++            self.sent_fingerprints.add(identity)
+             call_id = self.sequence
+             self.charged += reserve
+             # Persist reserve BEFORE the boundary; no release on uncertain I/O.
+             self.record({'event': 'admitted', 'call_id': call_id,
+                          'api_version': request.url.path.split('/')[1],
+                          'request_sha256': fingerprint,
++                         'logical_call': identity[1] if self.logical_calls is not None else None,
+                          'input_tokens_measured_conservative': measured_input,
+                          'input_tokens_reserved_ceiling': INPUT_TOKEN_CEILING,
+                          'max_output_tokens': cap, 'reserved_usd': str(reserve)})

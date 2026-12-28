@@ -1,0 +1,22 @@
+{
+  "status": "Passou",
+  "suite_status": "Não executado",
+  "provider_calls": 0,
+  "missing_credentials": [],
+  "baseline_compatibility": "Passou",
+  "evaluation_config": {
+    "adapter": "litellm",
+    "config_version": "ragas-0.4-litellm-instructor-v1",
+    "embedding_key": "gemini-embedding-2@3072@fmt-v1",
+    "judge_model": "openrouter/openai/gpt-6.1-sol",
+    "provider": "openrouter",
+    "provider_model": "openai/gpt-6.1-sol",
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "injection_judge_model": "gemini/gemini-3.1-flash-lite",
+  "calibration_run_id": "ragas-calib-0fd37cd1aae7",
+  "calibration_manifest_sha256": "9e173ba9d7da1321893c19e21114791482d996b36167393ddeb00501f2ffdbaa",
+  "dataset_sha256": "8f0d3582ffca643727089879959982f25c87387b56db93fb2a95f1ce339bae8d"
+}

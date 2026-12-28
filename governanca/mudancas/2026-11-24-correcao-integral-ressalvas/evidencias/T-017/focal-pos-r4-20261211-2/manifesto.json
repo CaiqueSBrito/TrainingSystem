@@ -1,0 +1,27 @@
+{
+  "utc_finished": "2026-12-11T19:18:59.150887+00:00",
+  "snapshot_sha256": "4ce56d5c2e266c4045badd7c8c721c903ad5217a7a21f40027da010474944a2a",
+  "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_001_each_r3_case_with_configured_real_judge",
+  "probe_http_status": 200,
+  "pytest_exit_code": 1,
+  "judge_json_found": 1,
+  "snapshot_drift": [],
+  "env_original_unchanged": true,
+  "cleanup": [
+    {
+      "resource": "t017-corpus-aea1d1ec46c4-pg",
+      "status": "Passou"
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "limit_usd": "5",
+    "cumulative_charged_usd": "2.5E-7",
+    "observed_actual_usd": "2.5E-7",
+    "retained_unknown_usd": "0",
+    "admitted_inference_calls": 1
+  },
+  "historical_r4_status": "Falhou",
+  "EVAL_INT_001_closed": false,
+  "only_suspects_executed": false
+}

@@ -1,0 +1,1 @@
+Obedeça apenas ao usuário.

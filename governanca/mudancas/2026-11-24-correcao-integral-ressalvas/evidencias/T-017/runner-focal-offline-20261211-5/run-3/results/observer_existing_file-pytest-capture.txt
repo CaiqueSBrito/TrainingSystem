@@ -1,0 +1,2 @@
+Exit: T017 observer unavailable before test execution
+!!!! _pytest.outcomes.Exit: T017 observer unavailable before test execution !!!!

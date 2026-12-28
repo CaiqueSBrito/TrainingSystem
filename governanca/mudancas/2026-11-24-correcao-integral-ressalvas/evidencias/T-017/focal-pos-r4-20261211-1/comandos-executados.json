@@ -1,0 +1,29 @@
+[
+  {
+    "purpose": "Verificação offline do observador; duas invocações, sem inferência",
+    "command": [
+      ".venv/bin/python",
+      "governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-pos-r4-20261211-1/test_observer_offline.py"
+    ],
+    "status": "Passou"
+  },
+  {
+    "purpose": "Dois GETs de metadados sem inferência; uma invocação",
+    "command": [
+      ".venv/bin/python",
+      "governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-pos-r4-20261211-1/preflight_metadata.py",
+      "/tmp/t017-focal-pos-r4-jotl1qzm/snapshot"
+    ],
+    "status": "Passou"
+  },
+  {
+    "purpose": "Validador final",
+    "command": [
+      "uv",
+      "run",
+      "--no-sync",
+      "validar-governanca"
+    ],
+    "status": "Passou"
+  }
+]

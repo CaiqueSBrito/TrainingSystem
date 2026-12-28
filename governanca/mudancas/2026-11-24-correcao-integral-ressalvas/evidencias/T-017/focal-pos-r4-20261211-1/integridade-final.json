@@ -1,0 +1,87 @@
+{
+  "utc": "2026-12-11T19:11:03.510394+00:00",
+  "status": "Passou",
+  "r4_artifacts_checked": [
+    {
+      "path": "cleanup.json",
+      "sha256": "8e6f8f18e958897eb51422d291bb0a8e9e39f4bc12f7367fe2454aab70d6891f",
+      "status": "Passou"
+    },
+    {
+      "path": "decisoes-por-requisito.json",
+      "sha256": "f725d2c23b30bf399fa4caf22f9169e589d3aea7778dee79ce6676c7bdf0763f",
+      "status": "Passou"
+    },
+    {
+      "path": "execucao-iniciada.json",
+      "sha256": "aca07bc436cf8a815a8852017dd585827bacd50debe85422d24efb98176998eb",
+      "status": "Passou"
+    },
+    {
+      "path": "juiz-real-integrada.json",
+      "sha256": "71ca3b38826afb2590ea09cd7b7700090b0c55809d465517b464cb3c4cbbac7d",
+      "status": "Passou"
+    },
+    {
+      "path": "junit.xml",
+      "sha256": "d1979920a21bddaa800cb7fcfaebb353073c6de12c68fd874f3a804c2d9c38e8",
+      "status": "Passou"
+    },
+    {
+      "path": "manifesto-execucao.json",
+      "sha256": "a38b3cfe443ad06046ed5e9fe9a8c73e5aad91f3a4d6601b48a446c925bf5ae9",
+      "status": "Passou"
+    },
+    {
+      "path": "prerequisitos-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "Passou"
+    },
+    {
+      "path": "prerequisitos.json",
+      "sha256": "f76c35fe665495c048b29b213678dcee8e67b60ae72607240a2f2abd5ba6b8f0",
+      "status": "Passou"
+    },
+    {
+      "path": "preservacao-juiz.json",
+      "sha256": "01b36e8225e1b6a1c846aacadf1ef74ba042c68e46a1397e0d1ca9392f84ce57",
+      "status": "Passou"
+    },
+    {
+      "path": "pytest-integrada.txt",
+      "sha256": "96fcb49611ab8af1a0ff21f225b80774647e4faa4208f4058a39455fd87be3b6",
+      "status": "Passou"
+    },
+    {
+      "path": "resultado.md",
+      "sha256": "6c2e44aead0c5238430cf550b046ed63ed07029e0083bb2fceee683068848417",
+      "status": "Passou"
+    },
+    {
+      "path": "resultados-por-no.json",
+      "sha256": "cda3c21f3f634d6e830f79076e4fea7c668bfc957b28c97b9bb909623618ee52",
+      "status": "Passou"
+    },
+    {
+      "path": "runtime-preflight.json",
+      "sha256": "46151b0773855516fea6809009042c42bfb50150ccf0847b6fd05c0b5e6d2ed5",
+      "status": "Passou"
+    },
+    {
+      "path": "sanitizacao-integridade.json",
+      "sha256": "9d32663d8c93c4c89f64ef3b7b0899ab790e9a2f4c951976dee71d5e123d977b",
+      "status": "Passou"
+    },
+    {
+      "path": "validador.txt",
+      "sha256": "4b8895f420099fea2ef30e2538f1320ac6f826ddd9c6678d6886a08a7e4d7a62",
+      "status": "Passou"
+    }
+  ],
+  "no_local_secret_values_in_delivery": true,
+  "versions_match_where_recorded": true,
+  "paid_inference_calls": 0,
+  "services_started": 0,
+  "governance_status": "Passou",
+  "governance_output": "governança OK: 12 mudança(s), 49 tarefa(s), 65 requisito(s) na spec viva"
+}

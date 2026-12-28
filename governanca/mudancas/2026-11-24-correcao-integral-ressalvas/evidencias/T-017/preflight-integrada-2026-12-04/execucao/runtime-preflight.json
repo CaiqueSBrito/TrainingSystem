@@ -1,0 +1,14 @@
+{
+  "status": "Passou",
+  "origins": {
+    "training_contracts": "/tmp/t017-execucao-3a6bgsom/snapshot/packages/contracts/src/training_contracts/__init__.py",
+    "training_lineage": "/tmp/t017-execucao-3a6bgsom/snapshot/packages/lineage/src/training_lineage/__init__.py",
+    "training_llm": "/tmp/t017-execucao-3a6bgsom/snapshot/packages/llm/src/training_llm/__init__.py",
+    "training_ingestion": "/tmp/t017-execucao-3a6bgsom/snapshot/packages/ingestion/src/training_ingestion/__init__.py",
+    "training_observability": "/tmp/t017-execucao-3a6bgsom/snapshot/packages/observability/src/training_observability/__init__.py",
+    "evals": "/tmp/t017-execucao-3a6bgsom/snapshot/evals/__init__.py"
+  },
+  "retry_attempts": 1,
+  "judge_model": "gemini/gemini-3.1-flash-lite",
+  "embedding_key": "gemini-embedding-2@3072@fmt-v1"
+}

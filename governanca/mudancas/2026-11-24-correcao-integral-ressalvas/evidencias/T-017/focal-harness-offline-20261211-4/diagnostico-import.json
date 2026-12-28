@@ -1,0 +1,78 @@
+{
+  "exception_type": "AdmissionError",
+  "kind": null,
+  "seen": [
+    {
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "query_names": [],
+      "timeout": {
+        "connect": 5,
+        "read": 5,
+        "write": 5,
+        "pool": 5
+      },
+      "stream": null
+    }
+  ],
+  "socket_attempts": [],
+  "frames": [
+    {
+      "file": "t017_inspect_offline.py",
+      "function": "<module>",
+      "line": 31
+    },
+    {
+      "file": "__init__.py",
+      "function": "judge_injection",
+      "line": 276
+    },
+    {
+      "file": "__init__.py",
+      "function": "<module>",
+      "line": 554
+    },
+    {
+      "file": "get_model_cost_map.py",
+      "function": "get_model_cost_map",
+      "line": 758
+    },
+    {
+      "file": "get_model_cost_map.py",
+      "function": "_attempt_fetch_sync",
+      "line": 373
+    },
+    {
+      "file": "_api.py",
+      "function": "get",
+      "line": 195
+    },
+    {
+      "file": "_api.py",
+      "function": "request",
+      "line": 109
+    },
+    {
+      "file": "_client.py",
+      "function": "request",
+      "line": 825
+    },
+    {
+      "file": "financial_harness.py",
+      "function": "guarded_send",
+      "line": 162
+    },
+    {
+      "file": "t017_inspect_offline.py",
+      "function": "trace",
+      "line": 26
+    },
+    {
+      "file": "financial_harness.py",
+      "function": "send",
+      "line": 116
+    }
+  ],
+  "ledger": []
+}

@@ -1,0 +1,40 @@
+{
+  "launcher": [
+    "/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python",
+    "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-pos-r4-20261211-2/run_corpus.py"
+  ],
+  "cwd": "/tmp/t017-corpus-focal-vkn9s0lj/snapshot",
+  "pytest_main_args": [
+    "-v",
+    "--tb=no",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "/tmp/t017-corpus-focal-vkn9s0lj/pytest-temp",
+    "--junitxml",
+    "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-pos-r4-20261211-2/junit.xml",
+    "packages/ingestion/tests/test_indexing.py::test_ING_INJ_001_each_r3_case_with_configured_real_judge"
+  ],
+  "pytest_invocations": 1,
+  "environment_whitelist_names": [
+    "APP_POSTGRES_DB",
+    "APP_POSTGRES_HOST",
+    "APP_POSTGRES_PASSWORD",
+    "APP_POSTGRES_PORT",
+    "APP_POSTGRES_USER",
+    "EMBEDDING_DIM",
+    "EMBEDDING_FORMAT_VERSION",
+    "EMBEDDING_MODEL",
+    "GEMINI_API_KEY",
+    "HOME",
+    "INPUT_JUDGE_MODEL",
+    "LANG",
+    "LITELLM_LOG",
+    "LLM_RETRY_ATTEMPTS",
+    "PATH",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD",
+    "PYTHONDONTWRITEBYTECODE",
+    "XDG_RUNTIME_DIR"
+  ],
+  "model_credentials_values_logged": false
+}

@@ -1,0 +1,20 @@
+{
+  "args": [
+    "-v",
+    "--tb=no",
+    "-p",
+    "no:cacheprovider",
+    "-p",
+    "t017_observer",
+    "--basetemp",
+    "/tmp/pytest-of-caique-brito/pytest-7/test_runner_snapshot_native_th0/pytest-temp",
+    "--junitxml",
+    "/tmp/pytest-of-caique-brito/pytest-7/test_runner_snapshot_native_th0/junit.xml",
+    "--t017-diagnostics",
+    "/tmp/pytest-of-caique-brito/pytest-7/test_runner_snapshot_native_th0/only-suspects-diagnostics.jsonl",
+    "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects"
+  ],
+  "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects",
+  "invocations": 1,
+  "observer_sha256": "67d6471871683301eac205a6a71d6227b1c4c4c5df8fc2684fccf106c8fff75e"
+}

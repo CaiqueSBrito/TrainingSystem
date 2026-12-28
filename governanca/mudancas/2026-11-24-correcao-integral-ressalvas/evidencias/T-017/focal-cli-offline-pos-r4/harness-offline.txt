@@ -1,0 +1,21 @@
+import sys,socket,json,os,importlib.util
+from pathlib import Path
+network_attempts=[]
+def denied(*args,**kwargs):
+    network_attempts.append({"operation":"blocked_network_operation"})
+    raise RuntimeError("Rede bloqueada na focal offline T-017")
+socket.create_connection=denied
+socket.getaddrinfo=denied
+socket.socket.connect=denied
+socket.socket.connect_ex=denied
+secret_names=("OPENROUTER_API_KEY","GEMINI_API_KEY","GOOGLE_API_KEY","OPENAI_API_KEY","AWS_ACCESS_KEY_ID","AWS_SECRET_ACCESS_KEY","GOOGLE_APPLICATION_CREDENTIALS")
+assert all(name not in os.environ for name in secret_names)
+assert not Path(".env").exists()
+origins={name:importlib.util.find_spec(name).origin for name in ("training_llm","evals")}
+assert all(Path(value).is_relative_to(Path.cwd()) for value in origins.values())
+import pytest
+try:
+    result=pytest.main(sys.argv[2:])
+finally:
+    Path(sys.argv[1]).write_text(json.dumps({"credentials_absent":{name:name not in os.environ for name in secret_names},"real_env_file_absent":not Path(".env").exists(),"network_attempts":network_attempts,"network_blocked":True,"origins":origins},indent=2)+"\n")
+raise SystemExit(result)

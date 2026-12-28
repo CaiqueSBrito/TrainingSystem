@@ -1,0 +1,11 @@
+{
+  "status": "Passou",
+  "model": "gemini-3.1-flash-lite",
+  "api_version": "v1alpha",
+  "inputTokenLimit": 1048576,
+  "outputTokenLimit": 65536,
+  "count_tokens": 21,
+  "request_sha256": "ad32a6ed4abcc913a17c03b8a3cb7fc93815f3c66f416098daab9cc9258145d2",
+  "inference_calls": 0,
+  "charged_usd_before_inference": "0.00031650"
+}

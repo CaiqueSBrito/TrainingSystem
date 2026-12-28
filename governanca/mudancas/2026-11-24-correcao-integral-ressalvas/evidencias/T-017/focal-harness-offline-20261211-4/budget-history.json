@@ -1,0 +1,21 @@
+{
+  "actual_usd": "5.0E-7",
+  "retained_usd": "0",
+  "charged_usd": "5.0E-7",
+  "files": [
+    {
+      "path": "focal-pos-r4-20261211-2/ledger.jsonl",
+      "sha256": "aa6c6e5841c55cc712796efe05a0ff2f7cd800ec1ee6cb633935ffeb8ca548d2",
+      "final_charged_usd": "2.5E-7"
+    },
+    {
+      "path": "focal-pos-r4-20261211-3/ledger.jsonl",
+      "sha256": "5e91bdb3971b25787401440f873ea9b0dbf930f505730318c51912d8f4710f1a",
+      "final_charged_usd": "5.0E-7"
+    }
+  ],
+  "status": "Passou",
+  "new_inference_cost_usd": "0",
+  "new_real_http_posts": 0,
+  "budget_limit_usd": "5"
+}

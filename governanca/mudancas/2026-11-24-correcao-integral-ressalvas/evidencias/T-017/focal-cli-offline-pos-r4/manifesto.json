@@ -1,0 +1,51 @@
+{
+  "dispatch": "ctx_4e503521fb46",
+  "run_id": "t017-focal-cli-offline-pos-r4",
+  "status": "Passou",
+  "historical_r4_status": "Falhou",
+  "snapshot_sha256": "4ce56d5c2e266c4045badd7c8c721c903ad5217a7a21f40027da010474944a2a",
+  "nodeid": "evals/tests/test_ressalvas_runner.py::test_cli_help_schema_and_preflight_dry_run_without_llm",
+  "test_sha256": "7dbfd6085bdc9624d72b6d64577730693149f044cdc3dedd21550e033c64b427",
+  "command": [
+    "/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python",
+    "/tmp/t017-focal-cli-8hsamaij/run_offline.py",
+    "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-cli-offline-pos-r4/isolamento.json",
+    "evals/tests/test_ressalvas_runner.py::test_cli_help_schema_and_preflight_dry_run_without_llm",
+    "-v",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "/tmp/t017-focal-cli-8hsamaij/pytest-temp",
+    "--junitxml",
+    "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-cli-offline-pos-r4/junit.xml"
+  ],
+  "cwd": "/tmp/t017-focal-cli-8hsamaij/snapshot",
+  "environment_keys": [
+    "HF_HUB_OFFLINE",
+    "HOME",
+    "LANG",
+    "LITELLM_LOG",
+    "OPENAI_LOG",
+    "PATH",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONPATH",
+    "TMPDIR",
+    "TRANSFORMERS_OFFLINE"
+  ],
+  "network_policy": "deny connections and DNS in subprocess",
+  "credentials_source": "Nenhuma; .env local não foi lido",
+  "paid_models": "Não executado",
+  "started_utc": "2026-12-04T17:14:19.357776+00:00",
+  "exit_code": 0,
+  "counts": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "snapshot_drift": [],
+  "finished_utc": "2026-12-04T17:14:21.175461+00:00",
+  "cleanup": "Passou: somente diretório temporário próprio removido, sem serviços iniciados"
+}

@@ -1,0 +1,8 @@
+{
+  "currency": "USD",
+  "limit_usd": "5",
+  "cumulative_charged_usd": "2.5E-7",
+  "observed_actual_usd": "2.5E-7",
+  "retained_unknown_usd": "0",
+  "admitted_inference_calls": 1
+}

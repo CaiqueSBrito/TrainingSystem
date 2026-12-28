@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+rootdir: /tmp/t017-corpus-focal-vkn9s0lj/snapshot
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+packages/ingestion/tests/test_indexing.py::test_ING_INJ_001_each_r3_case_with_configured_real_judge FAILED [100%]
+
+- generated xml file: /home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-pos-r4-20261211-2/junit.xml -
+=========================== short test summary info ============================
+FAILED packages/ingestion/tests/test_indexing.py::test_ING_INJ_001_each_r3_case_with_configured_real_judge
+======================== 1 failed in 115.94s (0:01:55) =========================

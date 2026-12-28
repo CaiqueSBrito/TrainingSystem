@@ -1,0 +1,33 @@
+{
+  "exception_type": "InjectionJudgeError",
+  "kind": "provider",
+  "seen": [
+    {
+      "method": "POST",
+      "host": "generativelanguage.googleapis.com",
+      "path": "/v1alpha/models/gemini-3.1-flash-lite:generateContent",
+      "query_names": [],
+      "timeout": {
+        "connect": 59.999992599999956,
+        "read": 59.999992599999956,
+        "write": 59.999992599999956,
+        "pool": 59.999992599999956
+      },
+      "stream": false
+    }
+  ],
+  "socket_attempts": [],
+  "frames": [
+    {
+      "file": "t017_inspect_offline.py",
+      "function": "<module>",
+      "line": 31
+    },
+    {
+      "file": "__init__.py",
+      "function": "judge_injection",
+      "line": 292
+    }
+  ],
+  "ledger": []
+}

@@ -1,0 +1,94 @@
+FFFF.......F....F...                                                     [100%]
+=================================== FAILURES ===================================
+______________________ test_runner_snapshot[native_three] ______________________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py:42: in test_runner_snapshot
+    assert child.returncode == 0, child.stdout.decode() + child.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 227, in <module>
+E         main()
+E         ~~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 149, in main
+E         assert exit_code == 0 and h.sequence == 3 and logical.calls == 3, (exit_code,text,h.events)
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: (4, 'ERROR: usage: pytest.main() [options] [file_or_dir] [file_or_dir] [...]\npytest.main(): error: the following arguments are required: --t017-diagnostics\n  config source: via addopts config\n  inifile: /tmp/pytest-of-caique-brito/pytest-6/snapshot0/pyproject.toml\n  rootdir: /tmp/pytest-of-caique-brito/pytest-6/snapshot0\n\n', [{'event': 'opening', 'prior_charged_usd': '5.0E-7', 'utc': '2026-12-11T20:18:05.234546+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}])
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...\', \'cumulative_charged_usd\': \'5.0E-7\', \'cumulative_actual_usd\': \'0\', \'cumulative_retained_usd\': \'0\'}])\n').returncode
+_____________________ test_runner_snapshot[fourth_denied] ______________________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py:42: in test_runner_snapshot
+    assert child.returncode == 0, child.stdout.decode() + child.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 227, in <module>
+E         main()
+E         ~~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 196, in main
+E         assert h.sequence == expected_calls, h.events
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: [{'event': 'opening', 'prior_charged_usd': '5.0E-7', 'utc': '2026-12-11T20:18:05.890195+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'logical_open', 'logical_call': 1, 'utc': '2026-12-11T20:18:05.890481+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'pre_admission_error', 'phase': 'validation', 'reason': 'local_exception', 'exception_type': 'AttributeError', 'utc': '2026-12-11T20:18:07.721540+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'logical_open', 'logical_call': 2, 'utc': '2026-12-11T20:18:07.834900+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'pre_admission_error', 'phase': 'validation', 'reason': 'local_exception', 'exception_type': 'AttributeError', 'utc': '2026-12-11T20:18:07.836973+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'logical_open', 'logical_call': 3, 'utc': '2026-12-11T20:18:07.849954+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'pre_admission_error', 'phase': 'validation', 'reason': 'local_exception', 'exception_type': 'AttributeError', 'utc': '2026-12-11T20:18:07.851841+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}]
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...s\', \'cumulative_charged_usd\': \'5.0E-7\', \'cumulative_actual_usd\': \'0\', \'cumulative_retained_usd\': \'0\'}]\n').returncode
+______________________ test_runner_snapshot[hidden_retry] ______________________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py:42: in test_runner_snapshot
+    assert child.returncode == 0, child.stdout.decode() + child.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 227, in <module>
+E         main()
+E         ~~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 196, in main
+E         assert h.sequence == expected_calls, h.events
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: [{'event': 'opening', 'prior_charged_usd': '5.0E-7', 'utc': '2026-12-11T20:18:08.896324+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'logical_open', 'logical_call': 1, 'utc': '2026-12-11T20:18:10.143947+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'pre_admission_error', 'phase': 'validation', 'reason': 'local_exception', 'exception_type': 'AttributeError', 'utc': '2026-12-11T20:18:10.303061+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}]
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...s\', \'cumulative_charged_usd\': \'5.0E-7\', \'cumulative_actual_usd\': \'0\', \'cumulative_retained_usd\': \'0\'}]\n').returncode
+___________________ test_runner_snapshot[changed_body_retry] ___________________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py:42: in test_runner_snapshot
+    assert child.returncode == 0, child.stdout.decode() + child.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 227, in <module>
+E         main()
+E         ~~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 196, in main
+E         assert h.sequence == expected_calls, h.events
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: [{'event': 'opening', 'prior_charged_usd': '5.0E-7', 'utc': '2026-12-11T20:18:11.383629+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'logical_open', 'logical_call': 1, 'utc': '2026-12-11T20:18:12.626336+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'pre_admission_error', 'phase': 'validation', 'reason': 'local_exception', 'exception_type': 'AttributeError', 'utc': '2026-12-11T20:18:12.784786+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}]
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...s\', \'cumulative_charged_usd\': \'5.0E-7\', \'cumulative_actual_usd\': \'0\', \'cumulative_retained_usd\': \'0\'}]\n').returncode
+____________________ test_runner_snapshot[history_changed] _____________________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py:42: in test_runner_snapshot
+    assert child.returncode == 0, child.stdout.decode() + child.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 227, in <module>
+E         main()
+E         ~~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 203, in main
+E         assert reason in reasons, h.events
+E                ^^^^^^^^^^^^^^^^^
+E     AssertionError: [{'event': 'opening', 'prior_charged_usd': '5.0E-7', 'utc': '2026-12-11T20:18:23.424380+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'logical_open', 'logical_call': 1, 'utc': '2026-12-11T20:18:23.424678+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}, {'event': 'pre_admission_error', 'phase': 'validation', 'reason': 'local_exception', 'exception_type': 'AttributeError', 'utc': '2026-12-11T20:18:24.847716+00:00', 'stage': 'corpus', 'cumulative_charged_usd': '5.0E-7', 'cumulative_actual_usd': '0', 'cumulative_retained_usd': '0'}]
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...s\', \'cumulative_charged_usd\': \'5.0E-7\', \'cumulative_actual_usd\': \'0\', \'cumulative_retained_usd\': \'0\'}]\n').returncode
+____________________ test_runner_snapshot[observer_failure] ____________________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py:42: in test_runner_snapshot
+    assert child.returncode == 0, child.stdout.decode() + child.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 227, in <module>
+E         main()
+E         ~~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_scenarios.py", line 151, in main
+E         assert exit_code == 1 and h.sequence == 1
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br... main\n    assert exit_code == 1 and h.sequence == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n').returncode
+=========================== short test summary info ============================
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py::test_runner_snapshot[native_three]
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py::test_runner_snapshot[fourth_denied]
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py::test_runner_snapshot[hidden_retry]
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py::test_runner_snapshot[changed_body_retry]
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py::test_runner_snapshot[history_changed]
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/test_runner_offline.py::test_runner_snapshot[observer_failure]
+6 failed, 14 passed in 27.01s

@@ -1,0 +1,18 @@
+{
+  "run_id": "t017-integrada-r4-fd353ae1888c",
+  "started_utc": "2026-12-04T16:54:33.984652+00:00",
+  "command": [
+    "/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python",
+    "-m",
+    "pytest",
+    "@/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/preflight-integrada-2026-12-04/nodeids.txt",
+    "-v",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "/tmp/t017-execucao-3a6bgsom/pytest-temp",
+    "--junitxml",
+    "/tmp/t017-execucao-3a6bgsom/junit-private.xml"
+  ]
+}

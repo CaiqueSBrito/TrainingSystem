@@ -1,0 +1,39 @@
+{
+  "scenario": "history_balance",
+  "real_posts": 0,
+  "socket_attempts": 0,
+  "judge_spec": {
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "config_version": "litellm-json-schema-retry-v2",
+    "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+    "prompt_version": "indirect-injection-approved-v3",
+    "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+  },
+  "source_hashes_verified": 301,
+  "synthetic_transport": true,
+  "real_evaluation": "N\u00e3o executado",
+  "balance": {
+    "actual_usd": "5.0E-7",
+    "retained_usd": "0.360448",
+    "charged_usd": "0.36044850",
+    "files": [
+      {
+        "path": "old1/ledger.jsonl",
+        "sha256": "4e212e4a2b1531cdd2e416801095639444df3ace7b7dfd2acaaa154f59fe69a1",
+        "final_charged_usd": "2.5E-7"
+      },
+      {
+        "path": "old2/ledger.jsonl",
+        "sha256": "1c87aac07770450ba513527ebc7a34076952fea176b98615d7a15cfdb9dbc67f",
+        "final_charged_usd": "5.0E-7"
+      },
+      {
+        "path": "open/ledger.jsonl",
+        "sha256": "6525541fb97dd70ccf8297c04bb4627dd2880db0cd1f2db0afb73fb294ffcd7a",
+        "final_charged_usd": "0.36044850"
+      }
+    ]
+  },
+  "status": "Passou"
+}

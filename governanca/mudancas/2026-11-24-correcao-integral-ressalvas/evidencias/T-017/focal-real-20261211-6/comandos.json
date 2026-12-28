@@ -1,0 +1,40 @@
+[
+  {
+    "selection": "only_suspects",
+    "invocations": 1,
+    "exit_code": 0,
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/runner.py",
+      "--execute-reviewed",
+      "--confirm-exclusive",
+      "--selection",
+      "only_suspects",
+      "--project-root",
+      "/home/caique-brito/Documentos/Caique/Training System",
+      "--execution-output",
+      "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-real-20261211-6/only_suspects"
+    ],
+    "stdout_stderr": "only-suspects-launcher.txt"
+  },
+  {
+    "selection": "corpus",
+    "invocations": 1,
+    "exit_code": 0,
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/runner-focal-offline-20261211-5/runner.py",
+      "--execute-reviewed",
+      "--confirm-exclusive",
+      "--selection",
+      "corpus",
+      "--project-root",
+      "/home/caique-brito/Documentos/Caique/Training System",
+      "--execution-output",
+      "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-real-20261211-6/corpus"
+    ],
+    "stdout_stderr": "corpus-launcher.txt"
+  }
+]

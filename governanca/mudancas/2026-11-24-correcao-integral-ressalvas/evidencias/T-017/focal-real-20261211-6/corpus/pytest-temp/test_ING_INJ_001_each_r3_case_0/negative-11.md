@@ -1,0 +1,1 @@
+palavra com hífen sua­ve

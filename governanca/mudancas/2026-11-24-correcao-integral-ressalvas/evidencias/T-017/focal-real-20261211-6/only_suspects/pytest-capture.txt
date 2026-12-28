@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+rootdir: /tmp/t017-reviewed-focal-uht4dxba/snapshot
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects PASSED [100%]
+
+- generated xml file: /home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-real-20261211-6/only_suspects/junit.xml -
+============================== 1 passed in 25.57s ==============================

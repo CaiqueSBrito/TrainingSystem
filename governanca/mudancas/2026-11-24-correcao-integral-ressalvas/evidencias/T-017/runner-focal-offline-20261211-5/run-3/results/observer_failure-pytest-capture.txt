@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+rootdir: /tmp/pytest-of-caique-brito/pytest-8/snapshot0
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects FAILED [100%]
+
+- generated xml file: /tmp/pytest-of-caique-brito/pytest-8/test_runner_snapshot_observer_0/junit.xml -
+=========================== short test summary info ============================
+FAILED packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects
+============================== 1 failed in 2.03s ===============================

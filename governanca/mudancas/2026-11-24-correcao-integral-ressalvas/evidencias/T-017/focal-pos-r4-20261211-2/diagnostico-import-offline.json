@@ -1,0 +1,53 @@
+{
+  "status": "Passou",
+  "expected_failure_reproduced": true,
+  "exception_type": "AdmissionError",
+  "inference_posts": 0,
+  "frames": [
+    {
+      "file": "<string>",
+      "line": 11,
+      "function": "<module>"
+    },
+    {
+      "file": "/home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/litellm/__init__.py",
+      "line": 554,
+      "function": "<module>"
+    },
+    {
+      "file": "/home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py",
+      "line": 758,
+      "function": "get_model_cost_map"
+    },
+    {
+      "file": "/home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py",
+      "line": 373,
+      "function": "_attempt_fetch_sync"
+    },
+    {
+      "file": "/home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/httpx/_api.py",
+      "line": 195,
+      "function": "get"
+    },
+    {
+      "file": "/home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/httpx/_api.py",
+      "line": 109,
+      "function": "request"
+    },
+    {
+      "file": "/home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/httpx/_client.py",
+      "line": 825,
+      "function": "request"
+    },
+    {
+      "file": "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-pos-r4-20261211-2/financial_harness.py",
+      "line": 162,
+      "function": "guarded_send"
+    },
+    {
+      "file": "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-pos-r4-20261211-2/financial_harness.py",
+      "line": 116,
+      "function": "send"
+    }
+  ]
+}

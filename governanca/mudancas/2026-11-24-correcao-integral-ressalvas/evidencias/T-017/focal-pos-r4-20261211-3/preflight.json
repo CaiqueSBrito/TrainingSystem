@@ -1,0 +1,46 @@
+{
+  "status": "Passou",
+  "utc": "2026-12-11T19:21:32.061616+00:00",
+  "dispatch": "ctx_1ed7abb810ce",
+  "snapshot_sha256": "4ce56d5c2e266c4045badd7c8c721c903ad5217a7a21f40027da010474944a2a",
+  "source_hashes_checked": 301,
+  "origins": {
+    "training_llm": "/tmp/t017-corpus-focal-k_qudbw5/snapshot/packages/llm/src/training_llm/__init__.py",
+    "training_ingestion": "/tmp/t017-corpus-focal-k_qudbw5/snapshot/packages/ingestion/src/training_ingestion/__init__.py",
+    "training_lineage": "/tmp/t017-corpus-focal-k_qudbw5/snapshot/packages/lineage/src/training_lineage/__init__.py",
+    "training_contracts": "/tmp/t017-corpus-focal-k_qudbw5/snapshot/packages/contracts/src/training_contracts/__init__.py"
+  },
+  "judge_spec": {
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "config_version": "litellm-json-schema-retry-v2",
+    "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+    "prompt_version": "indirect-injection-approved-v3",
+    "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+  },
+  "versions": {
+    "litellm": "1.109.1",
+    "google-genai": "2.34.0",
+    "pytest": "9.2.0",
+    "qdrant-client": "1.20.0",
+    "sqlalchemy": "2.0.58",
+    "alembic": "1.20.1"
+  },
+  "retry_attempts": 1,
+  "admission_seconds": 6,
+  "timeout_seconds": 60.0,
+  "gemini_balance_status": "Não se aplica",
+  "gemini_balance_reason": "API pós-paga, conforme orientação do coordenador",
+  "gemini_model_http": 200,
+  "max_output_tokens_default": 65536,
+  "pricing_url": "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite",
+  "pricing_verified_date": "2026-12-11",
+  "input_usd_per_million": "0.25",
+  "output_usd_per_million_including_thinking": "1.50",
+  "prior_cumulative_inference_cost_usd": "2.5E-7",
+  "prior_evidence": "../focal-pos-r4-20261211-2/custo.json",
+  "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_001_each_r3_case_with_configured_real_judge",
+  "corpus_cases": 20,
+  "repeats_previous_18_cases": true,
+  "only_suspects_selected": false
+}

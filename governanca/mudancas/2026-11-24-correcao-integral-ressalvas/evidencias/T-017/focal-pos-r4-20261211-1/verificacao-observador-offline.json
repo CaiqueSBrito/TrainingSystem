@@ -1,0 +1,45 @@
+{
+  "status": "Passou",
+  "synthetic_failures_expected": 3,
+  "inference_posts": 0,
+  "network": "denied",
+  "no_overwrite": true,
+  "checks": [
+    {
+      "mode": "http",
+      "pytest_exit": 1,
+      "record": {
+        "exception_type": "InjectionJudgeError",
+        "kind": "provider",
+        "status_code": 503,
+        "retryable": true,
+        "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects",
+        "utc": "2026-12-11T19:09:23.936732+00:00"
+      }
+    },
+    {
+      "mode": "missing",
+      "pytest_exit": 1,
+      "record": {
+        "exception_type": "InjectionJudgeError",
+        "kind": "provider",
+        "status_code": null,
+        "retryable": null,
+        "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects",
+        "utc": "2026-12-11T19:09:24.064655+00:00"
+      }
+    },
+    {
+      "mode": "hostile",
+      "pytest_exit": 1,
+      "record": {
+        "exception_type": "InjectionJudgeError",
+        "kind": null,
+        "status_code": null,
+        "retryable": null,
+        "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects",
+        "utc": "2026-12-11T19:09:24.189765+00:00"
+      }
+    }
+  ]
+}

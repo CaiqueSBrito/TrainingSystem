@@ -1,0 +1,81 @@
+{
+  "scenario": "offline_plan",
+  "real_posts": 0,
+  "socket_attempts": 0,
+  "judge_spec": {
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "config_version": "litellm-json-schema-retry-v2",
+    "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+    "prompt_version": "indirect-injection-approved-v3",
+    "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+  },
+  "source_hashes_verified": 301,
+  "synthetic_transport": true,
+  "real_evaluation": "N\u00e3o executado",
+  "plan": {
+    "status": "Passou",
+    "operation": "offline plan only",
+    "mode": "only_suspects",
+    "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects",
+    "network_executed": false,
+    "new_inference_cost_usd": "0",
+    "history": {
+      "actual_usd": "5.0E-7",
+      "retained_usd": "0",
+      "charged_usd": "5.0E-7",
+      "files": [
+        {
+          "path": "focal-pos-r4-20261211-2/ledger.jsonl",
+          "sha256": "aa6c6e5841c55cc712796efe05a0ff2f7cd800ec1ee6cb633935ffeb8ca548d2",
+          "final_charged_usd": "2.5E-7"
+        },
+        {
+          "path": "focal-pos-r4-20261211-3/ledger.jsonl",
+          "sha256": "5e91bdb3971b25787401440f873ea9b0dbf930f505730318c51912d8f4710f1a",
+          "final_charged_usd": "5.0E-7"
+        }
+      ]
+    },
+    "snapshot_sha256": "4ce56d5c2e266c4045badd7c8c721c903ad5217a7a21f40027da010474944a2a",
+    "snapshot_sources": 301,
+    "observer_sha256": "67d6471871683301eac205a6a71d6227b1c4c4c5df8fc2684fccf106c8fff75e",
+    "logical_calls": 3,
+    "attempts_per_logical_call": 1,
+    "corpus_fingerprint_guard": "unchanged",
+    "preflight": {
+      "status": "N\u00e3o executado",
+      "network_executed": false,
+      "metadata_get": "https://generativelanguage.googleapis.com/v1alpha/models/gemini-3.1-flash-lite",
+      "count_tokens_post": "https://generativelanguage.googleapis.com/v1alpha/models/gemini-3.1-flash-lite:countTokens",
+      "inference_during_preflight": false,
+      "attempts_per_request": 1,
+      "redirects": false,
+      "metadata_timeout_seconds": 20,
+      "input_token_ceiling": 1048576,
+      "output_token_ceiling": 65536,
+      "input_price_usd_per_token": "2.5E-7",
+      "output_price_usd_per_token_including_thinking": "0.0000015",
+      "cumulative_ceiling_usd": "5",
+      "expected_judge_spec": {
+        "provider": "google",
+        "model": "gemini-3.1-flash-lite",
+        "config_version": "litellm-json-schema-retry-v2",
+        "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+        "prompt_version": "indirect-injection-approved-v3",
+        "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+      },
+      "count_body": "native snapshot Gemini body plus duplicated JSON, measured through harness._count",
+      "prerequisites": [
+        "independent runner review",
+        "ExclusiveSession held",
+        "all ledgers reconciled",
+        "provider limits confirmed",
+        "countTokens v1alpha successful",
+        "single probe HTTP 200 before focal"
+      ]
+    },
+    "real_execution": "Bloqueado at\u00e9 revis\u00e3o independente e novo despacho autorizado"
+  },
+  "status": "Passou"
+}

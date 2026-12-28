@@ -1,0 +1,20 @@
+{
+  "args": [
+    "-v",
+    "--tb=no",
+    "-p",
+    "no:cacheprovider",
+    "-p",
+    "t017_observer",
+    "--basetemp",
+    "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-real-20261211-6/corpus/pytest-temp",
+    "--junitxml",
+    "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-real-20261211-6/corpus/junit.xml",
+    "--t017-diagnostics",
+    "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-real-20261211-6/corpus/only-suspects-diagnostics.jsonl",
+    "packages/ingestion/tests/test_indexing.py::test_ING_INJ_001_each_r3_case_with_configured_real_judge"
+  ],
+  "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_001_each_r3_case_with_configured_real_judge",
+  "invocations": 1,
+  "observer_sha256": "67d6471871683301eac205a6a71d6227b1c4c4c5df8fc2684fccf106c8fff75e"
+}

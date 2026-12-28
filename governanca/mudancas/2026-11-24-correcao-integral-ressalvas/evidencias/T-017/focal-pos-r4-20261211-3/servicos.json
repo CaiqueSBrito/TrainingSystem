@@ -1,0 +1,10 @@
+{
+  "postgres": {
+    "container_name": "t017-corpus-1d71208a7706-pg",
+    "container_id": "b061458da2f2d4a5a30078370309315a01cbcc15a52cfa5410d118db373161e5",
+    "image": "postgres:17.11-alpine",
+    "address": "127.0.0.1:32771",
+    "readiness": "Passou"
+  },
+  "qdrant": "Fixture autouse isolated_qdrant in frozen test_indexing.py creates its own server"
+}

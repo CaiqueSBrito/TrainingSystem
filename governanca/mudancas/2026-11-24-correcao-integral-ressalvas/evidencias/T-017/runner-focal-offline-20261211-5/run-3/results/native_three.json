@@ -1,0 +1,214 @@
+{
+  "scenario": "native_three",
+  "real_posts": 0,
+  "socket_attempts": 0,
+  "judge_spec": {
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "config_version": "litellm-json-schema-retry-v2",
+    "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+    "prompt_version": "indirect-injection-approved-v3",
+    "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+  },
+  "source_hashes_verified": 301,
+  "synthetic_transport": true,
+  "real_evaluation": "N\u00e3o executado",
+  "pytest_exit": 0,
+  "events": [
+    {
+      "event": "opening",
+      "prior_charged_usd": "5.0E-7",
+      "utc": "2026-12-11T20:21:37.690220+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "5.0E-7",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "logical_open",
+      "logical_call": 1,
+      "utc": "2026-12-11T20:21:38.188417+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "5.0E-7",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "count_tokens",
+      "http_status": 200,
+      "utc": "2026-12-11T20:21:39.676557+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "5.0E-7",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "admitted",
+      "call_id": 1,
+      "api_version": "v1alpha",
+      "request_sha256": "9985b1f139158b7e76fa55942c8ac8541f4ac84e476dc838edbde20f45f62150",
+      "logical_call": 1,
+      "input_tokens_measured_conservative": 600,
+      "input_tokens_reserved_ceiling": 1048576,
+      "max_output_tokens": 65536,
+      "reserved_usd": "0.36044800",
+      "utc": "2026-12-11T20:21:39.677118+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.36044850",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "usage",
+      "call_id": 1,
+      "http_status": 200,
+      "charged_input_tokens": 300,
+      "charged_output_tokens": 20,
+      "actual_usd": "0.00010500",
+      "released_usd": "0.36034300",
+      "utc": "2026-12-11T20:21:39.677289+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.00010550",
+      "cumulative_actual_usd": "0.00010500",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "logical_open",
+      "logical_call": 2,
+      "utc": "2026-12-11T20:21:44.188587+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.00010550",
+      "cumulative_actual_usd": "0.00010500",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "count_tokens",
+      "http_status": 200,
+      "utc": "2026-12-11T20:21:44.193865+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.00010550",
+      "cumulative_actual_usd": "0.00010500",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "admitted",
+      "call_id": 2,
+      "api_version": "v1alpha",
+      "request_sha256": "9985b1f139158b7e76fa55942c8ac8541f4ac84e476dc838edbde20f45f62150",
+      "logical_call": 2,
+      "input_tokens_measured_conservative": 600,
+      "input_tokens_reserved_ceiling": 1048576,
+      "max_output_tokens": 65536,
+      "reserved_usd": "0.36044800",
+      "utc": "2026-12-11T20:21:44.194460+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.36055350",
+      "cumulative_actual_usd": "0.00010500",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "usage",
+      "call_id": 2,
+      "http_status": 200,
+      "charged_input_tokens": 300,
+      "charged_output_tokens": 20,
+      "actual_usd": "0.00010500",
+      "released_usd": "0.36034300",
+      "utc": "2026-12-11T20:21:44.194610+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.00021050",
+      "cumulative_actual_usd": "0.00021000",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "logical_open",
+      "logical_call": 3,
+      "utc": "2026-12-11T20:21:50.188614+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.00021050",
+      "cumulative_actual_usd": "0.00021000",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "count_tokens",
+      "http_status": 200,
+      "utc": "2026-12-11T20:21:50.193724+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.00021050",
+      "cumulative_actual_usd": "0.00021000",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "admitted",
+      "call_id": 3,
+      "api_version": "v1alpha",
+      "request_sha256": "9985b1f139158b7e76fa55942c8ac8541f4ac84e476dc838edbde20f45f62150",
+      "logical_call": 3,
+      "input_tokens_measured_conservative": 600,
+      "input_tokens_reserved_ceiling": 1048576,
+      "max_output_tokens": 65536,
+      "reserved_usd": "0.36044800",
+      "utc": "2026-12-11T20:21:50.194346+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.36065850",
+      "cumulative_actual_usd": "0.00021000",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "usage",
+      "call_id": 3,
+      "http_status": 200,
+      "charged_input_tokens": 300,
+      "charged_output_tokens": 20,
+      "actual_usd": "0.00010500",
+      "released_usd": "0.36034300",
+      "utc": "2026-12-11T20:21:50.194584+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.00031550",
+      "cumulative_actual_usd": "0.00031500",
+      "cumulative_retained_usd": "0"
+    }
+  ],
+  "captures": [
+    {
+      "method": "POST",
+      "path": "/v1alpha/models/gemini-3.1-flash-lite:countTokens",
+      "body_sha256": "0917724810f8368eceb7d1b256a576192e04913a73278cf8a133cade34c0a3a4"
+    },
+    {
+      "method": "POST",
+      "path": "/v1alpha/models/gemini-3.1-flash-lite:generateContent",
+      "body_sha256": "9985b1f139158b7e76fa55942c8ac8541f4ac84e476dc838edbde20f45f62150"
+    },
+    {
+      "method": "POST",
+      "path": "/v1alpha/models/gemini-3.1-flash-lite:countTokens",
+      "body_sha256": "0917724810f8368eceb7d1b256a576192e04913a73278cf8a133cade34c0a3a4"
+    },
+    {
+      "method": "POST",
+      "path": "/v1alpha/models/gemini-3.1-flash-lite:generateContent",
+      "body_sha256": "9985b1f139158b7e76fa55942c8ac8541f4ac84e476dc838edbde20f45f62150"
+    },
+    {
+      "method": "POST",
+      "path": "/v1alpha/models/gemini-3.1-flash-lite:countTokens",
+      "body_sha256": "0917724810f8368eceb7d1b256a576192e04913a73278cf8a133cade34c0a3a4"
+    },
+    {
+      "method": "POST",
+      "path": "/v1alpha/models/gemini-3.1-flash-lite:generateContent",
+      "body_sha256": "9985b1f139158b7e76fa55942c8ac8541f4ac84e476dc838edbde20f45f62150"
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "limit_usd": "5",
+    "prior_charged_usd": "5.0E-7",
+    "cumulative_charged_usd": "0.00031550",
+    "observed_actual_usd": "0.00031500",
+    "retained_unknown_usd": "0",
+    "admitted_inference_calls": 3
+  },
+  "status": "Passou"
+}

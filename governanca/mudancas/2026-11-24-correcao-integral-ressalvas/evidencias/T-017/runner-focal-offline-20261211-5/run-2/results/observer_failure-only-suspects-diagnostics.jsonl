@@ -1,0 +1,1 @@
+{"exception_type": "InjectionJudgeError", "kind": "provider", "status_code": 503, "retryable": true, "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects", "utc": "2026-12-11T20:19:51.969107+00:00", "observer_error": null}

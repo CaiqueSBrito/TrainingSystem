@@ -1,0 +1,56 @@
+{
+  "status": "Passou",
+  "dataset_id": "ressalvas-recuperacao-segura-v1",
+  "dataset_version": "1.0.1",
+  "dataset_sha256": "8f0d3582ffca643727089879959982f25c87387b56db93fb2a95f1ce339bae8d",
+  "metric_prompts_sha256": {
+    "context_precision_with_reference": "e8d5b1719264c8376675e1bb5b55b3e52cb81add663d6340d06d48028c0c12ff",
+    "context_recall": "eaa0cfaa52cec1b7585ce984f53cf658541209702e3294ade230ef6a478d1dec"
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "ragas": "0.4.4",
+    "litellm": "1.109.1",
+    "google-genai": "2.34.0",
+    "google-adk": "2.14.1",
+    "qdrant-client": "1.20.0",
+    "docling": "2.150.1",
+    "sqlalchemy": "2.0.58",
+    "alembic": "1.20.1",
+    "instructor": "1.17.0"
+  },
+  "baseline_file": "governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-015/baseline-inicial-v1.0.1.json",
+  "baseline_file_sha256": "f0b5e3b60373fa30d9da2c65ef580f1c42a682b9af634b2925b5e2cc75e4edad",
+  "baseline_manifest": {
+    "run_id": "ragas-run-b647f4ac987c",
+    "timestamp_utc": "2026-11-25T01:58:23.538417+00:00",
+    "dataset_id": "ressalvas-recuperacao-segura-v1",
+    "dataset_version": "1.0.1",
+    "dataset_sha256": "8f0d3582ffca643727089879959982f25c87387b56db93fb2a95f1ce339bae8d",
+    "scope": "ingestao_consulta_segura_sem_geracao",
+    "ragas_version": "0.4.4",
+    "litellm_version": "1.109.1",
+    "instructor_version": "1.17.0",
+    "judge_model": "openrouter/openai/gpt-6.1-sol",
+    "judge_provider": "openrouter",
+    "judge_config_version": "ragas-0.4-litellm-instructor-v1",
+    "judge_config_sha256": "971ac792457900a8fbb8a8919004be7028e5600c53bf52bb88845194c282f099",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "embedding_key": "gemini-embedding-2@3072@fmt-v1",
+    "metric_prompts_sha256": {
+      "context_precision_with_reference": "e8d5b1719264c8376675e1bb5b55b3e52cb81add663d6340d06d48028c0c12ff",
+      "context_recall": "eaa0cfaa52cec1b7585ce984f53cf658541209702e3294ade230ef6a478d1dec"
+    },
+    "calibration_protocol_version": "ressalvas-calibration-paired-positive-negative-v1",
+    "calibration_protocol_sha256": "949611f9d1aac119b6331a04ee4f2996f46773def03f7b9256ddbd87e5861955",
+    "thresholds_approval_ref": "governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-015/aprovacao-calibracao.md",
+    "calibration_run_id": "ragas-calib-0fd37cd1aae7",
+    "calibration_manifest_sha256": "9e173ba9d7da1321893c19e21114791482d996b36167393ddeb00501f2ffdbaa"
+  },
+  "calibration_file_sha256": "0c17e436e36343d38b7e7b2432d98851e68a724ad76b3b959cf7162e65ade99b",
+  "dataset_matches_baseline": true,
+  "metric_prompts_match_baseline": true,
+  "ragas_version_matches_baseline": true
+}

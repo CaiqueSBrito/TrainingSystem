@@ -1,0 +1,9 @@
+{
+  "status": "Passou",
+  "secret_values_found": 0,
+  "artifact_count_scanned": 12,
+  "judge_json_all_fields_preserved": true,
+  "snapshot_hashes_after_match": true,
+  "exact_nodes_order_match": true,
+  "method": "comparação privada com valores do .env local, sem armazenar/imprimir valores; artefato do juiz contém apenas IDs/hashes/metadados/categorias/status, sem texto de caso ou resposta bruta"
+}

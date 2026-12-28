@@ -1,0 +1,10 @@
+{
+  "status": "Passou",
+  "files_compared": 69,
+  "changed": [],
+  "added_historical_files": [],
+  "historical_r4_status": "Falhou",
+  "historical_corpus_status": "Falhou",
+  "observer_v2_modified": false,
+  "snapshot_archive_sha256": "4ce56d5c2e266c4045badd7c8c721c903ad5217a7a21f40027da010474944a2a"
+}

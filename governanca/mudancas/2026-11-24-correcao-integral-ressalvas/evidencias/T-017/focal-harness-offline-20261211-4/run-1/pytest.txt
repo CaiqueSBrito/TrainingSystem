@@ -1,0 +1,92 @@
+..F.FF...FFF.......                                                      [100%]
+=================================== FAILURES ===================================
+___________ test_real_snapshot_to_send_boundary[corrected_boundary] ____________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py:48: in test_real_snapshot_to_send_boundary
+    assert result.returncode == 0, result.stdout.decode() + result.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 232, in <module>
+E         run()
+E         ~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 205, in run
+E         assert result.get('boundary_reached') and h.sequence == 1 and len(captures) == 2
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...aptures) == 2\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n').returncode
+___________ test_real_snapshot_to_send_boundary[budget_after_count] ____________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py:48: in test_real_snapshot_to_send_boundary
+    assert result.returncode == 0, result.stdout.decode() + result.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 232, in <module>
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 216, in run
+E         raw = h.path.read_text()
+E                    ~~~~~~~~~~~^^
+E     AssertionError
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...runtime_scenarios.py", line 216, in run\n    raw = h.path.read_text()\n               ~~~~~~~~~~~^^\nAssertionError\n').returncode
+___________ test_real_snapshot_to_send_boundary[measurement_failure] ___________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py:48: in test_real_snapshot_to_send_boundary
+    assert result.returncode == 0, result.stdout.decode() + result.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 230, in <module>
+E         run()
+E         ~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 214, in run
+E         assert len(captures) == expected_count
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...214, in run\n    assert len(captures) == expected_count\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n').returncode
+______________ test_real_snapshot_to_send_boundary[missing_usage] ______________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py:48: in test_real_snapshot_to_send_boundary
+    assert result.returncode == 0, result.stdout.decode() + result.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 230, in <module>
+E         run()
+E         ~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 206, in run
+E         assert h.sequence == 1 and len(captures) == 2
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...   assert h.sequence == 1 and len(captures) == 2\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n').returncode
+_____________ test_real_snapshot_to_send_boundary[thinking_usage] ______________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py:48: in test_real_snapshot_to_send_boundary
+    assert result.returncode == 0, result.stdout.decode() + result.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 230, in <module>
+E         run()
+E         ~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 206, in run
+E         assert h.sequence == 1 and len(captures) == 2
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...   assert h.sequence == 1 and len(captures) == 2\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n').returncode
+____________ test_real_snapshot_to_send_boundary[transport_failure] ____________
+governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py:48: in test_real_snapshot_to_send_boundary
+    assert result.returncode == 0, result.stdout.decode() + result.stderr.decode()
+E   AssertionError: Traceback (most recent call last):
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 230, in <module>
+E         run()
+E         ~~~^^
+E       File "/home/caique-brito/Documentos/Caique/Training System/governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_runtime_scenarios.py", line 206, in run
+E         assert h.sequence == 1 and len(captures) == 2
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/home/caique-brito/Documentos/Caique/Training System/.venv/bin/python', '-B', '/home/caique-br...   assert h.sequence == 1 and len(captures) == 2\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n').returncode
+=========================== short test summary info ============================
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py::test_real_snapshot_to_send_boundary[corrected_boundary]
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py::test_real_snapshot_to_send_boundary[budget_after_count]
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py::test_real_snapshot_to_send_boundary[measurement_failure]
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py::test_real_snapshot_to_send_boundary[missing_usage]
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py::test_real_snapshot_to_send_boundary[thinking_usage]
+FAILED governanca/mudancas/2026-11-24-correcao-integral-ressalvas/evidencias/T-017/focal-harness-offline-20261211-4/test_snapshot_boundary.py::test_real_snapshot_to_send_boundary[transport_failure]
+6 failed, 13 passed in 32.06s

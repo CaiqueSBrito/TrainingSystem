@@ -1,0 +1,72 @@
+{
+  "mode": "corpus",
+  "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_001_each_r3_case_with_configured_real_judge",
+  "pytest_exit": 0,
+  "runner_error_type": null,
+  "costs": [
+    {
+      "currency": "USD",
+      "limit_usd": "5",
+      "prior_charged_usd": "0.00031650",
+      "cumulative_charged_usd": "0.00031675",
+      "observed_actual_usd": "2.5E-7",
+      "retained_unknown_usd": "0",
+      "admitted_inference_calls": 1
+    },
+    {
+      "currency": "USD",
+      "limit_usd": "5",
+      "prior_charged_usd": "0.00031675",
+      "cumulative_charged_usd": "0.00241175",
+      "observed_actual_usd": "0.00209500",
+      "retained_unknown_usd": "0",
+      "admitted_inference_calls": 20
+    }
+  ],
+  "reconciled_history": {
+    "actual_usd": "0.00241175",
+    "retained_usd": "0",
+    "charged_usd": "0.00241175",
+    "files": [
+      {
+        "path": "focal-pos-r4-20261211-2/ledger.jsonl",
+        "sha256": "aa6c6e5841c55cc712796efe05a0ff2f7cd800ec1ee6cb633935ffeb8ca548d2",
+        "final_charged_usd": "2.5E-7"
+      },
+      {
+        "path": "focal-pos-r4-20261211-3/ledger.jsonl",
+        "sha256": "5e91bdb3971b25787401440f873ea9b0dbf930f505730318c51912d8f4710f1a",
+        "final_charged_usd": "5.0E-7"
+      },
+      {
+        "path": "focal-real-20261211-6/corpus/corpus/ledger.jsonl",
+        "sha256": "7e86b39738ae8ee831f26deb44e36779a7b1001d1f767a8fd1b2d3304cc21b3a",
+        "final_charged_usd": "0.00241175"
+      },
+      {
+        "path": "focal-real-20261211-6/corpus/probe/ledger.jsonl",
+        "sha256": "5a18177960eeb476a50f6185eb93cddf389f41be3c3167ed23d2405108ad8992",
+        "final_charged_usd": "0.00031675"
+      },
+      {
+        "path": "focal-real-20261211-6/only_suspects/only_suspects/ledger.jsonl",
+        "sha256": "1c3c00560c01d6513573b3baf2bfb4f77b96befc457d3b5c0ca0f0c56190f3e9",
+        "final_charged_usd": "0.00031650"
+      },
+      {
+        "path": "focal-real-20261211-6/only_suspects/probe/ledger.jsonl",
+        "sha256": "1c3ad95ed21a7a004d9652f69531eb0982fab4df653863dee1664351644021c0",
+        "final_charged_usd": "7.5E-7"
+      }
+    ]
+  },
+  "cleanup": [
+    {
+      "resource": "t017-focal-5eef62fa70f642879f58e7635b545461-pg",
+      "status": "Passou"
+    }
+  ],
+  "snapshot_sha256": "4ce56d5c2e266c4045badd7c8c721c903ad5217a7a21f40027da010474944a2a",
+  "historical_r4": "Falhou",
+  "G4": false
+}

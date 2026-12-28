@@ -1,0 +1,20 @@
+[
+  {
+    "pid": 31267,
+    "cwd": "/home/caique-brito",
+    "exe": "/usr/bin/python3.14",
+    "mode": "other"
+  },
+  {
+    "pid": 34572,
+    "cwd": "/home/caique-brito/orca/projects/GameDevFest",
+    "exe": "/home/caique-brito/.local/bin/uv",
+    "mode": "other"
+  },
+  {
+    "pid": 34585,
+    "cwd": "/home/caique-brito/orca/projects/GameDevFest",
+    "exe": "/home/caique-brito/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/bin/python3.13",
+    "mode": "other"
+  }
+]

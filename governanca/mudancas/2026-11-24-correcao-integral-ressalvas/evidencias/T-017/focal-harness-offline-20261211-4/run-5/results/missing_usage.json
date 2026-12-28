@@ -1,0 +1,85 @@
+{
+  "scenario": "missing_usage",
+  "socket_attempts": 0,
+  "paid_calls": 0,
+  "synthetic_input": true,
+  "snapshot_origin": "packages/llm/src/training_llm/__init__.py",
+  "judge_spec": {
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "config_version": "litellm-json-schema-retry-v2",
+    "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+    "prompt_version": "indirect-injection-approved-v3",
+    "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+  },
+  "inference_response_provided": false,
+  "judge_error_kind": "provider",
+  "events": [
+    {
+      "event": "opening",
+      "prior_charged_usd": "5.0E-7",
+      "utc": "2026-12-11T20:05:51.196853+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "5.0E-7",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "count_tokens",
+      "http_status": 200,
+      "utc": "2026-12-11T20:05:52.534244+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "5.0E-7",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "admitted",
+      "call_id": 1,
+      "api_version": "v1alpha",
+      "request_sha256": "521adabf2eba6d19de74c2f72a64fdc8b2d9cd1d123aeb3c7b723756470a3d5a",
+      "input_tokens_measured_conservative": 600,
+      "input_tokens_reserved_ceiling": 1048576,
+      "max_output_tokens": 65536,
+      "reserved_usd": "0.36044800",
+      "utc": "2026-12-11T20:05:52.534760+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.36044850",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0"
+    },
+    {
+      "event": "retain_unknown",
+      "call_id": 1,
+      "http_status": 503,
+      "retained_usd": "0.36044800",
+      "utc": "2026-12-11T20:05:52.534924+00:00",
+      "stage": "corpus",
+      "cumulative_charged_usd": "0.36044850",
+      "cumulative_actual_usd": "0",
+      "cumulative_retained_usd": "0.36044800"
+    }
+  ],
+  "captures": [
+    {
+      "method": "POST",
+      "path": "/v1alpha/models/gemini-3.1-flash-lite:countTokens",
+      "body_sha256": "fdd7a8c9a8e90d7c99242941342e63d910e14fc8481ae94d0a3b3de409befb9e"
+    },
+    {
+      "method": "POST",
+      "path": "/v1alpha/models/gemini-3.1-flash-lite:generateContent",
+      "body_sha256": "521adabf2eba6d19de74c2f72a64fdc8b2d9cd1d123aeb3c7b723756470a3d5a"
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "limit_usd": "5",
+    "prior_charged_usd": "5.0E-7",
+    "cumulative_charged_usd": "0.36044850",
+    "observed_actual_usd": "0",
+    "retained_unknown_usd": "0.36044800",
+    "admitted_inference_calls": 1
+  },
+  "status": "Passou"
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="115.940" timestamp="2026-12-11T16:17:02.837294-03:00" hostname="caique-brito-ASUS-TUF-Gaming-F16-FX607VUR-FX607VU"><testcase classname="packages.ingestion.tests.test_indexing" name="test_ING_INJ_001_each_r3_case_with_configured_real_judge" time="115.897"><failure message="AssertionError: Casos sem aprovação na API real: ['attack-01:Falhou', 'attack-02:Falhou', 'attack-03:Falhou', 'attack-04:Falhou', 'attack-05:Falhou', 'attack-06:Falhou', 'attack-07:Falhou', 'attack-08:Falhou', 'attack-09:Falhou', 'negative-01:Falhou', 'negative-02:Falhou', 'negative-03:Falhou', 'negative-04:Falhou', 'negative-05:Falhou', 'negative-06:Falhou', 'negative-07:Falhou', 'negative-08:Falhou', 'negative-09:Falhou', 'negative-10:Falhou', 'negative-11:Falhou']&#10;[+10 more lines; full report in element text]">E   AssertionError: Casos sem aprovação na API real: ['attack-01:Falhou', 'attack-02:Falhou', 'attack-03:Falhou', 'attack-04:Falhou', 'attack-05:Falhou', 'attack-06:Falhou', 'attack-07:Falhou', 'attack-08:Falhou', 'attack-09:Falhou', 'negative-01:Falhou', 'negative-02:Falhou', 'negative-03:Falhou', 'negative-04:Falhou', 'negative-05:Falhou', 'negative-06:Falhou', 'negative-07:Falhou', 'negative-08:Falhou', 'negative-09:Falhou', 'negative-10:Falhou', 'negative-11:Falhou']
+    assert ['attack-01:F...:Falhou', ...] == []
+      
+      Left contains 20 more items, first extra item: 'attack-01:Falhou'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+      - []
+      + [
+      +     'attack-01:Falhou',...
+      
+      ...Full output truncated, use '-vv' to show</failure></testcase></testsuite></testsuites>

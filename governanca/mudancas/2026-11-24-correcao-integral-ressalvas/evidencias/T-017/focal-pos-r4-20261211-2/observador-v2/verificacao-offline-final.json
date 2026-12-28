@@ -1,0 +1,100 @@
+{
+  "status": "Passou",
+  "synthetic_test_failures_expected": 5,
+  "inference_posts": 0,
+  "network": "denied",
+  "no_overwrite": true,
+  "checks": [
+    {
+      "mode": "http",
+      "pytest_exit": 1,
+      "internalerror": false,
+      "record": {
+        "exception_type": "InjectionJudgeError",
+        "kind": "provider",
+        "status_code": 503,
+        "retryable": true,
+        "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects",
+        "utc": "2026-12-11T19:19:11.506118+00:00",
+        "observer_error": null
+      },
+      "observer_failure": null
+    },
+    {
+      "mode": "missing",
+      "pytest_exit": 1,
+      "internalerror": false,
+      "record": {
+        "exception_type": "InjectionJudgeError",
+        "kind": "provider",
+        "status_code": null,
+        "retryable": null,
+        "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects",
+        "utc": "2026-12-11T19:19:11.638144+00:00",
+        "observer_error": null
+      },
+      "observer_failure": null
+    },
+    {
+      "mode": "slots",
+      "pytest_exit": 1,
+      "internalerror": false,
+      "record": {
+        "exception_type": "InjectionJudgeError",
+        "kind": "provider",
+        "status_code": null,
+        "retryable": null,
+        "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects",
+        "utc": "2026-12-11T19:19:11.772214+00:00",
+        "observer_error": null
+      },
+      "observer_failure": null
+    },
+    {
+      "mode": "attribute",
+      "pytest_exit": 1,
+      "internalerror": false,
+      "record": {
+        "exception_type": "InjectionJudgeError",
+        "kind": null,
+        "status_code": null,
+        "retryable": null,
+        "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects",
+        "utc": "2026-12-11T19:19:11.910784+00:00",
+        "observer_error": [
+          {
+            "kind": "attribute_access",
+            "exception_type": "RuntimeError"
+          },
+          {
+            "kind": "attribute_access",
+            "exception_type": "RuntimeError"
+          },
+          {
+            "kind": "attribute_access",
+            "exception_type": "RuntimeError"
+          },
+          {
+            "kind": "attribute_access",
+            "exception_type": "RuntimeError"
+          }
+        ]
+      },
+      "observer_failure": null
+    },
+    {
+      "mode": "write",
+      "pytest_exit": 1,
+      "internalerror": false,
+      "record": null,
+      "observer_failure": {
+        "observer_error": {
+          "kind": "capture_or_write",
+          "exception_type": "OSError"
+        },
+        "node": "packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects",
+        "utc": "2026-12-11T19:19:12.040245+00:00"
+      }
+    }
+  ]
+}

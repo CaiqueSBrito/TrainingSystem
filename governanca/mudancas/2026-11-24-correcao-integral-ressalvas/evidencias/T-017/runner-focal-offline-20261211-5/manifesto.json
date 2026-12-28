@@ -1,0 +1,68 @@
+{
+  "status": "Passou",
+  "dispatch": "ctx_1df52a7a3fa1",
+  "task_id": "task_e7754c6d5fa1",
+  "scope": "runner integration offline only",
+  "distinct_scenarios": 25,
+  "focals": {
+    "run-3": {
+      "passed": 23,
+      "seconds": 56.93
+    },
+    "run-4": {
+      "passed": 2,
+      "seconds": 5.01
+    }
+  },
+  "real_posts": 0,
+  "real_probes": 0,
+  "new_real_cost_usd": "0",
+  "historical_cumulative_usd": "0.00000050",
+  "cumulative_budget_limit_usd": "5",
+  "independent_review": "N\u00e3o executado",
+  "real_execution": "Bloqueado",
+  "historical_r4_status": "Falhou",
+  "product_and_approved_cases_modified": false,
+  "observer_sha256": "67d6471871683301eac205a6a71d6227b1c4c4c5df8fc2684fccf106c8fff75e",
+  "versions": {
+    "litellm": "1.109.1",
+    "google-genai": "2.34.0",
+    "pytest": "9.2.0",
+    "httpx": "0.28.1"
+  },
+  "scenarios": {
+    "runner_full": "run-3/results/runner_full.json",
+    "corpus_duplicate": "run-3/results/corpus_duplicate.json",
+    "preflight_timeout": "run-3/results/preflight_timeout.json",
+    "observer_existing_file": "run-3/results/observer_existing_file.json",
+    "preflight_http_error": "run-3/results/preflight_http_error.json",
+    "default_disabled": "run-3/results/default_disabled.json",
+    "retry_attempt_two": "run-3/results/retry_attempt_two.json",
+    "changed_body_retry": "run-3/results/changed_body_retry.json",
+    "missing_scope": "run-3/results/missing_scope.json",
+    "offline_plan": "run-3/results/offline_plan.json",
+    "process_lock": "run-3/results/process_lock.json",
+    "history_truncated": "run-3/results/history_truncated.json",
+    "runner_lock_before_credentials": "run-3/results/runner_lock_before_credentials.json",
+    "hidden_retry": "run-3/results/hidden_retry.json",
+    "native_three": "run-3/results/native_three.json",
+    "observer_failure": "run-3/results/observer_failure.json",
+    "fourth_denied": "run-3/results/fourth_denied.json",
+    "preflight_bad_count": "run-3/results/preflight_bad_count.json",
+    "preflight_wrong_limits": "run-3/results/preflight_wrong_limits.json",
+    "logical_concurrent": "run-3/results/logical_concurrent.json",
+    "preflight_ok": "run-3/results/preflight_ok.json",
+    "history_changed": "run-3/results/history_changed.json",
+    "history_balance": "run-3/results/history_balance.json",
+    "retry_after_count_error": "run-4/results/retry_after_count_error.json",
+    "retry_after_503": "run-4/results/retry_after_503.json"
+  },
+  "runtime_sources": [
+    "runner.py",
+    "logical_calls.py",
+    "financial_harness.py",
+    "execution_guard.py",
+    "preflight.py",
+    "t017_observer.py"
+  ]
+}

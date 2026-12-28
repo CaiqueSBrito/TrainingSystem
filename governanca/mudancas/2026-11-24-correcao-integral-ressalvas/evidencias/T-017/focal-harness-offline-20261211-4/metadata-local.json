@@ -1,0 +1,15 @@
+{
+  "status": "Passou",
+  "source": "installed litellm 1.109.1 bundled model map",
+  "sha256": "8f8060d8ce7a40c91b995c74d6a27657543d49e3c1c53430dabd556f244392c6",
+  "model": "gemini/gemini-3.1-flash-lite",
+  "values": {
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "input_cost_per_token": 2.5e-07,
+    "output_cost_per_token": 1.5e-06,
+    "output_cost_per_reasoning_token": 1.5e-06
+  },
+  "live_input_limit_confirmation": "N\u00e3o executado",
+  "inference_enabled_by_default": false
+}

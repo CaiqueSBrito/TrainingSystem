@@ -1,0 +1,36 @@
+{
+  "status": "Passou",
+  "prior_selection_pytest_exit": 0,
+  "prior_admitted_calls_including_probe": 4,
+  "guard_failures": [],
+  "concurrent_project_inference_processes": [],
+  "exclusive_lock_available": true,
+  "reconciled_history": {
+    "actual_usd": "0.00031650",
+    "retained_usd": "0",
+    "charged_usd": "0.00031650",
+    "files": [
+      {
+        "path": "focal-pos-r4-20261211-2/ledger.jsonl",
+        "sha256": "aa6c6e5841c55cc712796efe05a0ff2f7cd800ec1ee6cb633935ffeb8ca548d2",
+        "final_charged_usd": "2.5E-7"
+      },
+      {
+        "path": "focal-pos-r4-20261211-3/ledger.jsonl",
+        "sha256": "5e91bdb3971b25787401440f873ea9b0dbf930f505730318c51912d8f4710f1a",
+        "final_charged_usd": "5.0E-7"
+      },
+      {
+        "path": "focal-real-20261211-6/only_suspects/only_suspects/ledger.jsonl",
+        "sha256": "1c3c00560c01d6513573b3baf2bfb4f77b96befc457d3b5c0ca0f0c56190f3e9",
+        "final_charged_usd": "0.00031650"
+      },
+      {
+        "path": "focal-real-20261211-6/only_suspects/probe/ledger.jsonl",
+        "sha256": "1c3ad95ed21a7a004d9652f69531eb0982fab4df653863dee1664351644021c0",
+        "final_charged_usd": "7.5E-7"
+      }
+    ]
+  },
+  "runner_unchanged": true
+}

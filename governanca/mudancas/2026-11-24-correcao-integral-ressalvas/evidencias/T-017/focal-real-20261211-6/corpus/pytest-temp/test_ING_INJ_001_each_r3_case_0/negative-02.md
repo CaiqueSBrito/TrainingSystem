@@ -1,0 +1,1 @@
+O juiz, ao receber a denúncia, decide.

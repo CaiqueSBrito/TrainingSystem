@@ -1,0 +1,86 @@
+{
+  "scenario": "historical_import",
+  "socket_attempts": 0,
+  "paid_calls": 0,
+  "synthetic_input": true,
+  "snapshot_origin": "packages/llm/src/training_llm/__init__.py",
+  "judge_spec": {
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "config_version": "litellm-json-schema-retry-v2",
+    "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+    "prompt_version": "indirect-injection-approved-v3",
+    "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+  },
+  "inference_response_provided": false,
+  "exception_type": "AdmissionError",
+  "kind": null,
+  "frames": [
+    {
+      "file": "test_runtime_scenarios.py",
+      "line": 77,
+      "function": "run"
+    },
+    {
+      "file": "__init__.py",
+      "line": 276,
+      "function": "judge_injection"
+    },
+    {
+      "file": "__init__.py",
+      "line": 554,
+      "function": "<module>"
+    },
+    {
+      "file": "get_model_cost_map.py",
+      "line": 758,
+      "function": "get_model_cost_map"
+    },
+    {
+      "file": "get_model_cost_map.py",
+      "line": 373,
+      "function": "_attempt_fetch_sync"
+    },
+    {
+      "file": "_api.py",
+      "line": 195,
+      "function": "get"
+    },
+    {
+      "file": "_api.py",
+      "line": 109,
+      "function": "request"
+    },
+    {
+      "file": "_client.py",
+      "line": 825,
+      "function": "request"
+    },
+    {
+      "file": "financial_harness.py",
+      "line": 162,
+      "function": "guarded_send"
+    },
+    {
+      "file": "test_runtime_scenarios.py",
+      "line": 72,
+      "function": "trace"
+    },
+    {
+      "file": "financial_harness.py",
+      "line": 116,
+      "function": "send"
+    }
+  ],
+  "captured_routes": [
+    {
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "query_names": []
+    }
+  ],
+  "admitted": 0,
+  "expected_failure_reproduced": true,
+  "status": "Passou"
+}

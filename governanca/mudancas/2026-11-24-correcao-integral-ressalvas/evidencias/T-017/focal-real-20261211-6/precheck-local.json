@@ -1,0 +1,78 @@
+{
+  "status": "Passou",
+  "approved_hashes_checked": true,
+  "review_dispatch": "ctx_95832230f315",
+  "possible_concurrent_inference_processes": [],
+  "classified_exclusions": [
+    {
+      "pid": 34435,
+      "reason": "OMP tool runtime in different project; source classified read-only",
+      "classification_file": "process-candidate-classification.json"
+    }
+  ],
+  "python_process_inventory_sanitized": [
+    {
+      "pid": 31267,
+      "name": "python3",
+      "scripts": [],
+      "candidate_inference": false
+    },
+    {
+      "pid": 34435,
+      "name": "python3",
+      "scripts": [
+        "runner-3b4uxubuapgfi.py"
+      ],
+      "candidate_inference": true
+    },
+    {
+      "pid": 34572,
+      "name": "uv",
+      "scripts": [],
+      "candidate_inference": false
+    },
+    {
+      "pid": 34585,
+      "name": "python",
+      "scripts": [],
+      "candidate_inference": false
+    }
+  ],
+  "third_party_processes_terminated": false,
+  "images": {
+    "postgres:17.11-alpine": {
+      "status": "Passou",
+      "image_id": "sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+      "pull_executed": false
+    },
+    "qdrant/qdrant:v1.20.2": {
+      "status": "Passou",
+      "image_id": "sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac",
+      "pull_executed": false
+    }
+  },
+  "running_container_names_images": [
+    "training-system-infra-app-postgres-1 postgres:17.11-alpine",
+    "training-system-infra-qdrant-1 qdrant/qdrant:v1.20.2"
+  ],
+  "exclusive_lock_acquired_and_released_for_check": true,
+  "history_balance": {
+    "actual_usd": "5.0E-7",
+    "retained_usd": "0",
+    "charged_usd": "5.0E-7",
+    "files": [
+      {
+        "path": "focal-pos-r4-20261211-2/ledger.jsonl",
+        "sha256": "aa6c6e5841c55cc712796efe05a0ff2f7cd800ec1ee6cb633935ffeb8ca548d2",
+        "final_charged_usd": "2.5E-7"
+      },
+      {
+        "path": "focal-pos-r4-20261211-3/ledger.jsonl",
+        "sha256": "5e91bdb3971b25787401440f873ea9b0dbf930f505730318c51912d8f4710f1a",
+        "final_charged_usd": "5.0E-7"
+      }
+    ]
+  },
+  "historical_files_inventoried": 284,
+  "env_sha256": "80063c98160c630372278b1e56f5c3b68536d16ce29c9cff639c90422798f321"
+}

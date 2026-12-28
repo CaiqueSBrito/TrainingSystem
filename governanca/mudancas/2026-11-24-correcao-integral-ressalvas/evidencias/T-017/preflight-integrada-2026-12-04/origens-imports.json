@@ -1,0 +1,8 @@
+{
+  "training_contracts": "/tmp/t017-preflight-jb64d6q4/snapshot/packages/contracts/src/training_contracts/__init__.py",
+  "training_lineage": "/tmp/t017-preflight-jb64d6q4/snapshot/packages/lineage/src/training_lineage/__init__.py",
+  "training_llm": "/tmp/t017-preflight-jb64d6q4/snapshot/packages/llm/src/training_llm/__init__.py",
+  "training_ingestion": "/tmp/t017-preflight-jb64d6q4/snapshot/packages/ingestion/src/training_ingestion/__init__.py",
+  "training_observability": "/tmp/t017-preflight-jb64d6q4/snapshot/packages/observability/src/training_observability/__init__.py",
+  "evals": "/tmp/t017-preflight-jb64d6q4/snapshot/evals/__init__.py"
+}

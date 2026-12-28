@@ -1,0 +1,19 @@
+[
+  {
+    "name": "t017-integrada-r4-fd353ae1888c-qd",
+    "id": "04cb95ce73dde39c5e6749de0c96a1647ccbbe8ea765b40573d4156eb363e60b",
+    "status": "Passou"
+  },
+  {
+    "name": "t017-integrada-r4-fd353ae1888c-pg",
+    "id": "e32717efbc9df398353057508514de879b0c660081941dd3c269afca8718b004",
+    "status": "Passou"
+  },
+  {
+    "resource": "/tmp/t017-execucao-3a6bgsom",
+    "type": "own_execution_directory",
+    "status": "Passou",
+    "original_capture_sha256": "96fcb49611ab8af1a0ff21f225b80774647e4faa4208f4058a39455fd87be3b6",
+    "note": "Snapshot reconstituível pelo tar fixado; JSON integral e captura sanitizada preservados antes de remover somente o diretório deste run."
+  }
+]

@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+rootdir: /tmp/t017-reviewed-focal-_0vxez5a/snapshot
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+packages/ingestion/tests/test_indexing.py::test_ING_INJ_002_real_judge_only_suspects PASSED [100%]
+
+- generated xml file: /tmp/pytest-of-caique-brito/pytest-8/test_runner_snapshot_runner_fu0/full-history/new-run/junit.xml -
+============================== 1 passed in 12.46s ==============================

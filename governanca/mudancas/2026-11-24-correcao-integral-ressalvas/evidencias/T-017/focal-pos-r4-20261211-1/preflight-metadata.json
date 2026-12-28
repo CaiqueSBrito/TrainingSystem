@@ -1,0 +1,124 @@
+{
+  "utc": "2026-12-11T19:08:57.197613+00:00",
+  "snapshot_sha256": "4ce56d5c2e266c4045badd7c8c721c903ad5217a7a21f40027da010474944a2a",
+  "source_hashes_checked": 301,
+  "snapshot_status": "Passou",
+  "judge_model": "gemini/gemini-3.1-flash-lite",
+  "judge_spec": {
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "config_version": "litellm-json-schema-retry-v2",
+    "config_sha256": "747a099d8ce2f8b583c3033525a4891bd6b03a561d6153fdebfceaa4300cc0c7",
+    "prompt_version": "indirect-injection-approved-v3",
+    "prompt_sha256": "f5bc96d196b183c1093b62d7352755e3098ffaac8e1fe754801e6e3414f3973f"
+  },
+  "retry_attempts": 1,
+  "timeout_seconds": 60.0,
+  "llm_origin": "/tmp/t017-focal-pos-r4-jotl1qzm/snapshot/packages/llm/src/training_llm/__init__.py",
+  "versions": {
+    "litellm": "1.109.1",
+    "google-genai": "2.34.0",
+    "pydantic": "2.14.3",
+    "pytest": "9.2.0",
+    "ragas": "0.4.4"
+  },
+  "metadata_timeout_seconds": 20,
+  "metadata_retries": 0,
+  "inference_posts": 0,
+  "gemini": {
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite",
+    "utc": "2026-12-11T19:08:57.205156+00:00",
+    "http_status": 200,
+    "returned_field_names": [
+      "description",
+      "displayName",
+      "inputTokenLimit",
+      "maxTemperature",
+      "name",
+      "outputTokenLimit",
+      "supportedGenerationMethods",
+      "temperature",
+      "thinking",
+      "topK",
+      "topP",
+      "version"
+    ],
+    "metadata": {
+      "name": "models/gemini-3.1-flash-lite",
+      "version": "3.1-flash-lite-05-2026",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    }
+  },
+  "openrouter": {
+    "endpoint": "https://openrouter.ai/api/v1/key",
+    "utc": "2026-12-11T19:08:59.827141+00:00",
+    "http_status": 200,
+    "returned_field_names": [
+      "allowed_data_regions",
+      "budgets",
+      "byok_usage",
+      "byok_usage_daily",
+      "byok_usage_monthly",
+      "byok_usage_weekly",
+      "creator_user_id",
+      "effective_budget",
+      "expires_at",
+      "free_model_daily_requests",
+      "include_byok_in_limit",
+      "is_free_tier",
+      "is_management_key",
+      "is_provisioning_key",
+      "label",
+      "limit",
+      "limit_remaining",
+      "limit_reset",
+      "organization_id",
+      "rate_limit",
+      "usage",
+      "usage_daily",
+      "usage_monthly",
+      "usage_weekly",
+      "workspace_id"
+    ],
+    "metadata": {
+      "limit": 2,
+      "limit_remaining": 1.445259,
+      "usage": 0.554741,
+      "usage_daily": 0,
+      "usage_monthly": 0.086516,
+      "is_free_tier": false
+    }
+  },
+  "budget": {
+    "status": "Bloqueado",
+    "currency": "USD",
+    "cumulative_limit": "5",
+    "pricing_source": "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite",
+    "pricing_checked_utc": "2026-12-11T19:08:57.197613+00:00",
+    "price_per_million_input_text": "0.25",
+    "price_per_million_output_including_thinking": "1.50",
+    "reserve_per_judge_call_upper_bound": "0.360448",
+    "reserve_for_20_calls_if_full_context": "7.208960",
+    "reserve_method": "Limites integrais de entrada/saída do GET autenticado; sem alterar parâmetros da R4.",
+    "gemini_actual_available_balance_usd": null,
+    "openrouter_balance_is_gemini_balance": false,
+    "admitted_inference_calls": 0,
+    "actual_inference_usage": [],
+    "observed_inference_cost_usd": "0",
+    "cumulative_observed_inference_cost_usd": "0",
+    "retained_unknown_cost_reserves_usd": "0",
+    "zero_cost_reason": "Nenhuma inferência ou sonda enviada; somente os dois GETs de metadados documentados.",
+    "reason": "O GET Gemini consultado não informa saldo financeiro da chave; saldo OpenRouter não financia o juiz Gemini fixado. Falta evidência do limite financeiro disponível no provedor efetivo antes de admitir a sonda."
+  },
+  "preservation": {
+    "env_unchanged": true,
+    "source_drift": []
+  }
+}
