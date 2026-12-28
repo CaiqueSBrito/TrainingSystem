@@ -43,6 +43,7 @@ from training_contracts.geracao import (
     Question,
     RawGenerationOutput,
     validar_item,
+    validar_item_gravado,
 )
 from training_contracts.ingestao import (
     CanonicalTextRecord,
@@ -160,4 +161,5 @@ __all__ = [
     "VerdictOrigin",
     "VerdictRecord",
     "validar_item",
+    "validar_item_gravado",
 ]

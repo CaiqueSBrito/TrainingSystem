@@ -1,9 +1,11 @@
 """Contexto numerado e itens gerados em E8 (arquitetura §2.2 e §2.3)."""
 
+from __future__ import annotations
+
 import re
 from typing import Annotated, Any, Literal, Self
 
-from pydantic import Field, JsonValue, TypeAdapter, model_validator
+from pydantic import Field, JsonValue, TypeAdapter, field_validator, model_validator
 
 from training_contracts.comum import BloomLevel, ChunkRef, Contrato, Identificador, TextoNaoVazio
 
@@ -39,7 +41,7 @@ class Citation(Contrato):
     """Citação de um item: `chunk_ref` do contexto e evidência literal curta (RAG-GEN-002)."""
 
     chunk_ref: ChunkRef
-    evidence: TextoNaoVazio = Field(max_length=1000, description="Trecho literal curto da fonte.")
+    evidence: TextoNaoVazio = Field(description="Trecho literal curto da fonte.")
 
 
 Citations = Annotated[list[Citation], Field(min_length=1, description="Ao menos uma citação.")]
@@ -64,8 +66,8 @@ class _ItemBase(Contrato):
 
 class Flashcard(_ItemBase):
     tipo: Literal["flashcard"]
-    front: TextoNaoVazio = Field(max_length=2000)
-    back: TextoNaoVazio = Field(max_length=4000)
+    front: TextoNaoVazio
+    back: TextoNaoVazio
     bloom_level: BloomLevel
     citations: Citations
 
@@ -78,10 +80,10 @@ class Question(_ItemBase):
     """Questão de múltipla escolha. Invariantes: ≥ 2 alternativas únicas e `correct_index` válido."""
 
     tipo: Literal["question"]
-    stem: TextoNaoVazio = Field(max_length=2000)
-    options: list[Annotated[TextoNaoVazio, Field(max_length=1000)]] = Field(min_length=2)
+    stem: TextoNaoVazio
+    options: list[TextoNaoVazio] = Field(min_length=2)
     correct_index: int = Field(ge=0)
-    explanation: TextoNaoVazio = Field(max_length=4000)
+    explanation: TextoNaoVazio
     bloom_level: BloomLevel
     citations: Citations
 
@@ -100,6 +102,60 @@ Item = Annotated[Flashcard | Question, Field(discriminator="tipo")]
 
 _ITEM = TypeAdapter(Item)
 
+
+class GeneratedCitation(Citation):
+    """Limites aplicados somente a conteúdo novo do modelo, nunca ao histórico."""
+
+    evidence: TextoNaoVazio = Field(max_length=1000)
+
+
+_GeneratedCitations = Annotated[list[GeneratedCitation], Field(min_length=1, max_length=4)]
+
+
+class GeneratedFlashcard(Flashcard):
+    front: TextoNaoVazio = Field(max_length=2000)
+    back: TextoNaoVazio = Field(max_length=4000)
+    citations: _GeneratedCitations
+
+
+class GeneratedQuestion(Question):
+    stem: TextoNaoVazio = Field(max_length=2000)
+    explanation: TextoNaoVazio = Field(max_length=4000)
+    options: list[Annotated[TextoNaoVazio, Field(max_length=1000)]] = Field(min_length=2, max_length=6)
+    citations: _GeneratedCitations
+
+
+GeneratedItem = Annotated[GeneratedFlashcard | GeneratedQuestion, Field(discriminator="tipo")]
+_GENERATED_ITEM = TypeAdapter(GeneratedItem)
+
+
+def minimum_item_output_tokens() -> int:
+    """Estimativa de pior item: textos máximos + 512 chars JSON, 3 chars/token,
+    com 50% de folga e arredondamento para blocos de 1024 tokens.
+
+    A razão é uma estimativa conservadora para prosa, não uma garantia para
+    qualquer string Unicode ou tokenizador. MAX_TOKENS continua falhando fechado.
+    """
+    schema = _GENERATED_ITEM.json_schema()
+    defs = schema["$defs"]
+    evidence = defs["GeneratedCitation"]["properties"]["evidence"]["maxLength"]
+    maxima = []
+    for name, fields in (("GeneratedFlashcard", ("front", "back")),
+                         ("GeneratedQuestion", ("stem", "explanation"))):
+        props = defs[name]["properties"]
+        chars = sum(props[f]["maxLength"] for f in fields)
+        chars += props["citations"]["maxItems"] * evidence
+        if "options" in props:
+            chars += props["options"]["maxItems"] * props["options"]["items"]["maxLength"]
+        maxima.append(chars)
+    # /3 caracteres/token *1.5 folga = /2; ceil e bloco de 1024.
+    return ((max(maxima) + 512 + 2047) // 2048) * 1024
+
+
+def validar_item_gravado(bruto: ItemBruto) -> Flashcard | Question:
+    """Valida a forma original persistida, sem os limites novos de geração."""
+    return _ITEM.validate_python(bruto)
+
 ItemBruto = Annotated[
     dict[str, JsonValue],
     Field(description="Item como recebido da geração, ainda não validado contra `Item`."),
@@ -111,7 +167,8 @@ def validar_item(bruto: ItemBruto) -> Flashcard | Question:
 
     Usado por E9/E11 item a item, para rejeitar (ou reparar) só o item ruim.
     """
-    return _ITEM.validate_python(bruto)
+    bounded = _GENERATED_ITEM.validate_python(bruto)
+    return _ITEM.validate_python(bounded.model_dump())
 
 
 class GenerationOutput(Contrato):
@@ -122,6 +179,36 @@ class GenerationOutput(Contrato):
     """
 
     itens: list[Item]
+
+    @field_validator("itens", mode="before")
+    @classmethod
+    def _generation_bounds(cls, value):
+        # Os limites são validados de verdade, separadamente do JSON Schema.
+        if not isinstance(value, (list, tuple)):
+            return value  # O contrato padrão rejeita a forma inválida.
+        return [validar_item(i.model_dump() if isinstance(i, (Flashcard, Question)) else i)
+                for i in value]
+
+    @classmethod
+    def model_json_schema(cls, *args, **kwargs):
+        """Schema consumido pelo serviço de geração, com nomes públicos estáveis.
+
+        Não altera o schema dos tipos históricos nem depende dele para validar
+        runtime: `_generation_bounds` aplica os limites antes do contrato canônico.
+        """
+        schema = super().model_json_schema(*args, **kwargs)
+        bounded = _GENERATED_ITEM.json_schema()
+        aliases = {"GeneratedFlashcard": "Flashcard", "GeneratedQuestion": "Question",
+                   "GeneratedCitation": "Citation"}
+        def rename(node):
+            if isinstance(node, dict):
+                return {aliases.get(k, k): ("#/$defs/" + aliases.get(v.rsplit("/", 1)[-1], v.rsplit("/", 1)[-1])
+                        if k == "$ref" else rename(v)) for k, v in node.items()}
+            if isinstance(node, list):
+                return [rename(v) for v in node]
+            return node
+        schema["$defs"] = rename(bounded["$defs"])
+        return schema
 
 
 class RawGenerationOutput(Contrato):

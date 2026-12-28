@@ -4,7 +4,7 @@ Remove somente os controles/Cf/Cs já excluídos pelo E11. Não escapa nem
 interpreta entidades HTML; original e proveniência mantêm seus dados literais.
 """
 import unicodedata
-from training_contracts.geracao import validar_item
+from training_contracts.geracao import validar_item_gravado
 
 
 def clean_text(value):
@@ -22,4 +22,4 @@ def render_item(item):
         data['options']=[clean_text(value) for value in data['options']]
     for citation in data['citations']:
         citation['evidence']=clean_text(citation['evidence'])
-    return validar_item(data)
+    return validar_item_gravado(data)
