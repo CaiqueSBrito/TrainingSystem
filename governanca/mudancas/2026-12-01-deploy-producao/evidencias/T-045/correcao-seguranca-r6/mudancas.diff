@@ -1,0 +1,109 @@
+--- antes/packages/generation/src/training_generation/chat.py
++++ depois/packages/generation/src/training_generation/chat.py
+@@ -472,13 +472,18 @@
+         groups=[(local,min(batch_size,amount-offset),allocation)
+                 for local,amount,allocation in groups for offset in range(0,amount,batch_size)]
+         group_refs=[{c.ref:global_refs[c.chunk_id] for c in local.chunks} for local,_,_ in groups]
++        def remap_citations(original,remap):
++            # Valores não textuais permanecem brutos para a rejeição individual em E9;
++            # nunca são usados como chave nem convertidos numa referência textual.
++            original=dict(original)
++            if isinstance(original.get('citations'),list):
++                original['citations']=[(c|{'chunk_ref':remap(c['chunk_ref'])})
++                    if isinstance(c,dict) and isinstance(c.get('chunk_ref'),str) else c
++                    for c in original['citations']]
++            return original
+         def to_global(original,group):
+             # Ref local desconhecida falha fechada; nunca é reinterpretada na numeração global.
+-            original=dict(original)
+-            if isinstance(original.get('citations'),list):
+-                original['citations']=[(c|{'chunk_ref':group_refs[group].get(c.get('chunk_ref'),missing_ref)}) if isinstance(c,dict) else c
+-                    for c in original['citations']]
+-            return original
++            return remap_citations(original,lambda ref:group_refs[group].get(ref,missing_ref))
+         group_chunks=[{c.chunk_id for c in local.chunks} for local,_,_ in groups]
+         attempt_of={}
+         def remember(index,attempt,local_index,original):
+@@ -498,6 +503,23 @@
+         def global_chunk(ref):
+             chunk=context.chunk(ref) if isinstance(ref,str) else None
+             return chunk.chunk_id if chunk is not None else None
++        def judge_context(indices):
++            # Somente E10: uma ref por recorte original, em vez da união por chunk_id.
++            # Um chunk compartilhado pode ter visões distintas para alocações diferentes;
++            # o item é ligado exclusivamente à visão de seu grupo, inclusive após reparo.
++            chunks=[];views={};by_group={}
++            for index in indices:
++                group=group_of[index]
++                if group in by_group: continue
++                refs=by_group[group]={}
++                for chunk in groups[group][0].chunks:
++                    view=(chunk.chunk_id,chunk.text,chunk.page,tuple(chunk.section_path))
++                    ref=views.get(view)
++                    if ref is None:
++                        ref=f'C{len(chunks)+1}';views[view]=ref
++                        chunks.append(chunk.model_copy(update={'ref':ref}))
++                    refs[chunk.chunk_id]=ref
++            return NumberedContext(chunks=chunks),by_group
+         raw=[];raw_local=[];group_of={};envelope_omissions=[]
+         for group,(local,amount,allocation) in enumerate(groups):
+             try:
+@@ -520,9 +542,9 @@
+                 raw_local.append(dict(original));raw.append(to_global(original,group))
+         ids=[uuid4().hex for _ in raw];final={};resolved={};reasons={};valid_content={}
+         prior_session=state.prior if state.more else []
+-        def judge_ref(index,ref,by_chunk):
++        def judge_ref(index,ref,by_group):
+             chunk_id=global_chunk(ref)
+-            return by_chunk.get(chunk_id) if chunk_id in group_chunks[group_of[index]] else None
++            return by_group[group_of[index]].get(chunk_id)
+         async def assess(batch,indices):
+             with self._span(state,'E9'):
+                 checks=validate_items(RawGenerationOutput(itens=batch),context,expected_type=item_type,
+@@ -546,15 +568,15 @@
+                     else: reasons.setdefault(index,(verdict.motivo,verdict.detalhe))
+             if accepted:
+                 indexes=list(accepted)
+-                judged_context,by_chunk=combined({group_of[i] for i in indexes})
++                judged_context,judge_refs=judge_context(indexes)
+                 for index in list(indexes):
+                     # Defesa em profundidade: citação fora do contexto filtrado não vai ao juiz nem é entregue.
+-                    if any(judge_ref(index,c.chunk_ref,by_chunk) is None for c in accepted[index].citations):
++                    if any(judge_ref(index,c.chunk_ref,judge_refs) is None for c in accepted[index].citations):
+                         indexes.remove(index);accepted.pop(index)
+                         reasons.setdefault(index,(MotivoRejeicao.EVIDENCIA_NAO_ENCONTRADA,'Citação fora do contexto filtrado.'))
+             if accepted:
+-                judged_context,by_chunk=combined({group_of[i] for i in indexes})
+-                judged=[validar_item(accepted[i].model_dump(mode='json')|{'citations':[c.model_dump()|{'chunk_ref':judge_ref(i,c.chunk_ref,by_chunk)}
++                judged_context,judge_refs=judge_context(indexes)
++                judged=[validar_item(accepted[i].model_dump(mode='json')|{'citations':[c.model_dump()|{'chunk_ref':judge_ref(i,c.chunk_ref,judge_refs)}
+                     for c in accepted[i].citations]}) for i in indexes]
+                 result=await self._call(state,'E10',self.generation.judge,judged,judged_context)
+                 if {v.item_index for v in result.vereditos}!=set(range(len(indexes))): raise ChatFailure('Juiz incompleto')
+@@ -581,20 +603,14 @@
+             local,by_chunk=combined({group_of[i] for i in failed})
+             refs_local={c.ref:c.chunk_id for c in local.chunks}
+             def to_repair(index):
+-                original=dict(raw_local[index])
+-                if isinstance(original.get('citations'),list):
+-                    original['citations']=[(c|{'chunk_ref':by_chunk.get(global_chunk(group_refs[group_of[index]].get(c.get('chunk_ref'))),c.get('chunk_ref'))})
+-                        if isinstance(c,dict) else c for c in original['citations']]
+-                return original
++                return remap_citations(raw_local[index],lambda ref:
++                    by_chunk.get(global_chunk(group_refs[group_of[index]].get(ref)),ref))
+             def from_repair(index,original):
+                 # Ref fora do contexto do reparo ou de outro grupo falha fechada como citacao_inexistente.
+-                original=dict(original)
+-                if isinstance(original.get('citations'),list):
+-                    def mapped(ref):
+-                        chunk_id=refs_local.get(ref)
+-                        return global_refs[chunk_id] if chunk_id in group_chunks[group_of[index]] else missing_ref
+-                    original['citations']=[(c|{'chunk_ref':mapped(c.get('chunk_ref'))}) if isinstance(c,dict) else c for c in original['citations']]
+-                return original
++                def mapped(ref):
++                    chunk_id=refs_local.get(ref)
++                    return global_refs[chunk_id] if chunk_id in group_chunks[group_of[index]] else missing_ref
++                return remap_citations(original,mapped)
+             repairs=[RepairItem(to_repair(i),*reasons[i]) for i in failed]
+             try:
+                 fixed=await self._call(state,'E8',self.generation.generate,prompt,classification,state.plan,local,len(failed),repairs,item_type=item_type,_repair=True)

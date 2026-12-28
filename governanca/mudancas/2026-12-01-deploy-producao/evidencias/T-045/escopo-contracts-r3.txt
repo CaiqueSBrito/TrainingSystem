@@ -1,0 +1,11 @@
+T-045 R2/R3 — correção conforme decisões da tarefa e msg_379625d118f2.
+packages/contracts/src/training_contracts/geracao.py: contratos históricos sem limites
+retroativos; contratos Generated* com os comprimentos da R1 (2000/4000/1000/1000),
+options<=6 e citations<=4; helper histórico; derivação do orçamento; GenerationOutput
+com validador runtime de geração, retorno canônico e schema com nomes públicos estáveis.
+packages/contracts/src/training_contracts/__init__.py: exporta validar_item_gravado.
+packages/contracts/src/training_contracts/rendering.py: valida estrutura histórica após
+rendering, sem reaplicar limites novos a registros existentes.
+packages/generation/src/training_generation/chat.py: continuação usa helper histórico.
+Não editado packages/lineage: ItemRecord/ItemLineage usam tipos canônicos históricos.
+Revisão google do contrato e atualização OpenAPI da web pendentes.

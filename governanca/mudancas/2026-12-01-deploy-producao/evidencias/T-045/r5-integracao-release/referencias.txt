@@ -1,0 +1,12 @@
+LSP Python: indisponível antes da edição. Não houve instalação.
+/home/caique-brito/Documentos/Caique/Training System/packages/llm/src/training_llm/retry.py:69:def turn_budget(seconds):
+/home/caique-brito/Documentos/Caique/Training System/apps/api/src/training_api/chat_runtime.py:52:        from training_generation.chat import ChatPipeline, RequestAdmission, AdmittedQueries
+/home/caique-brito/Documentos/Caique/Training System/apps/api/src/training_api/chat_runtime.py:53:        admission = RequestAdmission(6)
+/home/caique-brito/Documentos/Caique/Training System/apps/api/src/training_api/chat_runtime.py:55:            AdmittedQueries(self.processor.model_client, admission), self.reranker,
+/home/caique-brito/Documentos/Caique/Training System/packages/generation/src/training_generation/cli.py:16:from .chat import ChatPipeline, RequestAdmission, AdmittedQueries
+/home/caique-brito/Documentos/Caique/Training System/packages/generation/src/training_generation/cli.py:73:        admission=RequestAdmission(args.request_interval,args.max_model_calls)
+/home/caique-brito/Documentos/Caique/Training System/packages/generation/src/training_generation/cli.py:78:        pipeline=ChatPipeline(engine,generation,processor.index,AdmittedQueries(processor.model_client,admission),
+/home/caique-brito/Documentos/Caique/Training System/packages/generation/src/training_generation/chat.py:263:        from training_llm.retry import turn_budget
+/home/caique-brito/Documentos/Caique/Training System/packages/generation/src/training_generation/chat.py:266:            with turn_budget(getattr(self.generation.settings,"turn_timeout_seconds",180.0)) as attempts:
+/home/caique-brito/Documentos/Caique/Training System/packages/generation/src/training_generation/chat.py:658:class RequestAdmission:
+/home/caique-brito/Documentos/Caique/Training System/packages/generation/src/training_generation/chat.py:682:class AdmittedQueries:

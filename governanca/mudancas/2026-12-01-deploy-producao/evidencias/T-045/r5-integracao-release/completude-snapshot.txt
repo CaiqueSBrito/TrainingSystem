@@ -1,0 +1,10 @@
+Import obrigatório no fluxo mostrado por inspeção estática:
+192:        from .reconciliation import Reconciler
+Fonte presente no principal:
+d1f5f627fc6b106a9a75f1dcd02d85e1f627f8e0d24c5bd9ae76db16b0399dbe  packages/ingestion/src/training_ingestion/reconciliation.py
+Exclusão no roteiro R6 original:
+44:    "packages/ingestion/src/training_ingestion/reconciliation.py",
+Termo ausente dos manifestos medidos:
+governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-045/r5-integracao-release/snapshot-base.sha256
+governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-045/r5-integracao-release/snapshot-candidato.sha256
+governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-045/focal-r6-snapshot-release-libpq/snapshot.sha256

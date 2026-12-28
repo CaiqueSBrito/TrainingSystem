@@ -14,7 +14,7 @@ from opentelemetry.sdk.trace import TracerProvider, SpanProcessor
 from sqlalchemy import select
 from training_contracts import (ChatResponse, ChatTurnRecord, Classification, SearchPlan,
     SearchPlanRecord, ItemRecord, CitationRecord, VerdictRecord, RawGenerationOutput,
-    NumberedContext, ContextChunk, MotivoRejeicao, MotivoRecusa, Intent, validar_item)
+    NumberedContext, ContextChunk, MotivoRejeicao, MotivoRecusa, Intent, validar_item, validar_item_gravado)
 from training_contracts.chat import Source, DeliveredItem, Omission
 from training_contracts.ingestao import CitationSpanSelection
 from training_contracts.geracao import Citation
@@ -361,7 +361,7 @@ class ChatPipeline:
                 history=c.execute(select(t.chat_item.c.record).select_from(t.chat_item.join(t.chat_turn)).where(
                     t.chat_turn.c.owner_id==state.owner,t.chat_turn.c.session_id==state.session)
                     .order_by(t.chat_turn.c.record['created_at'].astext,t.chat_item.c.item_id)).scalars().all()
-                state.prior=[validar_item(record['content']) for record in history if record['status']=='entregue']
+                state.prior=[validar_item_gravado(record['content']) for record in history if record['status']=='entregue']
                 if state.previous_invalid or not state.previous or state.previous['scope']!=state.scope or not state.prior:
                     raise ChatFailure('Continuação ausente, inválida ou fora do escopo')
                 previous_turn=c.execute(select(t.chat_turn.c.record).where(
@@ -376,6 +376,8 @@ class ChatPipeline:
         # Cursor só em gerar_mais: o binding (owner/escopo/modo) é o do turno anterior, cujo modo foi herdado.
         cursor=state.previous['cursor'] if more else None
         scope=RetrievalScope(tuple(state.scope['document_version_ids']),tuple(state.scope['section_prefix']),cursor)
+        if self.admission is not None:
+            self.admission.select_mode(classification.modo.value)
         retriever=RetrievalService(self.engine,self.index,self.model,self.reranker,chat_turn_id=state.turn_id,tracer_provider=self.provider)
         with self._span(state,'E5_E7'):
             state.retrieval=await asyncio.to_thread(retriever.retrieve,state.owner,state.plan,classification,scope,count)
@@ -403,7 +405,12 @@ class ChatPipeline:
                     start=max(span.start,mapping.start);end=min(span.end,mapping.end)
                     if start<end: ranges.append((start,end))
                 value='\n\n'.join(actual.text[start-mapping.start:end-mapping.start] for start,end in ranges)
-                if value.strip(): chunks.append(chunk.model_copy(update={'ref':f'C{len(chunks)+1}','text':value}))
+                if value.strip():
+                    update={'ref':f'C{len(chunks)+1}','text':value}
+                    # O texto de uma alocação pode vir de chunk que cruza seções;
+                    # seus metadados devem descrever o trecho filtrado entregue.
+                    if allocation is not None: update['section_path']=list(allocation.section_path)
+                    chunks.append(chunk.model_copy(update=update))
         if not chunks: raise ChatFailure('Alocação sem interseção canônica')
         return NumberedContext(chunks=chunks)
 
@@ -459,14 +466,24 @@ class ChatPipeline:
                 if allocation.count<=0 or not allocation.chunk_ids: continue
                 local=self._context_for(state,allocation.chunk_ids,allocation)
                 groups.append((local,allocation.count,allocation))
+        batch_size=min(6,getattr(self.generation.settings,'e8_batch_size',6))
+        # Cada lote mantém o contexto e a alocação originais. Só E8 é subdividido;
+        # E9/E10 continuam agregados para preservar deduplicação e julgamento globais.
+        groups=[(local,min(batch_size,amount-offset),allocation)
+                for local,amount,allocation in groups for offset in range(0,amount,batch_size)]
         group_refs=[{c.ref:global_refs[c.chunk_id] for c in local.chunks} for local,_,_ in groups]
-        def to_global(original,group):
-            # Ref local desconhecida falha fechada; nunca é reinterpretada na numeração global.
+        def remap_citations(original,remap):
+            # Valores não textuais permanecem brutos para a rejeição individual em E9;
+            # nunca são usados como chave nem convertidos numa referência textual.
             original=dict(original)
             if isinstance(original.get('citations'),list):
-                original['citations']=[(c|{'chunk_ref':group_refs[group].get(c.get('chunk_ref'),missing_ref)}) if isinstance(c,dict) else c
+                original['citations']=[(c|{'chunk_ref':remap(c['chunk_ref'])})
+                    if isinstance(c,dict) and isinstance(c.get('chunk_ref'),str) else c
                     for c in original['citations']]
             return original
+        def to_global(original,group):
+            # Ref local desconhecida falha fechada; nunca é reinterpretada na numeração global.
+            return remap_citations(original,lambda ref:group_refs[group].get(ref,missing_ref))
         group_chunks=[{c.chunk_id for c in local.chunks} for local,_,_ in groups]
         attempt_of={}
         def remember(index,attempt,local_index,original):
@@ -486,6 +503,23 @@ class ChatPipeline:
         def global_chunk(ref):
             chunk=context.chunk(ref) if isinstance(ref,str) else None
             return chunk.chunk_id if chunk is not None else None
+        def judge_context(indices):
+            # Somente E10: uma ref por recorte original, em vez da união por chunk_id.
+            # Um chunk compartilhado pode ter visões distintas para alocações diferentes;
+            # o item é ligado exclusivamente à visão de seu grupo, inclusive após reparo.
+            chunks=[];views={};by_group={}
+            for index in indices:
+                group=group_of[index]
+                if group in by_group: continue
+                refs=by_group[group]={}
+                for chunk in groups[group][0].chunks:
+                    view=(chunk.chunk_id,chunk.text,chunk.page,tuple(chunk.section_path))
+                    ref=views.get(view)
+                    if ref is None:
+                        ref=f'C{len(chunks)+1}';views[view]=ref
+                        chunks.append(chunk.model_copy(update={'ref':ref}))
+                    refs[chunk.chunk_id]=ref
+            return NumberedContext(chunks=chunks),by_group
         raw=[];raw_local=[];group_of={};envelope_omissions=[]
         for group,(local,amount,allocation) in enumerate(groups):
             try:
@@ -508,9 +542,9 @@ class ChatPipeline:
                 raw_local.append(dict(original));raw.append(to_global(original,group))
         ids=[uuid4().hex for _ in raw];final={};resolved={};reasons={};valid_content={}
         prior_session=state.prior if state.more else []
-        def judge_ref(index,ref,by_chunk):
+        def judge_ref(index,ref,by_group):
             chunk_id=global_chunk(ref)
-            return by_chunk.get(chunk_id) if chunk_id in group_chunks[group_of[index]] else None
+            return by_group[group_of[index]].get(chunk_id)
         async def assess(batch,indices):
             with self._span(state,'E9'):
                 checks=validate_items(RawGenerationOutput(itens=batch),context,expected_type=item_type,
@@ -534,15 +568,15 @@ class ChatPipeline:
                     else: reasons.setdefault(index,(verdict.motivo,verdict.detalhe))
             if accepted:
                 indexes=list(accepted)
-                judged_context,by_chunk=combined({group_of[i] for i in indexes})
+                judged_context,judge_refs=judge_context(indexes)
                 for index in list(indexes):
                     # Defesa em profundidade: citação fora do contexto filtrado não vai ao juiz nem é entregue.
-                    if any(judge_ref(index,c.chunk_ref,by_chunk) is None for c in accepted[index].citations):
+                    if any(judge_ref(index,c.chunk_ref,judge_refs) is None for c in accepted[index].citations):
                         indexes.remove(index);accepted.pop(index)
                         reasons.setdefault(index,(MotivoRejeicao.EVIDENCIA_NAO_ENCONTRADA,'Citação fora do contexto filtrado.'))
             if accepted:
-                judged_context,by_chunk=combined({group_of[i] for i in indexes})
-                judged=[validar_item(accepted[i].model_dump(mode='json')|{'citations':[c.model_dump()|{'chunk_ref':judge_ref(i,c.chunk_ref,by_chunk)}
+                judged_context,judge_refs=judge_context(indexes)
+                judged=[validar_item(accepted[i].model_dump(mode='json')|{'citations':[c.model_dump()|{'chunk_ref':judge_ref(i,c.chunk_ref,judge_refs)}
                     for c in accepted[i].citations]}) for i in indexes]
                 result=await self._call(state,'E10',self.generation.judge,judged,judged_context)
                 if {v.item_index for v in result.vereditos}!=set(range(len(indexes))): raise ChatFailure('Juiz incompleto')
@@ -560,23 +594,23 @@ class ChatPipeline:
             # Orçamento global único (RAG-JUI-003 e T-021): UMA chamada E8 de reparo por turno, inclusive
             # na cobertura com vários grupos; recebe só o contexto filtrado dos grupos reprovados.
             state.repair_used=True
+            # Ordem global estável; excedentes mantêm IDs e o motivo da reprovação.
+            for index in failed[batch_size:]:
+                reason,detail=reasons[index]
+                reasons[index]=(reason,(detail+' ' if detail else '')+
+                    'Omitido: limite do reparo único por turno excedido.')
+            failed=failed[:batch_size]
             local,by_chunk=combined({group_of[i] for i in failed})
             refs_local={c.ref:c.chunk_id for c in local.chunks}
             def to_repair(index):
-                original=dict(raw_local[index])
-                if isinstance(original.get('citations'),list):
-                    original['citations']=[(c|{'chunk_ref':by_chunk.get(global_chunk(group_refs[group_of[index]].get(c.get('chunk_ref'))),c.get('chunk_ref'))})
-                        if isinstance(c,dict) else c for c in original['citations']]
-                return original
+                return remap_citations(raw_local[index],lambda ref:
+                    by_chunk.get(global_chunk(group_refs[group_of[index]].get(ref)),ref))
             def from_repair(index,original):
                 # Ref fora do contexto do reparo ou de outro grupo falha fechada como citacao_inexistente.
-                original=dict(original)
-                if isinstance(original.get('citations'),list):
-                    def mapped(ref):
-                        chunk_id=refs_local.get(ref)
-                        return global_refs[chunk_id] if chunk_id in group_chunks[group_of[index]] else missing_ref
-                    original['citations']=[(c|{'chunk_ref':mapped(c.get('chunk_ref'))}) if isinstance(c,dict) else c for c in original['citations']]
-                return original
+                def mapped(ref):
+                    chunk_id=refs_local.get(ref)
+                    return global_refs[chunk_id] if chunk_id in group_chunks[group_of[index]] else missing_ref
+                return remap_citations(original,mapped)
             repairs=[RepairItem(to_repair(i),*reasons[i]) for i in failed]
             try:
                 fixed=await self._call(state,'E8',self.generation.generate,prompt,classification,state.plan,local,len(failed),repairs,item_type=item_type,_repair=True)
@@ -623,12 +657,18 @@ class ChatPipeline:
 
 class RequestAdmission:
     """Admissão local de chamadas externas; espaça inícios e nunca retenta falhas."""
-    def __init__(self,interval_seconds=6,call_budget=12):
+    def __init__(self,interval_seconds=6,call_budget=None):
         from threading import Lock
         import math
-        if not math.isfinite(interval_seconds) or interval_seconds<0 or type(call_budget) is not int or call_budget<1:
+        if not math.isfinite(interval_seconds) or interval_seconds<0 or (call_budget is not None and (type(call_budget) is not int or call_budget<1)):
             raise ValueError('Orçamento de chamadas inválido')
-        self.interval=interval_seconds;self.budget=call_budget;self.calls=0;self.next=0.;self.lock=Lock()
+        self.interval=interval_seconds;self.budget=13 if call_budget is None else call_budget
+        self.configured_budget=call_budget;self.calls=0;self.next=0.;self.lock=Lock()
+    def select_mode(self,mode):
+        if mode not in ('consulta','cobertura'): raise ValueError('Modo de admissão inválido')
+        maximum=26 if mode=='cobertura' else 13
+        with self.lock:
+            self.budget=maximum if self.configured_budget is None else min(maximum,self.configured_budget)
     def acquire(self):
         from time import monotonic,sleep
         with self.lock:

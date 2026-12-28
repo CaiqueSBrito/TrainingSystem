@@ -1,0 +1,28 @@
+#!/opt/python/bin/python3.13 -ISB
+"""Cliente restrito da fixture para o controlador Docker local."""
+import json
+from pathlib import Path
+import socket
+import sys
+
+
+arguments = sys.argv[1:]
+request = {"args": arguments}
+if arguments and arguments[0] == "run":
+    with socket.socket() as reservation:
+        reservation.bind(("127.0.0.1", 0))
+        request["port"] = reservation.getsockname()[1]
+
+with socket.socket(socket.AF_UNIX) as control:
+    control.settimeout(75)
+    control.connect("/control/fixture.sock")
+    with control.makefile("rwb") as stream:
+        stream.write(json.dumps(request).encode() + b"\n")
+        stream.flush()
+        reply = json.loads(stream.readline(4096))
+
+if reply["ok"]:
+    print(reply["value"])
+else:
+    print("Operação recusada pelo controlador da fixture", file=sys.stderr)
+    sys.exit(1)

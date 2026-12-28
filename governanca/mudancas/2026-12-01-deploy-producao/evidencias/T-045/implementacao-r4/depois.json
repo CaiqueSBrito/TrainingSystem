@@ -1,0 +1,10 @@
+{
+  "packages/generation/src/training_generation/settings.py": "3c861a60691fa1837d59e75eb2eb6b965764c30dd974017e31644dccb22d1923",
+  "packages/generation/src/training_generation/agents.py": "bbf4298a87fc4515eabc10b49856a9c4d663301778c8fdb523167ed59bbb068c",
+  "packages/generation/src/training_generation/chat.py": "6be778c35a3539788a22b91f09d323e332929b0dca737c7cd5f54dff4a6ad038",
+  "packages/generation/src/training_generation/cli.py": "8effd5bfa16158962a2155eb63c93682ba5fb52dc925179f46144cf54ab5eb39",
+  "apps/api/src/training_api/chat_runtime.py": "1a87523a2b842ada0948657416c05b4975d47909a11db7541c74bcb971fb89ba",
+  "packages/generation/tests/test_output_limits_t045.py": "f64431acbbbb87b0f39e3e8f65467270c3183ebbe12dc2044e94102d1e74b51e",
+  "packages/generation/tests/test_output_limits_t045_r2.py": "e8a66bbe35843ab9cf06ae1ae6afb51d2860553fd1e434433a43d4895f18bc49",
+  "packages/generation/tests/test_output_limits_t045_r3.py": "001a25e90623b0b5ccb3f6e2cdb256e68a8b2d76996d0612313b7bd3af1b42bd"
+}

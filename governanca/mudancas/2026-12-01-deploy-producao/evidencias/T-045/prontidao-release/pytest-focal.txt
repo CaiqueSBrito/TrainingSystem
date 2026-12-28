@@ -1,0 +1,42 @@
+Rede isolada: net:[4026533335] (host: net:[4026531833])
+Fonte training_api: apps/api/src/training_api/__init__.py
+Fonte training_contracts: packages/contracts/src/training_contracts/__init__.py
+Fonte training_generation: packages/generation/src/training_generation/__init__.py
+Fonte training_ingestion: packages/ingestion/src/training_ingestion/__init__.py
+Fonte training_lineage: packages/lineage/src/training_lineage/__init__.py
+Fonte training_llm: packages/llm/src/training_llm/__init__.py
+Fonte training_observability: packages/observability/src/training_observability/__init__.py
+Fonte training_retrieval: packages/retrieval/src/training_retrieval/__init__.py
+Fonte training_worker: apps/worker/src/training_worker/__init__.py
+Python 3.13.18 | pytest 9.2.0
+Seleção explícita:
+test_r4_default_configuration_starts_with_twenty_public_items
+test_r4_remote_ceiling_controls_each_call_instead_of_public_turn
+test_r4_e8_real_runner_transmits_bounded_total
+test_r4_canonical_types_history_and_generation_boundaries
+test_r4_deadline_and_retry_policy_remain_shared_across_batches
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/caique-brito/Documentos/Caique/Training System/.venv/bin/python
+rootdir: /home/caique-brito/orca/workspaces/Training System/T-043-T-045-focais-release
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+../home/caique-brito/orca/workspaces/Training System/T-043-T-045-focais-release/packages/generation/tests/test_output_limits_t045_r4.py::test_r4_default_configuration_starts_with_twenty_public_items PASSED [ 12%]
+../home/caique-brito/orca/workspaces/Training System/T-043-T-045-focais-release/packages/generation/tests/test_output_limits_t045_r4.py::test_r4_remote_ceiling_controls_each_call_instead_of_public_turn PASSED [ 25%]
+../home/caique-brito/orca/workspaces/Training System/T-043-T-045-focais-release/packages/generation/tests/test_output_limits_t045_r4.py::test_r4_e8_real_runner_transmits_bounded_total[flashcard-gerar_flashcards-1] PASSED [ 37%]
+../home/caique-brito/orca/workspaces/Training System/T-043-T-045-focais-release/packages/generation/tests/test_output_limits_t045_r4.py::test_r4_e8_real_runner_transmits_bounded_total[flashcard-gerar_flashcards-6] PASSED [ 50%]
+../home/caique-brito/orca/workspaces/Training System/T-043-T-045-focais-release/packages/generation/tests/test_output_limits_t045_r4.py::test_r4_e8_real_runner_transmits_bounded_total[question-gerar_questionario-1] PASSED [ 62%]
+../home/caique-brito/orca/workspaces/Training System/T-043-T-045-focais-release/packages/generation/tests/test_output_limits_t045_r4.py::test_r4_e8_real_runner_transmits_bounded_total[question-gerar_questionario-6] PASSED [ 75%]
+../home/caique-brito/orca/workspaces/Training System/T-043-T-045-focais-release/packages/generation/tests/test_output_limits_t045_r4.py::test_r4_canonical_types_history_and_generation_boundaries PASSED [ 87%]
+../home/caique-brito/orca/workspaces/Training System/T-043-T-045-focais-release/packages/generation/tests/test_output_limits_t045_r4.py::test_r4_deadline_and_retry_policy_remain_shared_across_batches PASSED [100%]
+
+============================== 8 passed in 3.70s ===============================
+Módulo carregado training_generation.agents: packages/generation/src/training_generation/agents.py
+Módulo carregado training_generation.settings: packages/generation/src/training_generation/settings.py
+Módulo carregado training_generation.chat: packages/generation/src/training_generation/chat.py
+Módulo carregado training_llm.retry: packages/llm/src/training_llm/retry.py
+Módulo carregado training_contracts.geracao: packages/contracts/src/training_contracts/geracao.py
+Módulo carregado training_generation.fallback: packages/generation/src/training_generation/fallback.py
+Módulo carregado training_llm.routing: packages/llm/src/training_llm/routing.py
+Origens confirmadas em 41 módulos próprios
+EXIT_CODE_PYTEST=0

@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from training_contracts import Classification, Flashcard, InputVerdict, Question
+from training_contracts import Classification, Flashcard, InputVerdict, Question, validar_item
 from training_generation.agents import GenerationError, GenerationService, _event_error, generation_response_schema
 from training_generation.settings import ConfiguracaoInvalida, GenerationSettings
 
@@ -18,8 +18,8 @@ from training_generation.settings import ConfiguracaoInvalida, GenerationSetting
 def test_small_stage_limits_configurable_and_positive(make_env, stage):
     key = f'GENERATION_{stage}_MAX_OUTPUT_TOKENS'
     settings = GenerationSettings.from_mapping(make_env(**{key: '777'}))
-    assert settings.max_output_tokens(stage) == 777
-    assert 0 < GenerationSettings.from_mapping(make_env()).max_output_tokens(stage) <= 4096
+    assert settings.max_output_tokens(stage) == 777 * (settings.max_items if stage == 'E10' else 1) + settings.thinking_budget_tokens
+    assert 0 < GenerationSettings.from_mapping(make_env()).max_output_tokens(stage) <= (6144 if stage == 'E10' else 4096)
     for value in ('0', '-1', 'invalid'):
         with pytest.raises(ConfiguracaoInvalida, match=key):
             GenerationSettings.from_mapping(make_env(**{key: value}))
@@ -28,9 +28,9 @@ def test_small_stage_limits_configurable_and_positive(make_env, stage):
 
 
 def test_e8_budget_scales_with_max_items(make_env):
-    settings = GenerationSettings.from_mapping(make_env(CHAT_MAX_ITEMS='3', GENERATION_MAX_ITEM_OUTPUT_TOKENS='8192'))
-    assert settings.max_output_tokens('E8') == 3 * 8192
-    assert replace(settings, max_items=6).max_output_tokens('E8') == 6 * 8192
+    settings = GenerationSettings.from_mapping(make_env(CHAT_MAX_ITEMS='3', GENERATION_MAX_ITEM_OUTPUT_TOKENS='9216'))
+    assert settings.max_output_tokens('E8') == 3 * 9216 + settings.thinking_budget_tokens
+    assert replace(settings, max_items=6).max_output_tokens('E8') == 6 * 9216 + settings.thinking_budget_tokens
     for value in ('0', '-1', 'invalid'):
         with pytest.raises(ConfiguracaoInvalida):
             GenerationSettings.from_mapping(make_env(GENERATION_MAX_ITEM_OUTPUT_TOKENS=value))
@@ -115,10 +115,10 @@ def test_item_text_boundaries_in_validation_and_schema(model, field, limit):
         else:
             item[field] = text
     set_text('x' * limit)
-    model.model_validate(item)
+    validar_item(item)
     set_text('x' * (limit + 1))
     with pytest.raises(ValidationError):
-        model.model_validate(item)
+        validar_item(item)
     schema = generation_response_schema(item['tipo'])
     props = schema['$defs'][model.__name__]['properties']
     node = schema['$defs']['Citation']['properties']['evidence'] if field == 'evidence' else props[field]

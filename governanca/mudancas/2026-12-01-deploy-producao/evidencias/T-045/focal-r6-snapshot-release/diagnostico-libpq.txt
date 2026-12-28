@@ -1,0 +1,10 @@
+sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5 ["ubuntu:24.04"]
+psycopg_c ausente
+psycopg_binary ausente
+libpq.so.5 indisponível
+psycopg.pq ImportError
+sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f ["pgvector/pgvector:pg16"]
+psycopg_c ausente
+psycopg_binary ausente
+libpq.so.5 carregada
+psycopg.pq python 180007

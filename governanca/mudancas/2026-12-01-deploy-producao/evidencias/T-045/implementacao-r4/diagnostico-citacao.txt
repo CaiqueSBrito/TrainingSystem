@@ -1,0 +1,19 @@
+{
+  "status": "ok",
+  "delivered": 6,
+  "omitted": 14,
+  "initial_sizes": [
+    6,
+    6,
+    4,
+    4
+  ],
+  "repair_size": 6,
+  "repair_context_sections": [
+    [
+      "Biologia"
+    ]
+  ],
+  "other_section_candidates": 0,
+  "conclusion": "O next() do caso congelado não tem candidato de outra alocação neste reparo dos seis primeiros"
+}

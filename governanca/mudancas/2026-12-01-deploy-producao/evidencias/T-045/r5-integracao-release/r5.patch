@@ -1,0 +1,167 @@
+--- a/packages/generation/src/training_generation/chat.py
++++ b/packages/generation/src/training_generation/chat.py
+@@ -7,6 +7,7 @@
+ from datetime import datetime, timezone
+ import logging
+ from hashlib import sha256
++import time
+ from time import perf_counter
+ from uuid import uuid4
+ 
+@@ -20,6 +21,7 @@
+ from training_contracts.geracao import Citation
+ from training_lineage import LineageRepository, tables as t
+ from training_lineage.chat import ChatLineageRepository
++from training_llm.retry import current_turn_deadline, turn_budget
+ from training_observability import chat_turn_span, manual_span, get_current_trace_id
+ from training_retrieval import RetrievalService, RetrievalScope
+ from .agents import GenerationError, RepairItem
+@@ -189,7 +191,11 @@
+                     except Exception: log.warning('Falha de telemetria de progresso; resposta preservada')
+ 
+     async def _call(self,state,stage,operation,*args,_repair=False,_repairs_call=None,**kwargs):
+-        if self.admission is not None: await asyncio.to_thread(self.admission.acquire)
++        if self.admission is not None:
++            await asyncio.to_thread(self.admission.acquire)
++            deadline = current_turn_deadline()
++            if deadline is not None and time.monotonic() >= deadline:
++                raise TimeoutError('Prazo do turno esgotado')
+         state.started.add(stage)
+         capture=None;audit=None
+         if stage=='E8':
+@@ -260,7 +266,6 @@
+     async def run(self,owner_id,session_id,message,*,document_version_ids,section_prefix=(),count=5):
+         # ContextVar é copiada por asyncio.to_thread, isolada por execução e
+         # restaurada mesmo no cancelamento; nenhum callback global por provider.
+-        from training_llm.retry import turn_budget
+         token = _EXECUTION_PROGRESS.set(self.stage_progress)
+         try:
+             with turn_budget(getattr(self.generation.settings,"turn_timeout_seconds",180.0)) as attempts:
+@@ -342,6 +347,8 @@
+         classifier=asyncio.create_task(self._call(state,'E3',self.generation.classify,prompt))
+         try:
+             try: state.input_verdict=await judge
++            except TimeoutError:
++                raise
+             except Exception:
+                 return response('recusa','Não foi possível verificar a entrada.',motivo_recusa=MotivoRecusa.FALHA_DO_JUIZ_DE_ENTRADA)
+             if state.input_verdict.malicioso:
+@@ -386,8 +393,9 @@
+         return await self._generate(state,prompt,classification,item_type,count,response)
+ 
+     def _context_for(self,state,chunk_ids,allocation=None,*,allocations=None):
+-        # `allocations`: união filtrada de vários grupos (reparo único/E10), um chunk por entrada.
++        # `allocations`: união filtrada para o reparo único, um recorte por chunk.
+         allowed=[allocation] if allocations is None else list(allocations)
++        prefix=tuple(state.scope['section_prefix'])
+         chunks=[]
+         with self.engine.connect() as c:
+             repo=LineageRepository(c)
+@@ -396,21 +404,25 @@
+                 if chunk.chunk_id not in chunk_ids: continue
+                 actual=repo.get_chunk(chunk.chunk_id);mapping=maps[chunk.chunk_id]
+                 spans=repo.list_canonical_spans(state.owner,mapping.canonical_id)
+-                ranges=[]
++                fragments=[]
++                sections=[]
+                 for span in spans:
+                     if span.kind=='separator': continue
+                     if None not in allowed and not any(span.canonical_id==a.canonical_id and span.h1_id==a.h1_id and span.section_path==a.section_path for a in allowed): continue
+-                    prefix=tuple(state.scope['section_prefix'])
+                     if span.section_path[:len(prefix)]!=prefix: continue
+                     start=max(span.start,mapping.start);end=min(span.end,mapping.end)
+-                    if start<end: ranges.append((start,end))
+-                value='\n\n'.join(actual.text[start-mapping.start:end-mapping.start] for start,end in ranges)
++                    if start<end:
++                        fragments.append(actual.text[start-mapping.start:end-mapping.start])
++                        sections.append(span.section_path)
++                value='\n\n'.join(fragments)
+                 if value.strip():
+-                    update={'ref':f'C{len(chunks)+1}','text':value}
+-                    # O texto de uma alocação pode vir de chunk que cruza seções;
+-                    # seus metadados devem descrever o trecho filtrado entregue.
+-                    if allocation is not None: update['section_path']=list(allocation.section_path)
+-                    chunks.append(chunk.model_copy(update=update))
++                    section_path=[]
++                    for headings in zip(*sections):
++                        if len(set(headings))!=1: break
++                        section_path.append(headings[0])
++                    chunks.append(chunk.model_copy(update={
++                        'ref':f'C{len(chunks)+1}', 'text':value, 'section_path':section_path,
++                    }))
+         if not chunks: raise ChatFailure('Alocação sem interseção canônica')
+         return NumberedContext(chunks=chunks)
+ 
+@@ -471,6 +483,9 @@
+         # E9/E10 continuam agregados para preservar deduplicação e julgamento globais.
+         groups=[(local,min(batch_size,amount-offset),allocation)
+                 for local,amount,allocation in groups for offset in range(0,amount,batch_size)]
++        if self.admission is not None:
++            # Lotes efetivos, primeiro juiz, reparo único e segundo juiz.
++            self.admission.preflight(len(groups) + 3, deadline=current_turn_deadline())
+         group_refs=[{c.ref:global_refs[c.chunk_id] for c in local.chunks} for local,_,_ in groups]
+         def remap_citations(original,remap):
+             # Valores não textuais permanecem brutos para a rejeição individual em E9;
+@@ -669,14 +684,43 @@
+         maximum=26 if mode=='cobertura' else 13
+         with self.lock:
+             self.budget=maximum if self.configured_budget is None else min(maximum,self.configured_budget)
++
++    def preflight(self, required_calls: int, *, deadline: float | None):
++        """Verifica capacidade e espaçamento dos inícios sem reservar admissões."""
++        if type(required_calls) is not int or required_calls < 1:
++            raise ValueError('Quantidade de chamadas inválida')
++        with self.lock:
++            if self.calls + required_calls > self.budget:
++                raise ChatFailure('Orçamento insuficiente para a geração e o reparo')
++            first = max(time.monotonic(), self.next)
++            last = first + (required_calls - 1) * self.interval
++            if deadline is not None and last >= deadline:
++                raise ChatFailure('Prazo insuficiente para a geração e o reparo')
++
+     def acquire(self):
+-        from time import monotonic,sleep
++        deadline = current_turn_deadline()
+         with self.lock:
+             if self.calls>=self.budget: raise ChatFailure('Orçamento de chamadas esgotado')
+-            now=monotonic();admitted=max(now,self.next)
+-            self.next=admitted+self.interval;self.calls+=1
+-        delay=admitted-now
+-        if delay>0: sleep(delay)
++            now = time.monotonic()
++            previous = self.next
++            admitted = max(now, previous)
++            if deadline is not None and admitted >= deadline:
++                raise TimeoutError('Prazo do turno esgotado')
++            following = admitted + self.interval
++            self.next = following
++            self.calls += 1
++        try:
++            if admitted > now:
++                time.sleep(admitted - now)
++            if deadline is not None and time.monotonic() >= deadline:
++                raise TimeoutError('Prazo do turno esgotado')
++        except BaseException:
++            with self.lock:
++                self.calls -= 1
++                # Um agendamento posterior pode depender do espaçamento já reservado.
++                if self.next == following:
++                    self.next = previous
++            raise
+ 
+ 
+ class AdmittedQueries:
+--- a/packages/llm/src/training_llm/retry.py
++++ b/packages/llm/src/training_llm/retry.py
+@@ -78,6 +78,11 @@
+         _DEADLINE.reset(token)
+ 
+ 
++def current_turn_deadline() -> float | None:
++    """Prazo monotônico absoluto do turno ativo, inclusive em asyncio.to_thread."""
++    return _DEADLINE.get()
++
++
+ @contextmanager
+ def call_budget(seconds):
+     deadline=time.monotonic()+seconds

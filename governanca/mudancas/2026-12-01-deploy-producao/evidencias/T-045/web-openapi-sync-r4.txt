@@ -1,0 +1,85 @@
+=== Sincronização mecânica OpenAPI apps/web — snapshot T-045 R4 ===
+Data: 2026-12-03T23:24:57-03:00
+HEAD: 6c1df76 docs(governanca): registra revisão google das ADRs 0021 e 0020
+openapi.json sha256 antigo: 5e9e9412e24abf7f33ed91370552c6dde40dfdf592bd0c8433fff8ff8c06970f
+openapi.json sha256 novo:   e13eda6d13a0f03141ab3f9b316a9faa90710286661f4e0b56c0616b21628cf1
+schema.d.ts  sha256:        1e15255f11be6794e7860dd42c2e5b979a2f902181c21ae500a0f2b0e895ad07 (diff vazio)
+
+=== diff -u apps/web/openapi.json ===
+--- a/apps/web/openapi.json
++++ b/apps/web/openapi.json
+@@ -200,7 +200,6 @@
+           },
+           "evidence": {
+             "description": "Trecho literal curto da fonte.",
+-            "maxLength": 1000,
+             "pattern": "\\S",
+             "title": "Evidence",
+             "type": "string"
+@@ -425,7 +424,6 @@
+         "properties": {
+           "back": {
+             "description": "Texto com ao menos um caractere visível.",
+-            "maxLength": 4000,
+             "pattern": "\\S",
+             "title": "Back",
+             "type": "string"
+@@ -444,7 +442,6 @@
+           },
+           "front": {
+             "description": "Texto com ao menos um caractere visível.",
+-            "maxLength": 2000,
+             "pattern": "\\S",
+             "title": "Front",
+             "type": "string"
+@@ -703,7 +700,6 @@
+           },
+           "explanation": {
+             "description": "Texto com ao menos um caractere visível.",
+-            "maxLength": 4000,
+             "pattern": "\\S",
+             "title": "Explanation",
+             "type": "string"
+@@ -711,7 +707,6 @@
+           "options": {
+             "items": {
+               "description": "Texto com ao menos um caractere visível.",
+-              "maxLength": 1000,
+               "pattern": "\\S",
+               "type": "string"
+             },
+@@ -721,7 +716,6 @@
+           },
+           "stem": {
+             "description": "Texto com ao menos um caractere visível.",
+-            "maxLength": 2000,
+             "pattern": "\\S",
+             "title": "Stem",
+             "type": "string"
+
+=== npm run build (inclui prebuild check-openapi.mjs) ===
+
+> training-web@0.1.0 prebuild
+> node scripts/check-openapi.mjs
+
+OpenAPI e src/api/schema.d.ts conferidos com a apps/api.
+
+> training-web@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 20ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 444ms
+  Running TypeScript ...
+tests/exclusao-conta-sessoes-t047.test.tsx(133,48): error TS2307: Cannot find module '../src/components/auth/DeleteAccountForm' or its corresponding type declarations.
+tests/exclusao-conta-sessoes-t047.test.tsx(180,48): error TS2307: Cannot find module '../src/components/auth/DeleteAccountForm' or its corresponding type declarations.
+tests/exclusao-conta-sessoes-t047.test.tsx(254,48): error TS2307: Cannot find module '../src/components/auth/DeleteAccountForm' or its corresponding type declarations.
+tests/exclusao-conta-sessoes-t047.test.tsx(350,48): error TS2307: Cannot find module '../src/components/auth/DeleteAccountForm' or its corresponding type declarations.
+tests/exclusao-conta-sessoes-t047.test.tsx(456,44): error TS2307: Cannot find module '../src/components/auth/SessionsPanel' or its corresponding type declarations.
+tests/exclusao-conta-sessoes-t047.test.tsx(495,44): error TS2307: Cannot find module '../src/components/auth/SessionsPanel' or its corresponding type declarations.
+tests/exclusao-conta-sessoes-t047.test.tsx(577,44): error TS2307: Cannot find module '../src/components/auth/SessionsPanel' or its corresponding type declarations.
+Failed to type check.
+
+EXIT_CODE_BUILD=1

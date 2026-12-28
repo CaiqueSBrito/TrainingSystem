@@ -1,0 +1,5 @@
+Alterado: packages/generation/src/training_generation/chat.py
+Inalterado: packages/generation/src/training_generation/agents.py
+Inalterado: packages/generation/src/training_generation/settings.py
+Inalterado: packages/llm/src/training_llm/retry.py
+Passou: hashes de todos os casos existentes do manifesto preservados-seguranca-r6, incluindo R4/R5

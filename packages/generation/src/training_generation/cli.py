@@ -26,7 +26,8 @@ def parser():
     result.add_argument('--count',type=int,default=5)
     result.add_argument('--calibration',required=True,help='Manifesto real BGE calibrado da T018')
     result.add_argument('--request-interval',type=float,default=6)
-    result.add_argument('--max-model-calls',type=int,default=12)
+    result.add_argument('--max-model-calls',type=int,default=None,
+                        help='Teto adicional de chamadas; padrão: 13 consulta, 26 cobertura')
     result.add_argument('--env-file',default='.env')
     result.add_argument('--evaluation-capture',help='Artefato opt-in com contexto/conteúdo original para avaliação controlada')
     result.add_argument('--diagnostics',help='Arquivo JSON de latências/modelos/prompts, sem texto ou segredo')

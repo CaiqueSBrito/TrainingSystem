@@ -1,0 +1,6 @@
+Passou: AST packages/generation/tests/test_output_limits_t045_r4.py; 6 funções de teste (parametrização não coletada)
+Passou: AST packages/generation/tests/test_chat_limits_t045_r4.py; 9 funções de teste (parametrização não coletada)
+Não executado: pytest/coleta; aguardando G3
+Não executado: chamadas pagas, avaliação real, diff RAGAS, OpenAPI
+Passou: validador de retomada; 10 mudanças, 47 tarefas, 65 requisitos
+Sem import de produto, sem bytecode e sem alteração de caso anterior nesta conferência

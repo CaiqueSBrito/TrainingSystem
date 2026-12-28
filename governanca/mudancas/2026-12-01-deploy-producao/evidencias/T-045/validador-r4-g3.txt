@@ -1,0 +1,2 @@
+Passou: uv run --no-sync validar-governanca (fechamento da preparação)
+governança OK: 10 mudança(s), 47 tarefa(s), 65 requisito(s) na spec viva

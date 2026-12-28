@@ -1,0 +1,27 @@
+.......................................................................F [ 41%]
+.F...................................................................... [ 82%]
+...............................                                          [100%]
+=================================== FAILURES ===================================
+_____ test_r4_coverage_preserves_allocation_context_and_caps_single_repair _____
+packages/generation/tests/test_chat_limits_t045_r4.py:158: in test_r4_coverage_preserves_allocation_context_and_caps_single_repair
+    assert all(len({tuple(c.section_path) for c in ctx.chunks}) == 1 for ctx, _ in initial)
+E   assert False
+E    +  where False = all(<generator object test_r4_coverage_preserves_allocation_context_and_caps_single_repair.<locals>.<genexpr> at 0x746312f69250>)
+_________ test_r4_repair_cannot_borrow_citation_from_other_allocation __________
+packages/generation/tests/test_chat_limits_t045_r4.py:201: in test_r4_repair_cannot_borrow_citation_from_other_allocation
+    assert len(result.itens) == 5 and len(result.omissoes) == 15
+E   AssertionError: assert (0 == 5)
+E    +  where 0 = len([])
+E    +    where [] = ChatResponse(status=<ChatStatus.ERRO: 'erro'>, mensagem='Não foi possível concluir o turno.', itens=[], omissoes=[], f...s=[], motivo_recusa=None, chat_turn_id='a948b70a05424c289082bd521350e598', trace_id='5a083c8ebfefbead85fa934798b19f83').itens
+------------------------------ Captured log call -------------------------------
+WARNING  training_generation.chat:chat.py:304 Falha de chat categoria=execution http_status=None
+=============================== warnings summary ===============================
+packages/generation/tests/test_chat_integration.py::test_invalid_initial_envelope_repair_is_attempt_two_persisted_and_t022_consumable
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models.vertexai import ChatVertexAI
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED packages/generation/tests/test_chat_limits_t045_r4.py::test_r4_coverage_preserves_allocation_context_and_caps_single_repair
+FAILED packages/generation/tests/test_chat_limits_t045_r4.py::test_r4_repair_cannot_borrow_citation_from_other_allocation
+2 failed, 173 passed, 1 warning in 108.53s (0:01:48)

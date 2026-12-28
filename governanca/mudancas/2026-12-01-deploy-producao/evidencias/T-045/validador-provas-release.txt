@@ -1,0 +1,4 @@
+2026-12-14 — integração no checkout completo das evidências locais T-040/T-021, ADR/T-043 e preparações R6/T-045. A execução R5 ainda não integra este registro.
+Comando: uv run --offline --no-sync validar-governanca
+Status: Passou (exit 0)
+Saída: governança OK: 17 mudança(s), 56 tarefa(s), 65 requisito(s) na spec viva

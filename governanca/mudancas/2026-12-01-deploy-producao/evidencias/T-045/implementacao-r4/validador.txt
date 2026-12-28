@@ -1,0 +1,2 @@
+governanca/mudancas/2026-12-01-deploy-producao/tarefas/T-045.md: caso aprovado packages/generation/tests/test_output_limits_t045.py mudou depois da aprovação (sha256 registrado ≠ atual); alterar caso aprovado exige o humano
+governança: 1 erro(s)

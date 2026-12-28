@@ -1,0 +1,31 @@
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+...F........F........................................................... [ 76%]
+.................................................................        [100%]
+=================================== FAILURES ===================================
+____________ test_rag_gen_002_tipo_obrigatorio_no_schema_da_geracao ____________
+
+    def test_rag_gen_002_tipo_obrigatorio_no_schema_da_geracao():
+        defs = GenerationOutput.model_json_schema()["$defs"]
+    
+>       assert "tipo" in defs["Flashcard"]["required"]
+                         ^^^^^^^^^^^^^^^^^
+E       KeyError: 'Flashcard'
+
+packages/contracts/tests/test_geracao_bruta.py:54: KeyError
+__________________ test_rag_gen_002_lote_com_tipo_ida_e_volta __________________
+
+    def test_rag_gen_002_lote_com_tipo_ida_e_volta():
+        saida = GenerationOutput.model_validate({"itens": [FLASHCARD, QUESTAO]})
+    
+>       assert [type(i) for i in saida.itens] == [Flashcard, Question]
+E       AssertionError: assert [<class 'trai...tedQuestion'>] == [<class 'trai...ao.Question'>]
+E         
+E         At index 0 diff: <class 'training_contracts.geracao.GeneratedFlashcard'> != <class 'training_contracts.geracao.Flashcard'>
+E         Use -v to get more diff
+
+packages/contracts/tests/test_geracao_bruta.py:90: AssertionError
+=========================== short test summary info ============================
+FAILED packages/contracts/tests/test_geracao_bruta.py::test_rag_gen_002_tipo_obrigatorio_no_schema_da_geracao
+FAILED packages/contracts/tests/test_geracao_bruta.py::test_rag_gen_002_lote_com_tipo_ida_e_volta
+2 failed, 279 passed in 5.93s

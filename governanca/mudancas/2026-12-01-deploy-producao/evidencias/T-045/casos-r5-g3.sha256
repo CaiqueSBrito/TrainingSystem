@@ -1,0 +1,4 @@
+3cbad1da3135f897208f72aa453bfe52df053bfeb4d50d7f45217cbcf3bb66f1  packages/generation/tests/test_preflight_t045_r5.py
+389847cd342d157397b5f876b727df3e80ad3b4a8bc48049f421b7388c7d02b4  packages/generation/tests/test_chat_preflight_t045_r5.py
+e5acf9cd28efab82b64b89e4c8b6a6e5ac86dd2eef1ec5e43c449158d20f780c  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-045/casos-r5-g3.md
+025296c515a09eb2efa31938cbf65faa1c92cc029c3dbbb1c24da3919e4b1693  governanca/mudancas/2026-12-01-deploy-producao/evidencias/T-045/preservados-r5.sha256

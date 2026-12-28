@@ -1,0 +1,283 @@
+--- antes/packages/generation/src/training_generation/settings.py
++++ depois/packages/generation/src/training_generation/settings.py
+@@ -146,7 +146,7 @@
+     e4_max_output_tokens: int = 2048
+     e10_max_output_tokens: int = 256
+     # Orçamento máximo por item, incluindo JSON, alternativas e citações.
+-    # E8 recebe max_items * este teto, inclusive nas chamadas de reparo.
++    # E8 recebe este teto por item do lote, inclusive no reparo único.
+     max_item_output_tokens: int = field(default_factory=minimum_item_output_tokens)
+     thinking_budget_tokens: int = 1024
+     generation_model_max_output_tokens: int = 65536
+@@ -184,6 +184,9 @@
+                 raise ConfiguracaoInvalida(f"{nome} deve ser inteiro positivo")
+         if self.max_item_output_tokens < minimum_item_output_tokens():
+             raise ConfiguracaoInvalida("GENERATION_MAX_ITEM_OUTPUT_TOKENS abaixo do mínimo derivado do contrato")
++        if self.e8_batch_size < 1:
++            raise ConfiguracaoInvalida(
++                "GENERATION_MODEL_MAX_OUTPUT_TOKENS não comporta um item e a reserva")
+         if any(self.max_output_tokens(stage) > self.generation_model_max_output_tokens
+                for stage in ("E3", "E4", "E8")):
+             raise ConfiguracaoInvalida(
+@@ -194,13 +197,22 @@
+     def max_output_tokens(self, stage: str) -> int:
+         """Teto de saída por etapa; nunca há chamada com orçamento implícito."""
+         if stage == "E8":
+-            return self.max_items * self.max_item_output_tokens + self.thinking_budget_tokens
++            return self.e8_batch_size * self.max_item_output_tokens + self.thinking_budget_tokens
+         if stage not in {"E2", "E3", "E4", "E10"}:
+             raise ValueError("etapa de geração desconhecida")
+         output = getattr(self, f"{stage.lower()}_max_output_tokens")
+         if stage == "E10":
+             output *= self.max_items
+         return output + self.thinking_budget_tokens
++
++    @property
++    def e8_batch_size(self) -> int:
++        """Até seis itens por chamada, dentro do teto total remoto configurado.
++
++        A reserva é de dimensionamento; não garante um teto separado de thinking.
++        """
++        capacity = (self.generation_model_max_output_tokens - self.thinking_budget_tokens) // self.max_item_output_tokens
++        return min(6, self.max_items, capacity)
+ 
+     @classmethod
+     def from_mapping(cls, env: Mapping[str, str]) -> GenerationSettings:
+--- antes/packages/generation/src/training_generation/agents.py
++++ depois/packages/generation/src/training_generation/agents.py
+@@ -521,8 +521,8 @@
+         Devolve no máximo `count` itens brutos; a validação item a item é do E9.
+         """
+         tipo = self._item_type(classification, item_type)
+-        if not 1 <= count <= self.settings.max_items:
+-            raise ValueError(f"quantidade deve estar entre 1 e {self.settings.max_items}")
++        if not 1 <= count <= self.settings.e8_batch_size:
++            raise ValueError(f"quantidade por lote deve estar entre 1 e {self.settings.e8_batch_size}")
+         if repair_items is not None and len(repair_items) != count:
+             raise ValueError("no reparo, a quantidade é o número de itens reprovados")
+ 
+--- antes/packages/generation/src/training_generation/chat.py
++++ depois/packages/generation/src/training_generation/chat.py
+@@ -376,6 +376,8 @@
+         # Cursor só em gerar_mais: o binding (owner/escopo/modo) é o do turno anterior, cujo modo foi herdado.
+         cursor=state.previous['cursor'] if more else None
+         scope=RetrievalScope(tuple(state.scope['document_version_ids']),tuple(state.scope['section_prefix']),cursor)
++        if self.admission is not None:
++            self.admission.select_mode(classification.modo.value)
+         retriever=RetrievalService(self.engine,self.index,self.model,self.reranker,chat_turn_id=state.turn_id,tracer_provider=self.provider)
+         with self._span(state,'E5_E7'):
+             state.retrieval=await asyncio.to_thread(retriever.retrieve,state.owner,state.plan,classification,scope,count)
+@@ -403,7 +405,12 @@
+                     start=max(span.start,mapping.start);end=min(span.end,mapping.end)
+                     if start<end: ranges.append((start,end))
+                 value='\n\n'.join(actual.text[start-mapping.start:end-mapping.start] for start,end in ranges)
+-                if value.strip(): chunks.append(chunk.model_copy(update={'ref':f'C{len(chunks)+1}','text':value}))
++                if value.strip():
++                    update={'ref':f'C{len(chunks)+1}','text':value}
++                    # O texto de uma alocação pode vir de chunk que cruza seções;
++                    # seus metadados devem descrever o trecho filtrado entregue.
++                    if allocation is not None: update['section_path']=list(allocation.section_path)
++                    chunks.append(chunk.model_copy(update=update))
+         if not chunks: raise ChatFailure('Alocação sem interseção canônica')
+         return NumberedContext(chunks=chunks)
+ 
+@@ -459,6 +466,11 @@
+                 if allocation.count<=0 or not allocation.chunk_ids: continue
+                 local=self._context_for(state,allocation.chunk_ids,allocation)
+                 groups.append((local,allocation.count,allocation))
++        batch_size=min(6,getattr(self.generation.settings,'e8_batch_size',6))
++        # Cada lote mantém o contexto e a alocação originais. Só E8 é subdividido;
++        # E9/E10 continuam agregados para preservar deduplicação e julgamento globais.
++        groups=[(local,min(batch_size,amount-offset),allocation)
++                for local,amount,allocation in groups for offset in range(0,amount,batch_size)]
+         group_refs=[{c.ref:global_refs[c.chunk_id] for c in local.chunks} for local,_,_ in groups]
+         def to_global(original,group):
+             # Ref local desconhecida falha fechada; nunca é reinterpretada na numeração global.
+@@ -560,6 +572,12 @@
+             # Orçamento global único (RAG-JUI-003 e T-021): UMA chamada E8 de reparo por turno, inclusive
+             # na cobertura com vários grupos; recebe só o contexto filtrado dos grupos reprovados.
+             state.repair_used=True
++            # Ordem global estável; excedentes mantêm IDs e o motivo da reprovação.
++            for index in failed[batch_size:]:
++                reason,detail=reasons[index]
++                reasons[index]=(reason,(detail+' ' if detail else '')+
++                    'Omitido: limite do reparo único por turno excedido.')
++            failed=failed[:batch_size]
+             local,by_chunk=combined({group_of[i] for i in failed})
+             refs_local={c.ref:c.chunk_id for c in local.chunks}
+             def to_repair(index):
+@@ -623,12 +641,18 @@
+ 
+ class RequestAdmission:
+     """Admissão local de chamadas externas; espaça inícios e nunca retenta falhas."""
+-    def __init__(self,interval_seconds=6,call_budget=12):
++    def __init__(self,interval_seconds=6,call_budget=None):
+         from threading import Lock
+         import math
+-        if not math.isfinite(interval_seconds) or interval_seconds<0 or type(call_budget) is not int or call_budget<1:
++        if not math.isfinite(interval_seconds) or interval_seconds<0 or (call_budget is not None and (type(call_budget) is not int or call_budget<1)):
+             raise ValueError('Orçamento de chamadas inválido')
+-        self.interval=interval_seconds;self.budget=call_budget;self.calls=0;self.next=0.;self.lock=Lock()
++        self.interval=interval_seconds;self.budget=13 if call_budget is None else call_budget
++        self.configured_budget=call_budget;self.calls=0;self.next=0.;self.lock=Lock()
++    def select_mode(self,mode):
++        if mode not in ('consulta','cobertura'): raise ValueError('Modo de admissão inválido')
++        maximum=26 if mode=='cobertura' else 13
++        with self.lock:
++            self.budget=maximum if self.configured_budget is None else min(maximum,self.configured_budget)
+     def acquire(self):
+         from time import monotonic,sleep
+         with self.lock:
+--- antes/packages/generation/src/training_generation/cli.py
++++ depois/packages/generation/src/training_generation/cli.py
+@@ -26,7 +26,8 @@
+     result.add_argument('--count',type=int,default=5)
+     result.add_argument('--calibration',required=True,help='Manifesto real BGE calibrado da T018')
+     result.add_argument('--request-interval',type=float,default=6)
+-    result.add_argument('--max-model-calls',type=int,default=12)
++    result.add_argument('--max-model-calls',type=int,default=None,
++                        help='Teto adicional de chamadas; padrão: 13 consulta, 26 cobertura')
+     result.add_argument('--env-file',default='.env')
+     result.add_argument('--evaluation-capture',help='Artefato opt-in com contexto/conteúdo original para avaliação controlada')
+     result.add_argument('--diagnostics',help='Arquivo JSON de latências/modelos/prompts, sem texto ou segredo')
+--- antes/apps/api/src/training_api/chat_runtime.py
++++ depois/apps/api/src/training_api/chat_runtime.py
+@@ -50,7 +50,7 @@
+ 
+     def factory(self, *, progress):
+         from training_generation.chat import ChatPipeline, RequestAdmission, AdmittedQueries
+-        admission = RequestAdmission(6, 12)
++        admission = RequestAdmission(6)
+         return ChatPipeline(self.engine, self.generation, self.processor.index,
+             AdmittedQueries(self.processor.model_client, admission), self.reranker,
+             tracer_provider=self.provider, progress=progress, stage_progress=progress, admission=admission)
+--- antes/packages/generation/tests/test_output_limits_t045.py
++++ depois/packages/generation/tests/test_output_limits_t045.py
+@@ -9,7 +9,7 @@
+ import pytest
+ from pydantic import ValidationError
+ 
+-from training_contracts import Classification, Flashcard, InputVerdict, Question
++from training_contracts import Classification, Flashcard, InputVerdict, Question, validar_item
+ from training_generation.agents import GenerationError, GenerationService, _event_error, generation_response_schema
+ from training_generation.settings import ConfiguracaoInvalida, GenerationSettings
+ 
+@@ -18,8 +18,8 @@
+ def test_small_stage_limits_configurable_and_positive(make_env, stage):
+     key = f'GENERATION_{stage}_MAX_OUTPUT_TOKENS'
+     settings = GenerationSettings.from_mapping(make_env(**{key: '777'}))
+-    assert settings.max_output_tokens(stage) == 777
+-    assert 0 < GenerationSettings.from_mapping(make_env()).max_output_tokens(stage) <= 4096
++    assert settings.max_output_tokens(stage) == 777 * (settings.max_items if stage == 'E10' else 1) + settings.thinking_budget_tokens
++    assert 0 < GenerationSettings.from_mapping(make_env()).max_output_tokens(stage) <= (6144 if stage == 'E10' else 4096)
+     for value in ('0', '-1', 'invalid'):
+         with pytest.raises(ConfiguracaoInvalida, match=key):
+             GenerationSettings.from_mapping(make_env(**{key: value}))
+@@ -28,9 +28,9 @@
+ 
+ 
+ def test_e8_budget_scales_with_max_items(make_env):
+-    settings = GenerationSettings.from_mapping(make_env(CHAT_MAX_ITEMS='3', GENERATION_MAX_ITEM_OUTPUT_TOKENS='8192'))
+-    assert settings.max_output_tokens('E8') == 3 * 8192
+-    assert replace(settings, max_items=6).max_output_tokens('E8') == 6 * 8192
++    settings = GenerationSettings.from_mapping(make_env(CHAT_MAX_ITEMS='3', GENERATION_MAX_ITEM_OUTPUT_TOKENS='9216'))
++    assert settings.max_output_tokens('E8') == 3 * 9216 + settings.thinking_budget_tokens
++    assert replace(settings, max_items=6).max_output_tokens('E8') == 6 * 9216 + settings.thinking_budget_tokens
+     for value in ('0', '-1', 'invalid'):
+         with pytest.raises(ConfiguracaoInvalida):
+             GenerationSettings.from_mapping(make_env(GENERATION_MAX_ITEM_OUTPUT_TOKENS=value))
+@@ -115,10 +115,10 @@
+         else:
+             item[field] = text
+     set_text('x' * limit)
+-    model.model_validate(item)
++    validar_item(item)
+     set_text('x' * (limit + 1))
+     with pytest.raises(ValidationError):
+-        model.model_validate(item)
++        validar_item(item)
+     schema = generation_response_schema(item['tipo'])
+     props = schema['$defs'][model.__name__]['properties']
+     node = schema['$defs']['Citation']['properties']['evidence'] if field == 'evidence' else props[field]
+--- antes/packages/generation/tests/test_output_limits_t045_r2.py
++++ depois/packages/generation/tests/test_output_limits_t045_r2.py
+@@ -14,9 +14,9 @@
+ 
+ 
+ def maximal_question():
+-    return dict(tipo='question', stem='x' * 1000, explanation='x' * 2000,
+-                options=[str(i) + 'x' * 499 for i in range(6)], correct_index=0,
+-                bloom_level='compreender', citations=[dict(chunk_ref=f'C{i+1}', evidence='x' * 400) for i in range(4)])
++    return dict(tipo='question', stem='x' * 2000, explanation='x' * 4000,
++                options=[str(i) + 'x' * 999 for i in range(6)], correct_index=0,
++                bloom_level='compreender', citations=[dict(chunk_ref=f'C{i+1}', evidence='x' * 1000) for i in range(4)])
+ 
+ 
+ def test_a1_derived_budget_with_serialization_and_half_margin(make_env):
+@@ -25,17 +25,17 @@
+     validar_item(item)
+     size = len(json.dumps(item, ensure_ascii=False))
+     minimum = minimum_item_output_tokens()
+-    assert math.ceil(size / 3 * 1.5) <= minimum == 4096
++    assert math.ceil(size / 3 * 1.5) <= minimum == 9216
+     settings = GenerationSettings.from_mapping(make_env())
+     assert settings.max_item_output_tokens == minimum
+-    assert settings.max_output_tokens('E8') == settings.max_items * minimum + settings.thinking_budget_tokens
++    assert settings.max_output_tokens('E8') == min(6, settings.max_items) * minimum + settings.thinking_budget_tokens
+     with pytest.raises(ConfiguracaoInvalida):
+         replace(settings, max_item_output_tokens=minimum - 1)
+ 
+ 
+ @pytest.mark.parametrize('field,value', [('options', [str(i) for i in range(7)]),
+                                        ('citations', [dict(chunk_ref='C1', evidence='x')] * 5),
+-                                       ('stem', 'x' * 1001), ('explanation', 'x' * 2001)])
++                                       ('stem', 'x' * 2001), ('explanation', 'x' * 4001)])
+ def test_a1_new_output_rejects_excess(field, value):
+     item = maximal_question() | {field: value}
+     with pytest.raises(ValidationError):
+@@ -49,9 +49,9 @@
+     prop = schema['$defs']['Question']['properties']
+     assert prop['options']['maxItems'] == 6
+     assert prop['citations']['maxItems'] == 4
+-    assert prop['stem']['maxLength'] == 1000
+-    assert prop['options']['items']['maxLength'] == 500
+-    assert schema['$defs']['Citation']['properties']['evidence']['maxLength'] == 400
++    assert prop['stem']['maxLength'] == 2000
++    assert prop['options']['items']['maxLength'] == 1000
++    assert schema['$defs']['Citation']['properties']['evidence']['maxLength'] == 1000
+ 
+ 
+ @pytest.mark.parametrize('key', ['GENERATION_THINKING_BUDGET_TOKENS', 'GENERATION_MODEL_MAX_OUTPUT_TOKENS'])
+@@ -62,10 +62,12 @@
+ 
+ 
+ def test_a3_total_budget_including_thinking_refused_at_startup(make_env):
+-    settings = GenerationSettings.from_mapping(make_env(CHAT_MAX_ITEMS='3', GENERATION_THINKING_BUDGET_TOKENS='1024', GENERATION_MODEL_MAX_OUTPUT_TOKENS=str(3 * 4096 + 1024)))
++    settings = GenerationSettings.from_mapping(make_env(CHAT_MAX_ITEMS='3', GENERATION_THINKING_BUDGET_TOKENS='1024', GENERATION_MODEL_MAX_OUTPUT_TOKENS=str(3 * 9216 + 1024)))
+     assert settings.max_output_tokens('E8') == settings.generation_model_max_output_tokens
++    smaller = replace(settings, generation_model_max_output_tokens=settings.generation_model_max_output_tokens - 1)
++    assert smaller.max_output_tokens('E8') == 2 * 9216 + 1024
+     with pytest.raises(ConfiguracaoInvalida, match='GENERATION_MODEL_MAX_OUTPUT_TOKENS'):
+-        replace(settings, generation_model_max_output_tokens=settings.generation_model_max_output_tokens - 1)
++        replace(settings, generation_model_max_output_tokens=9216 + 1024 - 1)
+     with pytest.raises(ConfiguracaoInvalida):
+         replace(settings, e4_max_output_tokens=settings.generation_model_max_output_tokens)
+ 
+--- antes/packages/generation/tests/test_output_limits_t045_r3.py
++++ depois/packages/generation/tests/test_output_limits_t045_r3.py
+@@ -35,11 +35,12 @@
+ 
+ 
+ def test_preserved_default_capacity_requires_explicit_operator_choice(make_env):
+-    # Preservar max_items=20 e textos antigos conflita com 64K; não reduzir silenciosamente.
++    # G3 R4: preservar 20 itens e limitar cada chamada, sem reduzir silenciosamente.
+     from training_contracts.geracao import minimum_item_output_tokens
+     assert minimum_item_output_tokens() == 9216
+-    with pytest.raises(ConfiguracaoInvalida, match='GENERATION_MODEL_MAX_OUTPUT_TOKENS'):
+-        GenerationSettings.from_mapping(make_env())
++    default = GenerationSettings.from_mapping(make_env())
++    assert default.max_items == 20
++    assert default.max_output_tokens('E8') == 6 * 9216 + 1024
+     settings = GenerationSettings.from_mapping(make_env(CHAT_MAX_ITEMS='6'))
+     assert settings.max_items == 6
+     assert settings.max_output_tokens('E8') == 6 * 9216 + 1024
