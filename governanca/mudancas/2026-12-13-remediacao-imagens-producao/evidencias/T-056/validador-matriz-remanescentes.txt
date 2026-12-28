@@ -1,0 +1,5 @@
+Comando: UV_OFFLINE=1 uv run --no-sync validar-governanca
+Status: Passou
+Exit: 0
+Saída: governança OK: 17 mudança(s), 56 tarefa(s), 65 requisito(s) na spec viva
+Escopo: checkout completo após a matriz documental e a proposta técnica separada. Não valida imagens, compatibilidade, scanner ou promoção.

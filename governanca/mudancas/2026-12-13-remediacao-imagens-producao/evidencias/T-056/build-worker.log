@@ -1,0 +1,650 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.55kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 624B done
+#4 DONE 0.0s
+
+#5 [uv_bin 1/1] FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#5 resolve ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff 0.0s done
+#5 DONE 0.0s
+
+#6 [models 1/4] FROM docker.io/library/python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#6 resolve docker.io/library/python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 0.0s done
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 100.43kB done
+#7 DONE 0.0s
+
+#8 [builder  3/10] WORKDIR /app
+#8 CACHED
+
+#9 [builder  4/10] COPY pyproject.toml uv.lock ./
+#9 CACHED
+
+#10 [models 2/4] COPY --from=uv_bin /uv /uvx /usr/local/bin/
+#10 CACHED
+
+#11 [builder  5/10] COPY packages ./packages
+#11 CACHED
+
+#12 [builder  6/10] COPY apps/worker ./apps/worker
+#12 ...
+
+#13 [models 3/4] COPY apps/worker/models-requirements.txt /tmp/models-requirements.txt
+#13 DONE 2.5s
+
+#12 [builder  6/10] COPY apps/worker ./apps/worker
+#12 DONE 2.5s
+
+#14 [builder  7/10] COPY apps/api/pyproject.toml ./apps/api/pyproject.toml
+#14 DONE 0.1s
+
+#15 [models 4/4] RUN mkdir -p /models/huggingface /models/docling &&     uv venv /opt/docling-venv &&     uv pip install --python /opt/docling-venv/bin/python       --require-hashes --no-deps       --default-index https://pypi.org/simple       --index https://download.pytorch.org/whl/cpu       --index-strategy unsafe-first-match       -r /tmp/models-requirements.txt &&     rm -f /tmp/models-requirements.txt &&     /opt/docling-venv/bin/python -c "import pathlib, docling.utils.model_downloader as md; md.download_models(output_dir=pathlib.Path('/models/docling'), with_layout=True, with_tableformer=True, with_rapidocr=True, with_easyocr=False, with_code_formula=False, with_picture_classifier=False)"
+#15 ...
+
+#16 [builder  8/10] COPY tools/governanca/pyproject.toml ./tools/governanca/pyproject.toml
+#16 DONE 0.0s
+
+#17 [builder  9/10] COPY evals/pyproject.toml ./evals/pyproject.toml
+#17 DONE 0.1s
+
+#18 [builder 10/10] RUN uv sync --frozen --no-dev --no-editable       --package training-worker       --package training-ingestion       --package training-llm       --package training-observability
+#18 0.372 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3
+#18 0.372 Creating virtual environment at: .venv
+#18 0.412    Building training-llm @ file:///app/packages/llm
+#18 0.412    Building training-observability @ file:///app/packages/observability
+#18 0.412    Building training-contracts @ file:///app/packages/contracts
+#18 0.412    Building training-worker @ file:///app/apps/worker
+#18 0.412    Building training-lineage @ file:///app/packages/lineage
+#18 0.412    Building training-ingestion @ file:///app/packages/ingestion
+#18 0.414       Built training-llm @ file:///app/packages/llm
+#18 0.414       Built training-worker @ file:///app/apps/worker
+#18 0.415       Built training-observability @ file:///app/packages/observability
+#18 0.417       Built training-contracts @ file:///app/packages/contracts
+#18 0.417       Built training-ingestion @ file:///app/packages/ingestion
+#18 0.420       Built training-lineage @ file:///app/packages/lineage
+#18 0.483 Downloading scipy (33.7MiB)
+#18 0.484 Downloading rapidocr (26.0MiB)
+#18 0.504 Downloading opencv-python-headless (60.8MiB)
+#18 0.509 Downloading numpy (15.0MiB)
+#18 0.509 Downloading botocore (15.7MiB)
+#18 0.509 Downloading litellm (39.2MiB)
+#18 0.618 Downloading torchvision (1.6MiB)
+#18 0.678 Downloading torch (199.8MiB)
+#18 1.005  Downloaded torchvision
+#18 1.040 Downloading transformers (12.7MiB)
+#18 2.375  Downloaded numpy
+#18 2.418 Downloading pandas (11.4MiB)
+#18 2.460  Downloaded botocore
+#18 2.502 Downloading docling-parse (10.5MiB)
+#18 2.664  Downloaded transformers
+#18 2.724 Downloading grpcio (7.0MiB)
+#18 3.882  Downloaded grpcio
+#18 3.931 Downloading pillow (6.8MiB)
+#18 4.090  Downloaded rapidocr
+#18 4.139 Downloading sympy (6.0MiB)
+#18 4.145  Downloaded pandas
+#18 4.151  Downloaded docling-parse
+#18 4.192 Downloading lxml (5.0MiB)
+#18 4.197 Downloading cryptography (4.5MiB)
+#18 4.786  Downloaded cryptography
+#18 4.799  Downloaded pillow
+#18 4.829  Downloaded lxml
+#18 4.869 Downloading hf-xet (4.1MiB)
+#18 4.904 Downloading pypdfium2 (3.8MiB)
+#18 4.905 Downloading sqlalchemy (3.3MiB)
+#18 4.909  Downloaded sympy
+#18 4.978  Downloaded scipy
+#18 5.020 Downloading tokenizers (3.2MiB)
+#18 5.020 Downloading shapely (2.2MiB)
+#18 5.274  Downloaded sqlalchemy
+#18 5.282  Downloaded shapely
+#18 5.344  Downloaded pypdfium2
+#18 5.345  Downloaded hf-xet
+#18 5.355  Downloaded tokenizers
+#18 5.384 Downloading networkx (2.0MiB)
+#18 5.384 Downloading pydantic-core (2.2MiB)
+#18 5.384 Downloading faker (2.0MiB)
+#18 5.384 Downloading aiohttp (1.8MiB)
+#18 5.464 Downloading openai (1.6MiB)
+#18 5.616  Downloaded aiohttp
+#18 5.640  Downloaded faker
+#18 5.642  Downloaded networkx
+#18 5.644  Downloaded pydantic-core
+#18 5.656  Downloaded litellm
+#18 5.667 Downloading google-genai (1.2MiB)
+#18 5.680 Downloading docling-slim (1.2MiB)
+#18 5.684 Downloading pygments (1.2MiB)
+#18 5.685 Downloading tiktoken (1.1MiB)
+#18 5.740  Downloaded openai
+#18 5.815  Downloaded google-genai
+#18 5.887  Downloaded tiktoken
+#18 5.961  Downloaded pygments
+#18 5.963  Downloaded docling-slim
+#18 7.019  Downloaded opencv-python-headless
+#18 ...
+
+#19 [runtime 2/6] RUN apt-get update &&     apt-get install -y --no-install-recommends       libglib2.0-0       libgomp1       libpq5       libzstd1=1.5.4+dfsg2-5+deb12u1       zlib1g=1:1.2.13.dfsg-1+deb12u1       libpam0g=1.5.2-6+deb12u3       libpam-modules=1.5.2-6+deb12u3       libpam-modules-bin=1.5.2-6+deb12u3       libpam-runtime=1.5.2-6+deb12u3 &&     rm -rf /var/lib/apt/lists/* &&     groupadd --gid 10001 app &&     useradd --uid 10001 --gid 10001 --shell /usr/sbin/nologin --no-create-home app
+#19 2.768 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#19 2.800 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#19 2.812 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#19 2.859 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#19 3.039 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#19 3.050 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [392 kB]
+#19 3.673 Fetched 9430 kB in 1s (9514 kB/s)
+#19 3.673 Reading package lists...
+#19 4.245 Reading package lists...
+#19 4.939 Building dependency tree...
+#19 5.035 Reading state information...
+#19 5.147 The following additional packages will be installed:
+#19 5.147   libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0
+#19 5.147   libldap-2.5-0 libsasl2-2 libsasl2-modules-db
+#19 5.148 Suggested packages:
+#19 5.148   low-memory-monitor krb5-doc krb5-user libpam-doc
+#19 5.148 Recommended packages:
+#19 5.148   libglib2.0-data shared-mime-info xdg-user-dirs krb5-locales libldap-common
+#19 5.148   libsasl2-modules
+#19 5.199 The following NEW packages will be installed:
+#19 5.199   libglib2.0-0 libgomp1 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
+#19 5.199   libkrb5support0 libldap-2.5-0 libpq5 libsasl2-2 libsasl2-modules-db
+#19 5.200 The following packages will be upgraded:
+#19 5.201   libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g
+#19 5.246 6 upgraded, 11 newly installed, 0 to remove and 10 not upgraded.
+#19 5.246 Need to get 3577 kB of archives.
+#19 5.246 After this operation, 8286 kB of additional disk space will be used.
+#19 5.246 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam0g amd64 1.5.2-6+deb12u3 [92.4 kB]
+#19 5.273 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules-bin amd64 1.5.2-6+deb12u3 [76.0 kB]
+#19 5.276 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules amd64 1.5.2-6+deb12u3 [293 kB]
+#19 5.289 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-runtime all 1.5.2-6+deb12u3 [161 kB]
+#19 5.306 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 libzstd1 amd64 1.5.4+dfsg2-5+deb12u1 [290 kB]
+#19 5.310 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 zlib1g amd64 1:1.2.13.dfsg-1+deb12u1 [86.9 kB]
+#19 5.311 Get:7 http://deb.debian.org/debian bookworm/main amd64 libglib2.0-0 amd64 2.74.6-2+deb12u9 [1403 kB]
+#19 5.347 Get:8 http://deb.debian.org/debian bookworm/main amd64 libgomp1 amd64 12.2.0-14+deb12u1 [116 kB]
+#19 5.349 Get:9 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+#19 5.350 Get:10 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+#19 5.350 Get:11 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+#19 5.361 Get:12 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+#19 5.375 Get:13 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+#19 5.376 Get:14 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#19 5.376 Get:15 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#19 5.377 Get:16 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#19 5.389 Get:17 http://deb.debian.org/debian-security bookworm-security/main amd64 libpq5 amd64 15.20-0+deb12u1 [205 kB]
+#19 5.633 debconf: delaying package configuration, since apt-utils is not installed
+#19 5.655 Fetched 3577 kB in 0s (19.3 MB/s)
+#19 5.671 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6645 files and directories currently installed.)
+#19 5.684 Preparing to unpack .../libpam0g_1.5.2-6+deb12u3_amd64.deb ...
+#19 5.689 Unpacking libpam0g:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#19 5.790 Setting up libpam0g:amd64 (1.5.2-6+deb12u3) ...
+#19 5.836 debconf: unable to initialize frontend: Dialog
+#19 5.836 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#19 5.836 debconf: falling back to frontend: Readline
+#19 5.836 debconf: unable to initialize frontend: Readline
+#19 5.836 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#19 5.836 debconf: falling back to frontend: Teletype
+#19 5.864 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6645 files and directories currently installed.)
+#19 5.867 Preparing to unpack .../libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb ...
+#19 5.871 Unpacking libpam-modules-bin (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#19 5.901 Setting up libpam-modules-bin (1.5.2-6+deb12u3) ...
+#19 5.921 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6645 files and directories currently installed.)
+#19 5.924 Preparing to unpack .../libpam-modules_1.5.2-6+deb12u3_amd64.deb ...
+#19 5.968 debconf: unable to initialize frontend: Dialog
+#19 5.968 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#19 5.968 debconf: falling back to frontend: Readline
+#19 5.968 debconf: unable to initialize frontend: Readline
+#19 5.968 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#19 5.968 debconf: falling back to frontend: Teletype
+#19 5.981 Unpacking libpam-modules:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#19 6.125 Setting up libpam-modules:amd64 (1.5.2-6+deb12u3) ...
+#19 6.135 Installing new version of config file /etc/security/namespace.init ...
+#19 6.237 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6645 files and directories currently installed.)
+#19 6.240 Preparing to unpack .../libpam-runtime_1.5.2-6+deb12u3_all.deb ...
+#19 6.245 Unpacking libpam-runtime (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#19 6.282 Setting up libpam-runtime (1.5.2-6+deb12u3) ...
+#19 6.341 debconf: unable to initialize frontend: Dialog
+#19 6.341 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#19 6.341 debconf: falling back to frontend: Readline
+#19 6.341 debconf: unable to initialize frontend: Readline
+#19 6.341 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#19 6.341 debconf: falling back to frontend: Teletype
+#19 6.404 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6645 files and directories currently installed.)
+#19 6.408 Preparing to unpack .../libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb ...
+#19 6.412 Unpacking libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) over (1.5.4+dfsg2-5) ...
+#19 6.448 Setting up libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) ...
+#19 6.467 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6645 files and directories currently installed.)
+#19 6.470 Preparing to unpack .../zlib1g_1%3a1.2.13.dfsg-1+deb12u1_amd64.deb ...
+#19 6.474 Unpacking zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) over (1:1.2.13.dfsg-1) ...
+#19 6.572 Setting up zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+#19 6.593 Selecting previously unselected package libglib2.0-0:amd64.
+#19 6.593 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6645 files and directories currently installed.)
+#19 6.597 Preparing to unpack .../00-libglib2.0-0_2.74.6-2+deb12u9_amd64.deb ...
+#19 6.599 Unpacking libglib2.0-0:amd64 (2.74.6-2+deb12u9) ...
+#19 6.678 Selecting previously unselected package libgomp1:amd64.
+#19 6.679 Preparing to unpack .../01-libgomp1_12.2.0-14+deb12u1_amd64.deb ...
+#19 6.680 Unpacking libgomp1:amd64 (12.2.0-14+deb12u1) ...
+#19 6.699 Selecting previously unselected package libkrb5support0:amd64.
+#19 6.700 Preparing to unpack .../02-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+#19 6.701 Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#19 6.717 Selecting previously unselected package libk5crypto3:amd64.
+#19 6.718 Preparing to unpack .../03-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+#19 6.719 Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#19 6.738 Selecting previously unselected package libkeyutils1:amd64.
+#19 6.739 Preparing to unpack .../04-libkeyutils1_1.6.3-2_amd64.deb ...
+#19 6.740 Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+#19 6.832 Selecting previously unselected package libkrb5-3:amd64.
+#19 6.832 Preparing to unpack .../05-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+#19 6.834 Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#19 6.867 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#19 6.868 Preparing to unpack .../06-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+#19 6.869 Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#19 6.891 Selecting previously unselected package libsasl2-modules-db:amd64.
+#19 6.892 Preparing to unpack .../07-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#19 6.893 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#19 6.908 Selecting previously unselected package libsasl2-2:amd64.
+#19 6.909 Preparing to unpack .../08-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#19 6.910 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#19 6.929 Selecting previously unselected package libldap-2.5-0:amd64.
+#19 6.930 Preparing to unpack .../09-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#19 6.931 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#19 6.955 Selecting previously unselected package libpq5:amd64.
+#19 6.956 Preparing to unpack .../10-libpq5_15.20-0+deb12u1_amd64.deb ...
+#19 6.957 Unpacking libpq5:amd64 (15.20-0+deb12u1) ...
+#19 6.988 Setting up libkeyutils1:amd64 (1.6.3-2) ...
+#19 6.991 Setting up libglib2.0-0:amd64 (2.74.6-2+deb12u9) ...
+#19 7.066 No schema files found: doing nothing.
+#19 7.069 Setting up libgomp1:amd64 (12.2.0-14+deb12u1) ...
+#19 7.072 Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#19 7.076 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#19 7.079 Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#19 7.083 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#19 7.087 Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#19 7.090 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#19 7.093 Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#19 7.097 Setting up libpq5:amd64 (15.20-0+deb12u1) ...
+#19 7.101 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#19 DONE 10.9s
+
+#15 [models 4/4] RUN mkdir -p /models/huggingface /models/docling &&     uv venv /opt/docling-venv &&     uv pip install --python /opt/docling-venv/bin/python       --require-hashes --no-deps       --default-index https://pypi.org/simple       --index https://download.pytorch.org/whl/cpu       --index-strategy unsafe-first-match       -r /tmp/models-requirements.txt &&     rm -f /tmp/models-requirements.txt &&     /opt/docling-venv/bin/python -c "import pathlib, docling.utils.model_downloader as md; md.download_models(output_dir=pathlib.Path('/models/docling'), with_layout=True, with_tableformer=True, with_rapidocr=True, with_easyocr=False, with_code_formula=False, with_picture_classifier=False)"
+#15 0.535 Using CPython 3.13.18 interpreter at: /usr/local/bin/python
+#15 0.535 Creating virtual environment at: /opt/docling-venv
+#15 0.652 Using Python 3.13.18 environment at: /opt/docling-venv
+#15 6.209 Resolved 102 packages in 5.55s
+#15 6.384 Downloading networkx (2.0MiB)
+#15 6.439 Downloading pillow (6.8MiB)
+#15 6.439 Downloading sympy (6.0MiB)
+#15 6.443 Downloading opencv-python-headless (60.8MiB)
+#15 6.516 Downloading torchvision (1.6MiB)
+#15 6.540 Downloading scipy (33.7MiB)
+#15 6.592 Downloading rapidocr (26.0MiB)
+#15 6.592 Downloading torch (199.8MiB)
+#15 6.927  Downloaded networkx
+#15 6.977 Downloading numpy (15.0MiB)
+#15 7.011  Downloaded pillow
+#15 7.038 Downloading transformers (12.7MiB)
+#15 7.098  Downloaded torchvision
+#15 7.285 Downloading pandas (11.4MiB)
+#15 7.776  Downloaded sympy
+#15 7.792 Downloading docling-parse (10.5MiB)
+#15 ...
+
+#20 [runtime 3/6] WORKDIR /app
+#20 DONE 2.9s
+
+#15 [models 4/4] RUN mkdir -p /models/huggingface /models/docling &&     uv venv /opt/docling-venv &&     uv pip install --python /opt/docling-venv/bin/python       --require-hashes --no-deps       --default-index https://pypi.org/simple       --index https://download.pytorch.org/whl/cpu       --index-strategy unsafe-first-match       -r /tmp/models-requirements.txt &&     rm -f /tmp/models-requirements.txt &&     /opt/docling-venv/bin/python -c "import pathlib, docling.utils.model_downloader as md; md.download_models(output_dir=pathlib.Path('/models/docling'), with_layout=True, with_tableformer=True, with_rapidocr=True, with_easyocr=False, with_code_formula=False, with_picture_classifier=False)"
+#15 8.740  Downloaded pandas
+#15 8.782  Downloaded transformers
+#15 8.823 Downloading lxml (5.0MiB)
+#15 8.862 Downloading hf-xet (4.1MiB)
+#15 9.199  Downloaded numpy
+#15 9.291  Downloaded docling-parse
+#15 9.339 Downloading pypdfium2 (3.8MiB)
+#15 9.363  Downloaded hf-xet
+#15 9.421  Downloaded rapidocr
+#15 9.422 Downloading tokenizers (3.2MiB)
+#15 9.424  Downloaded lxml
+#15 9.493 Downloading shapely (2.2MiB)
+#15 9.496 Downloading pydantic-core (2.2MiB)
+#15 9.565 Downloading faker (2.0MiB)
+#15 9.784  Downloaded pypdfium2
+#15 9.815  Downloaded shapely
+#15 9.815  Downloaded pydantic-core
+#15 9.822  Downloaded tokenizers
+#15 9.920  Downloaded faker
+#15 9.943 Downloading pygments (1.2MiB)
+#15 9.965 Downloading docling-slim (1.2MiB)
+#15 10.10  Downloaded pygments
+#15 10.18  Downloaded docling-slim
+#15 10.79  Downloaded scipy
+#15 11.74  Downloaded opencv-python-headless
+#15 ...
+
+#18 [builder 10/10] RUN uv sync --frozen --no-dev --no-editable       --package training-worker       --package training-ingestion       --package training-llm       --package training-observability
+#18 14.67  Downloaded torch
+#18 14.67 Prepared 172 packages in 14.29s
+#18 ...
+
+#15 [models 4/4] RUN mkdir -p /models/huggingface /models/docling &&     uv venv /opt/docling-venv &&     uv pip install --python /opt/docling-venv/bin/python       --require-hashes --no-deps       --default-index https://pypi.org/simple       --index https://download.pytorch.org/whl/cpu       --index-strategy unsafe-first-match       -r /tmp/models-requirements.txt &&     rm -f /tmp/models-requirements.txt &&     /opt/docling-venv/bin/python -c "import pathlib, docling.utils.model_downloader as md; md.download_models(output_dir=pathlib.Path('/models/docling'), with_layout=True, with_tableformer=True, with_rapidocr=True, with_easyocr=False, with_code_formula=False, with_picture_classifier=False)"
+#15 16.18  Downloaded torch
+#15 16.23 Prepared 102 packages in 10.02s
+#15 16.74 Installed 102 packages in 503ms
+#15 16.74  + accelerate==1.16.0
+#15 16.74  + annotated-doc==0.0.6
+#15 16.74  + annotated-types==0.8.0
+#15 16.74  + anyio==4.16.0
+#15 16.74  + attrs==26.1.0
+#15 16.74  + beautifulsoup4==4.15.0
+#15 16.74  + certifi==2026.10.23
+#15 16.74  + charset-normalizer==3.5.2
+#15 16.74  + click==8.5.1
+#15 16.74  + colorlog==6.12.0
+#15 16.74  + defusedxml==0.7.1
+#15 16.74  + dill==0.4.1
+#15 16.74  + doclang==0.9.0
+#15 16.74  + docling==2.150.1
+#15 16.74  + docling-core==2.107.1
+#15 16.74  + docling-ibm-models==4.0.4
+#15 16.74  + docling-parse==7.26.0
+#15 16.74  + docling-slim==2.150.1
+#15 16.74  + et-xmlfile==2.0.0
+#15 16.74  + faker==40.54.0
+#15 16.74  + filelock==4.3.3
+#15 16.74  + filetype==1.2.0
+#15 16.74  + fsspec==2026.9.0
+#15 16.74  + h11==0.16.0
+#15 16.74  + hf-xet==1.8.0
+#15 16.74  + httpcore==1.0.9
+#15 16.74  + httpx==0.28.1
+#15 16.74  + huggingface-hub==1.33.0
+#15 16.74  + idna==3.20
+#15 16.74  + jinja2==3.1.6
+#15 16.74  + jsonref==1.1.0
+#15 16.74  + jsonschema==4.26.0
+#15 16.74  + jsonschema-specifications==2025.9.1
+#15 16.74  + langcodes==3.5.1
+#15 16.74  + latex2mathml==3.81.1
+#15 16.74  + lxml==6.1.3
+#15 16.74  + mail-parser==4.11.0
+#15 16.74  + markdown-it-py==4.3.0
+#15 16.74  + marko==2.2.5
+#15 16.74  + markupsafe==3.0.4
+#15 16.74  + mdurl==0.1.2
+#15 16.74  + mpire==2.10.2
+#15 16.74  + mpmath==1.3.0
+#15 16.74  + multiprocess==0.70.19
+#15 16.74  + networkx==3.7
+#15 16.74  + numpy==2.5.5
+#15 16.74  + olefile==0.47
+#15 16.74  + omegaconf==2.4.0
+#15 16.74  + opencv-python-headless==5.1.0.95
+#15 16.74  + openpyxl==3.1.5
+#15 16.74  + packaging==26.3
+#15 16.74  + pandas==3.1.1
+#15 16.74  + pillow==13.0.0
+#15 16.74  + pluggy==1.7.0
+#15 16.74  + polyfactory==3.5.0
+#15 16.74  + psutil==7.2.2
+#15 16.74  + pyclipper==1.4.0
+#15 16.74  + pydantic==2.14.3
+#15 16.74  + pydantic-core==2.50.4
+#15 16.74  + pydantic-settings==2.16.3
+#15 16.74  + pygments==2.21.0
+#15 16.74  + pylatexenc==2.11
+#15 16.74  + pypdfium2==5.15.2
+#15 16.74  + python-dateutil==2.9.0.post0
+#15 16.74  + python-docx==1.2.0
+#15 16.74  + python-dotenv==1.2.4
+#15 16.74  + python-oxmsg==0.0.2
+#15 16.74  + python-pptx==1.0.2
+#15 16.74  + pyyaml==6.0.3
+#15 16.74  + rapidocr==3.10.0
+#15 16.74  + referencing==0.37.0
+#15 16.74  + regex==2026.11.15
+#15 16.74  + requests==2.34.2
+#15 16.74  + rich==14.3.4
+#15 16.74  + rpds-py==2026.9.1
+#15 16.74  + rtree==1.4.1
+#15 16.74  + safetensors==0.8.0
+#15 16.74  + scipy==1.18.1
+#15 16.74  + semchunk==3.2.5
+#15 16.74  + setuptools==84.2.1
+#15 16.74  + shapely==2.2.0
+#15 16.74  + shellingham==1.5.4
+#15 16.74  + six==1.17.0
+#15 16.74  + soupsieve==4.1.1
+#15 16.74  + sympy==1.14.0
+#15 16.74  + tabulate==0.10.0
+#15 16.74  + tokenizers==0.23.3
+#15 16.74  + torch==2.15.0+cpu
+#15 16.74  + torchvision==0.29.2+cpu
+#15 16.74  + tqdm==4.70.1
+#15 16.74  + transformers==5.23.0
+#15 16.74  + tree-sitter==0.26.1
+#15 16.74  + tree-sitter-c==0.24.2
+#15 16.74  + tree-sitter-javascript==0.25.0
+#15 16.74  + tree-sitter-python==0.25.0
+#15 16.74  + tree-sitter-typescript==0.23.2
+#15 16.74  + typer==0.27.3
+#15 16.74  + typing-extensions==4.16.0
+#15 16.74  + typing-inspection==0.4.5
+#15 16.74  + urllib3==2.8.0
+#15 16.74  + websockets==15.0.1
+#15 16.74  + xlsxwriter==3.3.1
+#15 24.71 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+#15 ...
+
+#18 [builder 10/10] RUN uv sync --frozen --no-dev --no-editable       --package training-worker       --package training-ingestion       --package training-llm       --package training-observability
+#18 27.05 Installed 172 packages in 12.37s
+#18 34.28 Bytecode compiled 22681 files in 7.22s
+#18 34.28  + accelerate==1.16.0
+#18 34.28  + aiohappyeyeballs==2.7.1
+#18 34.28  + aiohttp==3.14.5
+#18 34.28  + aiosignal==1.4.0
+#18 34.28  + alembic==1.20.1
+#18 34.28  + annotated-doc==0.0.6
+#18 34.28  + annotated-types==0.8.0
+#18 34.28  + anyio==4.16.0
+#18 34.28  + asgiref==3.13.0
+#18 34.28  + attrs==26.1.0
+#18 34.28  + backoff==2.2.1
+#18 34.28  + beautifulsoup4==4.15.0
+#18 34.28  + boto3==1.44.4
+#18 34.28  + botocore==1.44.4
+#18 34.28  + certifi==2026.10.23
+#18 34.28  + cffi==2.1.1
+#18 34.28  + charset-normalizer==3.5.2
+#18 34.28  + click==8.5.1
+#18 34.28  + colorlog==6.12.0
+#18 34.28  + croniter==7.0.0
+#18 34.28  + cryptography==50.0.2
+#18 34.28  + defusedxml==0.7.1
+#18 34.28  + dill==0.4.1
+#18 34.28  + distro==1.9.0
+#18 34.28  + doclang==0.9.0
+#18 34.28  + docling==2.150.1
+#18 34.28  + docling-core==2.107.1
+#18 34.28  + docling-ibm-models==4.0.4
+#18 34.28  + docling-parse==7.26.0
+#18 34.28  + docling-slim==2.150.1
+#18 34.28  + et-xmlfile==2.0.0
+#18 34.28  + faker==40.54.0
+#18 34.28  + fastuuid==0.14.0
+#18 34.28  + filelock==4.3.3
+#18 34.28  + filetype==1.2.0
+#18 34.28  + frozenlist==1.8.0
+#18 34.28  + fsspec==2026.9.0
+#18 34.28  + google-auth==2.62.2
+#18 34.28  + google-genai==2.34.0
+#18 34.28  + googleapis-common-protos==1.76.0
+#18 34.28  + greenlet==3.5.6
+#18 34.28  + grpcio==1.85.1
+#18 34.28  + h11==0.16.0
+#18 34.28  + h2==4.4.1
+#18 34.28  + hf-xet==1.8.0
+#18 34.28  + hpack==4.2.0
+#18 34.28  + httpcore==1.0.9
+#18 34.28  + httpcore2==2.16.2
+#18 34.28  + httpx==0.28.1
+#18 34.28  + httpx2==2.16.2
+#18 34.28  + huggingface-hub==1.33.0
+#18 34.28  + hyperframe==6.1.0
+#18 34.28  + idna==3.20
+#18 34.28  + importlib-metadata==8.9.0
+#18 34.28  + jinja2==3.1.6
+#18 34.28  + jiter==0.14.0
+#18 34.28  + jmespath==1.1.0
+#18 34.28  + jsonref==1.1.0
+#18 34.28  + jsonschema==4.26.0
+#18 34.28  + jsonschema-specifications==2025.9.1
+#18 34.28  + langcodes==3.5.1
+#18 34.28  + langfuse==5.2.0
+#18 34.28  + latex2mathml==3.81.1
+#18 34.28  + litellm==1.109.1
+#18 34.28  + lxml==6.1.3
+#18 34.28  + mail-parser==4.11.0
+#18 34.28  + mako==1.4.3
+#18 34.28  + markdown-it-py==4.3.0
+#18 34.28  + marko==2.2.5
+#18 34.28  + markupsafe==3.0.4
+#18 34.28  + mdurl==0.1.2
+#18 34.28  + mpire==2.10.2
+#18 34.28  + mpmath==1.3.0
+#18 34.28  + multidict==7.2.1
+#18 34.28  + multiprocess==0.70.19
+#18 34.28  + networkx==3.7
+#18 34.28  + numpy==2.5.5
+#18 34.28  + olefile==0.47
+#18 34.28  + omegaconf==2.4.0
+#18 34.28  + openai==3.3.0
+#18 34.28  + opencv-python-headless==5.1.0.95
+#18 34.28  + openinference-instrumentation==0.1.79
+#18 34.28  + openinference-instrumentation-google-adk==1.1.6
+#18 34.28  + openinference-semantic-conventions==0.1.46
+#18 34.28  + openpyxl==3.1.5
+#18 34.28  + opentelemetry-api==1.45.2
+#18 34.28  + opentelemetry-exporter-http-transport==0.66b2
+#18 34.28  + opentelemetry-exporter-otlp-common==0.66b2
+#18 34.28  + opentelemetry-exporter-otlp-proto-common==1.45.2
+#18 34.28  + opentelemetry-exporter-otlp-proto-http==1.45.2
+#18 34.28  + opentelemetry-instrumentation==0.66b2
+#18 34.28  + opentelemetry-proto==1.45.2
+#18 34.28  + opentelemetry-sdk==1.45.2
+#18 34.28  + opentelemetry-semantic-conventions==0.66b2
+#18 34.28  + packaging==26.3
+#18 34.28  + pandas==3.1.1
+#18 34.28  + pillow==13.0.0
+#18 34.28  + pluggy==1.7.0
+#18 34.28  + polyfactory==3.5.0
+#18 34.28  + portalocker==4.4.2
+#18 34.28  + procrastinate==3.12.0
+#18 34.28  + propcache==0.5.4
+#18 34.28  + protobuf==7.36.2
+#18 34.28  + psutil==7.2.2
+#18 34.28  + psycopg==3.3.9
+#18 34.28  + psycopg-pool==3.3.3
+#18 34.28  + pyasn1==0.6.5
+#18 34.28  + pyasn1-modules==0.4.2
+#18 34.28  + pyclipper==1.4.0
+#18 34.28  + pycparser==3.12
+#18 34.28  + pydantic==2.14.3
+#18 34.28  + pydantic-core==2.50.4
+#18 34.28  + pydantic-settings==2.16.3
+#18 34.28  + pygments==2.21.0
+#18 34.28  + pylatexenc==2.11
+#18 34.28  + pypdfium2==5.15.2
+#18 34.28  + python-dateutil==2.9.0.post0
+#18 34.28  + python-docx==1.2.0
+#18 34.28  + python-dotenv==1.2.4
+#18 34.28  + python-oxmsg==0.0.2
+#18 34.28  + python-pptx==1.0.2
+#18 34.28  + pyyaml==6.0.3
+#18 34.28  + qdrant-client==1.20.0
+#18 34.28  + rapidocr==3.10.0
+#18 34.28  + referencing==0.37.0
+#18 34.28  + regex==2026.11.15
+#18 34.28  + requests==2.34.2
+#18 34.28  + rich==14.3.4
+#18 34.28  + rpds-py==2026.9.1
+#18 34.28  + rtree==1.4.1
+#18 34.28  + s3transfer==0.19.3
+#18 34.28  + safetensors==0.8.0
+#18 34.28  + scipy==1.18.1
+#18 34.28  + semchunk==3.2.5
+#18 34.28  + setuptools==84.2.1
+#18 34.28  + shapely==2.2.0
+#18 34.28  + shellingham==1.5.4
+#18 34.28  + six==1.17.0
+#18 34.28  + sniffio==1.3.1
+#18 34.28  + soupsieve==4.1.1
+#18 34.28  + sqlalchemy==2.0.58
+#18 34.28  + sympy==1.14.0
+#18 34.28  + tabulate==0.10.0
+#18 34.28  + tenacity==9.1.4
+#18 34.28  + tiktoken==0.14.0
+#18 34.28  + tokenizers==0.23.3
+#18 34.28  + torch==2.15.0+cpu
+#18 34.28  + torchvision==0.29.2+cpu
+#18 34.28  + tqdm==4.70.1
+#18 34.28  + training-contracts==0.1.0 (from file:///app/packages/contracts)
+#18 34.28  + training-ingestion==0.1.0 (from file:///app/packages/ingestion)
+#18 34.28  + training-lineage==0.1.0 (from file:///app/packages/lineage)
+#18 34.28  + training-llm==0.1.0 (from file:///app/packages/llm)
+#18 34.28  + training-observability==0.1.0 (from file:///app/packages/observability)
+#18 34.28  + training-worker==0.1.0 (from file:///app/apps/worker)
+#18 34.28  + transformers==5.23.0
+#18 34.28  + tree-sitter==0.26.1
+#18 34.28  + tree-sitter-c==0.24.2
+#18 34.28  + tree-sitter-javascript==0.25.0
+#18 34.28  + tree-sitter-python==0.25.0
+#18 34.28  + tree-sitter-typescript==0.23.2
+#18 34.28  + truststore==0.10.5
+#18 34.28  + typer==0.27.3
+#18 34.28  + typing-extensions==4.16.0
+#18 34.28  + typing-inspection==0.4.5
+#18 34.28  + tzdata==2026.6
+#18 34.28  + urllib3==2.8.0
+#18 34.28  + websockets==15.0.1
+#18 34.28  + wrapt==2.5.2
+#18 34.28  + xlsxwriter==3.3.1
+#18 34.28  + yarl==1.25.1
+#18 34.28  + zipp==4.1.2
+#18 DONE 37.4s
+
+#15 [models 4/4] RUN mkdir -p /models/huggingface /models/docling &&     uv venv /opt/docling-venv &&     uv pip install --python /opt/docling-venv/bin/python       --require-hashes --no-deps       --default-index https://pypi.org/simple       --index https://download.pytorch.org/whl/cpu       --index-strategy unsafe-first-match       -r /tmp/models-requirements.txt &&     rm -f /tmp/models-requirements.txt &&     /opt/docling-venv/bin/python -c "import pathlib, docling.utils.model_downloader as md; md.download_models(output_dir=pathlib.Path('/models/docling'), with_layout=True, with_tableformer=True, with_rapidocr=True, with_easyocr=False, with_code_formula=False, with_picture_classifier=False)"
+#15 ...
+
+#21 [runtime 4/6] COPY --from=builder --chown=10001:10001 /app/.venv /app/.venv
+#21 ...
+
+#15 [models 4/4] RUN mkdir -p /models/huggingface /models/docling &&     uv venv /opt/docling-venv &&     uv pip install --python /opt/docling-venv/bin/python       --require-hashes --no-deps       --default-index https://pypi.org/simple       --index https://download.pytorch.org/whl/cpu       --index-strategy unsafe-first-match       -r /tmp/models-requirements.txt &&     rm -f /tmp/models-requirements.txt &&     /opt/docling-venv/bin/python -c "import pathlib, docling.utils.model_downloader as md; md.download_models(output_dir=pathlib.Path('/models/docling'), with_layout=True, with_tableformer=True, with_rapidocr=True, with_easyocr=False, with_code_formula=False, with_picture_classifier=False)"
+#15 DONE 63.8s
+
+#21 [runtime 4/6] COPY --from=builder --chown=10001:10001 /app/.venv /app/.venv
+#21 DONE 17.4s
+
+#22 [runtime 5/6] COPY --from=models --chown=10001:10001 /models/huggingface /app/.cache/huggingface
+#22 DONE 0.2s
+
+#23 [runtime 6/6] COPY --from=models --chown=10001:10001 /models/docling /app/.cache/docling
+#23 DONE 5.4s
+
+#24 exporting to image
+#24 exporting layers
+#24 exporting layers 57.7s done
+#24 exporting manifest sha256:3bbe1e56f73f6fddf18275bb6cfd57c38e7c777d16e3b53c004a9419d8721993 done
+#24 exporting config sha256:30d5cf6b451f712dfe82fa8199761df69715578804f9514a0776ceb6729b2eab done
+#24 exporting attestation manifest sha256:1b1fc79e196bf7b13f01df17998ae1eb47d67e13d5c6d8fedca40069b813e988 done
+#24 exporting manifest list sha256:8ec95e4add5f0f243c2affc98ecf0930723e7be17e1f9e3c7c732c92a1879569 done
+#24 naming to docker.io/training-local-t056-remed/worker:20261213-remed done
+#24 unpacking to docker.io/training-local-t056-remed/worker:20261213-remed
+#24 unpacking to docker.io/training-local-t056-remed/worker:20261213-remed 17.3s done
+#24 DONE 75.1s

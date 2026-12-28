@@ -1,0 +1,209 @@
+{
+  "images": {
+    "api": {
+      "tag": "training-local-t056-remed/api:20261213-remed",
+      "docker_image_id": "sha256:6370842227f993e4877ecd431ff38bcfc761e52ba148381d8dee370951440fe9",
+      "oci_config_digest": "sha256:13369e69c81caafc2be4e54da827c8eeba5f62be59aefaea86e230d4ee7cce9b",
+      "oci_platform_manifest_digest": "sha256:02342408345175dd871838a7dc2c50da3c2e5605b6de8767d8dbdb0def3bee95",
+      "archive_tar_sha256": "sha256:140219967903d3dc601aab6a91f6e5ef898c17f7f5effceb7444a0df89c1cc6f",
+      "remote_repo_digest": "Ausente / Nao publicado",
+      "config_user": "10001:10001",
+      "uid": 10001,
+      "gid": 10001,
+      "env_files_in_layers": 0,
+      "orjson_present": false,
+      "diskcache_present": false,
+      "orjson_hits": [],
+      "diskcache_hits": [],
+      "pip_locations": {
+        "site_packages_pip": "pip 26.2.2 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)",
+        "site_packages_version": "26.2.2",
+        "ensurepip_bundled_files": [
+          "pip-26.2.2-py3-none-any.whl"
+        ]
+      },
+      "filelock_runtime_version": "4.3.3",
+      "python_version": "Python 3.13.18",
+      "runtime_pkg_check": {
+        "runtime_orjson": null,
+        "runtime_diskcache": null,
+        "runtime_ragas": null
+      }
+    },
+    "worker": {
+      "tag": "training-local-t056-remed/worker:20261213-remed",
+      "docker_image_id": "sha256:8ec95e4add5f0f243c2affc98ecf0930723e7be17e1f9e3c7c732c92a1879569",
+      "oci_config_digest": "sha256:30d5cf6b451f712dfe82fa8199761df69715578804f9514a0776ceb6729b2eab",
+      "oci_platform_manifest_digest": "sha256:3bbe1e56f73f6fddf18275bb6cfd57c38e7c777d16e3b53c004a9419d8721993",
+      "archive_tar_sha256": "sha256:a81f8979373ce9cb068ad0a969d8d1aa4a9f099841d4a76d020e0c2a1f53d72d",
+      "remote_repo_digest": "Ausente / Nao publicado",
+      "config_user": "10001:10001",
+      "uid": 10001,
+      "gid": 10001,
+      "env_files_in_layers": 0,
+      "orjson_present": false,
+      "diskcache_present": false,
+      "orjson_hits": [],
+      "diskcache_hits": [],
+      "pip_locations": {
+        "site_packages_pip": "pip 26.2.2 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)",
+        "site_packages_version": "26.2.2",
+        "ensurepip_bundled_files": [
+          "pip-26.2.2-py3-none-any.whl"
+        ]
+      },
+      "filelock_runtime_version": "4.3.3",
+      "python_version": "Python 3.13.18",
+      "runtime_pkg_check": {
+        "runtime_orjson": null,
+        "runtime_diskcache": null,
+        "runtime_ragas": null
+      }
+    },
+    "web": {
+      "tag": "training-local-t056-remed/web:20261213-remed",
+      "docker_image_id": "sha256:1b26c615d421d14440c9fb0603918f3b999fd03865bfcb5b9f6c5f6855a77a1d",
+      "oci_config_digest": "sha256:06fadb4ae21b2340d96be5989d33cd0de3a26cb00a4ebd4f128d68a2f5200b45",
+      "oci_platform_manifest_digest": "sha256:2bc9e34ac219c1b5131299e588999547bb6ac3225ed10e84b4a6eb75b8256141",
+      "archive_tar_sha256": "sha256:e31841c5042ed00db801e265955c6d3339d792e3d85806aa74956e3a47c4e1ea",
+      "remote_repo_digest": "Ausente / Nao publicado",
+      "config_user": "node",
+      "uid": 1000,
+      "gid": 1000,
+      "env_files_in_layers": 0,
+      "orjson_present": false,
+      "diskcache_present": false,
+      "orjson_hits": [],
+      "diskcache_hits": [],
+      "web_runtime_probe": {
+        "returncode": 0,
+        "stdout": "v22.23.5\nWEB_HTTP_OK",
+        "stderr": ""
+      }
+    },
+    "backup": {
+      "tag": "training-local-t056-remed/backup:20261213-remed",
+      "docker_image_id": "sha256:a7b43a9e286a3874187f9143a05e4148552e8a062fa1a66c56a63f54db32118b",
+      "oci_config_digest": "sha256:21f5cccebd5486b9ef38f7b84298730f885bb8333dda9436515addee8a1ccfc4",
+      "oci_platform_manifest_digest": "sha256:f2b740b0edbf96c8c393beeea399f9c1ce2dc4103d7a624027cf7f1c4b9016d9",
+      "archive_tar_sha256": "sha256:f05d44ad21f76dda8128222749db2524f595ac724b6291d80ba2053fbd6881ba",
+      "remote_repo_digest": "Ausente / Nao publicado",
+      "config_user": "70:70",
+      "uid": 70,
+      "gid": 70,
+      "env_files_in_layers": 0,
+      "orjson_present": false,
+      "diskcache_present": false,
+      "orjson_hits": [],
+      "diskcache_hits": [],
+      "apk_versions": [
+        "age: Simple, modern and secure encryption tool",
+        "age: https://github.com/FiloSottile/age",
+        "age: 13 MiB",
+        "busybox: Size optimized toolbox of many common UNIX utilities",
+        "busybox: https://busybox.net/",
+        "busybox: 794 KiB",
+        "busybox-binsh: busybox ash /bin/sh",
+        "busybox-binsh: https://busybox.net/",
+        "busybox-binsh: 1 B",
+        "curl: URL retrieval utility and library",
+        "curl: https://curl.se/",
+        "curl: 278 KiB",
+        "jq: A lightweight and flexible command-line JSON processor",
+        "jq: https://jqlang.github.io/jq/",
+        "jq: 343 KiB",
+        "krb5-libs: The shared libraries used by Kerberos 5",
+        "krb5-libs: https://web.mit.edu/kerberos/www/",
+        "krb5-libs: 1751 KiB",
+        "libcrypto3: Crypto library from openssl",
+        "libcrypto3: https://www.openssl.org/",
+        "libcrypto3: 5103 KiB",
+        "libssl3: SSL shared libraries",
+        "libssl3: https://www.openssl.org/",
+        "libssl3: 831 KiB",
+        "libxml2: XML parsing library, version 2",
+        "libxml2: https://gitlab.gnome.org/GNOME/libxml2",
+        "libxml2: 1050 KiB",
+        "libxslt: XML stylesheet transformation library",
+        "libxslt: http://xmlsoft.org/XSLT/",
+        "libxslt: 305 KiB",
+        "ssl_client: External ssl_client for busybox wget",
+        "ssl_client: https://busybox.net/",
+        "ssl_client: 14 KiB",
+        "zlib: A compression/decompression Library",
+        "zlib: https://zlib.net/",
+        "zlib: 105 KiB"
+      ],
+      "go_binaries": {
+        "/usr/local/bin/gosu": {
+          "sha256": "52c8749d0142edd234e9d6bd5237dff2d81e71f43537e2f4f66f75dd4b243dd0",
+          "go_version": "go1.24.6",
+          "modules": [
+            "mod\tgithub.com/tianon/gosu\tv1.19.0",
+            "dep\tgithub.com/moby/sys/user\tv0.1.0\th1:WmZ93f5Ux6het5iituh9x2zAG7NFY9Aqi49jjE1PaQg=",
+            "dep\tgolang.org/x/sys\tv0.1.0\th1:kunALQeHf1/185U1i0GOB/fy1IPRDDpuoOOqRReG57U="
+          ]
+        },
+        "/usr/bin/age": {
+          "sha256": "27cfca22dfaa8eea0ff01bcbd740e79bff7ac80c151a73c8be705dec403d6cd3",
+          "go_version": "go1.26.9",
+          "modules": [
+            "mod\tfilippo.io/age\t(devel)",
+            "dep\tfilippo.io/edwards25519\tv1.2.0\th1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=",
+            "dep\tfilippo.io/hpke\tv0.4.0\th1:p575VVQ6ted4pL+it6M00V/f2qTZITO0zgmdKCkd5+A=",
+            "dep\tfilippo.io/nistec\tv0.0.4\th1:F14ZHT5htWlMnQVPndX9ro9arf56cBhQxq4LnDI491s=",
+            "dep\tgolang.org/x/crypto\tv0.55.0\th1:+KWHjbgOaAQ66dh/YlkZKHlz9ZUlq61AFirAR9ntP8M=",
+            "dep\tgolang.org/x/sys\tv0.47.0\th1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=",
+            "dep\tgolang.org/x/term\tv0.45.0\th1:NwWyBmoJCbfTHpxrWoZ9C6/VxOf7ic219I8xZZFdrf0="
+          ]
+        },
+        "/usr/bin/age-inspect": {
+          "sha256": "f9abd0b6b57b5242efccccdc4aaef45dd5f8fb7ded17993c7bc7cda48dd20782",
+          "go_version": "go1.26.9",
+          "modules": [
+            "mod\tfilippo.io/age\t(devel)",
+            "dep\tgolang.org/x/crypto\tv0.55.0\th1:+KWHjbgOaAQ66dh/YlkZKHlz9ZUlq61AFirAR9ntP8M=",
+            "dep\tgolang.org/x/sys\tv0.47.0\th1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs="
+          ]
+        },
+        "/usr/bin/age-keygen": {
+          "sha256": "49de08d3adf578e2cacb469f71046e387968abc669c75c94cf3b13869bae6f98",
+          "go_version": "go1.26.9",
+          "modules": [
+            "mod\tfilippo.io/age\t(devel)",
+            "dep\tfilippo.io/hpke\tv0.4.0\th1:p575VVQ6ted4pL+it6M00V/f2qTZITO0zgmdKCkd5+A=",
+            "dep\tgolang.org/x/crypto\tv0.55.0\th1:+KWHjbgOaAQ66dh/YlkZKHlz9ZUlq61AFirAR9ntP8M=",
+            "dep\tgolang.org/x/sys\tv0.47.0\th1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=",
+            "dep\tgolang.org/x/term\tv0.45.0\th1:NwWyBmoJCbfTHpxrWoZ9C6/VxOf7ic219I8xZZFdrf0="
+          ]
+        }
+      }
+    }
+  },
+  "functional_proofs": {
+    "openapi_web": {
+      "status": "Passou",
+      "detail": "Prebuild real check-openapi.mjs passou no build de apps/web/Dockerfile (exit 0) e node server.js respondeu HTTP < 500 offline (--network none --read-only).",
+      "web_digest": "sha256:2bc9e34ac219c1b5131299e588999547bb6ac3225ed10e84b4a6eb75b8256141"
+    },
+    "reranker_offline_api": {
+      "status": "Falhou",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]\nLoading weights: 100%|██████████| 393/393 [00:00<00:00, 5956.25it/s]\nTraceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n    app = create_app()\nTypeError: create_app() missing 1 required positional argument: 'settings'",
+      "api_digest": "sha256:02342408345175dd871838a7dc2c50da3c2e5605b6de8767d8dbdb0def3bee95"
+    },
+    "retrieval_init_api": {
+      "status": "Falhou",
+      "detail": "RetrievalService importado e LocalReranker carregado offline com pesos BAAI/bge-reranker-v2-m3 fixados.",
+      "api_digest": "sha256:02342408345175dd871838a7dc2c50da3c2e5605b6de8767d8dbdb0def3bee95"
+    },
+    "worker_imports_offline": {
+      "status": "Passou",
+      "returncode": 0,
+      "stdout": "{\"docling_files_count\": 73, \"hf_offline\": \"1\"}",
+      "stderr": "",
+      "worker_digest": "sha256:3bbe1e56f73f6fddf18275bb6cfd57c38e7c777d16e3b53c004a9419d8721993"
+    }
+  }
+}

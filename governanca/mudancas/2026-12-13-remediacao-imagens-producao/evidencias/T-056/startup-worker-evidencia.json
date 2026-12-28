@@ -1,0 +1,223 @@
+{
+  "run_id": "t056-worker-45865c1b",
+  "label": "t056_worker_run=t056-worker-45865c1b",
+  "started_at_utc": "2026-12-14T01:15:29Z",
+  "status": "Falhou",
+  "preconditions": {
+    "docker_context": "default",
+    "docker_info": "caique-brito-ASUS-TUF-Gaming-F16-FX607VUR-FX607VU|29.9.2|overlayfs",
+    "images": {
+      "worker": {
+        "ref": "training-local-t056-remed/worker:20261213-remed",
+        "id": "sha256:8ec95e4add5f0f243c2affc98ecf0930723e7be17e1f9e3c7c732c92a1879569",
+        "amd64_manifest": "sha256:3bbe1e56f73f6fddf18275bb6cfd57c38e7c777d16e3b53c004a9419d8721993",
+        "config_user": "10001:10001",
+        "config_cmd": [
+          "training-worker"
+        ],
+        "matches_expected": true
+      },
+      "api": {
+        "ref": "training-local-t056-remed/api:20261213-remed",
+        "id": "sha256:6370842227f993e4877ecd431ff38bcfc761e52ba148381d8dee370951440fe9",
+        "amd64_manifest": "sha256:02342408345175dd871838a7dc2c50da3c2e5605b6de8767d8dbdb0def3bee95",
+        "config_user": "10001:10001",
+        "matches_expected": true
+      },
+      "postgres": {
+        "ref": "docker.io/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+        "id": "sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+        "matches_expected": true
+      }
+    },
+    "non_collision": {
+      "containers": 0,
+      "networks": 0,
+      "volumes": 0
+    }
+  },
+  "inputs_sha256": {
+    "infra/postgres/initdb/10-papeis.sh": "3a88dbafe558d0a84fed8fc565420e93e9639fe63910f88e5a2405d93adfa67f",
+    "infra/migrate/migrar.py": "14cd4f58b8548da4d057944840d4dd61d20c53c7877d190ff42fe42407b1a474"
+  },
+  "stages": [
+    {
+      "stage": "create_isolated_network_and_volume",
+      "exit_code": 0,
+      "network": "t056-worker-45865c1b-net",
+      "network_internal": true,
+      "volume": "t056-worker-45865c1b-pg-data"
+    },
+    {
+      "stage": "postgres_ready_and_roles_initialized",
+      "exit_code": 0,
+      "container": "t056-worker-45865c1b-pg",
+      "image_id": "sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+      "ready": true
+    },
+    {
+      "stage": "migrate_candidate_api_alembic_0008",
+      "exit_code": 0,
+      "container": "t056-worker-45865c1b-migrate",
+      "image_id": "sha256:6370842227f993e4877ecd431ff38bcfc761e52ba148381d8dee370951440fe9",
+      "config_user": "10001:10001",
+      "stdout": "migrate OK: alembic=0008, grants verificados para papel de execução",
+      "stderr": ""
+    },
+    {
+      "stage": "pre_startup_oracle_as_ts_app",
+      "exit_code": 0,
+      "result": {
+        "current_user": "ts_app",
+        "rolsuper": false,
+        "alembic_version": "0008",
+        "procrastinate_workers_count": 0,
+        "procrastinate_jobs_count": 0
+      }
+    }
+  ],
+  "worker_probe": {
+    "container_name": "t056-worker-45865c1b-worker",
+    "image_ref": "training-local-t056-remed/worker:20261213-remed",
+    "image_id": "sha256:8ec95e4add5f0f243c2affc98ecf0930723e7be17e1f9e3c7c732c92a1879569",
+    "amd64_manifest": "sha256:3bbe1e56f73f6fddf18275bb6cfd57c38e7c777d16e3b53c004a9419d8721993",
+    "command": [
+      "training-worker"
+    ],
+    "config_user": "10001:10001",
+    "effective_id_output": "uid=10001(app) gid=10001(app) groups=10001(app)",
+    "runtime_inspection": {
+      "uid": 10001,
+      "gid": 10001,
+      "langfuse_keys_present": {
+        "LANGFUSE_PUBLIC_KEY": false,
+        "LANGFUSE_SECRET_KEY": false,
+        "LANGFUSE_HOST": false,
+        "LANGFUSE_BASE_URL": false
+      },
+      "worker_tmpdir_exists": true,
+      "worker_tmpdir_mode": "0o700",
+      "procs": [
+        {
+          "pid": 1,
+          "cmdline": "/sbin/docker-init -- training-worker",
+          "status": [
+            "Uid:\t10001\t10001\t10001\t10001",
+            "Gid:\t10001\t10001\t10001\t10001"
+          ]
+        },
+        {
+          "pid": 7,
+          "cmdline": "/app/.venv/bin/python /app/.venv/bin/training-worker",
+          "status": [
+            "Uid:\t10001\t10001\t10001\t10001",
+            "Gid:\t10001\t10001\t10001\t10001"
+          ]
+        },
+        {
+          "pid": 48,
+          "cmdline": "python -c import json, os, stat\nfrom pathlib import Path\nprocs = []\nfor p in sorted(Path('/proc').iterdir(), key=lambda x: int(x.name) if x.name.isdigit() else 999999):\n    if not p.name.isdigit():\n        continue\n    try:\n        cmd = (p / 'cmdline').read_bytes().replace(b'\\x00', b' ').decode('utf-8', 'replace').strip()\n        uid_line = [l for l in (p / 'status').read_text().splitlines() if l.startswith(('Uid:', 'Gid:'))]\n        procs.append({'pid': int(p.name), 'cmdline': cmd, 'status': uid_line})\n    except Exception:\n        pass\ntmp_dir = Path(f'/tmp/training-worker-{os.getuid()}')\ntmp_mode = oct(stat.S_IMODE(tmp_dir.lstat().st_mode)) if tmp_dir.exists() else None\nprint(json.dumps({\n    'uid': os.getuid(),\n    'gid': os.getgid(),\n    'langfuse_keys_present': {k: (k in os.environ) for k in ('LANGFUSE_PUBLIC_KEY', 'LANGFUSE_SECRET_KEY', 'LANGFUSE_HOST', 'LANGFUSE_BASE_URL')},\n    'worker_tmpdir_exists': tmp_dir.exists(),\n    'worker_tmpdir_mode': tmp_mode,\n    'procs': procs,\n}))",
+          "status": [
+            "Uid:\t10001\t10001\t10001\t10001",
+            "Gid:\t10001\t10001\t10001\t10001"
+          ]
+        }
+      ]
+    },
+    "hardening": {
+      "init": true,
+      "read_only_rootfs": true,
+      "tmpfs": {
+        "/tmp": "size=512m"
+      },
+      "memory_bytes": 5368709120,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "networks": [
+        "t056-worker-45865c1b-net"
+      ],
+      "ports": {}
+    },
+    "started_at_utc": "2026-12-14T01:15:32Z",
+    "time_to_first_heartbeat_s": 1.992,
+    "healthcheck_attempts": 2,
+    "compose_healthcheck_initial_exit": 0,
+    "heartbeat_initial_rows": [
+      "1|2026-12-14 01:15:33.533545+00|0.700|2026-12-14 01:15:34.233874+00|ts_app"
+    ],
+    "processed_jobs_initial": 1,
+    "total_job_rows_initial": 1,
+    "job_rows_initial": [
+      "1|training.documentos.reconciliar|documentos|succeeded|1|"
+    ],
+    "sustained_check_at_s": 7.894,
+    "sustained_state_status": "running",
+    "sustained_running": true,
+    "sustained_restarting": false,
+    "sustained_oom_killed": false,
+    "compose_healthcheck_sustained_exit": 0,
+    "heartbeat_sustained_rows": [
+      "1|2026-12-14 01:15:33.533545+00|6.303|2026-12-14 01:15:39.837002+00|ts_app"
+    ],
+    "processed_jobs_sustained": 1,
+    "total_job_rows_sustained": 1,
+    "job_rows_sustained": [
+      "1|training.documentos.reconciliar|documentos|succeeded|1|"
+    ],
+    "stop_command": "docker stop -t 15 t056-worker-45865c1b-worker",
+    "stop_exit_code": 0,
+    "stop_duration_s": 0.302,
+    "final_state": {
+      "status": "exited",
+      "exit_code": 0,
+      "oom_killed": false,
+      "started_at": "2026-12-14T01:15:32.084768207Z",
+      "finished_at": "2026-12-14T01:15:40.183225528Z"
+    },
+    "worker_logs": ""
+  },
+  "cleanup": {
+    "label_filter": "t056_worker_run=t056-worker-45865c1b",
+    "removed_containers": [
+      {
+        "id": "04459eaea205",
+        "name": "t056-worker-45865c1b-worker",
+        "exit_code": 0
+      },
+      {
+        "id": "7ad33f34dfb3",
+        "name": "t056-worker-45865c1b-migrate",
+        "exit_code": 0
+      },
+      {
+        "id": "b1303de5bc89",
+        "name": "t056-worker-45865c1b-pg",
+        "exit_code": 0
+      }
+    ],
+    "removed_networks": [
+      {
+        "id": "a32a312eb877",
+        "name": "t056-worker-45865c1b-net",
+        "exit_code": 0
+      }
+    ],
+    "removed_volumes": [
+      {
+        "name": "t056-worker-45865c1b-pg-data",
+        "exit_code": 0
+      }
+    ],
+    "remaining_containers": 0,
+    "remaining_networks": 0,
+    "remaining_volumes": 0,
+    "prune_executed": false,
+    "images_preserved": true,
+    "status": "Passou"
+  },
+  "finished_at_utc": "2026-12-14T01:15:40Z"
+}

@@ -1,0 +1,436 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.11kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#2 DONE 0.9s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#4 DONE 0.9s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#3 DONE 2.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 624B done
+#5 DONE 0.0s
+
+#6 [node_bin 1/1] FROM docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#6 resolve docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#6 DONE 0.0s
+
+#7 [runtime 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 2.41MB 0.0s done
+#8 DONE 0.0s
+
+#9 [builder  1/18] FROM docker.io/library/python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#9 resolve docker.io/library/python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 0.0s done
+#9 extracting sha256:7fcbe89daf3349bb70a9e2cd8b1c310bf9a70ce67a8c041b2f7adef819ba68a8 0.1s done
+#9 DONE 0.1s
+
+#10 [uv_bin 1/1] FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#10 resolve ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff 0.0s done
+#10 ...
+
+#9 [builder  1/18] FROM docker.io/library/python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#9 extracting sha256:ec575e739f90cae763d9aeb6467ce6e6b31c4387a029dfbb654e4994efcedfb1 0.2s done
+#9 DONE 0.3s
+
+#10 [uv_bin 1/1] FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#10 sha256:c8ca5d962b54eadac791008a11730a7a89f7d2aeec5d4cbb9f4f1d2181b18142 0B / 98B 0.2s
+#10 sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057 0B / 19.24MB 0.2s
+#10 ...
+
+#9 [builder  1/18] FROM docker.io/library/python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#9 extracting sha256:8b82bf5a48c9ab96df55f5902a30d94e01930c54489652440b0402a2a88d7181 done
+#9 DONE 0.3s
+
+#6 [node_bin 1/1] FROM docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#6 CACHED
+
+#10 [uv_bin 1/1] FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff
+#10 sha256:c8ca5d962b54eadac791008a11730a7a89f7d2aeec5d4cbb9f4f1d2181b18142 98B / 98B 0.3s done
+#10 sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057 4.19MB / 19.24MB 0.8s
+#10 sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057 7.34MB / 19.24MB 0.9s
+#10 sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057 10.49MB / 19.24MB 1.1s
+#10 sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057 12.58MB / 19.24MB 1.5s
+#10 sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057 15.73MB / 19.24MB 1.7s
+#10 sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057 19.24MB / 19.24MB 1.8s done
+#10 extracting sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057
+#10 extracting sha256:7c79a68fb7de557c5181ba22e4558a1efd745dfdcdb341514122d5690616b057 0.1s done
+#10 extracting sha256:c8ca5d962b54eadac791008a11730a7a89f7d2aeec5d4cbb9f4f1d2181b18142 done
+#10 DONE 2.0s
+
+#11 [builder  2/18] COPY --from=uv_bin /uv /uvx /usr/local/bin/
+#11 DONE 0.1s
+
+#12 [builder  3/18] COPY --from=node_bin /usr/local/bin/node /usr/local/bin/node
+#12 DONE 0.2s
+
+#13 [builder  4/18] COPY --from=node_bin /usr/local/lib/node_modules /usr/local/lib/node_modules
+#13 DONE 0.4s
+
+#14 [runtime 3/6] RUN apt-get update &&     apt-get install -y --no-install-recommends       libzstd1=1.5.4+dfsg2-5+deb12u1       zlib1g=1:1.2.13.dfsg-1+deb12u1       libpam0g=1.5.2-6+deb12u3       libpam-modules=1.5.2-6+deb12u3       libpam-modules-bin=1.5.2-6+deb12u3       libpam-runtime=1.5.2-6+deb12u3 &&     rm -rf /var/lib/apt/lists/*       /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn*
+#14 0.349 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#14 0.380 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#14 0.391 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#14 0.434 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#14 0.554 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#14 0.565 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [392 kB]
+#14 1.141 Fetched 9430 kB in 1s (9503 kB/s)
+#14 1.141 Reading package lists...
+#14 1.498 Reading package lists...
+#14 1.839 Building dependency tree...
+#14 1.921 Reading state information...
+#14 2.018 Suggested packages:
+#14 2.018   libpam-doc
+#14 2.033 The following packages will be upgraded:
+#14 2.033   libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g
+#14 2.066 6 upgraded, 0 newly installed, 0 to remove and 10 not upgraded.
+#14 2.066 Need to get 1000 kB of archives.
+#14 2.066 After this operation, 5120 B of additional disk space will be used.
+#14 2.066 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam0g amd64 1.5.2-6+deb12u3 [92.4 kB]
+#14 2.092 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules-bin amd64 1.5.2-6+deb12u3 [76.0 kB]
+#14 2.105 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules amd64 1.5.2-6+deb12u3 [293 kB]
+#14 2.130 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-runtime all 1.5.2-6+deb12u3 [161 kB]
+#14 2.142 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 libzstd1 amd64 1.5.4+dfsg2-5+deb12u1 [290 kB]
+#14 2.145 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 zlib1g amd64 1:1.2.13.dfsg-1+deb12u1 [86.9 kB]
+#14 2.279 debconf: delaying package configuration, since apt-utils is not installed
+#14 2.296 Fetched 1000 kB in 0s (9162 kB/s)
+#14 2.313 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#14 2.322 Preparing to unpack .../libpam0g_1.5.2-6+deb12u3_amd64.deb ...
+#14 2.328 Unpacking libpam0g:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#14 2.353 Setting up libpam0g:amd64 (1.5.2-6+deb12u3) ...
+#14 2.393 debconf: unable to initialize frontend: Dialog
+#14 2.393 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#14 2.393 debconf: falling back to frontend: Readline
+#14 2.393 debconf: unable to initialize frontend: Readline
+#14 2.393 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#14 2.393 debconf: falling back to frontend: Teletype
+#14 2.419 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#14 2.421 Preparing to unpack .../libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb ...
+#14 2.425 Unpacking libpam-modules-bin (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#14 2.450 Setting up libpam-modules-bin (1.5.2-6+deb12u3) ...
+#14 2.470 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#14 2.472 Preparing to unpack .../libpam-modules_1.5.2-6+deb12u3_amd64.deb ...
+#14 2.513 debconf: unable to initialize frontend: Dialog
+#14 2.513 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#14 2.513 debconf: falling back to frontend: Readline
+#14 2.514 debconf: unable to initialize frontend: Readline
+#14 2.514 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#14 2.514 debconf: falling back to frontend: Teletype
+#14 2.526 Unpacking libpam-modules:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#14 2.598 Setting up libpam-modules:amd64 (1.5.2-6+deb12u3) ...
+#14 2.607 Installing new version of config file /etc/security/namespace.init ...
+#14 2.638 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#14 2.640 Preparing to unpack .../libpam-runtime_1.5.2-6+deb12u3_all.deb ...
+#14 2.645 Unpacking libpam-runtime (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#14 2.680 Setting up libpam-runtime (1.5.2-6+deb12u3) ...
+#14 2.721 debconf: unable to initialize frontend: Dialog
+#14 2.721 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#14 2.721 debconf: falling back to frontend: Readline
+#14 2.721 debconf: unable to initialize frontend: Readline
+#14 2.721 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#14 2.721 debconf: falling back to frontend: Teletype
+#14 2.770 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#14 2.772 Preparing to unpack .../libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb ...
+#14 2.776 Unpacking libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) over (1.5.4+dfsg2-5) ...
+#14 2.806 Setting up libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) ...
+#14 2.821 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#14 2.824 Preparing to unpack .../zlib1g_1%3a1.2.13.dfsg-1+deb12u1_amd64.deb ...
+#14 2.827 Unpacking zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) over (1:1.2.13.dfsg-1) ...
+#14 2.848 Setting up zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+#14 2.857 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#14 DONE 2.9s
+
+#15 [builder  5/18] RUN apt-get update &&     apt-get install -y --no-install-recommends libpq5 &&     rm -rf /var/lib/apt/lists/* &&     ln -sf /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm &&     ln -sf /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+#15 0.198 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#15 0.232 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#15 0.402 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#15 0.414 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#15 0.524 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#15 0.536 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [392 kB]
+#15 1.101 Fetched 9430 kB in 1s (9552 kB/s)
+#15 1.101 Reading package lists...
+#15 1.424 Reading package lists...
+#15 1.731 Building dependency tree...
+#15 1.809 Reading state information...
+#15 1.889 The following additional packages will be installed:
+#15 1.889   libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0
+#15 1.890   libldap-2.5-0 libsasl2-2 libsasl2-modules-db
+#15 1.890 Suggested packages:
+#15 1.890   krb5-doc krb5-user
+#15 1.890 Recommended packages:
+#15 1.890   krb5-locales libldap-common libsasl2-modules
+#15 1.926 The following NEW packages will be installed:
+#15 1.926   libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0
+#15 1.926   libldap-2.5-0 libpq5 libsasl2-2 libsasl2-modules-db
+#15 1.959 0 upgraded, 9 newly installed, 0 to remove and 16 not upgraded.
+#15 1.959 Need to get 1058 kB of archives.
+#15 1.959 After this operation, 3727 kB of additional disk space will be used.
+#15 1.959 Get:1 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+#15 1.973 Get:2 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+#15 1.984 Get:3 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+#15 1.995 Get:4 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+#15 2.020 Get:5 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+#15 2.022 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#15 2.022 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#15 2.022 Get:8 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#15 2.034 Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 libpq5 amd64 15.20-0+deb12u1 [205 kB]
+#15 2.092 debconf: delaying package configuration, since apt-utils is not installed
+#15 2.109 Fetched 1058 kB in 0s (10.1 MB/s)
+#15 2.120 Selecting previously unselected package libkrb5support0:amd64.
+#15 2.120 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6645 files and directories currently installed.)
+#15 2.124 Preparing to unpack .../0-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+#15 2.126 Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#15 2.143 Selecting previously unselected package libk5crypto3:amd64.
+#15 2.144 Preparing to unpack .../1-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+#15 2.145 Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#15 2.163 Selecting previously unselected package libkeyutils1:amd64.
+#15 2.164 Preparing to unpack .../2-libkeyutils1_1.6.3-2_amd64.deb ...
+#15 2.165 Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+#15 2.180 Selecting previously unselected package libkrb5-3:amd64.
+#15 2.181 Preparing to unpack .../3-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+#15 2.182 Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#15 2.213 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#15 2.214 Preparing to unpack .../4-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+#15 2.215 Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#15 2.234 Selecting previously unselected package libsasl2-modules-db:amd64.
+#15 2.234 Preparing to unpack .../5-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#15 2.235 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#15 2.250 Selecting previously unselected package libsasl2-2:amd64.
+#15 2.251 Preparing to unpack .../6-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#15 2.252 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#15 2.269 Selecting previously unselected package libldap-2.5-0:amd64.
+#15 2.270 Preparing to unpack .../7-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#15 2.271 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#15 2.294 Selecting previously unselected package libpq5:amd64.
+#15 2.295 Preparing to unpack .../8-libpq5_15.20-0+deb12u1_amd64.deb ...
+#15 2.296 Unpacking libpq5:amd64 (15.20-0+deb12u1) ...
+#15 2.323 Setting up libkeyutils1:amd64 (1.6.3-2) ...
+#15 2.326 Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#15 2.330 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#15 2.334 Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#15 2.337 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#15 2.341 Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#15 2.345 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#15 2.348 Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#15 2.353 Setting up libpq5:amd64 (15.20-0+deb12u1) ...
+#15 2.358 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#15 DONE 2.4s
+
+#16 [builder  6/18] WORKDIR /repo
+#16 DONE 0.0s
+
+#17 [builder  7/18] COPY pyproject.toml uv.lock ./
+#17 DONE 0.0s
+
+#18 [builder  8/18] COPY packages ./packages
+#18 DONE 0.0s
+
+#19 [builder  9/18] COPY apps/api ./apps/api
+#19 DONE 0.0s
+
+#20 [builder 10/18] COPY apps/worker/pyproject.toml ./apps/worker/pyproject.toml
+#20 DONE 0.0s
+
+#21 [builder 11/18] COPY tools/governanca/pyproject.toml ./tools/governanca/pyproject.toml
+#21 DONE 0.0s
+
+#22 [builder 12/18] COPY evals/pyproject.toml ./evals/pyproject.toml
+#22 DONE 0.0s
+
+#23 [builder 13/18] RUN uv sync --frozen --no-dev --no-editable       --package training-api       --package training-observability
+#23 0.212 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3
+#23 0.212 Creating virtual environment at: .venv
+#23 0.233    Building training-contracts @ file:///repo/packages/contracts
+#23 0.233    Building training-lineage @ file:///repo/packages/lineage
+#23 0.233    Building training-api @ file:///repo/apps/api
+#23 0.233    Building training-observability @ file:///repo/packages/observability
+#23 0.241       Built training-observability @ file:///repo/packages/observability
+#23 0.241       Built training-contracts @ file:///repo/packages/contracts
+#23 0.243       Built training-lineage @ file:///repo/packages/lineage
+#23 0.253       Built training-api @ file:///repo/apps/api
+#23 0.383 Downloading sqlalchemy (3.3MiB)
+#23 0.384 Downloading pydantic-core (2.2MiB)
+#23 0.384 Downloading cryptography (4.5MiB)
+#23 0.386 Downloading uvloop (4.3MiB)
+#23 0.955  Downloaded pydantic-core
+#23 0.986  Downloaded sqlalchemy
+#23 1.009  Downloaded uvloop
+#23 1.015  Downloaded cryptography
+#23 1.015 Prepared 75 packages in 801ms
+#23 1.083 Installed 75 packages in 67ms
+#23 1.689 Bytecode compiled 2693 files in 606ms
+#23 1.689  + alembic==1.20.1
+#23 1.689  + annotated-doc==0.0.6
+#23 1.689  + annotated-types==0.8.0
+#23 1.689  + anyio==4.16.0
+#23 1.689  + argon2-cffi==25.1.0
+#23 1.689  + argon2-cffi-bindings==26.2.0
+#23 1.689  + asgiref==3.13.0
+#23 1.689  + attrs==26.1.0
+#23 1.689  + backoff==2.2.1
+#23 1.689  + bcrypt==5.0.0
+#23 1.689  + certifi==2026.10.23
+#23 1.689  + cffi==2.1.1
+#23 1.689  + charset-normalizer==3.5.2
+#23 1.689  + click==8.5.1
+#23 1.689  + croniter==7.0.0
+#23 1.689  + cryptography==50.0.2
+#23 1.689  + dnspython==2.9.2
+#23 1.689  + email-validator==2.3.0
+#23 1.689  + fastapi==0.163.2
+#23 1.689  + fastapi-users==15.0.5
+#23 1.689  + fastapi-users-db-sqlalchemy==7.0.0
+#23 1.689  + googleapis-common-protos==1.76.0
+#23 1.689  + greenlet==3.5.6
+#23 1.689  + h11==0.16.0
+#23 1.690  + httpcore==1.0.9
+#23 1.690  + httptools==0.9.0
+#23 1.690  + httpx==0.28.1
+#23 1.690  + idna==3.20
+#23 1.690  + langfuse==5.2.0
+#23 1.690  + makefun==1.16.0
+#23 1.690  + mako==1.4.3
+#23 1.690  + markupsafe==3.0.4
+#23 1.690  + openinference-instrumentation==0.1.79
+#23 1.690  + openinference-instrumentation-google-adk==1.1.6
+#23 1.690  + openinference-semantic-conventions==0.1.46
+#23 1.690  + opentelemetry-api==1.45.2
+#23 1.690  + opentelemetry-exporter-http-transport==0.66b2
+#23 1.690  + opentelemetry-exporter-otlp-common==0.66b2
+#23 1.690  + opentelemetry-exporter-otlp-proto-common==1.45.2
+#23 1.690  + opentelemetry-exporter-otlp-proto-http==1.45.2
+#23 1.690  + opentelemetry-instrumentation==0.66b2
+#23 1.690  + opentelemetry-proto==1.45.2
+#23 1.690  + opentelemetry-sdk==1.45.2
+#23 1.690  + opentelemetry-semantic-conventions==0.66b2
+#23 1.690  + packaging==26.3
+#23 1.690  + procrastinate==3.12.0
+#23 1.690  + protobuf==7.36.2
+#23 1.690  + psycopg==3.3.9
+#23 1.690  + psycopg-pool==3.3.3
+#23 1.690  + pwdlib==0.3.0
+#23 1.690  + pycparser==3.12
+#23 1.690  + pydantic==2.14.3
+#23 1.690  + pydantic-core==2.50.4
+#23 1.690  + pyjwt==2.15.1
+#23 1.690  + python-dateutil==2.9.0.post0
+#23 1.690  + python-dotenv==1.2.4
+#23 1.690  + python-multipart==0.0.34
+#23 1.690  + pyyaml==6.0.3
+#23 1.690  + requests==2.34.2
+#23 1.690  + six==1.17.0
+#23 1.690  + sqlalchemy==2.0.58
+#23 1.690  + starlette==1.10.0
+#23 1.690  + training-api==0.1.0 (from file:///repo/apps/api)
+#23 1.690  + training-contracts==0.1.0 (from file:///repo/packages/contracts)
+#23 1.690  + training-lineage==0.1.0 (from file:///repo/packages/lineage)
+#23 1.690  + training-observability==0.1.0 (from file:///repo/packages/observability)
+#23 1.690  + typing-extensions==4.16.0
+#23 1.690  + typing-inspection==0.4.5
+#23 1.690  + tzdata==2026.6
+#23 1.690  + urllib3==2.8.0
+#23 1.690  + uvicorn==0.54.0
+#23 1.690  + uvloop==0.23.0
+#23 1.690  + watchfiles==1.3.0
+#23 1.690  + websockets==15.0.1
+#23 1.690  + wrapt==2.5.2
+#23 DONE 1.9s
+
+#24 [builder 14/18] WORKDIR /repo/apps/web
+#24 DONE 0.1s
+
+#25 [builder 15/18] COPY apps/web/package.json apps/web/package-lock.json apps/web/.npmrc ./
+#25 DONE 0.0s
+
+#26 [builder 16/18] RUN npm ci
+#26 2.940 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#26 7.370 
+#26 7.370 added 457 packages, and audited 458 packages in 7s
+#26 7.370 
+#26 7.370 168 packages are looking for funding
+#26 7.370   run `npm fund` for details
+#26 7.370 
+#26 7.370 found 0 vulnerabilities
+#26 7.371 npm notice
+#26 7.371 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#26 7.371 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#26 7.371 npm notice To update run: npm install -g npm@12.2.3
+#26 7.371 npm notice
+#26 DONE 8.6s
+
+#27 [builder 17/18] COPY apps/web ./
+#27 DONE 0.1s
+
+#28 [builder 18/18] RUN mkdir -p public && UV_FROZEN=1 UV_NO_SYNC=1 npm run build
+#28 0.243 
+#28 0.243 > training-web@0.1.0 prebuild
+#28 0.243 > node scripts/check-openapi.mjs
+#28 0.243 
+#28 1.869 OpenAPI e src/api/schema.d.ts conferidos com a apps/api.
+#28 1.872 
+#28 1.872 > training-web@0.1.0 build
+#28 1.872 > next build
+#28 1.872 
+#28 2.088 ▲ Next.js 16.4.6 (Turbopack)
+#28 2.103 ✓ Running next.config.ts took 15ms
+#28 2.110 
+#28 2.122   Creating an optimized production build ...
+#28 3.465 ✓ Compiled successfully in 1341ms
+#28 3.467   Running TypeScript ...
+#28 5.154   Finished TypeScript in 1687ms ...
+#28 5.156   Collecting page data using 10 workers ...
+#28 5.714   Generating static pages using 10 workers (0/8) ...
+#28 6.051   Generating static pages using 10 workers (2/8) 
+#28 6.056   Generating static pages using 10 workers (4/8) 
+#28 6.057   Generating static pages using 10 workers (6/8) 
+#28 6.057 ✓ Generating static pages using 10 workers (8/8) in 343ms
+#28 6.059   Finalizing page optimization ...
+#28 6.476 
+#28 6.477 Route (app)
+#28 6.477 ┌ ○ /
+#28 6.477 ├ ○ /_not-found
+#28 6.477 ├ ƒ /api/[...path]
+#28 6.477 ├ ○ /cadastro
+#28 6.477 ├ ○ /chat
+#28 6.477 ├ ○ /conta/senha
+#28 6.477 ├ ○ /documentos
+#28 6.477 └ ○ /entrar
+#28 6.477 
+#28 6.477 
+#28 6.477 ○  (Static)   prerendered as static content
+#28 6.477 ƒ  (Dynamic)  server-rendered on demand
+#28 6.477 
+#28 DONE 6.5s
+
+#29 [runtime 4/6] COPY --from=builder --chown=node:node /repo/apps/web/.next/standalone ./
+#29 DONE 0.6s
+
+#30 [runtime 5/6] COPY --from=builder --chown=node:node /repo/apps/web/.next/static ./.next/static
+#30 DONE 0.1s
+
+#31 [runtime 6/6] COPY --from=builder --chown=node:node /repo/apps/web/public ./public
+#31 DONE 0.0s
+
+#32 exporting to image
+#32 exporting layers
+#32 exporting layers 1.9s done
+#32 exporting manifest sha256:2bc9e34ac219c1b5131299e588999547bb6ac3225ed10e84b4a6eb75b8256141 0.1s done
+#32 exporting config sha256:06fadb4ae21b2340d96be5989d33cd0de3a26cb00a4ebd4f128d68a2f5200b45 done
+#32 exporting attestation manifest sha256:10babc66fbddf43a98821e558c33a4467f5c2c8ef510ec44fb26809d53a67c38 done
+#32 exporting manifest list sha256:1b26c615d421d14440c9fb0603918f3b999fd03865bfcb5b9f6c5f6855a77a1d
+#32 exporting manifest list sha256:1b26c615d421d14440c9fb0603918f3b999fd03865bfcb5b9f6c5f6855a77a1d done
+#32 naming to docker.io/training-local-t056-remed/web:20261213-remed done
+#32 unpacking to docker.io/training-local-t056-remed/web:20261213-remed
+#32 unpacking to docker.io/training-local-t056-remed/web:20261213-remed 0.4s done
+#32 DONE 2.4s

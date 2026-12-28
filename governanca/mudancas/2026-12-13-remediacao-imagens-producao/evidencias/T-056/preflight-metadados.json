@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "task_id": "T-056",
+  "captured_at_utc": "2026-12-13T19:05:00Z",
+  "quarantine_days": 7,
+  "quarantine_cutoff_utc": "2026-12-06T19:05:00Z",
+  "historical_digests_t046": {
+    "api": {
+      "oci_index_id": "sha256:6ada0b698055b252f2222ec17ad315616ca47e3bbddbc91ace3d1dba6fcdc869",
+      "oci_platform_manifest": "sha256:6e082556a94bbd0f32ee061384748faabbb137d12228187351608067fd620fbe"
+    },
+    "worker": {
+      "oci_index_id": "sha256:44db2e9302e4e716e6092cf7aa9a95e377462f2386eda15519dad94bb594716d",
+      "oci_platform_manifest": "sha256:4219ca18aa53e3828513e61c3cba1be014c5245e3470f7783f7f73b63d81adab"
+    },
+    "web": {
+      "oci_index_id": "sha256:b5eb3fa93e2b29987bd9143731d3504f6473c98db1866ae0d293ea17b1894fb1",
+      "oci_platform_manifest": "sha256:763af9c86918d0c643c27087753425585540ca6726bcfbd26f70d0a7932633c4"
+    },
+    "backup": {
+      "oci_index_id": "sha256:3cc938e7342c95ff5b21bb2094bed43429846a8b90b6a8e906b82ea97ee2d105",
+      "oci_platform_manifest": "sha256:2c6a1e649e1e15662c50db14d5736adb69f02dd032318f99e2841918b7f06270"
+    }
+  },
+  "base_images": {
+    "python:3.13.18-slim-bookworm": {
+      "ref": "docker.io/library/python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+      "amd64_manifest_digest": "sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6",
+      "source_url": "https://hub.docker.com/v2/repositories/library/python/tags/3.13.18-slim-bookworm",
+      "published_utc": "2026-11-24T14:09:04Z",
+      "amd64_created_utc": "2026-11-24T04:53:04Z",
+      "eligible_7d": true,
+      "adopted": true,
+      "effective_pip_site_packages": "26.2.2",
+      "effective_pip_ensurepip_bundled": "pip-26.2.2-py3-none-any.whl"
+    },
+    "node:22.23.5-bookworm-slim": {
+      "ref": "docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "source_url": "https://hub.docker.com/v2/repositories/library/node/tags/22.23.5-bookworm-slim",
+      "published_utc": "2026-11-24T11:39:08Z",
+      "eligible_7d": true,
+      "adopted": true,
+      "note": "Mantida como base mais recente elegivel de Node 22 Bookworm slim."
+    },
+    "node:22.24.0-bookworm-slim": {
+      "ref": "docker.io/library/node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+      "source_url": "https://hub.docker.com/v2/repositories/library/node/tags/22.24.0-bookworm-slim",
+      "published_utc": "2026-12-09T17:49:46Z",
+      "eligible_7d": false,
+      "adopted": false,
+      "reason": "Publicada ha menos de 7 dias (elegivel a partir de 2026-12-16T17:49:46Z)."
+    },
+    "postgres:17.11-alpine": {
+      "ref": "docker.io/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+      "source_url": "https://hub.docker.com/v2/repositories/library/postgres/tags/17.11-alpine",
+      "published_utc": "2026-11-11T13:08:13Z",
+      "eligible_7d": true,
+      "adopted": true,
+      "note": "Mantida por ser a mais recente elegivel de Postgres 17 Alpine e preservar contrato com app-postgres no Compose."
+    },
+    "postgres:17.12-alpine": {
+      "ref": "docker.io/postgres:17.12-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67",
+      "source_url": "https://hub.docker.com/v2/repositories/library/postgres/tags/17.12-alpine",
+      "published_utc": "2026-12-10T19:07:59Z",
+      "eligible_7d": false,
+      "adopted": false,
+      "reason": "Publicada ha menos de 7 dias (elegivel a partir de 2026-12-17T19:07:59Z); alem disso muda para Alpine 3.25 e exige alinhamento de Compose."
+    },
+    "postgres:17.12-alpine3.24": {
+      "ref": "docker.io/postgres:17.12-alpine3.24@sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c",
+      "source_url": "https://hub.docker.com/v2/repositories/library/postgres/tags/17.12-alpine3.24",
+      "published_utc": "2026-12-10T22:08:24Z",
+      "eligible_7d": false,
+      "adopted": false,
+      "reason": "Publicada ha menos de 7 dias (elegivel a partir de 2026-12-17T22:08:24Z); mantem gosu 1.20 com golang.org/x/sys v0.1.0."
+    }
+  },
+  "pypi_packages": {
+    "filelock==4.3.3": {
+      "source_url": "https://pypi.org/pypi/filelock/json",
+      "published_utc": "2026-12-04T18:20:48Z",
+      "eligible_7d": true,
+      "adopted": true,
+      "sha256": {
+        "filelock-4.3.3-py3-none-any.whl": "a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3",
+        "filelock-4.3.3.tar.gz": "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
+      }
+    },
+    "pip==26.2.2": {
+      "source_url": "https://pypi.org/pypi/pip/json",
+      "published_utc": "2026-10-20T16:36:29Z",
+      "eligible_7d": true,
+      "adopted": true,
+      "note": "Entregue nos dois locais pela base python:3.13.18-slim-bookworm."
+    },
+    "pip==26.3.1": {
+      "source_url": "https://pypi.org/pypi/pip/json",
+      "published_utc": "2026-12-10T06:47:35Z",
+      "eligible_7d": false,
+      "adopted": false,
+      "reason": "Publicada ha menos de 7 dias."
+    }
+  },
+  "debian12_packages": {
+    "libzstd1=1.5.4+dfsg2-5+deb12u1": {
+      "source_url": "https://snapshot.debian.org/mr/binary/libzstd1/1.5.4%2Bdfsg2-5%2Bdeb12u1/binfiles?fileinfo=1",
+      "first_seen_utc": "2026-11-27T19:13:36Z",
+      "eligible_7d": true,
+      "adopted": true
+    },
+    "zlib1g=1:1.2.13.dfsg-1+deb12u1": {
+      "source_url": "https://snapshot.debian.org/mr/binary/zlib1g/1%3A1.2.13.dfsg-1%2Bdeb12u1/binfiles?fileinfo=1",
+      "first_seen_utc": "2026-11-29T13:03:20Z",
+      "eligible_7d": true,
+      "adopted": true
+    },
+    "libpam0g=1.5.2-6+deb12u3": {
+      "source_url": "https://snapshot.debian.org/mr/binary/libpam0g/1.5.2-6%2Bdeb12u3/binfiles?fileinfo=1",
+      "first_seen_utc": "2026-11-26T19:43:41Z",
+      "eligible_7d": true,
+      "adopted": true,
+      "companion_packages": [
+        "libpam-modules=1.5.2-6+deb12u3",
+        "libpam-modules-bin=1.5.2-6+deb12u3",
+        "libpam-runtime=1.5.2-6+deb12u3"
+      ]
+    },
+    "libc6=2.36-9+deb12u15": {
+      "source_url": "https://snapshot.debian.org/mr/binary/libc6/2.36-9%2Bdeb12u15/binfiles?fileinfo=1",
+      "first_seen_utc": "2026-12-08T18:43:40Z",
+      "eligible_7d": false,
+      "adopted": false,
+      "reason": "Publicada ha menos de 7 dias (elegivel em 2026-12-15T18:43:40Z); correcao apenas parcial no Bookworm."
+    },
+    "util-linux=1:2.38.1-5+deb12u4": {
+      "source_url": "https://snapshot.debian.org/mr/binary/bsdutils/1%3A2.38.1-5%2Bdeb12u4/binfiles?fileinfo=1",
+      "first_seen_utc": "2026-12-08T23:26:07Z",
+      "eligible_7d": false,
+      "adopted": false,
+      "reason": "Publicada ha menos de 7 dias (elegivel em 2026-12-15T23:26:07Z); correcao apenas parcial no Bookworm."
+    },
+    "bookworm_no_fix_available": {
+      "eligible_7d": false,
+      "adopted": false,
+      "reason": "OSV/Debian Security Tracker reportam 'No fix available' em Debian 12 (bookworm) para acl, attr, bzip2, coreutils, dpkg, gcc-12, gnupg2, gnutls28, gzip, krb5, libtasn1-6, ncurses, openldap, p11-kit, perl, shadow, sqlite3, systemd, tar e glib2.0 (worker). Sem troca de distribuicao autorizada."
+    }
+  },
+  "alpine324_packages": {
+    "source_main_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz",
+    "source_community_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/APKINDEX.tar.gz",
+    "eligible_upgrades": {
+      "busybox": { "version": "1.37.0-r32", "build_time_utc": "2026-12-01T09:54:04Z", "checksum": "Q1Ka9nTpjodDZNtwcyx2biecwq7Lw=", "eligible_7d": true, "adopted": true },
+      "busybox-binsh": { "version": "1.37.0-r32", "build_time_utc": "2026-12-01T09:54:04Z", "checksum": "Q1viLH9/ClfO3oEZyBE2+wChHtF6M=", "eligible_7d": true, "adopted": true },
+      "ssl_client": { "version": "1.37.0-r32", "build_time_utc": "2026-12-01T09:54:04Z", "checksum": "Q1Fudj49vylaWnBGweFhD0ZXdEsBY=", "eligible_7d": true, "adopted": true },
+      "krb5-libs": { "version": "1.22.3-r0", "build_time_utc": "2026-11-10T07:33:52Z", "checksum": "Q1kqfuB5KpKKWpSt4nAqLnEJuTRhQ=", "eligible_7d": true, "adopted": true },
+      "libxml2": { "version": "2.13.9-r5", "build_time_utc": "2026-11-26T14:14:38Z", "checksum": "Q1d0+wT1nmDtNCjdn3JK1mU6uofbo=", "eligible_7d": true, "adopted": true },
+      "libxslt": { "version": "1.1.43-r4", "build_time_utc": "2026-11-10T01:45:03Z", "checksum": "Q1cyIvzxFSSOgmbmCMwIZKhazZCRw=", "eligible_7d": true, "adopted": true },
+      "libcrypto3": { "version": "3.5.10-r0", "build_time_utc": "2026-12-01T15:27:55Z", "checksum": "Q12DIotz1BRwXHvzuX/0smESEbadw=", "eligible_7d": true, "adopted": true },
+      "libssl3": { "version": "3.5.10-r0", "build_time_utc": "2026-12-01T15:27:55Z", "checksum": "Q1IFFMjb8Nw35w9C5uz7N2tpnl970=", "eligible_7d": true, "adopted": true },
+      "zlib": { "version": "1.4-r0", "build_time_utc": "2026-11-06T18:22:02Z", "checksum": "Q14j+c5OMsvdJ78cidhOg7phxCkLw=", "eligible_7d": true, "adopted": true }
+    },
+    "retained_pins": {
+      "curl": { "version": "8.23.0-r0", "build_time_utc": "2026-10-25T15:48:10Z", "checksum": "Q1k3m4nZR17Catv0Y97/QQ0BpafYA=", "eligible_7d": true },
+      "jq": { "version": "1.8.2-r0", "build_time_utc": "2026-09-01T23:48:59Z", "checksum": "Q1fCPT8pgqOTM1BzVKCAX+9gliRYc=", "eligible_7d": true },
+      "age": { "version": "1.3.2-r1", "build_time_utc": "2026-10-14T09:20:18Z", "checksum": "Q1DhhjSGzs80IANPAKLpoQGUQg4Ko=", "eligible_7d": true }
+    }
+  },
+  "go_binaries_backup_preflight": {
+    "/usr/local/bin/gosu": {
+      "sha256": "52c8749d0142edd234e9d6bd5237dff2d81e71f43537e2f4f66f75dd4b243dd0",
+      "go_version": "go1.24.6",
+      "main_module": "github.com/tianon/gosu v1.19.0",
+      "deps": {
+        "github.com/moby/sys/user": "v0.1.0",
+        "golang.org/x/sys": "v0.1.0"
+      },
+      "blocked_in_scope": true,
+      "reason": "Origem na base postgres:17.11-alpine; postgres:17.12-alpine tem <7 dias e mantem golang.org/x/sys v0.1.0; sem recompilacao ou substituicao permitida."
+    },
+    "/usr/bin/age": {
+      "sha256": "27cfca22dfaa8eea0ff01bcbd740e79bff7ac80c151a73c8be705dec403d6cd3",
+      "go_version": "go1.26.9",
+      "main_module": "filippo.io/age (devel)",
+      "deps": {
+        "golang.org/x/crypto": "v0.55.0",
+        "golang.org/x/sys": "v0.47.0",
+        "golang.org/x/term": "v0.45.0"
+      },
+      "blocked_in_scope": true,
+      "reason": "Alpine v3.24 community oferece apenas age=1.3.2-r1; v3.25 exige troca de distro (proibida) e mantem x/crypto v0.55.0; Go 1.26.12/1.27.5 tem <7 dias (2026-12-08); sem recompilacao ou substituicao permitida."
+    },
+    "/usr/bin/age-inspect": {
+      "sha256": "f9abd0b6b57b5242efccccdc4aaef45dd5f8fb7ded17993c7bc7cda48dd20782",
+      "go_version": "go1.26.9",
+      "main_module": "filippo.io/age (devel)",
+      "deps": {
+        "golang.org/x/crypto": "v0.55.0",
+        "golang.org/x/sys": "v0.47.0"
+      },
+      "blocked_in_scope": true
+    },
+    "/usr/bin/age-keygen": {
+      "sha256": "49de08d3adf578e2cacb469f71046e387968abc669c75c94cf3b13869bae6f98",
+      "go_version": "go1.26.9",
+      "main_module": "filippo.io/age (devel)",
+      "deps": {
+        "golang.org/x/crypto": "v0.55.0",
+        "golang.org/x/sys": "v0.47.0",
+        "golang.org/x/term": "v0.45.0"
+      },
+      "blocked_in_scope": true
+    }
+  }
+}
