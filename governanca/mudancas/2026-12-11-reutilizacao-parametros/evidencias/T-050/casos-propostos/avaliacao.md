@@ -1,0 +1,21 @@
+# T-050 · avaliação RAGAS e regressão
+
+**RAGAS e diff Bloqueado.** Falta uma execução anterior à implementação com cobertura e configuração equivalentes à T-050 e falta autorização financeira própria. A preparação consultou apenas evidências locais. Execução da avaliação e da regressão **Não executado**.
+
+## Evidências históricas consultadas
+
+| Evidência | Identidade e cobertura verificáveis | Motivo para manter o diff aberto |
+| --- | --- | --- |
+| T-015, `baseline-inicial-v1.0.1.json` | `ragas-run-b647f4ac987c`, dataset `ressalvas-recuperacao-segura-v1` 1.0.1 SHA-256 `8f0d3582ffca643727089879959982f25c87387b56db93fb2a95f1ce339bae8d`. RAGAS 0.4.4, juiz `openrouter/openai/gpt-6.1-sol`, config SHA-256 `971ac792457900a8fbb8a8919004be7028e5600c53bf52bb88845194c282f099`, calibração `ragas-calib-0fd37cd1aae7` e limiares aprovados para recuperação. | Escopo declarado `ingestao_consulta_segura_sem_geracao`. Faltam E2–E10 do chat e vínculo a um snapshot equivalente ao pré-T-050. |
+| T-036, tarefa e relatório | `ragas-run-69786238dac9`, comparação de recuperação com o backend `retrieval_service`. | Recorte de recuperação. Relato histórico **Falhou** em recall. |
+| T-022, `faithfulness-real-r2.json` e relatório | `faith-c465863f39eb`, captura T-021 `t021-real-22f305ef0d8849e4a5ffd4a38f86e6d2`, caso externo `t021-cli-membrana-v1`, RAGAS 0.4.4 e mesmo identificador de juiz/configuração da T-015. Um flashcard inicial e um contexto. | Protocolo de caso externo, `thresholds: null`, uma observação e cobertura parcial. A calibração técnica E10 de 15 casos é evidência distinta da comparação de geração. |
+| T-049, `plano-pareado-2026-12-06/` e `prova-remota-2026-12-06/` | Plano com pré-snapshot reconstruível, juiz, dataset e limiares próprios de T-049. O preflight posterior registra zero inferências. | Nenhum ID de corrida RAGAS comparável, score ou cobertura observada. A previsão de reconstrução e os limiares do fallback têm autorização específica da T-049. |
+
+O dataset de geração hoje presente é `geracao-juiz-faithfulness-v1` 1.0.0, SHA-256 `e3ac2a8f72147b43b393e3831406dcb760688f825a26b26eb4f9698f41609384`. Ambos os datasets e seus documentos ficam preservados. A árvore inventariada tem `evals/datasets/ressalvas/` e `evals/datasets/geracao/`; a pasta `evals/datasets/regressao/` citada pelo pipeline está ausente neste commit.
+
+## Condições de desbloqueio e protocolo proposto
+
+1. Fixar o snapshot real pré-T-050 antes de alterar produto, incluindo hashes dos arquivos locais de outras tarefas que integrarão a comparação. Guardar commit ou manifesto reproduzível, lock, versão de runner, perfis de modelo/embedding, prompts, rubrica, limites efetivos, calibração de reranker e contexto dos mesmos casos. A mesma política de fallback deve valer nos dois braços.
+2. Aprovar o protocolo e o orçamento próprios da T-050. Vincular os casos existentes por dataset, ID, versão, SHA-256 dos documentos e do dataset, especificação do pedido, juiz, configuração, versão RAGAS e limiares aprovados. A recuperação usa os casos de `ressalvas` pertinentes. A geração usa os `chat_cases` existentes, com flashcard e questão e a associação entre citação e contexto da chamada. Manter os `judge_cases` existentes como regressão do juiz de saída. A prova determinística de E2 em recusa e falha, de rejeição do Gemini em E10 e de citação obrigatória corre com os testes da matriz.
+3. Localizar uma corrida com essa equivalência ou executar o braço anterior preservado somente após a autorização, em ambiente isolado e com orçamento aprovado. Vincular o ID da corrida a todos os campos acima. Usar o mesmo protocolo no candidato e registrar o segundo ID. Uma lacuna de cobertura ou capacidade do runner mantém **Bloqueado** e vai para o responsável por avaliação.
+4. Registrar ContextPrecision, ContextRecall, Faithfulness, métricas customizadas do protocolo pertinentes e seus deltas por caso e agregados com o limiar aprovado. Registrar vereditos e cobertura íntegra. Caso de regressão falhando ou meta aprovada violada em execução completa recebe **Falhou**. Para a regressão offline, reexecutar os seletores da [matriz](matriz.md) antes e depois e preservar falhas prévias com seu snapshot e status. Usar os relatórios observados, comandos e IDs como evidência.

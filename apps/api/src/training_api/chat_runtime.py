@@ -50,7 +50,7 @@ class ChatRuntime:
 
     def factory(self, *, progress):
         from training_generation.chat import ChatPipeline, RequestAdmission, AdmittedQueries
-        admission = RequestAdmission(6, 12)
+        admission = RequestAdmission(6)
         return ChatPipeline(self.engine, self.generation, self.processor.index,
             AdmittedQueries(self.processor.model_client, admission), self.reranker,
             tracer_provider=self.provider, progress=progress, stage_progress=progress, admission=admission)
