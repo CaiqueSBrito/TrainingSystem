@@ -1,0 +1,1768 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF............................ [ 45%]
+....................................FFFFFFFFFF.......................... [ 90%]
+................                                                         [100%]
+=================================== FAILURES ===================================
+_____ test_T048_C01_C02_C12_full_http_schema_and_positive_score[precision] _____
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:198: in test_T048_C01_C02_C12_full_http_schema_and_positive_score
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+______ test_T048_C01_C02_C12_full_http_schema_and_positive_score[recall] _______
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:198: in test_T048_C01_C02_C12_full_http_schema_and_positive_score
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+___ test_T048_C01_C02_C12_full_http_schema_and_positive_score[faithfulness] ____
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:198: in test_T048_C01_C02_C12_full_http_schema_and_positive_score
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__________ test_T048_C03_C07_exact_failure_no_retry[precision-0-json] __________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_________ test_T048_C03_C07_exact_failure_no_retry[precision-0-schema] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_________ test_T048_C03_C07_exact_failure_no_retry[precision-0-length] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__________ test_T048_C03_C07_exact_failure_no_retry[precision-0-400] ___________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__________ test_T048_C03_C07_exact_failure_no_retry[precision-0-429] ___________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__________ test_T048_C03_C07_exact_failure_no_retry[precision-0-503] ___________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+________ test_T048_C03_C07_exact_failure_no_retry[precision-0-timeout] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+___________ test_T048_C03_C07_exact_failure_no_retry[recall-0-json] ____________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__________ test_T048_C03_C07_exact_failure_no_retry[recall-0-schema] ___________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__________ test_T048_C03_C07_exact_failure_no_retry[recall-0-length] ___________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+____________ test_T048_C03_C07_exact_failure_no_retry[recall-0-400] ____________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+____________ test_T048_C03_C07_exact_failure_no_retry[recall-0-429] ____________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+____________ test_T048_C03_C07_exact_failure_no_retry[recall-0-503] ____________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__________ test_T048_C03_C07_exact_failure_no_retry[recall-0-timeout] __________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+________ test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-json] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_______ test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-schema] ________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_______ test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-length] ________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_________ test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-400] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_________ test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-429] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_________ test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-503] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_______ test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-timeout] _______
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+________ test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-json] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_______ test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-schema] ________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_______ test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-length] ________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_________ test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-400] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_________ test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-429] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_________ test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-503] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_______ test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-timeout] _______
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_______ test_T048_C03_C07_exact_failure_no_retry[recall-0-nested_schema] _______
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+____ test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-nested_schema] ____
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:209: in test_T048_C03_C07_exact_failure_no_retry
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+___________ test_T048_C04_zero_budget_blocks_before_http[precision] ____________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:261: in test_T048_C04_zero_budget_blocks_before_http
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_____________ test_T048_C04_zero_budget_blocks_before_http[recall] _____________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:261: in test_T048_C04_zero_budget_blocks_before_http
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__________ test_T048_C04_zero_budget_blocks_before_http[faithfulness] __________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:261: in test_T048_C04_zero_budget_blocks_before_http
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+______ test_T048_C05_budget_is_run_wide_and_admitted_before_io[precision] ______
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:280: in test_T048_C05_budget_is_run_wide_and_admitted_before_io
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_______ test_T048_C05_budget_is_run_wide_and_admitted_before_io[recall] ________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:280: in test_T048_C05_budget_is_run_wide_and_admitted_before_io
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+________ test_T048_C06_candidate_budget_must_match_config[3-precision] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:296: in test_T048_C06_candidate_budget_must_match_config
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__________ test_T048_C06_candidate_budget_must_match_config[3-recall] __________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:296: in test_T048_C06_candidate_budget_must_match_config
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_______ test_T048_C06_candidate_budget_must_match_config[3-faithfulness] _______
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:296: in test_T048_C06_candidate_budget_must_match_config
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+________ test_T048_C06_candidate_budget_must_match_config[5-precision] _________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:296: in test_T048_C06_candidate_budget_must_match_config
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__________ test_T048_C06_candidate_budget_must_match_config[5-recall] __________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:296: in test_T048_C06_candidate_budget_must_match_config
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:130: in metric
+    _, metrics = res.build_ragas_judge_And_metrics(cfg, budget=budget)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_ressalvas.py:788: in build_ragas_judge_And_metrics
+    active_client = build_candidate_client(judge_config, budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_______ test_T048_C06_candidate_budget_must_match_config[5-faithfulness] _______
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:296: in test_T048_C06_candidate_budget_must_match_config
+    successful_score(modules, monkeypatch, runner)
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:188: in successful_score
+    result = score(metric(modules, runner, config(res), budget), runner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:132: in metric
+    return gen.build_faithfulness_metric(cfg, budget=budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/runner_geracao.py:798: in build_faithfulness_metric
+    cliente = build_candidate_client(judge_config, budget, transport=transport)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evals/deepseek_judge.py:60: in build_candidate_client
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_________ test_T048_C22_N1_sol_legacy_mode_wire_and_budget[precision] __________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:460: in test_T048_C22_N1_sol_legacy_mode_wire_and_budget
+    observed = observe_sol_transport(monkeypatch, gen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:383: in observe_sol_transport
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+___________ test_T048_C22_N1_sol_legacy_mode_wire_and_budget[recall] ___________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:460: in test_T048_C22_N1_sol_legacy_mode_wire_and_budget
+    observed = observe_sol_transport(monkeypatch, gen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:383: in observe_sol_transport
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+________ test_T048_C22_N1_sol_legacy_mode_wire_and_budget[faithfulness] ________
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:460: in test_T048_C22_N1_sol_legacy_mode_wire_and_budget
+    observed = observe_sol_transport(monkeypatch, gen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:383: in observe_sol_transport
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+____ test_T048_C22_N1_sol_legacy_instructor_retry_policy[precision-0-True] _____
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:475: in test_T048_C22_N1_sol_legacy_instructor_retry_policy
+    observed = observe_sol_transport(monkeypatch, gen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:383: in observe_sol_transport
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+____ test_T048_C22_N1_sol_legacy_instructor_retry_policy[precision-0-False] ____
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:475: in test_T048_C22_N1_sol_legacy_instructor_retry_policy
+    observed = observe_sol_transport(monkeypatch, gen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:383: in observe_sol_transport
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+______ test_T048_C22_N1_sol_legacy_instructor_retry_policy[recall-0-True] ______
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:475: in test_T048_C22_N1_sol_legacy_instructor_retry_policy
+    observed = observe_sol_transport(monkeypatch, gen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:383: in observe_sol_transport
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+_____ test_T048_C22_N1_sol_legacy_instructor_retry_policy[recall-0-False] ______
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:475: in test_T048_C22_N1_sol_legacy_instructor_retry_policy
+    observed = observe_sol_transport(monkeypatch, gen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:383: in observe_sol_transport
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__ test_T048_C22_N1_sol_legacy_instructor_retry_policy[faithfulness-0-False] ___
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:475: in test_T048_C22_N1_sol_legacy_instructor_retry_policy
+    observed = observe_sol_transport(monkeypatch, gen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:383: in observe_sol_transport
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+__ test_T048_C22_N1_sol_legacy_instructor_retry_policy[faithfulness-1-False] ___
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:475: in test_T048_C22_N1_sol_legacy_instructor_retry_policy
+    observed = observe_sol_transport(monkeypatch, gen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:383: in observe_sol_transport
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+______ test_T048_C22_N1_sol_faithfulness_keeps_existing_zero_budget_guard ______
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:512: in test_T048_C22_N1_sol_faithfulness_keeps_existing_zero_budget_guard
+    observed = observe_sol_transport(monkeypatch, gen)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:383: in observe_sol_transport
+    import litellm
+.venv/lib/python3.13/site-packages/litellm/__init__.py:554: in <module>
+    model_cost = get_model_cost_map(url=model_cost_map_url)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:758: in get_model_cost_map
+    outcome: Final = _attempt_fetch_sync(client=fetch_client, url=url, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/get_model_cost_map.py:373: in _attempt_fetch_sync
+    response: Final = client.get(url, timeout=timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/httpx/_api.py:195: in get
+    return request(
+.venv/lib/python3.13/site-packages/httpx/_api.py:109: in request
+    return client.request(
+.venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py:42: in forbidden
+    raise AssertionError("G3 offline: rede real proibida")
+E   AssertionError: G3 offline: rede real proibida
+=============================== warnings summary ===============================
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C01_C02_C12_full_http_schema_and_positive_score[precision]
+  /home/caique-brito/Documentos/Caique/Training System/.venv/lib/python3.13/site-packages/ragas/llms/base.py:32: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.chat_models.vertexai import ChatVertexAI
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C01_C02_C12_full_http_schema_and_positive_score[precision]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C01_C02_C12_full_http_schema_and_positive_score[recall]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C01_C02_C12_full_http_schema_and_positive_score[faithfulness]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[precision-0-json]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[precision-0-schema]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[precision-0-length]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[precision-0-400]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[precision-0-429]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[precision-0-503]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[precision-0-timeout]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[recall-0-json]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[recall-0-schema]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[recall-0-length]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[recall-0-400]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[recall-0-429]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[recall-0-503]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[recall-0-timeout]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-json]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-schema]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-length]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-400]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-429]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-503]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-0-timeout]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-json]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-schema]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-length]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-400]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-429]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-503]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-timeout]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[recall-0-nested_schema]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C03_C07_exact_failure_no_retry[faithfulness-1-nested_schema]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C04_zero_budget_blocks_before_http[precision]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C04_zero_budget_blocks_before_http[recall]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C04_zero_budget_blocks_before_http[faithfulness]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C05_budget_is_run_wide_and_admitted_before_io[precision]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C05_budget_is_run_wide_and_admitted_before_io[recall]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C06_candidate_budget_must_match_config[3-precision]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C06_candidate_budget_must_match_config[3-recall]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C06_candidate_budget_must_match_config[3-faithfulness]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C06_candidate_budget_must_match_config[5-precision]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C06_candidate_budget_must_match_config[5-recall]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C06_candidate_budget_must_match_config[5-faithfulness]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C22_N1_sol_legacy_mode_wire_and_budget[precision]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C22_N1_sol_legacy_mode_wire_and_budget[recall]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C22_N1_sol_legacy_mode_wire_and_budget[faithfulness]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C22_N1_sol_legacy_instructor_retry_policy[precision-0-True]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C22_N1_sol_legacy_instructor_retry_policy[precision-0-False]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C22_N1_sol_legacy_instructor_retry_policy[recall-0-True]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C22_N1_sol_legacy_instructor_retry_policy[recall-0-False]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C22_N1_sol_legacy_instructor_retry_policy[faithfulness-0-False]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C22_N1_sol_legacy_instructor_retry_policy[faithfulness-1-False]
+FAILED governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/casos-propostos/test_t048_juiz_ragas.py::test_T048_C22_N1_sol_faithfulness_keeps_existing_zero_budget_guard
+54 failed, 106 passed, 1 warning in 6.07s

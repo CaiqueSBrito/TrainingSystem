@@ -34,7 +34,6 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from importlib.metadata import version as pkg_version
 import json
-import logging
 import math
 from pathlib import Path, PurePosixPath
 import re
@@ -50,6 +49,11 @@ from training_generation import load_prompts
 from training_generation.agents import GenerationError
 from training_generation.validation import normalize_evidence
 
+from evals.judge_transport import (
+    CallBudget, EvalBudgetExceeded, EvalRetryPolicyError, redacted_sdk_logging,
+    classify_eval_exception,
+)
+from evals.deepseek_judge import DEEPSEEK_MODEL, TRANSPORT_FIELDS, build_candidate_client
 from evals.runner_ressalvas import (
     EvalBlockedError,
     EvalConfigError,
@@ -58,6 +62,8 @@ from evals.runner_ressalvas import (
     EvalProviderError,
     _canonical_json_sha256,
     _validate_metric_score_value,
+    _require_candidate_identity,
+    _candidate_transport_report,
 )
 from training_llm import _guard_sdk_logging
 
@@ -95,22 +101,6 @@ _MOTIVO_MAX = 300
 REQUIRED_MANIFEST_FILES = {"response": "response.json", "diagnostics": "diagnostics.json",
                            "e8_capture": "e8-capture.json"}
 _SHA256 = r"^[0-9a-f]{64}$"
-_RETRYABLE_STATUS = frozenset({408, 425, 429, 500, 502, 503, 504})
-# Namespaces de SDK cujos registros de log podem carregar resposta/mensagem do provedor.
-_SDK_LOG_NAMESPACES = ("instructor", "litellm", "LiteLLM", "LiteLLM Router", "LiteLLM Proxy", "ragas", "httpx",
-                       "httpcore", "openai", "google_adk", "google.adk", "google_genai", "google.genai",
-                       "google.auth")
-_REDACTED_LOG = "registro de SDK suprimido pela avaliação"
-
-
-class EvalBudgetExceeded(EvalBlockedError):
-    """Chamada recusada na fronteira do transporte: o orçamento real de chamadas acabou."""
-
-
-class EvalRetryPolicyError(EvalBlockedError):
-    """Chamada do produto sem retentativa zero explícita; recusada antes de chegar ao transporte."""
-
-
 def _sha256_bytes(data: bytes) -> str:
     return sha256(data).hexdigest()
 
@@ -774,48 +764,6 @@ def compute_faithfulness_prompt_sha256() -> str:
     return _canonical_json_sha256(partes)
 
 
-def _is_sdk_logger(name: str) -> bool:
-    return any(name == ns or name.startswith(ns + ".") for ns in _SDK_LOG_NAMESPACES)
-
-
-@contextmanager
-def redacted_sdk_logging() -> Iterator[None]:
-    """Redige na criação todo registro de log dos SDKs (Instructor, LiteLLM, RAGAS, HTTP, ADK).
-
-    A redação acontece na fábrica de `LogRecord`, antes de qualquer handler, filtro ou
-    `lastResort`: cobre loggers filhos criados depois, níveis explícitos e handlers próprios.
-    Mensagem, argumentos, exceção e stack saem do registro; nome e nível ficam.
-    """
-    _guard_sdk_logging()
-    anterior = logging.getLogRecordFactory()
-
-    def fabrica(name, level, fn, lno, msg, args, exc_info, func=None, sinfo=None, **kwargs):
-        if _is_sdk_logger(name):
-            msg, args, exc_info, sinfo = _REDACTED_LOG, (), None, None
-        return anterior(name, level, fn, lno, msg, args, exc_info, func, sinfo, **kwargs)
-
-    logging.setLogRecordFactory(fabrica)
-    try:
-        yield
-    finally:
-        logging.setLogRecordFactory(anterior)
-
-
-class CallBudget:
-    """Admissão real na fronteira do transporte: cada chamada ao provedor consome uma vaga."""
-
-    def __init__(self, limit: int) -> None:
-        if type(limit) is not int or limit < 0:
-            raise EvalConfigError("orçamento de chamadas inválido")
-        self.limit = limit
-        self.calls = 0
-
-    def admit(self) -> None:
-        if self.calls >= self.limit:
-            raise EvalBudgetExceeded("Bloqueado: orçamento real de chamadas esgotado na fronteira do transporte")
-        self.calls += 1
-
-
 def _real_litellm_transport() -> Any:
     _guard_sdk_logging()
     import litellm
@@ -843,44 +791,22 @@ def build_faithfulness_metric(judge_config: EvalJudgeConfig, *, budget: CallBudg
     from ragas.llms.litellm_llm import LiteLLMStructuredLLM
     from ragas.metrics.collections import Faithfulness
 
+    judge_config.validate_candidate(budget=budget)
     api_key = judge_config.require_api_key()
-    cliente = instructor.from_litellm(_admitted_transport(transport or _real_litellm_transport(), budget, api_key))
+    candidate_args = {}
+    if judge_config.is_candidate:
+        cliente = build_candidate_client(judge_config, budget, transport=transport)
+        candidate_args = {"max_tokens": judge_config.max_tokens}
+    else:
+        cliente = instructor.from_litellm(_admitted_transport(transport or _real_litellm_transport(), budget, api_key))
     # `max_retries=0` chega a `client.chat.completions.create` pelos model_args do RAGAS: o Instructor
     # faz uma única tentativa e não reenvia o pedido para reparar a estrutura (padrão seria 3).
     llm = llm_factory(model=judge_config.judge_model, provider=judge_config.provider, client=cliente,
                       adapter="litellm", temperature=judge_config.temperature, top_p=judge_config.top_p,
-                      seed=judge_config.seed, max_retries=0)
+                      seed=judge_config.seed, max_retries=0, **candidate_args)
     if not isinstance(llm, LiteLLMStructuredLLM):
         raise EvalConfigError("llm_factory não retornou LiteLLMStructuredLLM")
     return Faithfulness(llm=llm)
-
-
-def _exception_chain(exc: BaseException) -> list[BaseException]:
-    cadeia, atual = [], exc
-    while atual is not None and atual not in cadeia and len(cadeia) < 16:
-        cadeia.append(atual)
-        atual = atual.__cause__ or atual.__context__
-    return cadeia
-
-
-def classify_eval_exception(exc: BaseException) -> dict[str, Any]:
-    """Categoria sanitizada percorrendo a cadeia (InstructorRetryException embrulha o erro HTTP)."""
-    cadeia = _exception_chain(exc)
-    for erro in cadeia:
-        if isinstance(erro, EvalBudgetExceeded):
-            return {"category": "budget", "status_code": None, "retryable": False}
-        if isinstance(erro, EvalRetryPolicyError):
-            return {"category": "retry_policy", "status_code": None, "retryable": False}
-    for erro in cadeia:
-        status = getattr(erro, "status_code", None)
-        if type(status) is int and 100 <= status <= 599:
-            return {"category": "provider", "status_code": status, "retryable": status in _RETRYABLE_STATUS}
-        if isinstance(erro, TimeoutError):
-            return {"category": "timeout", "status_code": None, "retryable": True}
-    if any(isinstance(e, (ValidationError, json.JSONDecodeError)) or type(e).__name__ == "InstructorRetryException"
-           for e in cadeia):
-        return {"category": "invalid_output", "status_code": None, "retryable": False}
-    return {"category": "provider", "status_code": None, "retryable": None}
 
 
 def _current_prompt_versions() -> dict[str, str]:
@@ -930,6 +856,11 @@ async def run_faithfulness_evaluation(verified: Sequence[VerifiedArtifact], judg
     Só aceita artefatos reverificados por `load_verified_artifact`. `transport` substitui apenas
     a fronteira de rede (LiteLLM); `metric` substitui a métrica inteira e não conta chamadas.
     """
+    judge_config.validate_candidate()
+    if judge_config.is_candidate and metric is not None:
+        raise EvalConfigError("DeepSeek exige a métrica real com transporte admitido")
+    if judge_config.is_candidate and max_calls != judge_config.max_calls:
+        raise EvalConfigError("max_calls da corrida deve ser igual ao teto do juiz DeepSeek")
     if any(not isinstance(v, VerifiedArtifact) for v in verified):
         raise EvalConfigError("avaliação exige artefatos reverificados por load_verified_artifact")
     artifacts = [v.artifact for v in verified]
@@ -943,8 +874,14 @@ async def run_faithfulness_evaluation(verified: Sequence[VerifiedArtifact], judg
     orcamento = CallBudget(max_calls)
     with redacted_sdk_logging():
         itens = await _score_entries(entradas, judge_config, orcamento, metric, transport)
-    return _faithfulness_report(verified, artifacts, itens, judge_config, current, max_calls,
-                                orcamento.calls if metric is None else None)
+    report = _faithfulness_report(verified, artifacts, itens, judge_config, current, max_calls,
+                                  orcamento.calls if metric is None else None)
+    if judge_config.is_candidate:
+        report.update(_candidate_transport_report(judge_config, orcamento))
+        report["status"] = ("Não executado" if not itens else
+                            "Passou" if all(i["status"] == "scored" for i in itens) else
+                            "Falhou" if any(i["status"] == "invalid_output" for i in itens) else "Bloqueado")
+    return report
 
 
 async def _score_entries(entradas: Sequence[FaithfulnessInput], judge_config: EvalJudgeConfig, orcamento: CallBudget,
@@ -969,10 +906,11 @@ async def _score_entries(entradas: Sequence[FaithfulnessInput], judge_config: Ev
             erro = classify_eval_exception(exc)
             if erro["category"] == "invalid_output":
                 itens.append(dict(registro, status="invalid_output", provider_category="invalid_output"))
+                parar = judge_config.is_candidate
                 continue
             itens.append(dict(registro, status="Bloqueado", provider_category=erro["category"],
                               provider_status_code=erro["status_code"], retryable=erro["retryable"]))
-            parar = erro["retryable"] is True or erro["category"] == "budget"
+            parar = judge_config.is_candidate or erro["retryable"] is True or erro["category"] == "budget"
             continue
         try:
             valor = _validate_metric_score_value(getattr(resultado, "value", None))
@@ -993,7 +931,11 @@ def _faithfulness_report(verified: Sequence[VerifiedArtifact], artifacts: Sequen
                             stored_artifact_sha256=v.stored_artifact_sha256))
     return {
         "schema": FAITHFULNESS_REPORT_SCHEMA, "run_id": f"faith-{uuid4().hex[:12]}", "created_at": _now(),
-        "config": {"metric": "faithfulness", "ragas_version": pkg_version("ragas"),
+        "config": {**({**judge_config.transport_payload(),
+                       "litellm_version": pkg_version("litellm"),
+                       "instructor_version": pkg_version("instructor")}
+                      if judge_config.is_candidate else {}),
+                   "metric": "faithfulness", "ragas_version": pkg_version("ragas"),
                    "faithfulness_prompt_sha256": compute_faithfulness_prompt_sha256(),
                    "judge": judge_config.config_payload(), "judge_config_sha256": judge_config.config_sha256,
                    "prompt_versions": current, "calls_per_item": CALLS_PER_FAITHFULNESS_ITEM,
@@ -1113,6 +1055,19 @@ def compare_faithfulness_reports(before: dict[str, Any], after: dict[str, Any]) 
     for chave in ("judge_config_sha256", "faithfulness_prompt_sha256", "prompt_versions", "ragas_version"):
         if before["config"].get(chave) != after["config"].get(chave):
             raise EvalBlockedError(f"Bloqueado: relatórios com configuração incompatível ({chave})")
+    configs = [report["config"] for report in (before, after)]
+    if any(cfg.get("judge", {}).get("judge_model") == DEEPSEEK_MODEL for cfg in configs):
+        for cfg in configs:
+            _require_candidate_identity(cfg)
+            judge = cfg.get("judge", {})
+            for key in ("endpoint_slug", "provider_policy", "max_tokens", "max_calls", "timeout_seconds"):
+                if cfg[key] != judge.get(key):
+                    raise EvalBlockedError(f"Identidade Faithfulness inconsistente no campo '{key}'")
+            if cfg["judge_config_sha256"] != _canonical_json_sha256(judge):
+                raise EvalBlockedError("Identidade Faithfulness inconsistente no campo 'judge_config_sha256'")
+        for key in (*TRANSPORT_FIELDS, "judge"):
+            if configs[0].get(key) != configs[1].get(key):
+                raise EvalBlockedError(f"Relatórios Faithfulness incompatíveis no campo '{key}'")
     a, b = _report_by_case(before), _report_by_case(after)
     if set(a) != set(b):
         raise EvalBlockedError("Bloqueado: relatórios com conjuntos de case_id incompatível")

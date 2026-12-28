@@ -1,0 +1,8 @@
+{
+  "ragas": "0.4.4",
+  "litellm": "1.109.1",
+  "instructor": "1.17.0",
+  "pydantic": "2.14.3",
+  "httpx": "0.28.1",
+  "openai": "3.3.0"
+}

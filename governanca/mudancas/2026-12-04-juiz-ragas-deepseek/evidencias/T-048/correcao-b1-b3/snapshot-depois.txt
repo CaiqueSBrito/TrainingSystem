@@ -1,0 +1,6 @@
+evals/deepseek_judge.py: OK
+evals/README.md: OK
+evals/judge_transport.py: OK
+evals/runner_ressalvas.py: OK
+evals/runner_geracao.py: OK
+governanca/mudancas/2026-12-04-juiz-ragas-deepseek/evidencias/T-048/correcao-b1-b3/test_t048_b1_b3.py: OK

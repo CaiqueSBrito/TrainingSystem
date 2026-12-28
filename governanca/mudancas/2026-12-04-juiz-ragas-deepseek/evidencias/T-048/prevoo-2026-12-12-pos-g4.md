@@ -1,0 +1,29 @@
+# T-048 — pré-voo após G4 T-053
+
+Data: 2026-12-12, consultas às 18:24–18:26 UTC. **Bloqueado** para execução; calibração **Não executado**. G4 literal: «Aceito a T-053 (G4), pode continuar». Não é aprovação de parâmetros ausentes.
+
+## Observações reais sem inferência
+
+- **Passou**: credenciais OpenRouter e Gemini presentes; nenhum valor secreto impresso. Seleção permanente continua `openrouter/openai/gpt-6.1-sol`, embedding `gemini-embedding-2`. Nenhuma seleção foi alterada: candidato futuro exclusivamente `openrouter/deepseek/deepseek-v4.1-flash-1017` em ambiente isolado.
+- **Passou**: [catálogo oficial](https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints) e [ZDR](https://openrouter.ai/api/v1/endpoints/zdr) retornaram o endpoint `sail-research/fp4/us`, status 0, uptime 100% em 5 min/30 min/1 dia, `safety_retention=false` no ZDR. Suporte anunciado a `response_format`, `structured_outputs` e schemas estritos. Contexto 1.048.576, máximo de saída 384.000, máximo de entrada separado nulo. Isso não comprova elegibilidade da chave para POST ou `response.model` remoto.
+- Tarifa oficial dessa rota, por milhão de tokens: entrada US$ 0,026; saída US$ 0,26; cache read US$ 0,0013. Não foi presumido que cache existirá. Não constitui sozinho teto vinculante para reasoning/adicionais ou entrada máxima separada.
+- **Passou**: GET autenticado [key](https://openrouter.ai/api/v1/key): limite US$ 2, uso US$ 0,554741, restante US$ 1,445259, uso diário 0. [credits](https://openrouter.ai/api/v1/credits): créditos US$ 5, uso US$ 0,635392315, restante aritmético US$ 4,364607685. Limite da chave é mais restritivo que saldo da conta; não foi ampliado. Campo legado de rate limit é depreciado, portanto não prova cota efetiva. Valores são snapshots, não reservas.
+- [Tarifa oficial Gemini](https://aistudio.google.com/docs/pricing): Flash-Lite 3.1 texto entrada US$ 0,25/milhão e saída incluindo thinking US$ 1,50/milhão; Embedding 2 texto US$ 0,20/milhão no Standard pago. Não se presumiu camada gratuita, desconto ou autorização para trocar modelo. Cotas, billing tier e saldo efetivos Gemini **Bloqueado**: credencial local não fornece essas evidências; nenhuma chamada de inferência foi feita para sondar acesso.
+- **Passou**: detector do lançador `_detect_foreign_calibration_process()` retornou false. Inspeção da árvore histórica T-048 não encontrou ledger, manifesto de corrida paga, pricing ou run-limits operacionais; encontrou apenas pré-voo anterior. Não há base para declarar custo histórico da conta como custo T-048, nem exclusividade futura garantida. Lock deve ser obtido pelo lançador no instante de eventual execução; nenhuma sessão financeira foi aberta ou raiz alternativa criada.
+- **Passou**: manifestos congelados T-048: 4/4 e preservados 23/23, conferidos com `sha256sum -c`. Casos, runners, lançador, corpus e históricos não editados.
+
+## Impedimentos materiais e decisão pronta
+
+1. Plano congelado §1.3 e T-053 exigem limites explícitos. DeepSeek **48 envios, 2.048 tokens de saída/envio, 60 segundos/envio, zero retries** permanecem proposta, não aprovação. Traçado offline aceito observou **48 DeepSeek, 3 juízos Gemini, 28 embeddings, 79 envios totais**. Esses valores observados não são máximos autorizados; Gemini pode retomar ingestão. Falta decidir máximos por operação (juiz ingestão, embedding documento, embedding consulta), tokens e prazo total. Não foram criados arquivos operacionais a partir das fixtures sintéticas.
+2. Recomenda-se autorizar um pacote numérico completo após dimensionamento dos limites vinculantes Gemini e contagem separada de embeddings; não selecionar um prazo ou número de envios por conveniência. O teto agregado já aprovado **US$ 5**, incluindo Gemini, DeepSeek e tentativas, permanece inalterado. Não é necessário aumentar saldo/limite da chave automaticamente: eventual envelope deve caber também em US$ 1,445259 remanescentes, ou exigir decisão própria sobre a chave.
+3. Há impedimento técnico adicional no lançador aprovado: `evals/lancador_teto_calibracao_deepseek.py:1818–1834` retorna incondicionalmente `paid_run_not_authorized_under_t053` para modo operacional não `--reconcile-only`. G4 não muda esse código. Não contornado por chamar runner diretamente, importar função para habilitar gasto ou alterar lançador. Recomenda-se tarefa autorizada do papel dono para habilitação operacional estreita com as aprovações efetivas, revisão independente e preservação dos casos.
+4. Tarifa/cota/elegibilidade Gemini efetiva e tabela financeira completa de tetos vinculantes continuam necessárias. Catálogo público e presença de chave não substituem isso. Ausência de `response.model` é condição a verificar na única corrida autorizada, não justificativa para uma sonda paga adicional.
+
+## Evidências e fechamento
+
+- EVAL-JUI-001 → **Bloqueado** → limites, habilitação operacional e condições acima; calibração **Não executado**.
+- EVAL-JUI-002 → **Bloqueado** → identidade remota e custo de execução não observados; catálogo não prova economia real.
+- Uso nesta etapa: **0 envios de inferência**, custo de inferência incorrido nesta etapa **US$ 0**. Tokens/custo da futura calibração **Não executado**, não estimados como resultado.
+- Cleanup: **Não se aplica**, nenhum sandbox, arquivo privado, container, banco ou ledger criado. GETs sem inferência somente; `.env` preservado. Nenhum recurso compartilhado apagado.
+- Baseline, diff, E10 e promoção: **Não executado**; baseline/diff exigem orçamento próprio e calibração aprovada. Sem commit/push/deploy.
+- Próximo gate: decisão humana sobre pacote operacional completo e autorização da habilitação técnica, sem novo G4 presumido. G4 T-053 concluído só para proteção offline; arquivamento da mudança fica com o coordenador, sem mover referências nesta etapa.

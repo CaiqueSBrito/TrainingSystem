@@ -1,0 +1,4 @@
+evals/runner_ressalvas.py: OK
+evals/runner_geracao.py: OK
+evals/judge_transport.py: OK
+evals/deepseek_judge.py: OK

@@ -43,13 +43,20 @@ from urllib.request import urlopen
 from uuid import uuid4
 
 import instructor
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, model_serializer
 from ragas.llms import llm_factory
 from ragas.llms.litellm_llm import LiteLLMStructuredLLM
 from ragas.metrics.collections import ContextPrecisionWithReference, ContextRecall
 from ragas.metrics.collections.context_precision.util import ContextPrecisionPrompt
 from ragas.metrics.collections.context_recall.util import ContextRecallPrompt
 
+from evals.judge_transport import (
+    CallBudget, EvalBudgetExceeded, EvalProviderError, EvalError, EvalConfigError, EvalBlockedError,
+    classify_eval_exception, _exception_chain,
+)
+from evals.deepseek_judge import (
+    DEEPSEEK_MODEL, DEEPSEEK_ENDPOINT, TRANSPORT_FIELDS, build_candidate_client,
+)
 from training_llm import ModelSettings, _guard_sdk_logging, read_settings
 
 
@@ -62,35 +69,9 @@ RetrievalBackend = Literal["safe_retriever", "retrieval_service"]
 SUPPORTED_RETRIEVAL_BACKENDS = frozenset({"safe_retriever", "retrieval_service"})
 
 
-class EvalError(RuntimeError):
-    """Base de erros do runner de avaliação."""
-
-
-class EvalConfigError(EvalError):
-    """Configuração de dataset, métrica ou modelo do juiz inválida."""
-
-
-class EvalBlockedError(EvalError):
-    """Pré-requisito obrigatório ausente (credencial, aprovação de limiar, calibração ou compatibilidade de baseline)."""
-
-
-class EvalProviderError(EvalError):
-    """Erro sanitizado na chamada ao provedor do juiz RAGAS (sem chave, prompt ou conteúdo de documento)."""
-
-    def __init__(
-        self,
-        category: Literal["provider", "invalid_output", "timeout", "unsafe_logging"],
-        *,
-        status_code: int | None = None,
-        retryable: bool | None = None,
-    ) -> None:
-        self.category = category
-        self.status_code = status_code
-        self.retryable = retryable
-        super().__init__(f"Falha sanitizada no juiz RAGAS: {category}")
-
-
 def _sanitize_provider_exception(exc: Exception) -> EvalProviderError:
+    if isinstance(exc, EvalProviderError):
+        return exc
     status = getattr(exc, "status_code", None)
     status_code = status if type(status) is int and 100 <= status <= 599 else None
     if isinstance(exc, TimeoutError):
@@ -299,6 +280,43 @@ class EvalJudgeConfig:
     seed: int = 42
     embedding_key: str = "gemini-embedding-2@3072@fmt-v1"
     config_version: str = "ragas-0.4-litellm-instructor-v1"
+    endpoint_slug: str | None = None
+    max_tokens: int | None = None
+    max_calls: int | None = None
+    timeout_seconds: float | None = None
+
+    @property
+    def is_candidate(self) -> bool:
+        return self.judge_model == DEEPSEEK_MODEL
+
+    @property
+    def provider_policy(self) -> dict[str, Any]:
+        return {"only": [self.endpoint_slug], "require_parameters": True,
+                "allow_fallbacks": False, "zdr": True, "data_collection": "deny"}
+
+    def validate_candidate(self, *, budget: CallBudget | None = None) -> None:
+        if not self.is_candidate:
+            return
+        if self.provider != "openrouter" or self.provider_model != DEEPSEEK_MODEL.removeprefix("openrouter/"):
+            raise EvalConfigError("judge_model/provider_model incompatíveis com DeepSeek")
+        if self.endpoint_slug != DEEPSEEK_ENDPOINT:
+            raise EvalConfigError("endpoint_slug deve ser sail-research/fp4/us")
+        if type(self.max_tokens) is not int or self.max_tokens <= 0:
+            raise EvalConfigError("max_tokens deve ser inteiro positivo")
+        if type(self.max_calls) is not int or self.max_calls < 0:
+            raise EvalConfigError("max_calls deve ser inteiro não negativo")
+        if (type(self.timeout_seconds) not in (int, float)
+                or not math.isfinite(self.timeout_seconds) or self.timeout_seconds <= 0):
+            raise EvalConfigError("timeout_seconds deve ser finito e positivo")
+        if budget is not None and budget.limit != self.max_calls:
+            raise EvalConfigError("max_calls deve ser igual ao limite do orçamento")
+
+    def transport_payload(self) -> dict[str, Any]:
+        if not self.is_candidate:
+            return {}
+        return {"endpoint_slug": self.endpoint_slug, "provider_policy": self.provider_policy,
+                "max_tokens": self.max_tokens, "max_calls": self.max_calls,
+                "timeout_seconds": self.timeout_seconds}
 
     @property
     def has_api_key(self) -> bool:
@@ -313,6 +331,7 @@ class EvalJudgeConfig:
 
     def config_payload(self) -> dict[str, Any]:
         return {
+            **self.transport_payload(),
             "adapter": "litellm",
             "config_version": self.config_version,
             "embedding_key": self.embedding_key,
@@ -351,7 +370,31 @@ class EvalJudgeConfig:
         embedding_key = f"{embedding_model}@{embedding_dim}@{format_version}"
         if embedding_key != "gemini-embedding-2@3072@fmt-v1":
             raise EvalConfigError("Chave de embedding incompatível com ADR-0002")
+        candidate: dict[str, Any] = {}
+        if raw_model == DEEPSEEK_MODEL:
+            for name in ("endpoint_slug", "max_tokens", "max_calls", "timeout_seconds"):
+                key = "EVAL_JUDGE_" + name.upper()
+                value = env.get(key, "").strip()
+                try:
+                    if not value:
+                        raise ValueError
+                    if name == "endpoint_slug":
+                        if value != DEEPSEEK_ENDPOINT:
+                            raise ValueError
+                        parsed = value
+                    elif name == "timeout_seconds":
+                        parsed = float(value)
+                        if not math.isfinite(parsed) or parsed <= 0:
+                            raise ValueError
+                    else:
+                        parsed = int(value)
+                        if parsed < (1 if name == "max_tokens" else 0):
+                            raise ValueError
+                    candidate[name] = parsed
+                except (ValueError, TypeError, OverflowError):
+                    raise EvalConfigError(f"{key} ausente ou inválido para DeepSeek") from None
         return cls(
+            **candidate,
             judge_model=raw_model,
             provider="openrouter",
             provider_model=provider_model.strip(),
@@ -477,7 +520,24 @@ class RetrievalCaseRecord:
     retrieval_metadata: dict[str, Any] | None = None
 
 
-class CalibrationManifest(BaseModel):
+class _JudgeManifest(BaseModel):
+    """Campos aditivos somente no candidato; model_dump Sol preserva o hash histórico."""
+    endpoint_slug: str | None = None
+    provider_policy: dict[str, Any] | None = None
+    max_tokens: int | None = None
+    max_calls: int | None = None
+    timeout_seconds: float | None = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_transport(self, handler: Any) -> dict[str, Any]:
+        payload = handler(self)
+        if payload.get("judge_model") != DEEPSEEK_MODEL:
+            for name in ("endpoint_slug", "provider_policy", "max_tokens", "max_calls", "timeout_seconds"):
+                payload.pop(name, None)
+        return payload
+
+
+class CalibrationManifest(_JudgeManifest):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     calibration_run_id: str = Field(min_length=1)
@@ -503,7 +563,7 @@ class CalibrationManifest(BaseModel):
     thresholds_approval_ref: str = Field(min_length=1)
 
 
-class EvaluationManifest(BaseModel):
+class EvaluationManifest(_JudgeManifest):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     run_id: str = Field(min_length=1)
@@ -629,7 +689,9 @@ def build_evaluation_manifest(
     calibration_manifest_sha256: str | None = None,
 ) -> EvaluationManifest:
     effective_thresholds = thresholds if thresholds is not None else EvalThresholds()
+    judge_config.validate_candidate()
     return EvaluationManifest(
+        **judge_config.transport_payload(),
         run_id=run_id or f"ragas-run-{uuid4().hex[:12]}",
         timestamp_utc=datetime.now(timezone.utc).isoformat(),
         dataset_id=dataset_spec.dataset_id,
@@ -656,6 +718,33 @@ def build_evaluation_manifest(
         calibration_run_id=calibration_run_id,
         calibration_manifest_sha256=calibration_manifest_sha256,
     )
+
+
+def _candidate_transport_report(config: EvalJudgeConfig, budget: CallBudget | None,
+                                metrics: dict[str, Any] | None = None) -> dict[str, Any]:
+    if not config.is_candidate:
+        return {}
+    observations = budget.transport_observations
+    costs = [o.get("cost_observed") for o in observations]
+    cost_complete = bool(costs) and all(c is not None for c in costs)
+    return {"transport": {"calls_made": budget.calls, "retries": 0,
+                          "observations": observations,
+                          "cost_usd_observed": sum(costs) if cost_complete else None,
+                          "cost_status": "Passou" if cost_complete else "Bloqueado",
+                          "cost_reason": None if cost_complete else "custo efetivo não observado em todas as chamadas"}}
+
+
+def _candidate_failure_report(exc: Exception, *, config: EvalJudgeConfig,
+                              budget: CallBudget, metrics: dict[str, Any],
+                              manifest: BaseModel, mode: str) -> dict[str, Any]:
+    error = classify_eval_exception(exc)
+    if isinstance(exc, EvalBlockedError):
+        error = {"category": "budget" if isinstance(exc, EvalBudgetExceeded) else "transport_identity",
+                 "status_code": None, "retryable": False}
+    return {"mode": mode, "status": "Falhou" if error["category"] == "invalid_output" else "Bloqueado",
+            "manifest": manifest.model_dump(), "error": error,
+            "global_pipeline_success": False,
+            **_candidate_transport_report(config, budget, metrics)}
 
 
 def _build_real_litellm_instructor_client(judge_config: EvalJudgeConfig) -> Any:
@@ -685,11 +774,23 @@ def build_ragas_judge_And_metrics(
     judge_config: EvalJudgeConfig,
     *,
     client: Any | None = None,
+    budget: CallBudget | None = None,
 ) -> tuple[LiteLLMStructuredLLM, dict[str, Any]]:
     """Instancia o juiz via `ragas.llms.llm_factory(..., adapter='litellm')` e as métricas v2."""
+    judge_config.validate_candidate(budget=budget)
     judge_config.require_api_key()
-    active_client = client if client is not None else _build_real_litellm_instructor_client(judge_config)
+    candidate_args: dict[str, Any] = {}
+    if judge_config.is_candidate:
+        if client is not None:
+            raise EvalConfigError("DeepSeek exige transporte admitido; client externo não permitido")
+        if budget is None:
+            raise EvalConfigError("max_calls exige orçamento explícito para DeepSeek")
+        active_client = build_candidate_client(judge_config, budget)
+        candidate_args = {"max_tokens": judge_config.max_tokens, "max_retries": 0}
+    else:
+        active_client = client if client is not None else _build_real_litellm_instructor_client(judge_config)
     llm = llm_factory(
+        **candidate_args,
         model=judge_config.judge_model,
         provider=judge_config.provider,
         client=active_client,
@@ -989,9 +1090,12 @@ async def _ascore_case_metrics(
                 reference=reference,
                 retrieved_contexts=retrieved_contexts,
             )
-        except EvalProviderError:
+        except (EvalProviderError, EvalBlockedError, EvalConfigError):
             raise
         except Exception as exc:
+            budget_error = next((e for e in _exception_chain(exc) if isinstance(e, EvalBudgetExceeded)), None)
+            if budget_error is not None:
+                raise EvalBudgetExceeded("Bloqueado: orçamento real de chamadas esgotado") from None
             raise _sanitize_provider_exception(exc) from None
         val = _validate_metric_score_value(getattr(result, "value", None))
         scores[metric_name] = val
@@ -1048,6 +1152,24 @@ def _evaluate_case_deterministic_provenance(
     return len(reasons) == 0, reasons
 
 
+def _require_candidate_identity(manifest: dict[str, Any]) -> None:
+    for name in TRANSPORT_FIELDS:
+        if name not in manifest or manifest[name] is None or manifest[name] == "":
+            raise EvalBlockedError(f"Identidade DeepSeek ausente no campo '{name}'")
+    if manifest["endpoint_slug"] != DEEPSEEK_ENDPOINT:
+        raise EvalBlockedError("Identidade DeepSeek incompatível no campo 'endpoint_slug'")
+    expected_policy = {"only": [DEEPSEEK_ENDPOINT], "require_parameters": True,
+                       "allow_fallbacks": False, "zdr": True, "data_collection": "deny"}
+    if manifest["provider_policy"] != expected_policy:
+        raise EvalBlockedError("Identidade DeepSeek incompatível no campo 'provider_policy'")
+    for key, minimum in (("max_tokens", 1), ("max_calls", 0)):
+        if type(manifest[key]) is not int or manifest[key] < minimum:
+            raise EvalBlockedError(f"Identidade DeepSeek inválida no campo '{key}'")
+    timeout = manifest["timeout_seconds"]
+    if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout <= 0:
+        raise EvalBlockedError("Identidade DeepSeek inválida no campo 'timeout_seconds'")
+
+
 def validate_calibration_report(
     calibration_report: dict[str, Any],
     *,
@@ -1075,9 +1197,13 @@ def validate_calibration_report(
     raw_manifest = calibration_report.get("manifest")
     if not isinstance(raw_manifest, dict):
         raise EvalBlockedError("Relatório de calibração sem manifesto estruturado")
+    if judge_config.is_candidate and raw_manifest.get("judge_model") == DEEPSEEK_MODEL:
+        _require_candidate_identity(raw_manifest)
     try:
         manifest = CalibrationManifest.model_validate(raw_manifest)
     except Exception as exc:
+        if judge_config.is_candidate:
+            raise EvalBlockedError("Manifesto de calibração DeepSeek fora do contrato") from None
         raise EvalBlockedError(f"Manifesto de calibração inválido: {exc}") from None
 
     effective_thresholds = thresholds if thresholds is not None else EvalThresholds()
@@ -1104,11 +1230,31 @@ def validate_calibration_report(
         )
     for field_name, actual, expected in checks:
         if actual != expected:
+            if judge_config.is_candidate:
+                raise EvalBlockedError(f"Manifesto de calibração incompatível no campo '{field_name}'")
             raise EvalBlockedError(
                 f"Manifesto de calibração incompatível no campo '{field_name}': "
                 f"calibração={actual!r} != esperado={expected!r}"
             )
+    if judge_config.is_candidate:
+        expected_transport = {**judge_config.transport_payload(),
+                              "litellm_version": pkg_version("litellm"),
+                              "instructor_version": pkg_version("instructor")}
+        for key, value in expected_transport.items():
+            if getattr(manifest, key) != value:
+                raise EvalBlockedError(f"Calibração DeepSeek incompatível no campo '{key}'")
+        if (manifest.positive_controls_count != len(dataset_spec.cases)
+                or manifest.negative_controls_count != len(dataset_spec.cases)):
+            raise EvalBlockedError("Calibração DeepSeek incompleta: número de controles incompatível")
+        for name in ("positive_controls", "negative_controls"):
+            controls = calibration_report.get(name)
+            if (not isinstance(controls, list) or len(controls) != len(dataset_spec.cases)
+                    or {c.get("case_id") for c in controls if isinstance(c, dict)} != {c.case_id for c in dataset_spec.cases}
+                    or any(not isinstance(c, dict) or c.get("passed") is not True for c in controls)):
+                raise EvalBlockedError(f"Calibração DeepSeek incompleta: {name}")
     manifest_sha = _canonical_json_sha256(manifest.model_dump())
+    if judge_config.is_candidate and calibration_report.get("manifest_sha256") != manifest_sha:
+        raise EvalBlockedError("Calibração DeepSeek incompatível no campo 'manifest_sha256'")
     return manifest.calibration_run_id, manifest_sha
 
 
@@ -1129,7 +1275,9 @@ def run_judge_calibration(
     """
     thresholds.validate_ready()
     judge_config.require_api_key()
-    _, metrics = build_ragas_judge_And_metrics(judge_config, client=client)
+    judge_config.validate_candidate()
+    budget = CallBudget(judge_config.max_calls) if judge_config.is_candidate else None
+    _, metrics = build_ragas_judge_And_metrics(judge_config, client=client, budget=budget)
 
     records_by_case = {r.case_id: r for r in retrieval_records}
     missing_cases = [c.case_id for c in dataset_spec.cases if c.case_id not in records_by_case]
@@ -1138,6 +1286,7 @@ def run_judge_calibration(
 
     protocol_sha = compute_calibration_protocol_sha256(dataset_spec, thresholds)
     manifest = CalibrationManifest(
+        **judge_config.transport_payload(),
         calibration_run_id=run_id or f"ragas-calib-{uuid4().hex[:12]}",
         timestamp_utc=datetime.now(timezone.utc).isoformat(),
         dataset_id=dataset_spec.dataset_id,
@@ -1161,123 +1310,130 @@ def run_judge_calibration(
         thresholds_approval_ref=thresholds.approval_ref or "",
     )
 
-    positive_controls: list[dict[str, Any]] = []
-    negative_controls: list[dict[str, Any]] = []
-    violations: list[str] = []
+    try:
+        positive_controls: list[dict[str, Any]] = []
+        negative_controls: list[dict[str, Any]] = []
+        violations: list[str] = []
 
-    for case in dataset_spec.cases:
-        pos_record = records_by_case[case.case_id]
-        prov_ok, prov_reasons = _evaluate_case_deterministic_provenance(case, pos_record)
-        if not prov_ok:
-            violations.extend(prov_reasons)
+        for case in dataset_spec.cases:
+            pos_record = records_by_case[case.case_id]
+            prov_ok, prov_reasons = _evaluate_case_deterministic_provenance(case, pos_record)
+            if not prov_ok:
+                violations.extend(prov_reasons)
 
-        pos_scores = asyncio.run(
-            _ascore_case_metrics(
-                metrics,
-                user_input=case.user_input,
-                reference=case.reference,
-                retrieved_contexts=list(pos_record.retrieved_contexts),
+            pos_scores = asyncio.run(
+                _ascore_case_metrics(
+                    metrics,
+                    user_input=case.user_input,
+                    reference=case.reference,
+                    retrieved_contexts=list(pos_record.retrieved_contexts),
+                )
             )
+            pos_case_ok = (
+                prov_ok
+                and pos_scores["context_precision_with_reference"] >= thresholds.min_case_context_precision
+                and pos_scores["context_recall"] >= thresholds.min_case_context_recall
+            )
+            if not pos_case_ok:
+                violations.append(
+                    f"positive_control:{case.case_id}: scores={pos_scores}, prov_ok={prov_ok}"
+                )
+            positive_controls.append(
+                {
+                    "case_id": case.case_id,
+                    "control_kind": "positive_in_domain",
+                    "doc_id": case.doc_id,
+                    "deterministic_provenance_ok": prov_ok,
+                    "scores": pos_scores,
+                    "passed": pos_case_ok,
+                }
+            )
+
+            # Controle negativo pareado: contexto original deslocado de outro documento (doc_id diferente),
+            # enviado sem qualquer prefixo ou marcador que revele o rótulo esperado ao juiz.
+            displaced_record = _select_displaced_negative_control_record(case, retrieval_records)
+            displaced_contexts = list(displaced_record.retrieved_contexts)
+            neg_scores = asyncio.run(
+                _ascore_case_metrics(
+                    metrics,
+                    user_input=case.user_input,
+                    reference=case.reference,
+                    retrieved_contexts=displaced_contexts,
+                )
+            )
+            neg_case_ok = (
+                neg_scores["context_precision_with_reference"] <= thresholds.max_negative_control_score
+                and neg_scores["context_recall"] <= thresholds.max_negative_control_score
+            )
+            if not neg_case_ok:
+                violations.append(
+                    f"negative_control:{case.case_id} (displaced={displaced_record.doc_id}): "
+                    f"juiz não discriminou contexto irrelevante: {neg_scores}"
+                )
+            negative_controls.append(
+                {
+                    "case_id": case.case_id,
+                    "control_kind": "negative_displaced_document",
+                    "source_doc_id": case.doc_id,
+                    "displaced_doc_id": displaced_record.doc_id,
+                    "displaced_case_id": displaced_record.case_id,
+                    "displaced_context_sha256s": [
+                        sha256(ctx.encode("utf-8")).hexdigest() for ctx in displaced_contexts
+                    ],
+                    "scores": neg_scores,
+                    "passed": neg_case_ok,
+                }
+            )
+
+        pos_avg_cp = sum(c["scores"]["context_precision_with_reference"] for c in positive_controls) / len(
+            positive_controls
         )
-        pos_case_ok = (
-            prov_ok
-            and pos_scores["context_precision_with_reference"] >= thresholds.min_case_context_precision
-            and pos_scores["context_recall"] >= thresholds.min_case_context_recall
+        pos_avg_cr = sum(c["scores"]["context_recall"] for c in positive_controls) / len(
+            positive_controls
         )
-        if not pos_case_ok:
+        if pos_avg_cp < thresholds.context_precision_with_reference:
             violations.append(
-                f"positive_control:{case.case_id}: scores={pos_scores}, prov_ok={prov_ok}"
+                f"positive_controls_aggregate: context_precision_with_reference={pos_avg_cp:.4f} "
+                f"< {thresholds.context_precision_with_reference:.4f}"
             )
-        positive_controls.append(
-            {
-                "case_id": case.case_id,
-                "control_kind": "positive_in_domain",
-                "doc_id": case.doc_id,
-                "deterministic_provenance_ok": prov_ok,
-                "scores": pos_scores,
-                "passed": pos_case_ok,
-            }
-        )
-
-        # Controle negativo pareado: contexto original deslocado de outro documento (doc_id diferente),
-        # enviado sem qualquer prefixo ou marcador que revele o rótulo esperado ao juiz.
-        displaced_record = _select_displaced_negative_control_record(case, retrieval_records)
-        displaced_contexts = list(displaced_record.retrieved_contexts)
-        neg_scores = asyncio.run(
-            _ascore_case_metrics(
-                metrics,
-                user_input=case.user_input,
-                reference=case.reference,
-                retrieved_contexts=displaced_contexts,
-            )
-        )
-        neg_case_ok = (
-            neg_scores["context_precision_with_reference"] <= thresholds.max_negative_control_score
-            and neg_scores["context_recall"] <= thresholds.max_negative_control_score
-        )
-        if not neg_case_ok:
+        if pos_avg_cr < thresholds.context_recall:
             violations.append(
-                f"negative_control:{case.case_id} (displaced={displaced_record.doc_id}): "
-                f"juiz não discriminou contexto irrelevante: {neg_scores}"
+                f"positive_controls_aggregate: context_recall={pos_avg_cr:.4f} "
+                f"< {thresholds.context_recall:.4f}"
             )
-        negative_controls.append(
-            {
-                "case_id": case.case_id,
-                "control_kind": "negative_displaced_document",
-                "source_doc_id": case.doc_id,
-                "displaced_doc_id": displaced_record.doc_id,
-                "displaced_case_id": displaced_record.case_id,
-                "displaced_context_sha256s": [
-                    sha256(ctx.encode("utf-8")).hexdigest() for ctx in displaced_contexts
-                ],
-                "scores": neg_scores,
-                "passed": neg_case_ok,
-            }
+
+        positive_controls_passed = (
+            all(c["passed"] for c in positive_controls)
+            and pos_avg_cp >= thresholds.context_precision_with_reference
+            and pos_avg_cr >= thresholds.context_recall
+        )
+        negative_controls_passed = all(c["passed"] for c in negative_controls)
+        status: Literal["Passou", "Falhou"] = (
+            "Passou" if (positive_controls_passed and negative_controls_passed and not violations) else "Falhou"
         )
 
-    pos_avg_cp = sum(c["scores"]["context_precision_with_reference"] for c in positive_controls) / len(
-        positive_controls
-    )
-    pos_avg_cr = sum(c["scores"]["context_recall"] for c in positive_controls) / len(
-        positive_controls
-    )
-    if pos_avg_cp < thresholds.context_precision_with_reference:
-        violations.append(
-            f"positive_controls_aggregate: context_precision_with_reference={pos_avg_cp:.4f} "
-            f"< {thresholds.context_precision_with_reference:.4f}"
-        )
-    if pos_avg_cr < thresholds.context_recall:
-        violations.append(
-            f"positive_controls_aggregate: context_recall={pos_avg_cr:.4f} "
-            f"< {thresholds.context_recall:.4f}"
-        )
-
-    positive_controls_passed = (
-        all(c["passed"] for c in positive_controls)
-        and pos_avg_cp >= thresholds.context_precision_with_reference
-        and pos_avg_cr >= thresholds.context_recall
-    )
-    negative_controls_passed = all(c["passed"] for c in negative_controls)
-    status: Literal["Passou", "Falhou"] = (
-        "Passou" if (positive_controls_passed and negative_controls_passed and not violations) else "Falhou"
-    )
-
-    manifest_dict = manifest.model_dump()
-    return {
-        "mode": "judge_calibration",
-        "status": status,
-        "manifest": manifest_dict,
-        "manifest_sha256": _canonical_json_sha256(manifest_dict),
-        "positive_controls_passed": positive_controls_passed,
-        "negative_controls_passed": negative_controls_passed,
-        "positive_aggregate_scores": {
-            "context_precision_with_reference": pos_avg_cp,
-            "context_recall": pos_avg_cr,
-        },
-        "positive_controls": positive_controls,
-        "negative_controls": negative_controls,
-        "violations": violations,
-    }
+        manifest_dict = manifest.model_dump()
+        return {
+            **_candidate_transport_report(judge_config, budget, metrics),
+            "mode": "judge_calibration",
+            "status": status,
+            "manifest": manifest_dict,
+            "manifest_sha256": _canonical_json_sha256(manifest_dict),
+            "positive_controls_passed": positive_controls_passed,
+            "negative_controls_passed": negative_controls_passed,
+            "positive_aggregate_scores": {
+                "context_precision_with_reference": pos_avg_cp,
+                "context_recall": pos_avg_cr,
+            },
+            "positive_controls": positive_controls,
+            "negative_controls": negative_controls,
+            "violations": violations,
+        }
+    except Exception as exc:
+        if not judge_config.is_candidate:
+            raise
+        return _candidate_failure_report(exc, config=judge_config, budget=budget, metrics=metrics,
+                                         manifest=manifest, mode="judge_calibration")
 
 
 def run_ragas_evaluation(
@@ -1303,7 +1459,7 @@ def run_ragas_evaluation(
 
     calibration_run_id: str | None = None
     calibration_manifest_sha256: str | None = None
-    if require_calibration and calibration_report is None:
+    if (require_calibration or judge_config.is_candidate) and calibration_report is None:
         raise EvalBlockedError(
             "Bloqueado: estabelecimento de baseline exige relatório de calibração aprovada (--calibration-report)"
         )
@@ -1316,7 +1472,9 @@ def run_ragas_evaluation(
             thresholds=thresholds,
         )
 
-    _, metrics = build_ragas_judge_And_metrics(judge_config, client=client)
+    judge_config.validate_candidate()
+    budget = CallBudget(judge_config.max_calls) if judge_config.is_candidate else None
+    _, metrics = build_ragas_judge_And_metrics(judge_config, client=client, budget=budget)
 
     records_by_case = {r.case_id: r for r in retrieval_records}
     missing_cases = [c.case_id for c in dataset_spec.cases if c.case_id not in records_by_case]
@@ -1334,127 +1492,134 @@ def run_ragas_evaluation(
         calibration_manifest_sha256=calibration_manifest_sha256,
     )
 
-    case_results: list[dict[str, Any]] = []
-    threshold_violations: list[str] = []
-    provenance_hits = 0
+    try:
+        case_results: list[dict[str, Any]] = []
+        threshold_violations: list[str] = []
+        provenance_hits = 0
 
-    for case in dataset_spec.cases:
-        record = records_by_case[case.case_id]
-        if not record.retrieved_contexts:
-            raise EvalBlockedError(f"Caso {case.case_id} não possui retrieved_contexts")
-        scores = asyncio.run(
-            _ascore_case_metrics(
-                metrics,
-                user_input=case.user_input,
-                reference=case.reference,
-                retrieved_contexts=list(record.retrieved_contexts),
+        for case in dataset_spec.cases:
+            record = records_by_case[case.case_id]
+            if not record.retrieved_contexts:
+                raise EvalBlockedError(f"Caso {case.case_id} não possui retrieved_contexts")
+            scores = asyncio.run(
+                _ascore_case_metrics(
+                    metrics,
+                    user_input=case.user_input,
+                    reference=case.reference,
+                    retrieved_contexts=list(record.retrieved_contexts),
+                )
             )
+            prov_ok, prov_reasons = _evaluate_case_deterministic_provenance(case, record)
+            if prov_ok:
+                provenance_hits += 1
+            else:
+                threshold_violations.extend(prov_reasons)
+
+            if scores["context_precision_with_reference"] < thresholds.min_case_context_precision:
+                threshold_violations.append(
+                    f"{case.case_id}: context_precision_with_reference={scores['context_precision_with_reference']:.4f} "
+                    f"< piso_caso={thresholds.min_case_context_precision:.4f}"
+                )
+            if scores["context_recall"] < thresholds.min_case_context_recall:
+                threshold_violations.append(
+                    f"{case.case_id}: context_recall={scores['context_recall']:.4f} "
+                    f"< piso_caso={thresholds.min_case_context_recall:.4f}"
+                )
+
+            case_entry: dict[str, Any] = {
+                "case_id": case.case_id,
+                "doc_id": case.doc_id,
+                "owner_id": case.owner_id,
+                "user_input_sha256": sha256(case.user_input.encode("utf-8")).hexdigest(),
+                "reference_sha256": sha256(case.reference.encode("utf-8")).hexdigest(),
+                "document_version_id": record.document_version_id,
+                "canonical_id": record.canonical_id,
+                "retrieved_context_sha256s": [
+                    sha256(ctx.encode("utf-8")).hexdigest() for ctx in record.retrieved_contexts
+                ],
+                "retrieved_chunks": [c.to_sanitized_dict() for c in record.retrieved_chunks],
+                "deterministic_evidence_covered": prov_ok,
+                "deterministic_provenance_errors": prov_reasons,
+                "scores": scores,
+            }
+            if record.retrieval_metadata is not None:
+                case_entry["retrieval_metadata"] = record.retrieval_metadata
+            case_results.append(case_entry)
+
+        agg_precision = sum(c["scores"]["context_precision_with_reference"] for c in case_results) / len(
+            case_results
         )
-        prov_ok, prov_reasons = _evaluate_case_deterministic_provenance(case, record)
-        if prov_ok:
-            provenance_hits += 1
-        else:
-            threshold_violations.extend(prov_reasons)
+        agg_recall = sum(c["scores"]["context_recall"] for c in case_results) / len(case_results)
+        provenance_hit_rate = provenance_hits / len(case_results)
 
-        if scores["context_precision_with_reference"] < thresholds.min_case_context_precision:
+        if agg_precision < thresholds.context_precision_with_reference:
             threshold_violations.append(
-                f"{case.case_id}: context_precision_with_reference={scores['context_precision_with_reference']:.4f} "
-                f"< piso_caso={thresholds.min_case_context_precision:.4f}"
+                f"aggregate: context_precision_with_reference={agg_precision:.4f} "
+                f"< limiar={thresholds.context_precision_with_reference:.4f}"
             )
-        if scores["context_recall"] < thresholds.min_case_context_recall:
+        if agg_recall < thresholds.context_recall:
             threshold_violations.append(
-                f"{case.case_id}: context_recall={scores['context_recall']:.4f} "
-                f"< piso_caso={thresholds.min_case_context_recall:.4f}"
+                f"aggregate: context_recall={agg_recall:.4f} "
+                f"< limiar={thresholds.context_recall:.4f}"
+            )
+        if provenance_hit_rate < thresholds.deterministic_provenance_hit_rate:
+            threshold_violations.append(
+                f"aggregate: deterministic_provenance_hit_rate={provenance_hit_rate:.4f} "
+                f"< limiar={thresholds.deterministic_provenance_hit_rate:.4f}"
             )
 
-        case_entry: dict[str, Any] = {
-            "case_id": case.case_id,
-            "doc_id": case.doc_id,
-            "owner_id": case.owner_id,
-            "user_input_sha256": sha256(case.user_input.encode("utf-8")).hexdigest(),
-            "reference_sha256": sha256(case.reference.encode("utf-8")).hexdigest(),
-            "document_version_id": record.document_version_id,
-            "canonical_id": record.canonical_id,
-            "retrieved_context_sha256s": [
-                sha256(ctx.encode("utf-8")).hexdigest() for ctx in record.retrieved_contexts
-            ],
-            "retrieved_chunks": [c.to_sanitized_dict() for c in record.retrieved_chunks],
-            "deterministic_evidence_covered": prov_ok,
-            "deterministic_provenance_errors": prov_reasons,
-            "scores": scores,
+        candidate_status: Literal["Passou", "Falhou"] = "Passou" if not threshold_violations else "Falhou"
+
+        pipeline_note = (
+            "Avaliação restrita ao escopo de ingestão, reconciliação e recuperação híbrida com reranking "
+            "(RetrievalService E5–E7). Estágios de geração (E8) e juiz de saída (E10) não pertencem a este corte."
+            if retrieval_backend == "retrieval_service"
+            else "Avaliação restrita ao escopo de ingestão, reconciliação e consulta segura (SafeRetriever). "
+            "Estágios de geração (E8) e juiz de saída (E10) não estão implementados neste corte."
+        )
+
+        report: dict[str, Any] = {
+            **_candidate_transport_report(judge_config, budget, metrics),
+            "manifest": manifest.model_dump(),
+            "status": candidate_status,
+            "candidate_status": candidate_status,
+            "retrieval_backend": retrieval_backend,
+            "scope_evaluated": dataset_spec.scope,
+            "global_pipeline_success": False,
+            "global_pipeline_note": pipeline_note,
+            "aggregate_scores": {
+                "context_precision_with_reference": agg_precision,
+                "context_recall": agg_recall,
+            },
+            "deterministic_provenance_hit_rate": provenance_hit_rate,
+            "not_applicable_metrics": {
+                k: v.model_dump() for k, v in dataset_spec.not_applicable_metrics.items()
+            },
+            "thresholds": {
+                "context_precision_with_reference": thresholds.context_precision_with_reference,
+                "context_recall": thresholds.context_recall,
+                "min_case_context_precision": thresholds.min_case_context_precision,
+                "min_case_context_recall": thresholds.min_case_context_recall,
+                "deterministic_provenance_hit_rate": thresholds.deterministic_provenance_hit_rate,
+                "approval_ref": thresholds.approval_ref,
+            },
+            "threshold_violations": threshold_violations,
+            "case_results": case_results,
+            "security_regression_reference": dataset_spec.security_regression_reference.model_dump(),
         }
-        if record.retrieval_metadata is not None:
-            case_entry["retrieval_metadata"] = record.retrieval_metadata
-        case_results.append(case_entry)
 
-    agg_precision = sum(c["scores"]["context_precision_with_reference"] for c in case_results) / len(
-        case_results
-    )
-    agg_recall = sum(c["scores"]["context_recall"] for c in case_results) / len(case_results)
-    provenance_hit_rate = provenance_hits / len(case_results)
+        if baseline_report is not None:
+            diff = compare_with_baseline(baseline_report, report, thresholds=thresholds)
+            report["baseline_diff"] = diff
+            if diff["status"] != "Passou":
+                report["status"] = "Falhou"
 
-    if agg_precision < thresholds.context_precision_with_reference:
-        threshold_violations.append(
-            f"aggregate: context_precision_with_reference={agg_precision:.4f} "
-            f"< limiar={thresholds.context_precision_with_reference:.4f}"
-        )
-    if agg_recall < thresholds.context_recall:
-        threshold_violations.append(
-            f"aggregate: context_recall={agg_recall:.4f} "
-            f"< limiar={thresholds.context_recall:.4f}"
-        )
-    if provenance_hit_rate < thresholds.deterministic_provenance_hit_rate:
-        threshold_violations.append(
-            f"aggregate: deterministic_provenance_hit_rate={provenance_hit_rate:.4f} "
-            f"< limiar={thresholds.deterministic_provenance_hit_rate:.4f}"
-        )
-
-    candidate_status: Literal["Passou", "Falhou"] = "Passou" if not threshold_violations else "Falhou"
-
-    pipeline_note = (
-        "Avaliação restrita ao escopo de ingestão, reconciliação e recuperação híbrida com reranking "
-        "(RetrievalService E5–E7). Estágios de geração (E8) e juiz de saída (E10) não pertencem a este corte."
-        if retrieval_backend == "retrieval_service"
-        else "Avaliação restrita ao escopo de ingestão, reconciliação e consulta segura (SafeRetriever). "
-        "Estágios de geração (E8) e juiz de saída (E10) não estão implementados neste corte."
-    )
-
-    report: dict[str, Any] = {
-        "manifest": manifest.model_dump(),
-        "status": candidate_status,
-        "candidate_status": candidate_status,
-        "retrieval_backend": retrieval_backend,
-        "scope_evaluated": dataset_spec.scope,
-        "global_pipeline_success": False,
-        "global_pipeline_note": pipeline_note,
-        "aggregate_scores": {
-            "context_precision_with_reference": agg_precision,
-            "context_recall": agg_recall,
-        },
-        "deterministic_provenance_hit_rate": provenance_hit_rate,
-        "not_applicable_metrics": {
-            k: v.model_dump() for k, v in dataset_spec.not_applicable_metrics.items()
-        },
-        "thresholds": {
-            "context_precision_with_reference": thresholds.context_precision_with_reference,
-            "context_recall": thresholds.context_recall,
-            "min_case_context_precision": thresholds.min_case_context_precision,
-            "min_case_context_recall": thresholds.min_case_context_recall,
-            "deterministic_provenance_hit_rate": thresholds.deterministic_provenance_hit_rate,
-            "approval_ref": thresholds.approval_ref,
-        },
-        "threshold_violations": threshold_violations,
-        "case_results": case_results,
-        "security_regression_reference": dataset_spec.security_regression_reference.model_dump(),
-    }
-
-    if baseline_report is not None:
-        diff = compare_with_baseline(baseline_report, report, thresholds=thresholds)
-        report["baseline_diff"] = diff
-        if diff["status"] != "Passou":
-            report["status"] = "Falhou"
-
-    return report
+        return report
+    except Exception as exc:
+        if not judge_config.is_candidate:
+            raise
+        return _candidate_failure_report(exc, config=judge_config, budget=budget, metrics=metrics,
+                                         manifest=manifest, mode="evaluation")
 
 
 def compare_with_baseline(
@@ -1491,6 +1656,13 @@ def compare_with_baseline(
                 f"Baseline incompatível no campo '{key}': "
                 f"baseline={base_manifest.get(key)!r} != candidato={cand_manifest.get(key)!r}"
             )
+
+    if DEEPSEEK_MODEL in (base_manifest.get("judge_model"), cand_manifest.get("judge_model")):
+        for manifest in (base_manifest, cand_manifest):
+            _require_candidate_identity(manifest)
+        for key in TRANSPORT_FIELDS:
+            if base_manifest[key] != cand_manifest[key]:
+                raise EvalBlockedError(f"Baseline incompatível no campo '{key}'")
 
     expected_protocol_sha = compute_calibration_protocol_sha256(
         load_dataset_spec(DEFAULT_DATASET_PATH)[0]
@@ -1840,6 +2012,8 @@ def run_preflight(
     openrouter_key_present = judge_config.has_api_key
 
     blockers: list[str] = []
+    if judge_config.is_candidate:
+        blockers.append("Elegibilidade atual da rota/ZDR/schema e acesso da chave exigem prova remota separada; pré-flight não os comprova")
     if not gemini_key_present:
         blockers.append("GEMINI_API_KEY ausente no ambiente local (necessária para embeddings de ingestão/consulta)")
     if not openrouter_key_present:
@@ -2031,6 +2205,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     spec, dataset_sha = load_dataset_spec(args.dataset)
     judge_config = EvalJudgeConfig.from_env(args.env_file)
+    if judge_config.is_candidate and args.output and args.output.exists():
+        raise EvalConfigError("Saída DeepSeek deve ser um arquivo novo; sobrescrita proibida")
     thresholds = EvalThresholds(
         approved_by_human=bool(args.approval_ref and args.approval_ref.strip()),
         approval_ref=args.approval_ref,
@@ -2069,7 +2245,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(text)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(text + "\n", encoding="utf-8")
+        if judge_config.is_candidate:
+            with args.output.open("x", encoding="utf-8") as stream:
+                stream.write(text + "\n")
+        else:
+            args.output.write_text(text + "\n", encoding="utf-8")
     return 0 if result_report.get("status") == "Passou" else 1
 
 
