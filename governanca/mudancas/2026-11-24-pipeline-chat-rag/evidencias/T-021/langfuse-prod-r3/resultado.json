@@ -1,0 +1,686 @@
+{
+  "started_utc": "2026-12-03T13:47:19.901320+00:00",
+  "snapshot_sha": "6c1df76f956b0b61526a0de7ac0ea0c29ce247ff",
+  "image_tag": "t021-r3-6c1df76",
+  "project": "t021-r3-257640f4",
+  "up_exit": 0,
+  "containers": {
+    "app-postgres": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "qdrant": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "api": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "worker": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "web": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "caddy": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "langfuse-postgres": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "clickhouse": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "redis": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "minio": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "langfuse-worker": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "langfuse-web": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    }
+  },
+  "prevalidation_v2": {
+    "ok": true,
+    "diagnostic_trace_id": "02c9ac0a320ac0b180e8010898e38c13",
+    "otel_ingest_status": 200,
+    "attempts": 2,
+    "status": 200,
+    "total_items": 1
+  },
+  "journey": {
+    "register_status": 201,
+    "login_status": 200,
+    "user_id": "59c7c88c-4746-4714-b8a3-8d9284504908",
+    "session_id": "sess-t021r3-2d8e543134",
+    "upload_status": 202,
+    "pedido_id": "aac5e173-60b8-4ef5-9222-ebafa903de5f",
+    "doc_state": "pronto",
+    "document_version_id": "a68dcad2-2a70-47cc-9c10-aca0c1d56005",
+    "chat_http_status": 200,
+    "chat_seconds": 22.38,
+    "sse_event_names": [
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "final"
+    ],
+    "chat_turn_id": "8a86f309ec18439985148fa0423cde43",
+    "chat_status": "recusa",
+    "items_count": 0,
+    "chat_error_detail": {
+      "status": "recusa",
+      "mensagem": "Não foi possível verificar a entrada."
+    }
+  },
+  "langfuse_v2_chat_turn": {
+    "trace_id": "6355e12646e4d9ca1e7b0d4fadc440ec",
+    "query_ok": true,
+    "query_status": 200,
+    "pages": [
+      {
+        "page": 1,
+        "status": 200,
+        "count": 10,
+        "has_cursor": false
+      }
+    ],
+    "cursor_pagination_exercised": false,
+    "observation_count": 10,
+    "observation_names": [
+      "E12",
+      "call_llm",
+      "agent_run [classificador]",
+      "invocation [training_generation]",
+      "E3_classificador",
+      "E3",
+      "E2_juiz_entrada",
+      "E2",
+      "chat_turn",
+      "E1"
+    ],
+    "found_ids": {
+      "user_id": [
+        "59c7c88c-4746-4714-b8a3-8d9284504908",
+        "generation-service"
+      ],
+      "session_id": [
+        "cb0015ce2e8d45dea6e2d54e04122657",
+        "sess-t021r3-2d8e543134"
+      ],
+      "service_name": [
+        "training-system"
+      ]
+    },
+    "provider_attempts": [
+      {
+        "span": "E3_classificador",
+        "attempts": 3
+      },
+      {
+        "span": "E2_juiz_entrada",
+        "attempts": 3
+      }
+    ],
+    "forbidden_attr_hits": [],
+    "content_leak_hits": [],
+    "observations": [
+      {
+        "id": "effad793319107f0",
+        "parentObservationId": "48333cf604d6376f",
+        "name": "E12",
+        "type": "SPAN",
+        "level": "DEFAULT",
+        "isRootObservation": false,
+        "userId": "",
+        "sessionId": "",
+        "release": "",
+        "environment": "production",
+        "has_top_input": false,
+        "has_top_output": false,
+        "metadata_keys": [
+          "attributes.langfuse.observation.type",
+          "etapa",
+          "resourceAttributes.deployment.environment",
+          "resourceAttributes.service.instance.id",
+          "resourceAttributes.service.name",
+          "resourceAttributes.telemetry.sdk.language",
+          "resourceAttributes.telemetry.sdk.name",
+          "resourceAttributes.telemetry.sdk.version",
+          "scope.name"
+        ],
+        "safe_attrs": {
+          "resourceAttributes.service.name": "training-system"
+        }
+      },
+      {
+        "id": "7f1aaf703d15c872",
+        "parentObservationId": "d1e40891f117144f",
+        "name": "call_llm",
+        "type": "GENERATION",
+        "level": "DEFAULT",
+        "isRootObservation": false,
+        "userId": "generation-service",
+        "sessionId": "cb0015ce2e8d45dea6e2d54e04122657",
+        "release": "",
+        "environment": "production",
+        "has_top_input": false,
+        "has_top_output": false,
+        "metadata_keys": [
+          "attributes.gcp.vertex.agent.event_id",
+          "attributes.gcp.vertex.agent.invocation_id",
+          "attributes.gen_ai.agent.name",
+          "attributes.gen_ai.conversation.id",
+          "attributes.gen_ai.operation.name",
+          "attributes.gen_ai.provider.name",
+          "attributes.gen_ai.request.max_tokens",
+          "attributes.gen_ai.request.model",
+          "attributes.session.id",
+          "attributes.user.id",
+          "resourceAttributes.deployment.environment",
+          "resourceAttributes.service.instance.id",
+          "resourceAttributes.service.name",
+          "resourceAttributes.telemetry.sdk.language",
+          "resourceAttributes.telemetry.sdk.name",
+          "resourceAttributes.telemetry.sdk.version",
+          "scope.name",
+          "scope.version"
+        ],
+        "safe_attrs": {
+          "resourceAttributes.service.name": "training-system",
+          "attributes.user.id": "generation-service",
+          "attributes.session.id": "cb0015ce2e8d45dea6e2d54e04122657"
+        }
+      },
+      {
+        "id": "d1e40891f117144f",
+        "parentObservationId": "3091ad48b0927033",
+        "name": "agent_run [classificador]",
+        "type": "AGENT",
+        "level": "DEFAULT",
+        "isRootObservation": false,
+        "userId": "generation-service",
+        "sessionId": "cb0015ce2e8d45dea6e2d54e04122657",
+        "release": "",
+        "environment": "production",
+        "has_top_input": false,
+        "has_top_output": false,
+        "metadata_keys": [
+          "attributes.agent.name",
+          "attributes.openinference.span.kind",
+          "attributes.session.id",
+          "attributes.user.id",
+          "resourceAttributes.deployment.environment",
+          "resourceAttributes.service.instance.id",
+          "resourceAttributes.service.name",
+          "resourceAttributes.telemetry.sdk.language",
+          "resourceAttributes.telemetry.sdk.name",
+          "resourceAttributes.telemetry.sdk.version",
+          "scope.name",
+          "scope.version"
+        ],
+        "safe_attrs": {
+          "resourceAttributes.service.name": "training-system",
+          "attributes.openinference.span.kind": "AGENT",
+          "attributes.user.id": "generation-service",
+          "attributes.session.id": "cb0015ce2e8d45dea6e2d54e04122657"
+        }
+      },
+      {
+        "id": "3091ad48b0927033",
+        "parentObservationId": "ec07015c67423bd1",
+        "name": "invocation [training_generation]",
+        "type": "CHAIN",
+        "level": "DEFAULT",
+        "isRootObservation": false,
+        "userId": "generation-service",
+        "sessionId": "cb0015ce2e8d45dea6e2d54e04122657",
+        "release": "",
+        "environment": "production",
+        "has_top_input": true,
+        "has_top_output": false,
+        "metadata_keys": [
+          "attributes.openinference.span.kind",
+          "attributes.session.id",
+          "attributes.user.id",
+          "resourceAttributes.deployment.environment",
+          "resourceAttributes.service.instance.id",
+          "resourceAttributes.service.name",
+          "resourceAttributes.telemetry.sdk.language",
+          "resourceAttributes.telemetry.sdk.name",
+          "resourceAttributes.telemetry.sdk.version",
+          "scope.name",
+          "scope.version"
+        ],
+        "safe_attrs": {
+          "resourceAttributes.service.name": "training-system",
+          "attributes.openinference.span.kind": "CHAIN",
+          "attributes.session.id": "cb0015ce2e8d45dea6e2d54e04122657",
+          "attributes.user.id": "generation-service"
+        }
+      },
+      {
+        "id": "ec07015c67423bd1",
+        "parentObservationId": "356820346056c761",
+        "name": "E3_classificador",
+        "type": "GENERATION",
+        "level": "ERROR",
+        "isRootObservation": false,
+        "userId": "",
+        "sessionId": "",
+        "release": "",
+        "environment": "production",
+        "has_top_input": false,
+        "has_top_output": false,
+        "metadata_keys": [
+          "attributes.langfuse.observation.type",
+          "attributes.training.provider.attempts",
+          "etapa",
+          "modelo",
+          "prompt_source",
+          "prompts.classifier",
+          "resourceAttributes.deployment.environment",
+          "resourceAttributes.service.instance.id",
+          "resourceAttributes.service.name",
+          "resourceAttributes.telemetry.sdk.language",
+          "resourceAttributes.telemetry.sdk.name",
+          "resourceAttributes.telemetry.sdk.version",
+          "scope.name"
+        ],
+        "safe_attrs": {
+          "resourceAttributes.service.name": "training-system",
+          "attributes.training.provider.attempts": 3
+        }
+      },
+      {
+        "id": "356820346056c761",
+        "parentObservationId": "48333cf604d6376f",
+        "name": "E3",
+        "type": "SPAN",
+        "level": "ERROR",
+        "isRootObservation": false,
+        "userId": "",
+        "sessionId": "",
+        "release": "",
+        "environment": "production",
+        "has_top_input": false,
+        "has_top_output": false,
+        "metadata_keys": [
+          "attributes.langfuse.observation.type",
+          "attributes.training.cancelled",
+          "etapa",
+          "resourceAttributes.deployment.environment",
+          "resourceAttributes.service.instance.id",
+          "resourceAttributes.service.name",
+          "resourceAttributes.telemetry.sdk.language",
+          "resourceAttributes.telemetry.sdk.name",
+          "resourceAttributes.telemetry.sdk.version",
+          "scope.name"
+        ],
+        "safe_attrs": {
+          "resourceAttributes.service.name": "training-system",
+          "attributes.training.cancelled": true
+        }
+      },
+      {
+        "id": "ab114bb1683dac5f",
+        "parentObservationId": "2fb22ce5ed26e652",
+        "name": "E2_juiz_entrada",
+        "type": "GENERATION",
+        "level": "ERROR",
+        "isRootObservation": false,
+        "userId": "",
+        "sessionId": "",
+        "release": "",
+        "environment": "production",
+        "has_top_input": false,
+        "has_top_output": false,
+        "metadata_keys": [
+          "attributes.langfuse.observation.type",
+          "attributes.training.erro.kind",
+          "attributes.training.erro.provider_code",
+          "attributes.training.erro.status_code",
+          "attributes.training.provider.attempts",
+          "etapa",
+          "modelo",
+          "prompt_source",
+          "prompts.input_judge",
+          "resourceAttributes.deployment.environment",
+          "resourceAttributes.service.instance.id",
+          "resourceAttributes.service.name",
+          "resourceAttributes.telemetry.sdk.language",
+          "resourceAttributes.telemetry.sdk.name",
+          "resourceAttributes.telemetry.sdk.version",
+          "scope.name"
+        ],
+        "safe_attrs": {
+          "resourceAttributes.service.name": "training-system",
+          "attributes.training.provider.attempts": 3,
+          "attributes.training.erro.status_code": 503,
+          "attributes.training.erro.provider_code": "ServiceUnavailableError",
+          "attributes.training.erro.kind": "provider"
+        }
+      },
+      {
+        "id": "2fb22ce5ed26e652",
+        "parentObservationId": "48333cf604d6376f",
+        "name": "E2",
+        "type": "SPAN",
+        "level": "ERROR",
+        "isRootObservation": false,
+        "userId": "",
+        "sessionId": "",
+        "release": "",
+        "environment": "production",
+        "has_top_input": false,
+        "has_top_output": false,
+        "metadata_keys": [
+          "attributes.langfuse.observation.type",
+          "attributes.training.error.http_status",
+          "attributes.training.error.kind",
+          "etapa",
+          "resourceAttributes.deployment.environment",
+          "resourceAttributes.service.instance.id",
+          "resourceAttributes.service.name",
+          "resourceAttributes.telemetry.sdk.language",
+          "resourceAttributes.telemetry.sdk.name",
+          "resourceAttributes.telemetry.sdk.version",
+          "scope.name"
+        ],
+        "safe_attrs": {
+          "resourceAttributes.service.name": "training-system",
+          "attributes.training.error.http_status": 503,
+          "attributes.training.error.kind": "provider"
+        }
+      },
+      {
+        "id": "48333cf604d6376f",
+        "parentObservationId": null,
+        "name": "chat_turn",
+        "type": "SPAN",
+        "level": "DEFAULT",
+        "isRootObservation": true,
+        "userId": "59c7c88c-4746-4714-b8a3-8d9284504908",
+        "sessionId": "sess-t021r3-2d8e543134",
+        "release": "",
+        "environment": "production",
+        "has_top_input": false,
+        "has_top_output": false,
+        "metadata_keys": [
+          "attributes.langfuse.internal.is_app_root",
+          "attributes.langfuse.observation.type",
+          "attributes.langfuse.trace.name",
+          "attributes.session.id",
+          "attributes.user.id",
+          "chat_turn_id",
+          "resourceAttributes.deployment.environment",
+          "resourceAttributes.service.instance.id",
+          "resourceAttributes.service.name",
+          "resourceAttributes.telemetry.sdk.language",
+          "resourceAttributes.telemetry.sdk.name",
+          "resourceAttributes.telemetry.sdk.version",
+          "scope.name"
+        ],
+        "safe_attrs": {
+          "resourceAttributes.service.name": "training-system",
+          "attributes.session.id": "sess-t021r3-2d8e543134",
+          "attributes.user.id": "59c7c88c-4746-4714-b8a3-8d9284504908"
+        }
+      },
+      {
+        "id": "394860a61c83040b",
+        "parentObservationId": "48333cf604d6376f",
+        "name": "E1",
+        "type": "SPAN",
+        "level": "DEFAULT",
+        "isRootObservation": false,
+        "userId": "",
+        "sessionId": "",
+        "release": "",
+        "environment": "production",
+        "has_top_input": false,
+        "has_top_output": false,
+        "metadata_keys": [
+          "attributes.langfuse.observation.type",
+          "etapa",
+          "resourceAttributes.deployment.environment",
+          "resourceAttributes.service.instance.id",
+          "resourceAttributes.service.name",
+          "resourceAttributes.telemetry.sdk.language",
+          "resourceAttributes.telemetry.sdk.name",
+          "resourceAttributes.telemetry.sdk.version",
+          "scope.name"
+        ],
+        "safe_attrs": {
+          "resourceAttributes.service.name": "training-system"
+        }
+      }
+    ],
+    "stages_e1_e12": {
+      "E1": [
+        "E1"
+      ],
+      "E2": [
+        "E2_juiz_entrada",
+        "E2"
+      ],
+      "E3": [
+        "E3_classificador",
+        "E3"
+      ],
+      "E4": [],
+      "E5": [],
+      "E6": [],
+      "E7": [],
+      "E8": [],
+      "E9": [],
+      "E10": [],
+      "E11": [],
+      "E12": [
+        "E12"
+      ]
+    },
+    "missing_stages": [
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10",
+      "E11"
+    ]
+  },
+  "langfuse_v2_worker_ingestion": {
+    "window_list_pages": [
+      {
+        "page": 1,
+        "status": 200,
+        "count": 12,
+        "has_cursor": false
+      }
+    ],
+    "trace_count": 1,
+    "traces": [
+      {
+        "trace_id": "963a46b92a21c11e9561d829a7b9bf87",
+        "query_ok": true,
+        "query_status": 200,
+        "pages": [
+          {
+            "page": 1,
+            "status": 200,
+            "count": 1,
+            "has_cursor": false
+          }
+        ],
+        "observation_count": 1,
+        "observation_names": [
+          "worker_ingestion"
+        ],
+        "found_ids": {
+          "service_name": [
+            "training-system"
+          ]
+        },
+        "provider_attempts": [],
+        "forbidden_attr_hits": [],
+        "content_leak_hits": [],
+        "observations": [
+          {
+            "id": "4e8b6abdb71336b0",
+            "parentObservationId": null,
+            "name": "worker_ingestion",
+            "type": "SPAN",
+            "level": "DEFAULT",
+            "isRootObservation": true,
+            "userId": "",
+            "sessionId": "",
+            "release": "",
+            "environment": "production",
+            "has_top_input": false,
+            "has_top_output": false,
+            "metadata_keys": [
+              "attributes.langfuse.internal.is_app_root",
+              "attributes.training.job.attempt",
+              "attributes.training.job.id",
+              "resourceAttributes.deployment.environment",
+              "resourceAttributes.service.instance.id",
+              "resourceAttributes.service.name",
+              "resourceAttributes.telemetry.sdk.language",
+              "resourceAttributes.telemetry.sdk.name",
+              "resourceAttributes.telemetry.sdk.version",
+              "scope.name"
+            ],
+            "safe_attrs": {
+              "resourceAttributes.service.name": "training-system",
+              "attributes.training.job.attempt": 0,
+              "attributes.training.job.id": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "langfuse_v2_other_traces": [],
+  "logs_audit": {
+    "up_output_leaks": [],
+    "services": {
+      "app-postgres": {
+        "exit": 0,
+        "log_chars": 4620,
+        "leaks": []
+      },
+      "qdrant": {
+        "exit": 0,
+        "log_chars": 5473,
+        "leaks": []
+      },
+      "migrate": {
+        "exit": 0,
+        "log_chars": 81,
+        "leaks": []
+      },
+      "api": {
+        "exit": 0,
+        "log_chars": 757,
+        "leaks": []
+      },
+      "worker": {
+        "exit": 0,
+        "log_chars": 256,
+        "leaks": []
+      },
+      "web": {
+        "exit": 0,
+        "log_chars": 186,
+        "leaks": []
+      },
+      "caddy": {
+        "exit": 0,
+        "log_chars": 5626,
+        "leaks": []
+      },
+      "langfuse-postgres": {
+        "exit": 0,
+        "log_chars": 4566,
+        "leaks": []
+      },
+      "clickhouse": {
+        "exit": 0,
+        "log_chars": 866,
+        "leaks": []
+      },
+      "redis": {
+        "exit": 0,
+        "log_chars": 1143,
+        "leaks": []
+      },
+      "minio": {
+        "exit": 0,
+        "log_chars": 611,
+        "leaks": []
+      },
+      "langfuse-worker": {
+        "exit": 0,
+        "log_chars": 78651,
+        "leaks": []
+      },
+      "langfuse-web": {
+        "exit": 0,
+        "log_chars": 105763,
+        "leaks": []
+      }
+    },
+    "total_leaks": 0
+  },
+  "cleanup": {
+    "remaining_containers": [],
+    "remaining_volumes": [],
+    "remaining_networks": [],
+    "tmp_dir_exists": false,
+    "snap_dir_exists": false
+  },
+  "error": null,
+  "up_seconds": 55.21,
+  "finished_utc": "2026-12-03T13:49:28.870765+00:00"
+}

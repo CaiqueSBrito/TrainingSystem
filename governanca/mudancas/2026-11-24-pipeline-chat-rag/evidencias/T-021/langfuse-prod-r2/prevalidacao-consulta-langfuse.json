@@ -1,0 +1,51 @@
+{
+  "project": "t021-preval-f52bfa21",
+  "llm_calls": 0,
+  "probes": {
+    "/api/public/projects": {
+      "exit": 0,
+      "result": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "body_len": 145,
+        "json_keys": [
+          "data"
+        ],
+        "body_preview": "{\"data\":[{\"id\":\"ts-preval-proj-49881dc9\",\"name\":\"Preval Proj\",\"organization\":{\"id\":\"ts-preval-org-91c9a8aa\",\"name\":\"Preval Org\"},\"metadata\":{}}]}"
+      },
+      "stderr": ""
+    },
+    "/api/public/traces?name=chat_turn&limit=10": {
+      "exit": 0,
+      "result": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "body_len": 487,
+        "json_keys": [
+          "message"
+        ],
+        "body_preview": "{\"message\":\"This endpoint is not available on deployments running in Langfuse v4 events_only mode. Upgrade to the latest Langfuse SDKs, which send traces via OpenTelemetry, or send traces directly to "
+      },
+      "stderr": ""
+    },
+    "/api/public/observations?limit=5": {
+      "exit": 0,
+      "result": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "body_len": 487,
+        "json_keys": [
+          "message"
+        ],
+        "body_preview": "{\"message\":\"This endpoint is not available on deployments running in Langfuse v4 events_only mode. Upgrade to the latest Langfuse SDKs, which send traces via OpenTelemetry, or send traces directly to "
+      },
+      "stderr": ""
+    }
+  },
+  "cleanup": {
+    "remaining_containers": [],
+    "remaining_volumes": [],
+    "remaining_networks": []
+  },
+  "up_exit": 0
+}

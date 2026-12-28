@@ -1,0 +1,122 @@
+{
+  "started_utc": "2026-12-03T13:15:00.986750+00:00",
+  "head_sha": "6c1df76f956b0b61526a0de7ac0ea0c29ce247ff",
+  "project": "t021-lf-r2-764b072b",
+  "image_tag": "t033-local-test",
+  "up_exit": 0,
+  "containers": {
+    "app-postgres": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "qdrant": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "api": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "worker": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "web": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "caddy": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "langfuse-postgres": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "clickhouse": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "redis": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "minio": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "langfuse-worker": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    },
+    "langfuse-web": {
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "oom_killed": false
+    }
+  },
+  "journey": {
+    "register_status": 201,
+    "login_status": 200,
+    "user_id": "799e7c5b-3ce8-42c4-8857-5a6c5fd5ebcb",
+    "session_id": "sess-t021-a75da00f62",
+    "upload_status": 202,
+    "pedido_id": "f6eff3f1-8be4-43c9-a2cc-eb180a45b175",
+    "doc_state": "pronto",
+    "document_version_id": "37aeb1f2-1e7c-4a05-975c-4487764d49c2",
+    "chat_http_status": 200,
+    "chat_seconds": 87.16,
+    "sse_event_names": [
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "final"
+    ],
+    "chat_turn_id": "1e77584c27384453a00ca2bd88317dde",
+    "chat_status": "ok",
+    "items_count": 2
+  },
+  "langfuse_trace": {},
+  "logs_audit": {},
+  "error": null,
+  "up_seconds": 42.01,
+  "cleanup": {
+    "remaining_containers": [],
+    "remaining_volumes": [],
+    "remaining_networks": [],
+    "tmp_dir_exists": false
+  },
+  "finished_utc": "2026-12-03T13:17:35.194410+00:00"
+}

@@ -1,0 +1,12 @@
+{"name":"t021-lf-r2-764b072b-app-postgres-1","cpu":"0.04%","mem_usage":"50.36MiB / 2GiB","mem_perc":"2.46%"}
+{"name":"t021-lf-r2-764b072b-qdrant-1","cpu":"0.10%","mem_usage":"66.25MiB / 2GiB","mem_perc":"3.23%"}
+{"name":"t021-lf-r2-764b072b-api-1","cpu":"0.33%","mem_usage":"1.137GiB / 4GiB","mem_perc":"28.43%"}
+{"name":"t021-lf-r2-764b072b-worker-1","cpu":"0.22%","mem_usage":"46.05MiB / 5GiB","mem_perc":"0.90%"}
+{"name":"t021-lf-r2-764b072b-web-1","cpu":"6.61%","mem_usage":"50.46MiB / 512MiB","mem_perc":"9.85%"}
+{"name":"t021-lf-r2-764b072b-caddy-1","cpu":"0.00%","mem_usage":"17.4MiB / 256MiB","mem_perc":"6.80%"}
+{"name":"t021-lf-r2-764b072b-langfuse-postgres-1","cpu":"0.00%","mem_usage":"78.13MiB / 1GiB","mem_perc":"7.63%"}
+{"name":"t021-lf-r2-764b072b-clickhouse-1","cpu":"4.75%","mem_usage":"340.6MiB / 4GiB","mem_perc":"8.32%"}
+{"name":"t021-lf-r2-764b072b-redis-1","cpu":"2.57%","mem_usage":"7.57MiB / 512MiB","mem_perc":"1.48%"}
+{"name":"t021-lf-r2-764b072b-minio-1","cpu":"3.56%","mem_usage":"84.41MiB / 512MiB","mem_perc":"16.49%"}
+{"name":"t021-lf-r2-764b072b-langfuse-worker-1","cpu":"3.35%","mem_usage":"369.2MiB / 2GiB","mem_perc":"18.03%"}
+{"name":"t021-lf-r2-764b072b-langfuse-web-1","cpu":"0.10%","mem_usage":"706.7MiB / 3GiB","mem_perc":"23.01%"}

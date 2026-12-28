@@ -1,0 +1,122 @@
+Base Git: 6c1df76f956b0b61526a0de7ac0ea0c29ce247ff
+Execução: 2026-12-13, worktree parcial, snapshot dos arquivos listados em fontes.sha256
+237 arquivos, sha256sum --quiet -c fontes.sha256 no snapshot: exit 0
+
+Validador na retomada
+$ uv run --offline --no-sync validar-governanca
+Exit 2. Criou uma .venv vazia no worktree, sem instalar pacotes; executável validar-governanca ausente.
+$ main='/home/caique-brito/Documentos/Caique/Training System'
+$ env -i PATH=/usr/bin PYTHONPATH="$PWD/tools/governanca/src:$main/.venv/lib/python3.13/site-packages" "$main/.venv/bin/python" -S -B -m training_governanca.validador "$PWD"
+Exit 1. A tentativa intermediária via env -i PATH=/usr/bin uv saiu 127 porque uv não estava no PATH reduzido.
+Hashes de casos aprovados divergiram no worktree parcial:
+  T-033: infra/tests/test_dep_bd_papeis.py
+  T-033: infra/tests/test_dep_r2_hardening.py
+  T-033: infra/tests/test_dep_r2_n1_n2.py
+  T-033: infra/tests/test_dep_bkp_backup.py
+  T-033: infra/tests/test_dep_img_imagens.py
+  T-033: infra/tests/test_dep_top_compose.py
+  T-035: infra/tests/test_dep_jornada_prod.py
+  T-045: packages/generation/tests/test_output_limits_t045.py
+governança: 8 erro(s)
+
+Preflight antes do pytest
+$ /usr/bin/bash /tmp/t040-t021-offline.jU0J5Vt7/sandbox.sh /tmp/t040-t021-offline.jU0J5Vt7 --preflight
+Primeira sondagem de origens: exit 1, opentelemetry.sdk é namespace sem origin. Nenhum teste iniciado.
+Sondagem da origem opentelemetry.sdk.trace: exit 0. Mesmas verificações repetidas dentro do processo antes de chamar pytest.main.
+python=3.13.18 executable=/python/bin/python3.13
+interfaces=lo ipv4_routes=0 loopback_bind=ok cwd_env_absent=true host_home_absent=true docker_socket_absent=true provider_keys_absent=true
+training_api origin=/snapshot/apps/api/src/training_api/__init__.py
+training_contracts origin=/snapshot/packages/contracts/src/training_contracts/__init__.py
+training_generation origin=/snapshot/packages/generation/src/training_generation/__init__.py
+training_ingestion origin=/snapshot/packages/ingestion/src/training_ingestion/__init__.py
+training_lineage origin=/snapshot/packages/lineage/src/training_lineage/__init__.py
+training_llm origin=/snapshot/packages/llm/src/training_llm/__init__.py
+training_observability origin=/snapshot/packages/observability/src/training_observability/__init__.py
+training_retrieval origin=/snapshot/packages/retrieval/src/training_retrieval/__init__.py
+training_worker origin=/snapshot/apps/worker/src/training_worker/__init__.py
+training_governanca origin=/snapshot/tools/governanca/src/training_governanca/__init__.py
+google.adk version=2.14.1 origin=/deps/google/adk/__init__.py
+google.genai version=2.34.0 origin=/deps/google/genai/__init__.py
+opentelemetry.sdk.trace version=1.45.2 origin=/deps/opentelemetry/sdk/trace/__init__.py
+openinference.instrumentation.google_adk version=1.1.6 origin=/deps/openinference/instrumentation/google_adk/__init__.py
+langfuse version=5.2.0 origin=/deps/langfuse/__init__.py
+litellm version=1.109.1 origin=/deps/litellm/__init__.py
+pydantic version=2.14.3 origin=/deps/pydantic/__init__.py
+pytest version=9.2.0 origin=/deps/pytest/__init__.py
+qdrant_client version=1.20.0 origin=/deps/qdrant_client/__init__.py
+sqlalchemy version=2.0.58 origin=/deps/sqlalchemy/__init__.py
+
+Focal, única chamada
+$ /usr/bin/bash /tmp/t040-t021-offline.jU0J5Vt7/sandbox.sh /tmp/t040-t021-offline.jU0J5Vt7
+Exit 0; 35 seletores explícitos; 44 casos parametrizados.
+pytest -vv --tb=short --show-capture=no --disable-warnings -p no:cacheprovider --basetemp=/tmp/pytest <node IDs listed in selecao.txt>
+$ /usr/bin/timeout 120s /usr/bin/bwrap --die-with-parent --unshare-net --unshare-pid --unshare-ipc \
+    --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+    --ro-bind /etc/ld.so.cache /etc/ld.so.cache --proc /proc --dev /dev --tmpfs /tmp \
+    --ro-bind "$python_tree" /python --ro-bind "$site_packages" /deps \
+    --ro-bind "$focal_dir/snapshot" /snapshot --ro-bind "$focal_dir/run.py" /run-focal.py \
+    --ro-bind "$focal_dir/selecao.txt" /selecao.txt --chdir /snapshot --clearenv \
+    --setenv PATH /usr/bin --setenv HOME /tmp --setenv LANG C.UTF-8 --setenv TZ UTC \
+    --setenv PYTHONPATH "$sources:/deps" --setenv PYTEST_DISABLE_PLUGIN_AUTOLOAD 1 \
+    --setenv LITELLM_LOCAL_MODEL_COST_MAP True --setenv LITELLM_TELEMETRY False \
+    --setenv HF_HUB_OFFLINE 1 --setenv TRANSFORMERS_OFFLINE 1 \
+    -- /python/bin/python3.13 -S -P -B /run-focal.py
+
+python_tree: instalação do interpretador encontrado por readlink -f "$main/.venv/bin/python".
+site_packages: "$main/.venv/lib/python3.13/site-packages", sem executar arquivos .pth.
+sources: /snapshot/packages/{contracts,generation,ingestion,lineage,llm,observability,retrieval}/src,
+         /snapshot/apps/{api,worker}/src e /snapshot/tools/governanca/src, na ordem listada.
+SHA-256 dos scripts temporários (preparação, namespace, conferência de origens/pytest):
+  4e930a27ca1372249b3ecc35d32ae8bd887b72fd82c0a2494ec77b3d3edb90f4  prepare.py
+  d13daac79e5a5e734f3663a8c1e9fc5deb6136d19497a94a21681eda3176d854  sandbox.sh
+  cedf14220e32ccb4d906b52f188ebfe0b2b1faa2aa5797210dd830c25e9a0529  run.py
+
+Saída sanitizada: somente a linha de coleta, os resultados dos seletores autorizados e o resumo.
+collecting ... collected 44 items
+packages/generation/tests/test_observability_t040_llm_privacy.py::test_call_llm_hides_invocation_and_content_preserves_trace_context PASSED [  2%]
+packages/generation/tests/test_observability_t040.py::test_helper_provider_export_and_shutdown[False] PASSED [  4%]
+packages/generation/tests/test_observability_t040.py::test_helper_provider_export_and_shutdown[True] PASSED [  6%]
+packages/generation/tests/test_observability_t040.py::test_incomplete_configuration_is_rejected_without_secret PASSED [  9%]
+packages/generation/tests/test_observability_t040.py::test_adk_masks_content_preserves_hierarchy_and_identifiers PASSED [ 11%]
+packages/generation/tests/test_observability_t040.py::test_host_without_credentials_stays_off PASSED [ 13%]
+packages/observability/tests/test_resiliencia.py::test_obs_trc_002_langfuse_inacessivel_nao_derruba_aplicacao_e_registra_descarte PASSED [ 15%]
+packages/observability/tests/test_resiliencia.py::test_obs_trc_002_exportacao_assincrona_nao_bloqueia_execucao_do_span PASSED [ 18%]
+packages/observability/tests/test_resiliencia.py::test_obs_trc_002_fault_tolerant_exporter_captura_excecao_e_registra_descarte PASSED [ 20%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_ENT_001_remove_invisiveis_e_normaliza_nfkc PASSED [ 22%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_ENT_001_preserva_quebras_de_linha_e_remove_controles PASSED [ 25%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_ENT_001_tamanho_excedido_recusa PASSED [ 27%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_ENT_001_limite_medido_apos_remover_invisiveis PASSED [ 29%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_ENT_001_sql_e_shell_nao_sao_filtrados PASSED [ 31%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_001_item_valido_aceito_com_evidencia_normalizada PASSED [ 34%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_001_citacao_inexistente PASSED [ 36%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_001_evidencia_nao_encontrada PASSED [ 38%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_001_evidencia_de_outro_chunk_nao_vale PASSED [ 40%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_001_evidencia_so_pontuacao_nao_encontrada PASSED [ 43%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_001_todas_as_citacoes_sao_conferidas PASSED [ 45%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_correct_index_fora_do_intervalo PASSED [ 47%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_menos_de_duas_ou_repetidas[options0] PASSED [ 50%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_menos_de_duas_ou_repetidas[options1] PASSED [ 52%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_vazio_ou_trivial[item0] PASSED [ 54%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_vazio_ou_trivial[item1] PASSED [ 56%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_vazio_ou_trivial[item2] PASSED [ 59%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_vazio_ou_trivial[item3] PASSED [ 61%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_vazio_ou_trivial[item4] PASSED [ 63%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_quase_identico_na_mesma_resposta PASSED [ 65%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_duplicata_de_itens_anteriores PASSED [ 68%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_VAL_002_itens_distintos_nao_sao_duplicata PASSED [ 70%]
+packages/generation/tests/test_geracao_validacao.py::test_RAG_GEN_002_sem_citacao PASSED [ 72%]
+packages/generation/tests/test_geracao_agentes.py::test_RAG_CLS_001_classifica_via_adk_sem_ferramentas PASSED [ 75%]
+packages/generation/tests/test_geracao_agentes.py::test_RAG_CLS_001_intencao_fora_da_lista_e_rejeitada PASSED [ 77%]
+packages/generation/tests/test_geracao_agentes.py::test_RAG_PLN_001_plano_valido PASSED [ 79%]
+packages/generation/tests/test_geracao_agentes.py::test_RAG_PLN_001_plano_com_0_ou_4_consultas_rejeitado[consultas0] PASSED [ 81%]
+packages/generation/tests/test_geracao_agentes.py::test_RAG_PLN_001_plano_com_0_ou_4_consultas_rejeitado[consultas1] PASSED [ 84%]
+packages/generation/tests/test_geracao_agentes.py::test_RAG_GEN_001_contexto_numerado_dentro_do_delimitador_de_dados PASSED [ 86%]
+packages/generation/tests/test_geracao_agentes.py::test_RAG_GEN_002_schema_por_tipo_pedido PASSED [ 88%]
+packages/generation/tests/test_geracao_agentes.py::test_RAG_JUI_001_uma_chamada_e_um_veredito_por_item PASSED [ 90%]
+packages/generation/tests/test_geracao_settings.py::test_RAG_JUI_002_juiz_de_saida_gemini_recusa_iniciar[gemini/gemini-3.1-flash-lite] PASSED [ 93%]
+packages/generation/tests/test_geracao_settings.py::test_RAG_JUI_002_juiz_de_saida_gemini_recusa_iniciar[openrouter/google/gemini-3.1-flash-lite] PASSED [ 95%]
+packages/generation/tests/test_geracao_settings.py::test_RAG_JUI_002_juiz_de_saida_gemini_recusa_iniciar[openrouter/google/Gemini-2.5-pro] PASSED [ 97%]
+apps/api/tests/test_api_plaintext.py::test_A4_controls_still_removed_without_html_or_unicode_conversion PASSED [100%]
+============================== 44 passed in 6.48s ==============================
+
+Limpeza local verificada: snapshot, scripts temporários, log bruto de pytest e .venv vazia criada na retomada removidos.

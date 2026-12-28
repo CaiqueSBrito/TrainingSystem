@@ -1,0 +1,14 @@
+{
+  "timestamp_start_utc": "2026-12-04T16:01:51.469730+00:00",
+  "timestamp_end_utc": "2026-12-04T16:01:55.159054+00:00",
+  "endpoint_host": "generativelanguage.googleapis.com",
+  "model": "gemini-3.1-flash-lite",
+  "max_output_tokens": 1,
+  "retries": 0,
+  "follow_redirects": false,
+  "timeout_seconds": 30.0,
+  "request_count": 1,
+  "http_status": 200,
+  "latency_ms": 3689.31,
+  "error_type": null
+}

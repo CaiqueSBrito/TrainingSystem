@@ -1,0 +1,291 @@
+{
+  "started_utc": "2026-12-03T13:24:51.263778+00:00",
+  "head_sha": "6c1df76f956b0b61526a0de7ac0ea0c29ce247ff",
+  "project": "t021-v2preval-c847533e",
+  "llm_calls": 0,
+  "diagnostic_only": true,
+  "diagnostic_trace_id": "5347a4aa7d0bfeec39e924ce72b72d5a",
+  "up_exit": 0,
+  "otel_ingest_probe": {
+    "exit": 0,
+    "parsed": {
+      "status": 200,
+      "body_preview": "{\"name\":\"otel-ingestion-job\",\"data\":{\"id\":\"25df8ba3-36da-4aa4-ac8c-0c75392d211d\",\"timestamp\":\"2026-12-03T13:25:26.283Z\",\"name\":\"otel-ingestion-job\",\"payload\":{\"data\":{\"fileKey\":\"events/otel/ts-v2preval-proj-068a92ea/2026/12/03/13/25/b7339d30-3115-4fb2-956d-3cf0147584ad.json\",\"publicKey\":\"[REDACTED]"
+    },
+    "stderr": ""
+  },
+  "v2_observations_validation": {
+    "fields_with_metadata": {
+      "attempts": 2,
+      "ok": true,
+      "status": 200,
+      "pages": [
+        {
+          "page": 1,
+          "status": 200,
+          "count": 2,
+          "has_cursor": true
+        },
+        {
+          "page": 2,
+          "status": 200,
+          "count": 1,
+          "has_cursor": false
+        }
+      ],
+      "total_items": 3,
+      "cursor_pagination_exercised": true,
+      "items": [
+        {
+          "id": "08acd8209d99ea45",
+          "traceId": "5347a4aa7d0bfeec39e924ce72b72d5a",
+          "parentObservationId": "4abe5d9f201a1f35",
+          "name": "diagnostic_child_span_2",
+          "type": "SPAN",
+          "userId": "",
+          "sessionId": "",
+          "keys": [
+            "bookmarked",
+            "endTime",
+            "environment",
+            "id",
+            "input",
+            "inputPrice",
+            "isRootObservation",
+            "latency",
+            "level",
+            "metadata",
+            "modelId",
+            "name",
+            "output",
+            "outputPrice",
+            "parentObservationId",
+            "projectId",
+            "public",
+            "release",
+            "sessionId",
+            "startTime",
+            "statusMessage",
+            "tags",
+            "timeToFirstToken",
+            "totalPrice",
+            "traceId",
+            "traceName",
+            "type",
+            "userId",
+            "version"
+          ],
+          "has_input": false,
+          "has_output": false,
+          "metadata_keys": [
+            "attributes.chat_turn_id",
+            "attributes.diagnostic.only",
+            "resourceAttributes.deployment.environment",
+            "resourceAttributes.service.name",
+            "scope.name"
+          ]
+        },
+        {
+          "id": "d69cd661ca7504cb",
+          "traceId": "5347a4aa7d0bfeec39e924ce72b72d5a",
+          "parentObservationId": "4abe5d9f201a1f35",
+          "name": "diagnostic_child_span_1",
+          "type": "SPAN",
+          "userId": "",
+          "sessionId": "",
+          "keys": [
+            "bookmarked",
+            "endTime",
+            "environment",
+            "id",
+            "input",
+            "inputPrice",
+            "isRootObservation",
+            "latency",
+            "level",
+            "metadata",
+            "modelId",
+            "name",
+            "output",
+            "outputPrice",
+            "parentObservationId",
+            "projectId",
+            "public",
+            "release",
+            "sessionId",
+            "startTime",
+            "statusMessage",
+            "tags",
+            "timeToFirstToken",
+            "totalPrice",
+            "traceId",
+            "traceName",
+            "type",
+            "userId",
+            "version"
+          ],
+          "has_input": false,
+          "has_output": false,
+          "metadata_keys": [
+            "attributes.chat_turn_id",
+            "attributes.diagnostic.only",
+            "resourceAttributes.deployment.environment",
+            "resourceAttributes.service.name",
+            "scope.name"
+          ]
+        },
+        {
+          "id": "4abe5d9f201a1f35",
+          "traceId": "5347a4aa7d0bfeec39e924ce72b72d5a",
+          "parentObservationId": null,
+          "name": "diagnostic_v2_observations_probe",
+          "type": "SPAN",
+          "userId": "diag-user-81a70a80",
+          "sessionId": "diag-sess-23b55019",
+          "keys": [
+            "bookmarked",
+            "endTime",
+            "environment",
+            "id",
+            "input",
+            "inputPrice",
+            "isRootObservation",
+            "latency",
+            "level",
+            "metadata",
+            "modelId",
+            "name",
+            "output",
+            "outputPrice",
+            "parentObservationId",
+            "projectId",
+            "public",
+            "release",
+            "sessionId",
+            "startTime",
+            "statusMessage",
+            "tags",
+            "timeToFirstToken",
+            "totalPrice",
+            "traceId",
+            "traceName",
+            "type",
+            "userId",
+            "version"
+          ],
+          "has_input": false,
+          "has_output": false,
+          "metadata_keys": [
+            "attributes.chat_turn_id",
+            "attributes.diagnostic.only",
+            "attributes.langfuse.session.id",
+            "attributes.langfuse.user.id",
+            "attributes.session.id",
+            "attributes.training.provider.attempts",
+            "attributes.user.id",
+            "resourceAttributes.deployment.environment",
+            "resourceAttributes.service.name",
+            "scope.name"
+          ]
+        }
+      ],
+      "error_preview": null
+    },
+    "fields_exact_doc": {
+      "fields": "core,basic,io,trace_context",
+      "ok": true,
+      "status": 200,
+      "pages": [
+        {
+          "page": 1,
+          "status": 200,
+          "count": 2,
+          "has_cursor": true
+        },
+        {
+          "page": 2,
+          "status": 200,
+          "count": 1,
+          "has_cursor": false
+        }
+      ],
+      "total_items": 3,
+      "sample_item_keys": [
+        "bookmarked",
+        "endTime",
+        "environment",
+        "id",
+        "input",
+        "inputPrice",
+        "isRootObservation",
+        "latency",
+        "level",
+        "modelId",
+        "name",
+        "output",
+        "outputPrice",
+        "parentObservationId",
+        "projectId",
+        "public",
+        "release",
+        "sessionId",
+        "startTime",
+        "statusMessage",
+        "tags",
+        "timeToFirstToken",
+        "totalPrice",
+        "traceId",
+        "traceName",
+        "type",
+        "userId",
+        "version"
+      ],
+      "error_preview": null
+    }
+  },
+  "logs_audit": {
+    "up_output_leaks": [],
+    "services": {
+      "langfuse-postgres": {
+        "exit": 0,
+        "log_chars": 4566,
+        "leaks": []
+      },
+      "clickhouse": {
+        "exit": 0,
+        "log_chars": 866,
+        "leaks": []
+      },
+      "redis": {
+        "exit": 0,
+        "log_chars": 1143,
+        "leaks": []
+      },
+      "minio": {
+        "exit": 0,
+        "log_chars": 611,
+        "leaks": []
+      },
+      "langfuse-worker": {
+        "exit": 0,
+        "log_chars": 76257,
+        "leaks": []
+      },
+      "langfuse-web": {
+        "exit": 0,
+        "log_chars": 105765,
+        "leaks": []
+      }
+    },
+    "total_leaks": 0
+  },
+  "cleanup": {
+    "remaining_containers": [],
+    "remaining_volumes": [],
+    "remaining_networks": [],
+    "tmp_dir_exists": false
+  },
+  "error": null,
+  "up_seconds": 34.23,
+  "finished_utc": "2026-12-03T13:25:42.536606+00:00"
+}

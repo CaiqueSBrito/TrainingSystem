@@ -1,0 +1,730 @@
+{
+  "run_id": "t021-helper-5a093bd6",
+  "project": "t021-helper-5a093bd6",
+  "scope": "helper_probe_and_langfuse_v2_readback_only (heartbeat already verified in evidencia-heartbeat-d58cd418.json)",
+  "started_utc": "2026-12-14T11:00:26Z",
+  "finished_utc": "2026-12-14T11:01:13Z",
+  "status": "Falhou",
+  "blocker": null,
+  "preconditions": {
+    "docker_context": "default",
+    "images_before": {
+      "worker": {
+        "ref": "training-local-t056-remed/worker:20261213-remed",
+        "present": true,
+        "id": "sha256:8ec95e4add5f0f243c2affc98ecf0930723e7be17e1f9e3c7c732c92a1879569",
+        "amd64_manifest": "sha256:3bbe1e56f73f6fddf18275bb6cfd57c38e7c777d16e3b53c004a9419d8721993"
+      },
+      "postgres": {
+        "ref": "docker.io/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+        "present": true,
+        "id": "sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+        "amd64_manifest": "sha256:4717f90960a225c2d1c5dac50508c401230f693ff626e06e84e6db0a68ded508"
+      },
+      "clickhouse": {
+        "ref": "docker.io/clickhouse/clickhouse-server:26.3.62.3@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a",
+        "present": true,
+        "id": "sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a",
+        "amd64_manifest": "sha256:6eb24df16477b65c87b772a56eb341a9624529491856c103e74c537db59669f1"
+      },
+      "redis": {
+        "ref": "docker.io/redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+        "present": true,
+        "id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+        "amd64_manifest": "sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446"
+      },
+      "minio": {
+        "ref": "cgr.dev/chainguard/minio@sha256:9f0aab4471ebb181be3cfabea21b719303ec583cd9abdb7779f9e53032b844f7",
+        "present": true,
+        "id": "sha256:9f0aab4471ebb181be3cfabea21b719303ec583cd9abdb7779f9e53032b844f7",
+        "amd64_manifest": "sha256:13fbf0114c59317dd862fa83176cba394f19c301e9a264dac21016ead2ad785c"
+      },
+      "langfuse-worker": {
+        "ref": "docker.langfuse.com/langfuse/langfuse-worker:4.81.0@sha256:2d975cae7cff6f6426bb04eb2361b9230911cc2b88e609c51ce7708bd77584f9",
+        "present": true,
+        "id": "sha256:2d975cae7cff6f6426bb04eb2361b9230911cc2b88e609c51ce7708bd77584f9",
+        "amd64_manifest": "sha256:6b4538a80b752cdeb70a505f434ab6651d628ced5cf6922a0eb9ce62732a729d"
+      },
+      "langfuse-web": {
+        "ref": "docker.langfuse.com/langfuse/langfuse:4.81.0@sha256:289074f655e86ec8423ab3cc40b6a2428f0f2d5c827230ee48f7e56b23af35f4",
+        "present": true,
+        "id": "sha256:289074f655e86ec8423ab3cc40b6a2428f0f2d5c827230ee48f7e56b23af35f4",
+        "amd64_manifest": "sha256:bbb04fa609d78dd0560631af2175faaabc82d3bf36fb95702d95f7ece88c565a"
+      }
+    }
+  },
+  "pre_start_protections": {
+    "all_networks_internal_before_start": true,
+    "networks": [
+      {
+        "name": "t021-helper-5a093bd6_observability",
+        "id": "538db72aee47",
+        "internal": true
+      }
+    ],
+    "zero_port_bindings": true,
+    "zero_bind_mounts": true,
+    "containers_before_start": [
+      {
+        "service": "langfuse-web",
+        "state_before_start": "created",
+        "image_id": "sha256:289074f655e86ec8423ab3cc40b6a2428f0f2d5c827230ee48f7e56b23af35f4",
+        "port_bindings": {},
+        "networks": [
+          "t021-helper-5a093bd6_observability"
+        ],
+        "bind_mounts_count": 0
+      },
+      {
+        "service": "langfuse-worker",
+        "state_before_start": "created",
+        "image_id": "sha256:2d975cae7cff6f6426bb04eb2361b9230911cc2b88e609c51ce7708bd77584f9",
+        "port_bindings": {},
+        "networks": [
+          "t021-helper-5a093bd6_observability"
+        ],
+        "bind_mounts_count": 0
+      },
+      {
+        "service": "redis",
+        "state_before_start": "created",
+        "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+        "port_bindings": {},
+        "networks": [
+          "t021-helper-5a093bd6_observability"
+        ],
+        "bind_mounts_count": 0
+      },
+      {
+        "service": "langfuse-postgres",
+        "state_before_start": "created",
+        "image_id": "sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+        "port_bindings": {},
+        "networks": [
+          "t021-helper-5a093bd6_observability"
+        ],
+        "bind_mounts_count": 0
+      },
+      {
+        "service": "clickhouse",
+        "state_before_start": "created",
+        "image_id": "sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a",
+        "port_bindings": {},
+        "networks": [
+          "t021-helper-5a093bd6_observability"
+        ],
+        "bind_mounts_count": 0
+      },
+      {
+        "service": "minio",
+        "state_before_start": "created",
+        "image_id": "sha256:9f0aab4471ebb181be3cfabea21b719303ec583cd9abdb7779f9e53032b844f7",
+        "port_bindings": {},
+        "networks": [
+          "t021-helper-5a093bd6_observability"
+        ],
+        "bind_mounts_count": 0
+      }
+    ]
+  },
+  "helper_probe": {
+    "status": "Passou",
+    "exit_code": 0,
+    "duration_seconds": 1.698,
+    "stderr_sanitized": "Container t021-helper-5a093bd6-worker-run-8b9af310e3ae Creating \n Container t021-helper-5a093bd6-worker-run-8b9af310e3ae Created",
+    "result": {
+      "ok": true,
+      "uid": 10001,
+      "gid": 10001,
+      "setup_path": "/app/.venv/lib/python3.13/site-packages/training_observability/setup.py",
+      "setup_sha256": "b119fc82c15441f915f22dbe4af0eee0162549b5cb87ba90d812991855fae057",
+      "setup_sha256_matches_expected": true,
+      "production_path": "/app/.venv/lib/python3.13/site-packages/training_observability/production.py",
+      "production_sha256": "ec2e9b168828b306570c086a43f3ce45e1330155ccb337d7a8c6812966651b3b",
+      "adk_find_spec_is_none": true,
+      "adk_imported": false,
+      "adk_import_error": "ModuleNotFoundError: No module named 'google.adk'",
+      "provider_info": {
+        "provider_class": "TracerProvider",
+        "resource_attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "b374e342-9604-4bc7-9832-dd788c4cffff",
+          "service.name": "training-system",
+          "deployment.environment": "production"
+        },
+        "global_handle_untouched": true,
+        "langfuse_host_env": "http://langfuse-web:3000",
+        "langfuse_tracing_environment_env": "production",
+        "langfuse_release_env": "20261213-remed",
+        "langfuse_keys_present": true
+      },
+      "spans": {
+        "trace_id": "1a034441c8339578bd287ba7911c1ee6",
+        "root_span_id": "8f2ce2dc933e7ad3",
+        "child_1_span_id": "5459348b37f4bca4",
+        "child_2_span_id": "a1f2f37ff58fea83",
+        "span_names": [
+          "diagnostic_preflight_helper_root",
+          "diagnostic_preflight_helper_child_1",
+          "diagnostic_preflight_helper_child_2"
+        ]
+      },
+      "shutdown_completed_cleanly": true,
+      "global_handle_after_exit_is_none": true,
+      "window_start": "2026-12-14T11:00:43.000Z",
+      "window_end": "2026-12-14T11:01:54.000Z"
+    }
+  },
+  "langfuse_v2_readback": {
+    "status": "Falhou",
+    "exit_code": 1,
+    "duration_seconds": 0.131,
+    "stderr_sanitized": "node:internal/process/promises:394\n    triggerUncaughtException(err, true /* fromPromise */);\n    ^\n\nTypeError: fetch failed\n    at Object.processResponse (node:internal/deps/undici/undici:13124:20)\n    at node:internal/deps/undici/undici:13512:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at node:internal/deps/undici/undici:18000:7\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async fetchPage ([eval]:25:15)\n    at async [eval]:39:13 {\n  [cause]: Error: connect ECONNREFUSED 127.0.0.1:3000\n      at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {\n    errno: -111,\n    code: 'ECONNREFUSED',\n    syscall: 'connect',\n    address: '127.0.0.1',\n    port: 3000\n  }\n}\n\nNode.js v24.22.1",
+    "checks": {},
+    "result": null
+  },
+  "log_canary_audit": {
+    "status": "Passou",
+    "canaries_checked_count": 21,
+    "canary_names": [
+      "API_ATTEMPT_KEY_SECRET",
+      "API_CSRF_SECRET",
+      "APP_POSTGRES_ADMIN_PASSWORD",
+      "APP_POSTGRES_APP_PASSWORD",
+      "APP_POSTGRES_BACKUP_PASSWORD",
+      "APP_POSTGRES_MIGRATOR_PASSWORD",
+      "GEMINI_API_KEY",
+      "LANGFUSE_CLICKHOUSE_PASSWORD",
+      "LANGFUSE_ENCRYPTION_KEY",
+      "LANGFUSE_INIT_USER_PASSWORD",
+      "LANGFUSE_MINIO_ROOT_PASSWORD",
+      "LANGFUSE_NEXTAUTH_SECRET",
+      "LANGFUSE_PK_SK",
+      "LANGFUSE_PK_SK_B64",
+      "LANGFUSE_POSTGRES_PASSWORD",
+      "LANGFUSE_PUBLIC_KEY",
+      "LANGFUSE_REDIS_AUTH",
+      "LANGFUSE_SALT",
+      "LANGFUSE_SECRET_KEY",
+      "OPENROUTER_API_KEY",
+      "QDRANT_API_KEY"
+    ],
+    "total_leaks": 0,
+    "sources": {
+      "langfuse-postgres": {
+        "exit_code": 0,
+        "lines": 59,
+        "bytes": 4567,
+        "leak_count": 0,
+        "leaked_canary_names": []
+      },
+      "clickhouse": {
+        "exit_code": 0,
+        "lines": 12,
+        "bytes": 867,
+        "leak_count": 0,
+        "leaked_canary_names": []
+      },
+      "redis": {
+        "exit_code": 0,
+        "lines": 10,
+        "bytes": 1144,
+        "leak_count": 0,
+        "leaked_canary_names": []
+      },
+      "minio": {
+        "exit_code": 0,
+        "lines": 12,
+        "bytes": 612,
+        "leak_count": 0,
+        "leaked_canary_names": []
+      },
+      "langfuse-worker": {
+        "exit_code": 0,
+        "lines": 363,
+        "bytes": 76257,
+        "leak_count": 0,
+        "leaked_canary_names": []
+      },
+      "langfuse-web": {
+        "exit_code": 0,
+        "lines": 1556,
+        "bytes": 109461,
+        "leak_count": 0,
+        "leaked_canary_names": []
+      },
+      "compose_up_output": {
+        "lines": 80,
+        "bytes": 4272,
+        "leak_count": 0,
+        "leaked_canary_names": []
+      },
+      "helper_probe_output": {
+        "lines": 4,
+        "bytes": 1700,
+        "leak_count": 0,
+        "leaked_canary_names": []
+      },
+      "v2_readback_output": {
+        "lines": 24,
+        "bytes": 789,
+        "leak_count": 0,
+        "leaked_canary_names": []
+      }
+    }
+  },
+  "cleanup": {
+    "status": "Passou",
+    "down_exit_code": 0,
+    "down_duration_seconds": 18.307,
+    "down_stderr_sanitized": "Container t021-helper-5a093bd6-langfuse-web-1 Stopping \n Container t021-helper-5a093bd6-langfuse-worker-1 Stopping \n Container t021-helper-5a093bd6-langfuse-web-1 Stopped \n Container t021-helper-5a093bd6-langfuse-web-1 Removing \n Container t021-helper-5a093bd6-langfuse-web-1 Removed \n Container t021-helper-5a093bd6-langfuse-worker-1 Stopped \n Container t021-helper-5a093bd6-langfuse-worker-1 Removing \n Container t021-helper-5a093bd6-langfuse-worker-1 Removed \n Container t021-helper-5a093bd6-minio-1 Stopping \n Container t021-helper-5a093bd6-langfuse-postgres-1 Stopping \n Container t021-helper-5a093bd6-redis-1 Stopping \n Container t021-helper-5a093bd6-clickhouse-1 Stopping \n Container t021-helper-5a093bd6-minio-1 Stopped \n Container t021-helper-5a093bd6-minio-1 Removing \n Container t021-helper-5a093bd6-minio-1 Removed \n Container t021-helper-5a093bd6-redis-1 Stopped \n Container t021-helper-5a093bd6-redis-1 Removing \n Container t021-helper-5a093bd6-redis-1 Removed \n Container t021-helper-5a093bd6-langfuse-postgres-1 Stopped \n Container t021-helper-5a093bd6-langfuse-postgres-1 Removing \n Container t021-helper-5a093bd6-langfuse-postgres-1 Removed \n Container t021-helper-5a093bd6-clickhouse-1 Stopped \n Container t021-helper-5a093bd6-clickhouse-1 Removing \n Container t021-helper-5a093bd6-clickhouse-1 Removed \n Volume t021-helper-5a093bd6_langfuse_postgres_data Removing \n Network t021-helper-5a093bd6_observability Removing \n Volume t021-helper-5a093bd6_langfuse_clickhouse_data Removing \n Volume t021-helper-5a093bd6_langfuse_postgres_data Removed \n Volume t021-helper-5a093bd6_langfuse_clickhouse_logs Removing \n Volume t021-helper-5a093bd6_langfuse_redis_data Removing \n Volume t021-helper-5a093bd6_langfuse_minio_data Removing \n Volume t021-helper-5a093bd6_langfuse_clickhouse_data Removed \n Volume t021-helper-5a093bd6_langfuse_clickhouse_logs Removed \n Volume t021-helper-5a093bd6_langfuse_redis_data Removed \n Volume t021-helper-5a093bd6_langfuse_minio_data Removed \n Network t021-helper-5a093bd6_observability Removed",
+    "remaining_by_project": {
+      "containers": 0,
+      "networks": 0,
+      "volumes": 0
+    },
+    "remaining_by_label": {
+      "containers": 0,
+      "networks": 0,
+      "volumes": 0
+    },
+    "tmp_dir_exists": false,
+    "prune_executed": false
+  },
+  "post_cleanup_images_intact": {
+    "all_intact": true,
+    "images_after": {
+      "worker": {
+        "ref": "training-local-t056-remed/worker:20261213-remed",
+        "present": true,
+        "id": "sha256:8ec95e4add5f0f243c2affc98ecf0930723e7be17e1f9e3c7c732c92a1879569",
+        "amd64_manifest": "sha256:3bbe1e56f73f6fddf18275bb6cfd57c38e7c777d16e3b53c004a9419d8721993"
+      },
+      "postgres": {
+        "ref": "docker.io/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+        "present": true,
+        "id": "sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+        "amd64_manifest": "sha256:4717f90960a225c2d1c5dac50508c401230f693ff626e06e84e6db0a68ded508"
+      },
+      "clickhouse": {
+        "ref": "docker.io/clickhouse/clickhouse-server:26.3.62.3@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a",
+        "present": true,
+        "id": "sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a",
+        "amd64_manifest": "sha256:6eb24df16477b65c87b772a56eb341a9624529491856c103e74c537db59669f1"
+      },
+      "redis": {
+        "ref": "docker.io/redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+        "present": true,
+        "id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+        "amd64_manifest": "sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446"
+      },
+      "minio": {
+        "ref": "cgr.dev/chainguard/minio@sha256:9f0aab4471ebb181be3cfabea21b719303ec583cd9abdb7779f9e53032b844f7",
+        "present": true,
+        "id": "sha256:9f0aab4471ebb181be3cfabea21b719303ec583cd9abdb7779f9e53032b844f7",
+        "amd64_manifest": "sha256:13fbf0114c59317dd862fa83176cba394f19c301e9a264dac21016ead2ad785c"
+      },
+      "langfuse-worker": {
+        "ref": "docker.langfuse.com/langfuse/langfuse-worker:4.81.0@sha256:2d975cae7cff6f6426bb04eb2361b9230911cc2b88e609c51ce7708bd77584f9",
+        "present": true,
+        "id": "sha256:2d975cae7cff6f6426bb04eb2361b9230911cc2b88e609c51ce7708bd77584f9",
+        "amd64_manifest": "sha256:6b4538a80b752cdeb70a505f434ab6651d628ced5cf6922a0eb9ce62732a729d"
+      },
+      "langfuse-web": {
+        "ref": "docker.langfuse.com/langfuse/langfuse:4.81.0@sha256:289074f655e86ec8423ab3cc40b6a2428f0f2d5c827230ee48f7e56b23af35f4",
+        "present": true,
+        "id": "sha256:289074f655e86ec8423ab3cc40b6a2428f0f2d5c827230ee48f7e56b23af35f4",
+        "amd64_manifest": "sha256:bbb04fa609d78dd0560631af2175faaabc82d3bf36fb95702d95f7ece88c565a"
+      }
+    }
+  },
+  "commands": [
+    {
+      "step": "docker_context_show",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.01,
+      "exit_code": 0,
+      "command": "docker context show"
+    },
+    {
+      "step": "inspect_image_id_worker",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.025,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} training-local-t056-remed/worker:20261213-remed"
+    },
+    {
+      "step": "inspect_image_amd64_worker",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.027,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} training-local-t056-remed/worker:20261213-remed"
+    },
+    {
+      "step": "inspect_image_id_postgres",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.03,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} docker.io/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0"
+    },
+    {
+      "step": "inspect_image_amd64_postgres",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.031,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} docker.io/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0"
+    },
+    {
+      "step": "inspect_image_id_clickhouse",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.025,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} docker.io/clickhouse/clickhouse-server:26.3.62.3@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a"
+    },
+    {
+      "step": "inspect_image_amd64_clickhouse",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.027,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} docker.io/clickhouse/clickhouse-server:26.3.62.3@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a"
+    },
+    {
+      "step": "inspect_image_id_redis",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.031,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} docker.io/redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+    },
+    {
+      "step": "inspect_image_amd64_redis",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.033,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} docker.io/redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+    },
+    {
+      "step": "inspect_image_id_minio",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.024,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} cgr.dev/chainguard/minio@sha256:9f0aab4471ebb181be3cfabea21b719303ec583cd9abdb7779f9e53032b844f7"
+    },
+    {
+      "step": "inspect_image_amd64_minio",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.023,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} cgr.dev/chainguard/minio@sha256:9f0aab4471ebb181be3cfabea21b719303ec583cd9abdb7779f9e53032b844f7"
+    },
+    {
+      "step": "inspect_image_id_langfuse-worker",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.02,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} docker.langfuse.com/langfuse/langfuse-worker:4.81.0@sha256:2d975cae7cff6f6426bb04eb2361b9230911cc2b88e609c51ce7708bd77584f9"
+    },
+    {
+      "step": "inspect_image_amd64_langfuse-worker",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.02,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} docker.langfuse.com/langfuse/langfuse-worker:4.81.0@sha256:2d975cae7cff6f6426bb04eb2361b9230911cc2b88e609c51ce7708bd77584f9"
+    },
+    {
+      "step": "inspect_image_id_langfuse-web",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.028,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} docker.langfuse.com/langfuse/langfuse:4.81.0@sha256:289074f655e86ec8423ab3cc40b6a2428f0f2d5c827230ee48f7e56b23af35f4"
+    },
+    {
+      "step": "inspect_image_amd64_langfuse-web",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.026,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} docker.langfuse.com/langfuse/langfuse:4.81.0@sha256:289074f655e86ec8423ab3cc40b6a2428f0f2d5c827230ee48f7e56b23af35f4"
+    },
+    {
+      "step": "compose_up_no_start",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.204,
+      "exit_code": 0,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse up --no-start --no-build --pull never langfuse-postgres clickhouse redis minio langfuse-worker langfuse-web"
+    },
+    {
+      "step": "pre_start_list_networks",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.011,
+      "exit_code": 0,
+      "command": "docker network ls --filter label=com.docker.compose.project=t021-helper-5a093bd6 -q"
+    },
+    {
+      "step": "pre_start_inspect_network_538db72aee47",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.011,
+      "exit_code": 0,
+      "command": "docker network inspect 538db72aee47"
+    },
+    {
+      "step": "pre_start_list_containers",
+      "started_utc": "2026-12-14T11:00:26Z",
+      "duration_seconds": 0.023,
+      "exit_code": 0,
+      "command": "docker ps -a --filter label=com.docker.compose.project=t021-helper-5a093bd6 -q"
+    },
+    {
+      "step": "pre_start_inspect_container_353854b5b177",
+      "started_utc": "2026-12-14T11:00:27Z",
+      "duration_seconds": 0.011,
+      "exit_code": 0,
+      "command": "docker inspect 353854b5b177"
+    },
+    {
+      "step": "pre_start_inspect_container_a3e39862c70c",
+      "started_utc": "2026-12-14T11:00:27Z",
+      "duration_seconds": 0.011,
+      "exit_code": 0,
+      "command": "docker inspect a3e39862c70c"
+    },
+    {
+      "step": "pre_start_inspect_container_760d83a49f75",
+      "started_utc": "2026-12-14T11:00:27Z",
+      "duration_seconds": 0.012,
+      "exit_code": 0,
+      "command": "docker inspect 760d83a49f75"
+    },
+    {
+      "step": "pre_start_inspect_container_7958361b09a6",
+      "started_utc": "2026-12-14T11:00:27Z",
+      "duration_seconds": 0.011,
+      "exit_code": 0,
+      "command": "docker inspect 7958361b09a6"
+    },
+    {
+      "step": "pre_start_inspect_container_6d46017a7010",
+      "started_utc": "2026-12-14T11:00:27Z",
+      "duration_seconds": 0.012,
+      "exit_code": 0,
+      "command": "docker inspect 6d46017a7010"
+    },
+    {
+      "step": "pre_start_inspect_container_7bd2823cebd6",
+      "started_utc": "2026-12-14T11:00:27Z",
+      "duration_seconds": 0.013,
+      "exit_code": 0,
+      "command": "docker inspect 7bd2823cebd6"
+    },
+    {
+      "step": "compose_up_wait_langfuse",
+      "started_utc": "2026-12-14T11:00:27Z",
+      "duration_seconds": 25.661,
+      "exit_code": 0,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse up -d --wait --wait-timeout 180 --no-build --no-recreate --pull never langfuse-postgres clickhouse redis minio langfuse-worker langfuse-web"
+    },
+    {
+      "step": "worker_production_helper_probe",
+      "started_utc": "2026-12-14T11:00:52Z",
+      "duration_seconds": 1.698,
+      "exit_code": 0,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse run --rm --no-deps --pull never -e PREFLIGHT_RUN_ID=t021-helper-5a093bd6 -e EXPECTED_SETUP_SHA256=b119fc82c15441f915f22dbe4af0eee0162549b5cb87ba90d812991855fae057 --entrypoint python worker -c \nimport hashlib\nimport importlib.util\nimport json\nimport os\nimport sys\nfrom datetime import datetime, timedelta, timezone\n\nimport training_observability.production as prod_mod\nimport training_observability.setup as setup_mod\n\nrun_id = os.environ[\"PREFLIGHT_RUN_ID\"]\nexpected_setup_sha = os.environ[\"EXPECTED_SETUP_SHA256\"]\n\nsetup_path = setup_mod.__file__\nwith open(setup_path, \"rb\") as fh:\n    setup_sha256 = hashlib.sha256(fh.read()).hexdigest()\n\nprod_path = prod_mod.__file__\nwith open(prod_path, \"rb\") as fh:\n    prod_sha256 = hashlib.sha256(fh.read()).hexdigest()\n\nadk_spec = importlib.util.find_spec(\"google.adk\")\nadk_import_error = None\ntry:\n    import google.adk  # noqa: F401\n    adk_imported = True\nexcept ModuleNotFoundError as exc:\n    adk_imported = False\n    adk_import_error = f\"{type(exc).__name__}: {exc}\"\n\nif setup_sha256 != expected_setup_sha:\n    print(json.dumps({\n        \"ok\": False,\n        \"error\": \"setup_py_sha256_mismatch\",\n        \"setup_path\": setup_path,\n        \"setup_sha256\": setup_sha256,\n        \"expected_setup_sha256\": expected_setup_sha,\n    }))\n    sys.exit(2)\n\nif adk_spec is not None or adk_imported:\n    print(json.dumps({\n        \"ok\": False,\n        \"error\": \"google_adk_unexpectedly_present\",\n        \"adk_spec_is_none\": adk_spec is None,\n        \"adk_imported\": adk_imported,\n    }))\n    sys.exit(3)\n\nwindow_start = (datetime.now(timezone.utc) - timedelta(seconds=10)).strftime(\"%Y-%m-%dT%H:%M:%S.000Z\")\n\nprovider_info = {}\nspans_info = {}\nshutdown_completed = False\n\nwith prod_mod.production_tracer_provider() as provider:\n    provider_info = {\n        \"provider_class\": type(provider).__name__,\n        \"resource_attributes\": dict(provider.resource.attributes),\n        \"global_handle_untouched\": setup_mod.get_observability() is None,\n        \"langfuse_host_env\": os.environ.get(\"LANGFUSE_HOST\"),\n        \"langfuse_tracing_environment_env\": os.environ.get(\"LANGFUSE_TRACING_ENVIRONMENT\"),\n        \"langfuse_release_env\": os.environ.get(\"LANGFUSE_RELEASE\"),\n        \"langfuse_keys_present\": bool(os.environ.get(\"LANGFUSE_PUBLIC_KEY\")) and bool(os.environ.get(\"LANGFUSE_SECRET_KEY\")),\n    }\n\n    tracer = provider.get_tracer(\"training_observability.preflight_diagnostic\")\n    with tracer.start_as_current_span(\"diagnostic_preflight_helper_root\") as root_span:\n        root_span.set_attribute(\"diagnostic.only\", True)\n        root_span.set_attribute(\"diagnostic.kind\", \"preflight_helper_probe\")\n        root_span.set_attribute(\"preflight.run_id\", run_id)\n        root_span.set_attribute(\"user.id\", \"synthetic-preflight-user\")\n        root_span.set_attribute(\"session.id\", \"synthetic-preflight-session\")\n        root_span.set_attribute(\"langfuse.user.id\", \"synthetic-preflight-user\")\n        root_span.set_attribute(\"langfuse.session.id\", \"synthetic-preflight-session\")\n        root_span.set_attribute(\"training.preflight.step\", \"root\")\n        root_span.set_attribute(\"training.provider.attempts\", 0)\n\n        with tracer.start_as_current_span(\"diagnostic_preflight_helper_child_1\") as c1:\n            c1.set_attribute(\"diagnostic.only\", True)\n            c1.set_attribute(\"diagnostic.kind\", \"preflight_helper_probe\")\n            c1.set_attribute(\"preflight.run_id\", run_id)\n            c1.set_attribute(\"training.preflight.step\", \"child_1\")\n            c1.set_attribute(\"training.provider.attempts\", 0)\n            c1_ctx = c1.get_span_context()\n\n        with tracer.start_as_current_span(\"diagnostic_preflight_helper_child_2\") as c2:\n            c2.set_attribute(\"diagnostic.only\", True)\n            c2.set_attribute(\"diagnostic.kind\", \"preflight_helper_probe\")\n            c2.set_attribute(\"preflight.run_id\", run_id)\n            c2.set_attribute(\"training.preflight.step\", \"child_2\")\n            c2.set_attribute(\"training.provider.attempts\", 0)\n            c2_ctx = c2.get_span_context()\n\n        root_ctx = root_span.get_span_context()\n        spans_info = {\n            \"trace_id\": f\"{root_ctx.trace_id:032x}\",\n            \"root_span_id\": f\"{root_ctx.span_id:016x}\",\n            \"child_1_span_id\": f\"{c1_ctx.span_id:016x}\",\n            \"child_2_span_id\": f\"{c2_ctx.span_id:016x}\",\n            \"span_names\": [\n                \"diagnostic_preflight_helper_root\",\n                \"diagnostic_preflight_helper_child_1\",\n                \"diagnostic_preflight_helper_child_2\",\n            ],\n        }\n\nshutdown_completed = True\nwindow_end = (datetime.now(timezone.utc) + timedelta(seconds=60)).strftime(\"%Y-%m-%dT%H:%M:%S.000Z\")\n\nresult = {\n    \"ok\": True,\n    \"uid\": os.getuid(),\n    \"gid\": os.getgid(),\n    \"setup_path\": setup_path,\n    \"setup_sha256\": setup_sha256,\n    \"setup_sha256_matches_expected\": setup_sha256 == expected_setup_sha,\n    \"production_path\": prod_path,\n    \"production_sha256\": prod_sha256,\n    \"adk_find_spec_is_none\": adk_spec is None,\n    \"adk_imported\": adk_imported,\n    \"adk_import_error\": adk_import_error,\n    \"provider_info\": provider_info,\n    \"spans\": spans_info,\n    \"shutdown_completed_cleanly\": shutdown_completed,\n    \"global_handle_after_exit_is_none\": setup_mod.get_observability() is None,\n    \"window_start\": window_start,\n    \"window_end\": window_end,\n}\nprint(json.dumps(result, ensure_ascii=False))\n"
+    },
+    {
+      "step": "langfuse_v2_observations_readback",
+      "started_utc": "2026-12-14T11:00:54Z",
+      "duration_seconds": 0.131,
+      "exit_code": 1,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse exec -T -e PROBE_TRACE_ID=1a034441c8339578bd287ba7911c1ee6 -e PROBE_WINDOW_START=2026-12-14T11:00:43.000Z -e PROBE_WINDOW_END=2026-12-14T11:01:54.000Z langfuse-web node -e \nconst pk = process.env.LANGFUSE_INIT_PROJECT_PUBLIC_KEY;\nconst sk = process.env.LANGFUSE_INIT_PROJECT_SECRET_KEY;\nconst traceId = process.env.PROBE_TRACE_ID;\nconst fromStart = process.env.PROBE_WINDOW_START;\nconst toStart = process.env.PROBE_WINDOW_END;\n\nif (!pk || !sk || !traceId) {\n  console.log(JSON.stringify({ ok: false, error: \"missing_env\" }));\n  process.exit(2);\n}\n\nconst auth = \"Basic \" + Buffer.from(`${pk}:${sk}`).toString(\"base64\");\nconst base = \"http://127.0.0.1:3000/api/public/v2/observations\";\n\nasync function fetchPage(cursor) {\n  const params = new URLSearchParams({\n    traceId,\n    fromStartTime: fromStart,\n    toStartTime: toStart,\n    limit: \"2\",\n    fields: \"core,basic,io,trace_context,metadata\",\n  });\n  if (cursor) params.set(\"cursor\", cursor);\n  const res = await fetch(`${base}?${params.toString()}`, {\n    headers: { Authorization: auth, Accept: \"application/json\" },\n  });\n  const text = await res.text();\n  let body = null;\n  try { body = JSON.parse(text); } catch { body = { raw_length: text.length }; }\n  return { status: res.status, body };\n}\n\n(async () => {\n  let attempts = 0;\n  let page1 = null;\n  for (let i = 1; i <= 20; i++) {\n    attempts = i;\n    page1 = await fetchPage(null);\n    if (page1.status === 200 && Array.isArray(page1.body?.data) && page1.body.data.length >= 2 && page1.body?.meta?.cursor) {\n      break;\n    }\n    await new Promise((r) => setTimeout(r, 2000));\n  }\n\n  if (!page1 || page1.status !== 200) {\n    console.log(JSON.stringify({ ok: false, error: \"page1_failed\", attempts, status: page1?.status }));\n    process.exit(3);\n  }\n\n  const cursor1 = page1.body?.meta?.cursor || null;\n  const page2 = cursor1 ? await fetchPage(cursor1) : null;\n  const cursor2 = page2?.body?.meta?.cursor || null;\n\n  const allItems = [\n    ...(Array.isArray(page1.body?.data) ? page1.body.data : []),\n    ...(Array.isArray(page2?.body?.data) ? page2.body.data : []),\n  ];\n\n  const summarize = (item) => ({\n    id: item.id ?? null,\n    traceId: item.traceId ?? null,\n    parentObservationId: item.parentObservationId ?? null,\n    isRootObservation: item.isRootObservation ?? null,\n    name: item.name ?? null,\n    type: item.type ?? null,\n    environment: item.environment ?? null,\n    release: item.release ?? null,\n    userId: item.userId ?? null,\n    sessionId: item.sessionId ?? null,\n    startTime: item.startTime ?? null,\n    endTime: item.endTime ?? null,\n    has_metadata: item.metadata != null && typeof item.metadata === \"object\" && Object.keys(item.metadata).length > 0,\n    metadata: item.metadata ?? null,\n  });\n\n  console.log(JSON.stringify({\n    ok: true,\n    attempts,\n    page1: {\n      http_status: page1.status,\n      count: Array.isArray(page1.body?.data) ? page1.body.data.length : 0,\n      has_cursor: Boolean(cursor1),\n    },\n    page2: page2 ? {\n      http_status: page2.status,\n      count: Array.isArray(page2.body?.data) ? page2.body.data.length : 0,\n      has_cursor: Boolean(cursor2),\n    } : null,\n    total_items: allItems.length,\n    observations: allItems.map(summarize),\n  }, null, 2));\n})();\n"
+    },
+    {
+      "step": "audit_logs_langfuse-postgres",
+      "started_utc": "2026-12-14T11:00:54Z",
+      "duration_seconds": 0.086,
+      "exit_code": 0,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse logs --no-color langfuse-postgres"
+    },
+    {
+      "step": "audit_logs_clickhouse",
+      "started_utc": "2026-12-14T11:00:54Z",
+      "duration_seconds": 0.087,
+      "exit_code": 0,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse logs --no-color clickhouse"
+    },
+    {
+      "step": "audit_logs_redis",
+      "started_utc": "2026-12-14T11:00:54Z",
+      "duration_seconds": 0.084,
+      "exit_code": 0,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse logs --no-color redis"
+    },
+    {
+      "step": "audit_logs_minio",
+      "started_utc": "2026-12-14T11:00:54Z",
+      "duration_seconds": 0.09,
+      "exit_code": 0,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse logs --no-color minio"
+    },
+    {
+      "step": "audit_logs_langfuse-worker",
+      "started_utc": "2026-12-14T11:00:54Z",
+      "duration_seconds": 0.088,
+      "exit_code": 0,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse logs --no-color langfuse-worker"
+    },
+    {
+      "step": "audit_logs_langfuse-web",
+      "started_utc": "2026-12-14T11:00:55Z",
+      "duration_seconds": 0.091,
+      "exit_code": 0,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse logs --no-color langfuse-web"
+    },
+    {
+      "step": "compose_down_volumes",
+      "started_utc": "2026-12-14T11:00:55Z",
+      "duration_seconds": 18.307,
+      "exit_code": 0,
+      "command": "docker compose -p t021-helper-5a093bd6 -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.prod.yaml -f /home/caique-brito/orca/workspaces/Training System/T-040-adk-opcional-release/infra/compose.langfuse.yaml -f /tmp/t021-helper-5a093bd6-9oyklsaj/override.yaml --env-file /tmp/t021-helper-5a093bd6-9oyklsaj/disposable.env --profile langfuse down --volumes --remove-orphans --timeout 15"
+    },
+    {
+      "step": "verify_cleanup_containers",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.014,
+      "exit_code": 0,
+      "command": "docker ps -a --filter label=com.docker.compose.project=t021-helper-5a093bd6 -q"
+    },
+    {
+      "step": "verify_cleanup_networks",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.012,
+      "exit_code": 0,
+      "command": "docker network ls --filter label=com.docker.compose.project=t021-helper-5a093bd6 -q"
+    },
+    {
+      "step": "verify_cleanup_volumes",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.014,
+      "exit_code": 0,
+      "command": "docker volume ls --filter label=com.docker.compose.project=t021-helper-5a093bd6 -q"
+    },
+    {
+      "step": "verify_cleanup_containers",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.012,
+      "exit_code": 0,
+      "command": "docker ps -a --filter label=preflight_run=t021-helper-5a093bd6 -q"
+    },
+    {
+      "step": "verify_cleanup_networks",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.01,
+      "exit_code": 0,
+      "command": "docker network ls --filter label=preflight_run=t021-helper-5a093bd6 -q"
+    },
+    {
+      "step": "verify_cleanup_volumes",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.012,
+      "exit_code": 0,
+      "command": "docker volume ls --filter label=preflight_run=t021-helper-5a093bd6 -q"
+    },
+    {
+      "step": "inspect_image_id_worker",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.027,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} training-local-t056-remed/worker:20261213-remed"
+    },
+    {
+      "step": "inspect_image_amd64_worker",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.021,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} training-local-t056-remed/worker:20261213-remed"
+    },
+    {
+      "step": "inspect_image_id_postgres",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.028,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} docker.io/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0"
+    },
+    {
+      "step": "inspect_image_amd64_postgres",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.034,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} docker.io/postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0"
+    },
+    {
+      "step": "inspect_image_id_clickhouse",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.026,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} docker.io/clickhouse/clickhouse-server:26.3.62.3@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a"
+    },
+    {
+      "step": "inspect_image_amd64_clickhouse",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.024,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} docker.io/clickhouse/clickhouse-server:26.3.62.3@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a"
+    },
+    {
+      "step": "inspect_image_id_redis",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.029,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} docker.io/redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+    },
+    {
+      "step": "inspect_image_amd64_redis",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.027,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} docker.io/redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+    },
+    {
+      "step": "inspect_image_id_minio",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.022,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} cgr.dev/chainguard/minio@sha256:9f0aab4471ebb181be3cfabea21b719303ec583cd9abdb7779f9e53032b844f7"
+    },
+    {
+      "step": "inspect_image_amd64_minio",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.022,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} cgr.dev/chainguard/minio@sha256:9f0aab4471ebb181be3cfabea21b719303ec583cd9abdb7779f9e53032b844f7"
+    },
+    {
+      "step": "inspect_image_id_langfuse-worker",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.022,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} docker.langfuse.com/langfuse/langfuse-worker:4.81.0@sha256:2d975cae7cff6f6426bb04eb2361b9230911cc2b88e609c51ce7708bd77584f9"
+    },
+    {
+      "step": "inspect_image_amd64_langfuse-worker",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.022,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} docker.langfuse.com/langfuse/langfuse-worker:4.81.0@sha256:2d975cae7cff6f6426bb04eb2361b9230911cc2b88e609c51ce7708bd77584f9"
+    },
+    {
+      "step": "inspect_image_id_langfuse-web",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.026,
+      "exit_code": 0,
+      "command": "docker image inspect --format {{.Id}} docker.langfuse.com/langfuse/langfuse:4.81.0@sha256:289074f655e86ec8423ab3cc40b6a2428f0f2d5c827230ee48f7e56b23af35f4"
+    },
+    {
+      "step": "inspect_image_amd64_langfuse-web",
+      "started_utc": "2026-12-14T11:01:13Z",
+      "duration_seconds": 0.028,
+      "exit_code": 0,
+      "command": "docker image inspect --platform linux/amd64 --format {{.Descriptor.Digest}} docker.langfuse.com/langfuse/langfuse:4.81.0@sha256:289074f655e86ec8423ab3cc40b6a2428f0f2d5c827230ee48f7e56b23af35f4"
+    }
+  ]
+}
