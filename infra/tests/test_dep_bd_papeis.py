@@ -8,6 +8,7 @@ import re
 import pytest
 
 from conftest import (
+    COMPOSE_DEV,
     MIGRATE_SCRIPT,
     POSTGRES_GRANTS_SQL,
     POSTGRES_INITDB_SCRIPT,
@@ -100,11 +101,12 @@ def test_papel_execucao_bloqueia_ddl_truncate_disable_trigger_e_executa_dml_legi
     mig_user = env["APP_POSTGRES_MIGRATOR_USER"]
     mig_pass = env["APP_POSTGRES_MIGRATOR_PASSWORD"]
 
-    with disposable_compose_project("dep-bd-papeis", env_file) as project:
+    with disposable_compose_project("dep-bd-papeis", env_file, extra_files=(COMPOSE_DEV,)) as project:
         pg_up = run_compose(
             env_file,
             ["up", "-d", "--wait", "app-postgres"],
             project=project,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=180,
         )
@@ -114,6 +116,7 @@ def test_papel_execucao_bloqueia_ddl_truncate_disable_trigger_e_executa_dml_legi
             env_file,
             ["run", "--rm", "--no-deps", "migrate"],
             project=project,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=180,
         )

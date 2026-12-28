@@ -11,6 +11,7 @@ import pytest
 
 from conftest import (
     BACKUP_SCRIPT,
+    COMPOSE_DEV,
     REPO_ROOT,
     RESTORE_SCRIPT,
     disposable_compose_project,
@@ -174,15 +175,16 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
     env = sample_prod_env(BACKUP_HOST_DIR=str(backup_root))
     env_file = write_env_file(tmp_path, env)
 
-    build_bkp = run_compose(env_file, ["build", "backup"], profiles=("ops",), check=False, timeout=600)
+    build_bkp = run_compose(env_file, ["build", "backup"], extra_files=(COMPOSE_DEV,), profiles=("ops",), check=False, timeout=600)
     assert build_bkp.returncode == 0, f"Build de backup falhou:\n{build_bkp.stdout}\n{build_bkp.stderr}"
 
     # Gera par de chaves age efêmero para esta prova (pública no backup; privada só na decifragem/restauração)
-    with disposable_compose_project("dep-bkp-keygen", env_file, profiles=("ops",)) as project_kg:
+    with disposable_compose_project("dep-bkp-keygen", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_kg:
         kg = run_compose(
             env_file,
             ["run", "--rm", "--no-deps", "--entrypoint", "age-keygen", "backup"],
             project=project_kg,
+            extra_files=(COMPOSE_DEV,),
             profiles=("ops",),
             check=False,
             timeout=60,
@@ -208,11 +210,12 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
     qdrant_key = env["QDRANT_API_KEY"]
 
     # --- Pilha A: popula conta, documento pronto, turno de chat e ponto no Qdrant, depois faz backup ---
-    with disposable_compose_project("dep-bkp-src", env_file, profiles=("ops",)) as project_a:
+    with disposable_compose_project("dep-bkp-src", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_a:
         up_a = run_compose(
             env_file,
             ["up", "-d", "--wait", "app-postgres", "qdrant"],
             project=project_a,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=180,
         )
@@ -222,6 +225,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
             env_file,
             ["run", "--rm", "--no-deps", "migrate"],
             project=project_a,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=180,
         )
@@ -246,6 +250,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
                 _SEED_POSTGRES_SQL,
             ],
             project=project_a,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=60,
         )
@@ -266,6 +271,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
                 _SEED_QDRANT_PY,
             ],
             project=project_a,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=60,
         )
@@ -277,6 +283,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
             env_file,
             ["run", "--rm", "-v", f"{backup_root}:/backup", "backup"],
             project=project_a,
+            extra_files=(COMPOSE_DEV,),
             profiles=("ops",),
             check=False,
             timeout=180,
@@ -310,7 +317,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
         "test \"$(head -c 5 \"$decfile\")\" = 'PGDMP'; "
         "basename \"$d\""
     )
-    with disposable_compose_project("dep-bkp-audit", env_file, profiles=("ops",)) as project_audit:
+    with disposable_compose_project("dep-bkp-audit", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_audit:
         audit = run_compose(
             env_file,
             [
@@ -328,6 +335,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
                 audit_backup_sh,
             ],
             project=project_audit,
+            extra_files=(COMPOSE_DEV,),
             profiles=("ops",),
             check=False,
             timeout=60,
@@ -336,11 +344,12 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
     backup_dir_name = audit.stdout.strip().splitlines()[-1]
 
     # --- Pilha B: nova e vazia; restaura via serviço backup (`restaurar.sh`) + `migrate` e confere os dados ---
-    with disposable_compose_project("dep-bkp-dst", env_file, profiles=("ops",)) as project_b:
+    with disposable_compose_project("dep-bkp-dst", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project_b:
         up_b = run_compose(
             env_file,
             ["up", "-d", "--wait", "app-postgres", "qdrant"],
             project=project_b,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=180,
         )
@@ -364,6 +373,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
                 f"/backup/{backup_dir_name}",
             ],
             project=project_b,
+            extra_files=(COMPOSE_DEV,),
             profiles=("ops",),
             check=False,
             timeout=240,
@@ -376,6 +386,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
             env_file,
             ["run", "--rm", "--no-deps", "migrate"],
             project=project_b,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=180,
         )
@@ -427,6 +438,7 @@ def test_backup_gera_manifesto_e_restauracao_em_pilha_nova_devolve_dados(tmp_pat
                 _CHECK_QDRANT_PY,
             ],
             project=project_b,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=60,
         )

@@ -12,6 +12,7 @@ import training_lineage
 import yaml
 
 from conftest import (
+    COMPOSE_DEV,
     disposable_compose_project,
     ensure_api_image_built,
     parse_duration_seconds,
@@ -181,11 +182,12 @@ def test_migrate_sobe_banco_vazio_ate_head_e_termina_com_zero(tmp_path: Path) ->
     env = sample_prod_env()
     env_file = write_env_file(tmp_path, env)
 
-    with disposable_compose_project("dep-top-mig", env_file) as project:
+    with disposable_compose_project("dep-top-mig", env_file, extra_files=(COMPOSE_DEV,)) as project:
         pg_up = run_compose(
             env_file,
             ["up", "-d", "--wait", "app-postgres"],
             project=project,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=180,
         )
@@ -195,6 +197,7 @@ def test_migrate_sobe_banco_vazio_ate_head_e_termina_com_zero(tmp_path: Path) ->
             env_file,
             ["run", "--rm", "--no-deps", "migrate"],
             project=project,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=180,
         )
@@ -217,6 +220,7 @@ def test_migrate_sobe_banco_vazio_ate_head_e_termina_com_zero(tmp_path: Path) ->
                 "SELECT version_num FROM alembic_version",
             ],
             project=project,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=30,
         )
@@ -252,12 +256,12 @@ def test_migracao_com_falha_impede_subida_de_api_e_worker(tmp_path: Path) -> Non
         encoding="utf-8",
     )
 
-    with disposable_compose_project("dep-top-fail", env_file, extra_files=(override,)) as project:
+    with disposable_compose_project("dep-top-fail", env_file, extra_files=(COMPOSE_DEV, override)) as project:
         up = run_compose(
             env_file,
             ["up", "-d", "api", "worker"],
             project=project,
-            extra_files=(override,),
+            extra_files=(COMPOSE_DEV, override),
             check=False,
             timeout=180,
         )
@@ -267,7 +271,7 @@ def test_migracao_com_falha_impede_subida_de_api_e_worker(tmp_path: Path) -> Non
             env_file,
             ["ps", "-a", "--format", "json"],
             project=project,
-            extra_files=(override,),
+            extra_files=(COMPOSE_DEV, override),
             check=True,
             timeout=30,
         )

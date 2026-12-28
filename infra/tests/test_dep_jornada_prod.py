@@ -17,6 +17,7 @@ import pytest
 import yaml
 
 from conftest import (
+    COMPOSE_DEV,
     REPO_ROOT,
     disposable_compose_project,
     find_free_port,
@@ -331,8 +332,16 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
     attempt_secret = secrets.token_hex(32)
     csrf_secret = secrets.token_hex(32)
 
+    # Distingue prova local com override de desenvolvimento (T035_IMAGE_TAG) de deploy por 4 digests reais
+    real_digests = {
+        k: os.environ.get(k, "").strip()
+        for k in ("API_IMAGE_DIGEST", "WORKER_IMAGE_DIGEST", "WEB_IMAGE_DIGEST", "BACKUP_IMAGE_DIGEST")
+    }
+    base_extra_files: tuple[Path, ...] = () if all(real_digests.values()) else (COMPOSE_DEV,)
+
     env_overrides: dict[str, str | None] = {
         "IMAGE_TAG": image_tag,
+        **({k: v for k, v in real_digests.items() if v}),
         "SITE_ADDRESS": "localhost",
         "CADDY_TLS": "internal",
         "API_COOKIE_SECURE": "true",
@@ -346,11 +355,12 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
     env_file = write_env_file(tmp_path, env, name=".env.prod.jornada")
 
     # Gera par de chaves age efêmero via contêiner backup (pública no backup; privada só na auditoria/restauração)
-    with disposable_compose_project("jornada-bkp-keygen", env_file, profiles=("ops",)) as project_kg:
+    with disposable_compose_project("jornada-bkp-keygen", env_file, extra_files=base_extra_files, profiles=("ops",)) as project_kg:
         kg = run_compose(
             env_file,
             ["run", "--rm", "--no-deps", "--entrypoint", "age-keygen", "backup"],
             project=project_kg,
+            extra_files=base_extra_files,
             profiles=("ops",),
             check=False,
             timeout=60,
@@ -394,14 +404,14 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
     with disposable_compose_project(
         "jornada-src",
         env_file,
-        extra_files=(override_a,),
+        extra_files=(*base_extra_files, override_a),
         profiles=("ops",),
     ) as project_a:
         up_a = run_compose(
             env_file,
             ["up", "-d", "--wait"],
             project=project_a,
-            extra_files=(override_a,),
+            extra_files=(*base_extra_files, override_a),
             check=False,
             timeout=480,
         )
@@ -597,7 +607,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
             env_file,
             ["stop", "worker"],
             project=project_a,
-            extra_files=(override_a,),
+            extra_files=(*base_extra_files, override_a),
             check=False,
             timeout=120,
         )
@@ -607,7 +617,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
                 env_file,
                 ["run", "--rm", "-v", f"{backup_root}:/backup", "backup"],
                 project=project_a,
-                extra_files=(override_a,),
+                extra_files=(*base_extra_files, override_a),
                 profiles=("ops",),
                 check=False,
                 timeout=180,
@@ -618,7 +628,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
                 env_file,
                 ["start", "worker"],
                 project=project_a,
-                extra_files=(override_a,),
+                extra_files=(*base_extra_files, override_a),
                 check=False,
                 timeout=60,
             )
@@ -651,7 +661,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
         "jq -e '(.alembic_revision | type == \"string\" and length > 0) and (.collections | type == \"array\" and length > 0)' \"$d/manifest.json\" >/dev/null; "
         "jq -c --arg name \"$(basename \"$d\")\" '{backup_name: $name, alembic_revision: .alembic_revision, collections: .collections}' \"$d/manifest.json\""
     )
-    with disposable_compose_project("jornada-bkp-audit", env_file, profiles=("ops",)) as project_audit:
+    with disposable_compose_project("jornada-bkp-audit", env_file, extra_files=base_extra_files, profiles=("ops",)) as project_audit:
         audit = run_compose(
             env_file,
             [
@@ -669,6 +679,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
                 audit_backup_sh,
             ],
             project=project_audit,
+            extra_files=base_extra_files,
             profiles=("ops",),
             check=False,
             timeout=60,
@@ -693,14 +704,14 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
     with disposable_compose_project(
         "jornada-dst",
         env_file,
-        extra_files=(override_b,),
+        extra_files=(*base_extra_files, override_b),
         profiles=("ops",),
     ) as project_b:
         up_data_b = run_compose(
             env_file,
             ["up", "-d", "--wait", "app-postgres", "qdrant"],
             project=project_b,
-            extra_files=(override_b,),
+            extra_files=(*base_extra_files, override_b),
             check=False,
             timeout=180,
         )
@@ -726,7 +737,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
                 f"/backup/{backup_name}",
             ],
             project=project_b,
-            extra_files=(override_b,),
+            extra_files=(*base_extra_files, override_b),
             profiles=("ops",),
             check=False,
             timeout=240,
@@ -739,7 +750,7 @@ def test_jornada_completa_producao_caddy_sse_linhagem_backup_e_restauracao(
             env_file,
             ["up", "-d", "--wait"],
             project=project_b,
-            extra_files=(override_b,),
+            extra_files=(*base_extra_files, override_b),
             check=False,
             timeout=480,
         )

@@ -102,10 +102,7 @@ services:
       start_period: 5s
 
   migrate:
-    image: ghcr.io/caiquesbrito/training-system/api:${IMAGE_TAG:?Defina IMAGE_TAG}
-    build:
-      context: ..
-      dockerfile: apps/api/Dockerfile
+    image: ghcr.io/caiquesbrito/training-system/api@${API_IMAGE_DIGEST:?Defina API_IMAGE_DIGEST}
     command: ["python", "/app/infra/migrate/migrar.py"]
     restart: "no"
     logging: *default-logging
@@ -132,10 +129,7 @@ services:
       APP_POSTGRES_APP_USER: ${APP_POSTGRES_APP_USER:?Defina APP_POSTGRES_APP_USER}
 
   api:
-    image: ghcr.io/caiquesbrito/training-system/api:${IMAGE_TAG:?Defina IMAGE_TAG}
-    build:
-      context: ..
-      dockerfile: apps/api/Dockerfile
+    image: ghcr.io/caiquesbrito/training-system/api@${API_IMAGE_DIGEST:?Defina API_IMAGE_DIGEST}
     command:
       - uvicorn
       - training_api.app:app_from_env
@@ -216,10 +210,7 @@ services:
       start_period: 180s
 
   worker:
-    image: ghcr.io/caiquesbrito/training-system/worker:${IMAGE_TAG:?Defina IMAGE_TAG}
-    build:
-      context: ..
-      dockerfile: apps/worker/Dockerfile
+    image: ghcr.io/caiquesbrito/training-system/worker@${WORKER_IMAGE_DIGEST:?Defina WORKER_IMAGE_DIGEST}
     command: ["training-worker"]
     restart: unless-stopped
     init: true
@@ -283,10 +274,7 @@ services:
       start_period: 120s
 
   web:
-    image: ghcr.io/caiquesbrito/training-system/web:${IMAGE_TAG:?Defina IMAGE_TAG}
-    build:
-      context: ..
-      dockerfile: apps/web/Dockerfile
+    image: ghcr.io/caiquesbrito/training-system/web@${WEB_IMAGE_DIGEST:?Defina WEB_IMAGE_DIGEST}
     command: ["node", "server.js"]
     restart: unless-stopped
     init: true
@@ -355,6 +343,7 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+      - caddy_logs:/var/log/caddy
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:?Defina SITE_ADDRESS}
       ACME_EMAIL: ${ACME_EMAIL:?Defina ACME_EMAIL}
@@ -367,10 +356,7 @@ services:
       start_period: 5s
 
   backup:
-    image: ghcr.io/caiquesbrito/training-system/backup:${IMAGE_TAG:?Defina IMAGE_TAG}
-    build:
-      context: ..
-      dockerfile: infra/backup/Dockerfile
+    image: ghcr.io/caiquesbrito/training-system/backup@${BACKUP_IMAGE_DIGEST:?Defina BACKUP_IMAGE_DIGEST}
     profiles: ["ops"]
     restart: "no"
     logging: *default-logging
@@ -401,6 +387,10 @@ services:
       BACKUP_AGE_RECIPIENT: ${BACKUP_AGE_RECIPIENT:?Defina BACKUP_AGE_RECIPIENT}
       BACKUP_DIR: /backup
       IMAGE_TAG: ${IMAGE_TAG:?Defina IMAGE_TAG}
+      API_IMAGE_DIGEST: ${API_IMAGE_DIGEST:?Defina API_IMAGE_DIGEST}
+      WORKER_IMAGE_DIGEST: ${WORKER_IMAGE_DIGEST:?Defina WORKER_IMAGE_DIGEST}
+      WEB_IMAGE_DIGEST: ${WEB_IMAGE_DIGEST:?Defina WEB_IMAGE_DIGEST}
+      BACKUP_IMAGE_DIGEST: ${BACKUP_IMAGE_DIGEST:?Defina BACKUP_IMAGE_DIGEST}
       BACKUP_KEEP_DAILY: ${BACKUP_KEEP_DAILY:-7}
       BACKUP_KEEP_WEEKLY: ${BACKUP_KEEP_WEEKLY:-4}
 
@@ -607,6 +597,8 @@ volumes:
   caddy_data:
     driver: local
   caddy_config:
+    driver: local
+  caddy_logs:
     driver: local
   langfuse_postgres_data:
     driver: local

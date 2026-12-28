@@ -8,9 +8,11 @@ import re
 import subprocess
 
 import pytest
+import yaml
 
 from conftest import (
     API_DOCKERFILE,
+    COMPOSE_DEV,
     REPO_ROOT,
     WEB_DOCKERFILE,
     WORKER_DOCKERFILE,
@@ -102,10 +104,11 @@ def test_imagem_construida_nao_roda_como_root_nem_contem_segredos_ou_testes(
     require_compose_prod()
     env_file = write_env_file(tmp_path, sample_prod_env())
 
-    build = run_compose(env_file, ["build", service], check=False, timeout=1200)
+    build = run_compose(env_file, ["build", service], extra_files=(COMPOSE_DEV,), check=False, timeout=1200)
     assert build.returncode == 0, f"Build de {service} falhou:\nSTDOUT:\n{build.stdout}\nSTDERR:\n{build.stderr}"
 
-    resolved = resolve_compose_config(tmp_path)
+    cfg_proc = run_compose(env_file, ["config"], extra_files=(COMPOSE_DEV,), check=True, timeout=60)
+    resolved = yaml.safe_load(cfg_proc.stdout)
     image = str(resolved["services"][service]["image"])
 
     inspect_proc = subprocess.run(
@@ -167,10 +170,11 @@ def test_imagem_api_carrega_reranker_sem_rede_externa(tmp_path: Path) -> None:
     require_compose_prod()
     env_file = write_env_file(tmp_path, sample_prod_env())
 
-    build = run_compose(env_file, ["build", "api"], check=False, timeout=1200)
+    build = run_compose(env_file, ["build", "api"], extra_files=(COMPOSE_DEV,), check=False, timeout=1200)
     assert build.returncode == 0, f"Build de api falhou:\nSTDOUT:\n{build.stdout}\nSTDERR:\n{build.stderr}"
 
-    resolved = resolve_compose_config(tmp_path)
+    cfg_proc = run_compose(env_file, ["config"], extra_files=(COMPOSE_DEV,), check=True, timeout=60)
+    resolved = yaml.safe_load(cfg_proc.stdout)
     image = str(resolved["services"]["api"]["image"])
 
     probe = (

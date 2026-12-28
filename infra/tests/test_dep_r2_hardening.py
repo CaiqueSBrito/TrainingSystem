@@ -14,6 +14,7 @@ import yaml
 from conftest import (
     BACKUP_SCRIPT,
     CADDYFILE,
+    COMPOSE_DEV,
     COMPOSE_PROD,
     DOCKERIGNORE_ROOT,
     INFRA_DIR,
@@ -218,7 +219,7 @@ def test_r3_b8_b9_restaurar_host_preserva_caddy_e_valida_image_tag(tmp_path: Pat
 def test_r1_retencao_semanal_preserva_4_domingos_no_alpine(tmp_path: Path) -> None:
     """R1: prova real no contêiner Alpine backup preservando 7 diários + 4 domingos semanais."""
     env_file = write_env_file(tmp_path, sample_prod_env())
-    build = run_compose(env_file, ["build", "backup"], profiles=("ops",), check=False, timeout=600)
+    build = run_compose(env_file, ["build", "backup"], extra_files=(COMPOSE_DEV,), profiles=("ops",), check=False, timeout=600)
     assert build.returncode == 0, f"Build backup falhou:\n{build.stdout}\n{build.stderr}"
 
     bkp_dir = tmp_path / "retention"
@@ -261,7 +262,7 @@ def test_r1_retencao_semanal_preserva_4_domingos_no_alpine(tmp_path: Path) -> No
         + "ls -1 /backup | sort"
     )
 
-    with disposable_compose_project("dep-r1-ret", env_file, profiles=("ops",)) as project:
+    with disposable_compose_project("dep-r1-ret", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project:
         proc = run_compose(
             env_file,
             [
@@ -277,6 +278,7 @@ def test_r1_retencao_semanal_preserva_4_domingos_no_alpine(tmp_path: Path) -> No
                 retention_script,
             ],
             project=project,
+            extra_files=(COMPOSE_DEV,),
             profiles=("ops",),
             check=False,
             timeout=60,
@@ -316,7 +318,7 @@ def test_m1_restaurar_recusa_manifesto_sem_files_e_colecao_traversal(tmp_path: P
         encoding="utf-8",
     )
 
-    with disposable_compose_project("dep-m1-neg", env_file, profiles=("ops",)) as project:
+    with disposable_compose_project("dep-m1-neg", env_file, extra_files=(COMPOSE_DEV,), profiles=("ops",)) as project:
         for case_name in ("no_files", "traversal"):
             res = run_compose(
                 env_file,
@@ -333,6 +335,7 @@ def test_m1_restaurar_recusa_manifesto_sem_files_e_colecao_traversal(tmp_path: P
                     f"/backup/{case_name}",
                 ],
                 project=project,
+                extra_files=(COMPOSE_DEV,),
                 profiles=("ops",),
                 check=False,
                 timeout=60,
@@ -347,11 +350,12 @@ def test_b6_b7_b12_qdrant_exige_api_key_e_postgres_recusa_admin_tcp_e_bancos_pad
     env = sample_prod_env()
     env_file = write_env_file(tmp_path, env)
 
-    with disposable_compose_project("dep-b6712", env_file) as project:
+    with disposable_compose_project("dep-b6712", env_file, extra_files=(COMPOSE_DEV,)) as project:
         up = run_compose(
             env_file,
             ["up", "-d", "--wait", "app-postgres", "qdrant"],
             project=project,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=180,
         )
@@ -408,6 +412,7 @@ def test_b6_b7_b12_qdrant_exige_api_key_e_postgres_recusa_admin_tcp_e_bancos_pad
                 probe_py,
             ],
             project=project,
+            extra_files=(COMPOSE_DEV,),
             check=False,
             timeout=60,
         )

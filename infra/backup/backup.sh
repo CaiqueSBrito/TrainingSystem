@@ -14,6 +14,10 @@ umask 077
 : "${BACKUP_AGE_RECIPIENT:?Defina BACKUP_AGE_RECIPIENT (chave pública age1...)}"
 : "${BACKUP_DIR:=/backup}"
 : "${IMAGE_TAG:=unknown}"
+: "${API_IMAGE_DIGEST:=}"
+: "${WORKER_IMAGE_DIGEST:=}"
+: "${WEB_IMAGE_DIGEST:=}"
+: "${BACKUP_IMAGE_DIGEST:=}"
 : "${BACKUP_KEEP_DAILY:=7}"
 : "${BACKUP_KEEP_WEEKLY:=4}"
 
@@ -136,11 +140,15 @@ FILES_JSON="$(printf '%s' "${FILES_JSON}" | jq --arg k "app-postgres.dump.age" -
 
 ALEMBIC_REV="$(psql -At -c 'SELECT version_num FROM alembic_version')"
 
-# 3. Manifesto com SHA-256 de cada arquivo cifrado e metadados
+# 3. Manifesto com SHA-256 de cada arquivo cifrado, metadados e conjunto dos 4 digests das imagens (DEP-SUP-001)
 MANIFEST_FILE="${TARGET_DIR}/manifest.json"
 jq -n \
   --arg created_at_utc "${TS}" \
   --arg image_tag "${IMAGE_TAG}" \
+  --arg api_digest "${API_IMAGE_DIGEST}" \
+  --arg worker_digest "${WORKER_IMAGE_DIGEST}" \
+  --arg web_digest "${WEB_IMAGE_DIGEST}" \
+  --arg backup_digest "${BACKUP_IMAGE_DIGEST}" \
   --arg alembic_revision "${ALEMBIC_REV}" \
   --arg qdrant_version "${QDRANT_VERSION}" \
   --arg encryption "age" \
@@ -149,6 +157,12 @@ jq -n \
   '{
     created_at_utc: $created_at_utc,
     image_tag: $image_tag,
+    image_digests: {
+      api: $api_digest,
+      worker: $worker_digest,
+      web: $web_digest,
+      backup: $backup_digest
+    },
     alembic_revision: $alembic_revision,
     qdrant_version: $qdrant_version,
     encryption: $encryption,

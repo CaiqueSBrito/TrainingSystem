@@ -1,0 +1,39 @@
+# Override de desenvolvimento e prova local para construção das imagens (DEP-SUP-001, C6).
+#
+# NÃO use este arquivo na VM de produção: em produção, as imagens vêm exclusivamente
+# do GHCR referenciadas por digest em infra/compose.prod.yaml.
+#
+# Uso local:
+#   docker compose -f infra/compose.prod.yaml -f infra/compose.dev.yaml --env-file <arquivo> build
+#   docker compose -f infra/compose.prod.yaml -f infra/compose.dev.yaml --env-file <arquivo> up -d --wait
+
+services:
+  migrate:
+    image: ghcr.io/caiquesbrito/training-system/api:${IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+
+  api:
+    image: ghcr.io/caiquesbrito/training-system/api:${IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+
+  worker:
+    image: ghcr.io/caiquesbrito/training-system/worker:${IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: apps/worker/Dockerfile
+
+  web:
+    image: ghcr.io/caiquesbrito/training-system/web:${IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+
+  backup:
+    image: ghcr.io/caiquesbrito/training-system/backup:${IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: infra/backup/Dockerfile

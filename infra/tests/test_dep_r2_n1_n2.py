@@ -9,6 +9,7 @@ import subprocess
 import pytest
 
 from conftest import (
+    COMPOSE_DEV,
     COMPOSE_PROD,
     INFRA_DIR,
     REPO_ROOT,
@@ -165,7 +166,7 @@ def test_n2_redis_endurecido_inicia_saudavel_le_conf_0600_e_exige_auth_sem_senha
 def test_worker_contem_opentelemetry_e_observabilidade_para_record_attempts(tmp_path: Path) -> None:
     """Regressão T-035/T-039: imagem worker inclui training-observability/opentelemetry exigido por training_llm.retry.record_attempts."""
     env_file = write_env_file(tmp_path, sample_prod_env())
-    build = run_compose(env_file, ["build", "worker"], check=False, timeout=1200)
+    build = run_compose(env_file, ["build", "worker"], extra_files=(COMPOSE_DEV,), check=False, timeout=1200)
     assert build.returncode == 0, f"Build de worker falhou:\nSTDOUT:\n{build.stdout}\nSTDERR:\n{build.stderr}"
 
     probe = (
